@@ -1,4 +1,30 @@
 <!-- sections/main-search.liquid -->
+{%- comment -%} Card-frame CSS is inlined so the grid stays correct even if assets/theme.css is an older copy. {%- endcomment -%}
+<style>
+  .rwnd-media{position:relative;isolation:isolate}
+  .rwnd-media-img{transition:transform .6s cubic-bezier(.22,.61,.36,1),filter .45s ease;will-change:transform}
+  .rwnd-media:hover .rwnd-media-img,.group:hover .rwnd-media-img{transform:scale(1.05);filter:saturate(1.06) contrast(1.03)}
+  /* second frame — the worn shot cross-fades over the studio shot, in place */
+  .rwnd-media-alt{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;
+    transition:opacity .4s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+  .rwnd-media:hover .rwnd-media-alt,.group:hover .rwnd-media-alt{opacity:1}
+  /* badges stack vertically, so a long SAVE can never collide with the taxonomy chip */
+  .rwnd-badges{position:absolute;top:8px;left:8px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;
+    gap:4px;max-width:calc(100% - 16px);pointer-events:none}
+  .rwnd-badges .rwnd-badge{position:static;display:inline-block;max-width:100%;padding:2px 6px;font-size:9px;font-weight:700;
+    line-height:1.4;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    border:1px solid #2a2a33;background:#16161c;color:#8b8b96}
+  .rwnd-badges .rwnd-badge--save{border-color:#ff0033;color:#ff0033}
+  .rwnd-badges .rwnd-badge--type.is-hot{border-color:#ff0033;background:rgba(255,0,51,.18);color:#ff0033}
+  /* prices never split between the currency and the number */
+  .rwnd-price-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;row-gap:0}
+  .rwnd-price-row>span{white-space:nowrap}
+  .rwnd-price-row .rwnd-price--was{font-size:10px;text-decoration:line-through;color:#8b8b96}
+  @media (hover:none){.rwnd-media-alt{display:none}}
+  @media (prefers-reduced-motion:reduce){.rwnd-media-img,.rwnd-media-alt{transition-duration:.01ms!important}}
+</style>
+
+
 <div class="relative w-full min-h-screen bg-transparent py-10 px-4 sm:px-6 lg:px-12 font-mono-tech text-bone">
   <div class="mx-auto max-w-7xl">
     <!-- Breadcrumb Nav -->
@@ -88,14 +114,12 @@
                     <div class="rwnd-media relative flex aspect-square w-full items-center justify-center overflow-hidden border border-line bg-card p-4 rounded-none">
                       <!-- Taxonomy Badges -->
                       {%- comment -%} SAVE keeps the left slot; taxonomy badge takes the right. {%- endcomment -%}
-                      {% if search_saving > 0 %}
-                        <span class="rwnd-badge rwnd-badge--save border border-brand bg-card font-mono-tech font-bold uppercase text-brand">
-                          SAVE {{ search_saving | money }}
-                        </span>
-                      {% endif %}
-                      <span class="rwnd-badge rwnd-badge--type border font-mono-tech font-bold uppercase {% if is_watch or is_bundle %}border-brand bg-brand/20 text-brand{% elsif is_earphone %}border-line bg-card text-ice{% else %}border-line bg-card text-muted{% endif %}">
-                        {% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif is_earphone %}TYPE-C AUDIO{% else %}DROP 01{% endif %}
-                      </span>
+                      <div class="rwnd-badges">
+                        {% if search_saving > 0 %}
+                          <span class="rwnd-badge rwnd-badge--save">SAVE {{ search_saving | money }}</span>
+                        {% endif %}
+                        <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif is_earphone %}TYPE-C AUDIO{% else %}DROP 01{% endif %}</span>
+                      </div>
 
                       <a href="{{ item.url }}" class="flex h-full w-full items-center justify-center">
                         {% if item.featured_image %}

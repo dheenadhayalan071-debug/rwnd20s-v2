@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWND20s — card badges v2</title>
+<style>
+  :root{--ink:#07070a;--surface:#101015;--card:#16161c;--line:#2a2a33;--ice:#ececf1;--muted:#8b8b96;--brand:#ff0033}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--ice);font:13px/1.5 ui-sans-serif,system-ui,Arial,sans-serif}
+  .wrap{max-width:430px;margin:0 auto;padding:22px 12px 48px}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:16px;margin:4px 0 14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  article{border:1px solid var(--line);background:var(--surface);padding:10px}
+  /* === the exact CSS now inlined in main-collection / main-search / main-storefront === */
+  .rwnd-media{position:relative;isolation:isolate;aspect-ratio:4/5;width:100%;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center}
+  .rwnd-media-img{width:100%;height:100%;object-fit:contain;display:block;
+    transition:transform .6s cubic-bezier(.22,.61,.36,1),filter .45s ease;will-change:transform}
+  .rwnd-media:hover .rwnd-media-img{transform:scale(1.05);filter:saturate(1.06) contrast(1.03)}
+  .rwnd-media-alt{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;
+    transition:opacity .4s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+  .rwnd-media:hover .rwnd-media-alt{opacity:1}
+  .rwnd-badges{position:absolute;top:8px;left:8px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;
+    gap:4px;max-width:calc(100% - 16px);pointer-events:none}
+  .rwnd-badges .rwnd-badge{position:static;display:inline-block;max-width:100%;padding:2px 6px;font-size:9px;font-weight:700;
+    line-height:1.4;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    border:1px solid #2a2a33;background:#16161c;color:#8b8b96;font-family:ui-monospace,Menlo,monospace}
+  .rwnd-badges .rwnd-badge--save{border-color:#ff0033;color:#ff0033}
+  .rwnd-badges .rwnd-badge--type.is-hot{border-color:#ff0033;background:rgba(255,0,51,.18);color:#ff0033}
+  .rwnd-price-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;row-gap:0;margin-top:4px;
+    font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;color:#fff}
+  .rwnd-price-row>span{white-space:nowrap}
+  .rwnd-price-row .rwnd-price--was{font-size:10px;text-decoration:line-through;color:var(--muted)}
+  .kind{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin:8px 0 0}
+  h3{margin:2px 0 0;font-size:12px;text-transform:uppercase}
+  .btn{margin-top:10px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);
+       background:var(--card);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+  .note{margin-top:26px;padding:14px;border:1px solid var(--line);background:var(--surface);font-size:12px;color:var(--muted)}
+  .note b{color:var(--ice)}
+</style></head><body><div class="wrap">
+  <p class="mono">badges + hover, second pass</p>
+  <h1>SAVE and the chip sit in one column</h1>
+  <div class="grid">
+    <article><div class="rwnd-media">
+      <img class="rwnd-media-img" src="../product-images/silver-tonic.jpg" alt="Silver Tonic">
+      <img class="rwnd-media-img rwnd-media-alt" src="../product-images/silver-tonic-model.jpg" alt="Silver Tonic worn">
+      <div class="rwnd-badges"><span class="rwnd-badge rwnd-badge--save">SAVE RS. 549</span><span class="rwnd-badge rwnd-badge--type">DROP 01</span></div>
+    </div><p class="kind">Chain + pendant</p><h3>Silver Tonic</h3>
+    <div class="rwnd-price-row"><span>RS. 549.00</span><span class="rwnd-price--was">RS. 1,098.00</span></div>
+    <div class="btn">+ Quick add</div></article>
+
+    <article><div class="rwnd-media">
+      <img class="rwnd-media-img" src="../product-images/y2k-heavy-chain-pendant.jpg" alt="Bonebound Heart">
+      <div class="rwnd-badges"><span class="rwnd-badge rwnd-badge--save">SAVE RS. 1,049</span><span class="rwnd-badge rwnd-badge--type">DROP 01</span></div>
+    </div><p class="kind">Chain + pendant</p><h3>Bonebound Heart</h3>
+    <div class="rwnd-price-row"><span>RS. 549.00</span><span class="rwnd-price--was">RS. 1,598.00</span></div>
+    <div class="btn">+ Quick add</div></article>
+
+    <article><div class="rwnd-media">
+      <img class="rwnd-media-img" src="../product-images/y2k-watch.jpg" alt="Y2K Watch">
+      <div class="rwnd-badges"><span class="rwnd-badge rwnd-badge--save">SAVE RS. 2,999</span><span class="rwnd-badge rwnd-badge--type is-hot">PRE-ORDER</span></div>
+    </div><p class="kind">Analog-digital</p><h3>Y2K Watch</h3>
+    <div class="rwnd-price-row"><span>FROM RS. 1,999.00</span><span class="rwnd-price--was">RS. 4,998.00</span></div>
+    <div class="btn">View options</div></article>
+
+    <article><div class="rwnd-media">
+      <img class="rwnd-media-img" src="../product-images/3-piece-y2k-cyber-set.jpg" alt="Mystery set">
+      <div class="rwnd-badges"><span class="rwnd-badge rwnd-badge--save">SAVE RS. 1,695</span><span class="rwnd-badge rwnd-badge--type is-hot">MYSTERY VAULT</span></div>
+    </div><p class="kind">3-piece hardware</p><h3>3-Piece Y2K Cyber Set</h3>
+    <div class="rwnd-price-row"><span>RS. 1,199.00</span><span class="rwnd-price--was">RS. 2,894.00</span></div>
+    <div class="btn">+ Quick add</div></article>
+  </div>
+  <div class="note">
+    <p style="margin:0 0 8px"><b>Hover any card with two frames</b> — Silver Tonic swaps studio → worn. The others in this preview have one frame by design now.</p>
+    <p style="margin:0"><b>Why it broke live:</b> the sections were deployed but <code>assets/theme.css</code> was still the old copy, so the badge classes had no rules and the two pills flowed into each other. The rules now live <b>inside the sections</b>, so a section upload is enough.</p>
+  </div>
+</div></body></html>

@@ -61,6 +61,10 @@ CSV wiring: each piece now has **two image rows** — the product row with `Imag
 
 Verified on the pair sheet: `image-lab/pairs-check.jpg`. Live hover demo: `image-lab/preview-pairs.html` (port 8080).
 
+**Pulled back on 29 Nov** — three worn frames I could not confirm were the same piece are out of the set and out of the CSV: `ring-1-model` (hand shows several rings), `ring-3-model` (same), `y2k-heavy-chain-pendant-model` (the worn pendant is a heart in a spiked frame, the studio piece is a haloed heart with a spike drop). They stay single-frame until you send matched shots. If they are still live on the product pages, delete image position 2 on **Bonebound Heart**, **Stardust Relic** and **Orbit Star** — a CSV import cannot remove media.
+
+**Shared fallback art** (looks like duplicate photos in the grid, is actually one category file): the four bracelet products all render `bracelet-fallback.webp`, and Crimson Web renders `ring-fallback.webp`. The earphones no longer borrow a chain photo — they now use the generated Type-C in-ear frame.
+
 **Frames still single-shot:** `ring-2` Crimson Web, `y2k-cyber-signet-ring` Serpent Cross, all four bracelets, the watch, the earphones and the mystery set. No shot of those pieces exists in the folder — they keep the studio photo or the category art.
 
 ### A3. Four new chains cut from the folder (25 Nov)

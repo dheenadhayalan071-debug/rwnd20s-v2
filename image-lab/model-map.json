@@ -35,13 +35,6 @@
   "src": "file_000000003ddc820bb257b255edb5c49e.png"
  },
  {
-  "handle": "y2k-heavy-chain-pendant",
-  "name": "Bonebound Heart",
-  "file": "product-images/y2k-heavy-chain-pendant-model.jpg",
-  "kb": 270,
-  "src": "file_00000000c90c820bb218eb2fe286b581.png"
- },
- {
   "handle": "y2k-earrings",
   "name": "Ruby Edge",
   "file": "product-images/y2k-earrings-model.jpg",
@@ -54,19 +47,5 @@
   "file": "product-images/earring-1-model.jpg",
   "kb": 276,
   "src": "file_00000000b6b8820ba02fa87719c2b18a.png"
- },
- {
-  "handle": "ring-1",
-  "name": "Stardust Relic",
-  "file": "product-images/ring-1-model.jpg",
-  "kb": 158,
-  "src": "file_000000002424820ba4bc2c2ac6d57e1d.png"
- },
- {
-  "handle": "ring-3",
-  "name": "Orbit Star",
-  "file": "product-images/ring-3-model.jpg",
-  "kb": 132,
-  "src": "file_00000000e54c820ba4851f36d7126d77.png"
  }
 ]
