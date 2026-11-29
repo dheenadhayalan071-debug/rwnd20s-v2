@@ -1,86 +1,64 @@
-# Drop 01 — naming, categories, copy (draft for approval)
+# Drop 01 — product draft
 
-_Nothing here is committed yet. `products_export_fixed.csv` in the repo root is the file to import; this page is the readable version of exactly what it writes._
+_Generated from `products_export_fixed.csv` (the CSV is the source of truth). Names describe what the photo actually shows._
 
----
+## Catalogue — 23 products
 
-## 1. Three categories, nothing else
+| Category | Product | Handle | Price | Was | Stock | Image frames |
+|---|---|---|---|---|---|---|
+| Chains | **Milk Drop** | `chain-1` | ₹549 | ₹1,098 | 35 | 2 |
+| Chains | **Crimson Cup** | `chain-2` | ₹549 | ₹1,098 | 35 | 2 |
+| Chains | **Star Sigil** | `chain-3` | ₹549 | ₹1,098 | 35 | 2 |
+| Chains | **Scarlet Nova** | `earring-1` | ₹299 | ₹598 | 35 | 2 |
+| Chains | **Nocturne Cross** | `earring-2` | ₹199 | ₹398 | 35 | 2 |
+| Chains | **Thorned Romance** | `earring-3` | ₹399 | ₹649 | 35 | 2 |
+| Chains | **Ruby Edge** | `y2k-earrings` | ₹299 | ₹898 | 35 | 2 |
+| Chains | **Bonebound Heart** | `y2k-heavy-chain-pendant` | ₹549 | ₹1,598 | 35 | 1 |
+| Chains | **Silver Can** | `silver-tonic` | ₹549 | ₹1,098 | 35 | 2 |
+| Chains | **Cobalt Can** | `cobalt-tonic` | ₹549 | ₹1,098 | 35 | 2 |
+| Chains | **Cherry Can** | `scarlet-tonic` | ₹549 | ₹1,098 | 35 | 2 |
+| Chains | **Ivory Carton** | `ivory-carton` | ₹549 | ₹1,098 | 35 | 2 |
+| Rings | **Heart Halo** | `ring-1` | ₹349 | ₹698 | 35 | 1 |
+| Rings | **Crimson Web** | `ring-2` | ₹349 | ₹698 | 35 | 0 |
+| Rings | **Orbit Star** | `ring-3` | ₹349 | ₹698 | 35 | 1 |
+| Rings | **Serpent Cross** | `y2k-cyber-signet-ring` | ₹349 | ₹998 | 40 | 2 |
+| Bracelets | **Chrome Lattice** | `bracelet-1` | ₹549 | ₹1,098 | 35 | 0 |
+| Bracelets | **Static Link** | `bracelet-2` | ₹549 | ₹1,098 | 35 | 0 |
+| Bracelets | **Deadbolt** | `bracelet-3` | ₹549 | ₹1,098 | 35 | 0 |
+| Bracelets | **Chrome Link** | `y2k-chain-bracelet` | ₹549 | ₹1,598 | 35 | 0 |
+| Outside the three | **Y2K WATCH** | `y2k-watch` | ₹1,999 | ₹4,998 | 35 | 1 |
+| Outside the three | **Pink Chrome Wired Earphones (TYPE-C)** | `pink-chrome-earphones-type-c` | ₹999 | ₹2,998 | 35 | 1 |
+| Outside the three | **3-Piece Y2K Mystery Cyber Set** | `3-piece-y2k-cyber-set` | ₹1,199 | ₹2,894 | 35 | 1 |
 
-| Category | Products | Smart-collection rule | Shopify category on each product |
-|---|---|---|---|
-| **Chains** (chains + pendants) | 12 | tag = `chains` | `Apparel & Accessories > Jewelry > Necklaces`, Type = `Chain` |
-| **Rings** | 4 | tag = `rings` | `Apparel & Accessories > Jewelry > Rings`, Type = `Ring` |
-| **Bracelets** | 4 | tag = `bracelets` | `Apparel & Accessories > Jewelry > Bracelets`, Type = `Bracelet` |
-| _Not a category_ — watch / earphones / mystery set | 3 | none (they stay standalone products) | Watches · In-Ear Headphones · Jewelry Sets |
-
-The `rings`, `bracelets` and `chains` collections already exist, so **no new collection is needed** — only the rules above. The `earrings` collection can be deleted; nothing links to it.
-
-Shopify has no "Chains" taxonomy node, so chains are stored as *Necklaces* and labelled *Chain* via Type + tag. That is the correct place in the product taxonomy; the word "Chains" lives in the collection name and the nav.
-
----
-
-## 2. Names — generic words removed, specific names kept
-
-Every title is now just the piece's name. No "Earring", no "Pendant", no "Bracelet", no "Necklace" in the title itself — the category does that job.
-
-| Handle (unchanged) | Was titled | **New title** | Category | Price |
-|---|---|---|---|---|
-| `chain-1` | Pink Relic | **Pink Relic** | Chains | ₹549 |
-| `chain-2` | Crimson Relic | **Crimson Relic** | Chains | ₹549 |
-| `chain-3` | Silver Fang | **Silver Fang** | Chains | ₹549 |
-| `earring-1` | Scarlet Nova | **Scarlet Nova** | Chains | ₹299 |
-| `earring-2` | Nocturne Cross | **Nocturne Cross** | Chains | ₹199 |
-| `earring-3` | Thorned Romance | **Thorned Romance** | Chains | ₹399 |
-| `y2k-earrings` | Ruby Edge | **Ruby Edge** | Chains | ₹299 |
-| `y2k-heavy-chain-pendant` | Bonebound Heart | **Bonebound Heart** | Chains | ₹549 |
-| `silver-tonic` | (new) | **Silver Tonic** | Chains | ₹549 |
-| `cobalt-tonic` | (new) | **Cobalt Tonic** | Chains | ₹549 |
-| `scarlet-tonic` | (new) | **Scarlet Tonic** | Chains | ₹549 |
-| `ivory-carton` | (new) | **Ivory Carton** | Chains | ₹549 |
-| `ring-1` | Stardust Relic | **Stardust Relic** | Rings | ₹349 |
-| `ring-2` | Crimson Web | **Crimson Web** | Rings | ₹349 |
-| `ring-3` | Orbit Star | **Orbit Star** | Rings | ₹349 |
-| `y2k-cyber-signet-ring` | Serpent Cross | **Serpent Cross** | Rings | ₹349 |
-| `bracelet-1` | bracelet 1 | **Chrome Lattice** | Bracelets | ₹549 |
-| `bracelet-2` | bracelet 2 | **Static Link** | Bracelets | ₹549 |
-| `bracelet-3` | bracelet 3 | **Deadbolt** | Bracelets | ₹549 |
-| `y2k-chain-bracelet` | Metallic Wired Chrome Earphones (TYPE-C) | **Chrome Link** | Bracelets | ₹549 |
-
-`Thorned Romance`, `Ruby Edge` etc. keep the exact name you gave them — only the category prefix/suffix I proposed earlier is gone.
-
----
-
-## 3. Copy — drafted per piece
-
-One description per product: a name-specific opening line, one `Design:` line, then the same verifiable spec block (316L, dimensions, finish, dispatch). No invented stones, colours or materials — anything name-driven (e.g. "crimson in name, chrome in hand") is written so it stays true even if the finish differs.
+## Copy
 
 ### Chains
 
-**Pink Relic** — ₹549 · was ₹1,098 · `chain-1`
+**Milk Drop** — ₹549 · was ₹1,098 · `chain-1`
 
-> A tiny milk bottle, cast and hung as a charm. Pink Relic pairs the bottle with a steel four-point star on a fine chain — the softest object in the drop rendered in the hardest material. Stack it with Crimson Relic.
+> A bottle the size of a thumbnail. Milk Drop hangs a white milk-bottle charm beside a steel four-point star on a fine chain — the softest object in the drop rendered in the hardest material.
 
-* Design: Miniature milk-bottle charm with a steel star accent
+* Design: Miniature milk-bottle charm with a steel four-point star
 * Material: 316L surgical stainless steel
 * Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Crimson Relic** — ₹549 · was ₹1,098 · `chain-2`
+**Crimson Cup** — ₹549 · was ₹1,098 · `chain-2`
 
-> A miniature cup, cast in crimson and hung as a charm. Crimson Relic is the drop's novelty piece — a high-gloss red tumbler finished with a steel four-point star on the same chain. Absurd, wearable, and exactly the point of Y2K.
+> A cup, cast small and painted red. Crimson Cup hangs a miniature tumbler beside a steel four-point star on a fine chain — the loudest little object in the drop.
 
-* Design: Miniature crimson cup charm with a steel star accent
+* Design: Miniature crimson cup charm with a steel four-point star
 * Material: 316L surgical stainless steel
 * Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Silver Fang** — ₹549 · was ₹1,098 · `chain-3`
+**Star Sigil** — ₹549 · was ₹1,098 · `chain-3`
 
-> An engraved star with a spiral cut into its centre — folk-talisman energy on a fine box chain. Silver Fang is the smallest, quietest pendant in the drop and the one that layers best under everything else.
+> A five-point star cut into a circle. Star Sigil is an engraved pentagram with a spiral at its centre, hung on a fine box chain — folk-talisman energy, mirror-polished, small enough to layer under everything else.
 
-* Design: Engraved star pendant with a spiral centre
+* Design: Engraved pentagram pendant with a spiral centre
 * Material: 316L surgical stainless steel
 * Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
@@ -137,31 +115,31 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 * Packaging: Ships in the custom zip pouch with care card
 
-**Silver Tonic** — ₹549 · was ₹1,098 · `silver-tonic`
+**Silver Can** — ₹549 · was ₹1,098 · `silver-tonic`
 
-> A can the size of a fingertip. Silver Tonic hangs a brushed-silver can charm beside a steel four-point star on a fine chain — the sort of object that reads as a mistake until you notice the polish.
+> A can the size of a fingertip. Silver Can hangs a brushed-silver drinks can beside a steel four-point star on a fine chain — the sort of object that reads as a mistake until you notice the polish.
 
-* Design: Miniature silver can charm with a steel four-point star
+* Design: Miniature silver drinks-can charm with a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
 * Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Cobalt Tonic** — ₹549 · was ₹1,098 · `cobalt-tonic`
+**Cobalt Can** — ₹549 · was ₹1,098 · `cobalt-tonic`
 
-> Cold blue, cast small. Cobalt Tonic pairs a cobalt can charm with a steel four-point star — the loudest colour in the drop sitting on the quietest chain, which is exactly why it works.
+> Cold cobalt, cast small. Cobalt Can pairs a blue drinks can with a steel four-point star — the loudest colour in the drop sitting on the quietest chain, which is exactly why it works.
 
-* Design: Miniature cobalt can charm with a steel four-point star
+* Design: Miniature cobalt drinks-can charm with a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
 * Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Scarlet Tonic** — ₹549 · was ₹1,098 · `scarlet-tonic`
+**Cherry Can** — ₹549 · was ₹1,098 · `scarlet-tonic`
 
-> A silver can with a red flash. Scarlet Tonic sets a scarlet-printed can charm next to a steel four-point star on a fine chain — small, bright, and completely unbothered by the rest of the stack.
+> A silver can with a scarlet script. Cherry Can sets a printed drinks can next to a steel four-point star on a fine chain — small, bright, and completely unbothered by the rest of the stack.
 
-* Design: Miniature silver can charm with scarlet print and a steel four-point star
+* Design: Miniature silver drinks-can charm with scarlet print and a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
 * Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
@@ -179,11 +157,11 @@ One description per product: a name-specific opening line, one `Design:` line, t
 
 ### Rings
 
-**Stardust Relic** — ₹349 · was ₹698 · `ring-1`
+**Heart Halo** — ₹349 · was ₹698 · `ring-1`
 
-> A crimson heart under a halo of stones. Stardust Relic is a heart-cut red stone ringed with pavé crystals on an open band — the kind of ring you put on once and stop taking off. High-polish 316L underneath, so the shine outlives the trend.
+> A heart-cut ruby inside a halo of stones. Heart Halo sets a crimson heart in a pavé ring on an open adjustable band — the sparkle does the talking, the 316L does the rest.
 
-* Design: Heart-cut crimson stone, pavé halo, open adjustable band
+* Design: Heart-cut crimson stone with a pavé halo, open band
 * Material: 316L surgical stainless steel
 * Fit: Open-band, free size (adjustable — no sizing chart)
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
@@ -261,67 +239,34 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-### Kept exactly as they are (not part of the 3 categories)
+### Outside the three
 
-**Y2K WATCH** — ₹1,999 · `y2k-watch`
-> Left byte-for-byte unchanged: its copy carries the live pre-order terms — ₹1,999 prepaid / ₹2,199 COD, ₹150 non-refundable UPI advance, phase-2 unlock at 10 paid orders. Rewriting it risks changing a promise.
+**Y2K WATCH** — ₹1,999 · was ₹4,998 · `y2k-watch`
 
-**Pink Chrome Wired Earphones (TYPE-C)** — ₹999 · `pink-chrome-earphones-type-c`
-> Left byte-for-byte unchanged: its copy carries hard compatibility promises — Type-C only, not iPhone 14 or older, no 3.5 mm, carry case included. Rewriting it risks changing a promise.
+> Unbranded, Y2K-inspired brushed steel timepiece (not Casio, Fossil, or any third-party brand). Phase 2 release unlocks at 10 paid pre-orders. Prepaid ₹1,999 or COD ₹2,199 (requires ₹150 non-refundable UPI advance before dispatch).
 
-**3-Piece Y2K Mystery Cyber Set** — ₹1,199 · `3-piece-y2k-cyber-set`
-> Left byte-for-byte unchanged: its copy carries the final-sale and 48-hour unboxing-video policy for a blind box. Rewriting it risks changing a promise.
+* Unbranded Y2K-inspired analog-digital steel design
+* Prepaid: ₹1,999 | COD: ₹2,199 (with ₹150 non-refundable UPI advance)
+* Not water resistant — keep away from water and moisture
+* 48-hour 1-for-1 replacement with unboxing video proof
 
----
+**Pink Chrome Wired Earphones (TYPE-C)** — ₹999 · was ₹2,998 · `pink-chrome-earphones-type-c`
 
-## 4. How to upload (you do this, I cannot write to admin)
+> Type-C only. Not compatible with iPhone 14 and older, or with 3.5mm jack phones. Standard Type-C pink chrome wired earphones with an included carry case—plugs directly into USB-C Android phones and iPhone 15 or newer with no adapter required.
 
-1. Shopify admin → **Products** → **Import**.
-2. Choose `products_export_fixed.csv` from the repo root.
-3. Tick **"Overwrite any current products that have the same handle"**. Leave "Publish new products" on.
-4. Import. Prices, compare-at prices, SKUs, stock counts, images, variants and metafields in the file are unchanged from your export, so nothing gets zeroed.
-5. Check 3 products afterwards: *Scarlet Nova* (was `earring-1`, now a chain), *Chrome Link* (was titled "…Earphones (TYPE-C)"), *Chrome Lattice* (was `bracelet 1`).
+* Direct USB Type-C plug (Wired, not wireless — no adapter needed)
+* Metallic pink chrome finish with tangle-resistant cord
+* Includes matching carry case in the box
+* Unlocks Free Express Shipping immediately (₹999)
 
-**What the file changes, per product:** Title, Body (HTML), Vendor (`My Store 2` → `RWND20s`), Product Category, Type, Tags, SEO title + description, and the price-band tag (`under-300`/`-500`/`-600`) re-derived from the actual price.
+**3-Piece Y2K Mystery Cyber Set** — ₹1,199 · was ₹2,894 · `3-piece-y2k-cyber-set`
 
-**What it does not change:** price, compare-at price, SKU, inventory, images, option names/values, handles. Handles stay because renaming a handle through CSV import creates a *new* product and strands the old URL.
+> [ CLASSIFIED DROP 01 LOADOUT // DISPATCHED FROM MADURAI ]
 
-### If you want clean URLs too
+* 1× Mystery 316L Chain + Pendant (50cm)
+* 1× Mystery Heavyweight Link Bracelet (Adjustable)
+* 1× Mystery Industrial Chrome Ring (Free Size / Adjustable)
+* Material: Anti-tarnish, sweat-proof 316L surgical stainless steel
+* Fit: Universal free-size / adjustable engineering across all three pieces
+* Final Sale Notice: Mystery loadouts are final sale and cannot be returned or exchanged for design preference. Replacements apply strictly to manufacturing defects reported within 48 hours of delivery with an uncut unboxing video.
 
-Renaming a handle inside the admin product page keeps the product ID and Shopify creates the redirect automatically. Worth doing for these six; I can hand you the list as a checklist:
-
-| Old URL | New URL |
-|---|---|
-| `/products/earring-1` | `/products/scarlet-nova` |
-| `/products/earring-2` | `/products/nocturne-cross` |
-| `/products/earring-3` | `/products/thorned-romance` |
-| `/products/y2k-earrings` | `/products/ruby-edge` |
-| `/products/y2k-chain-bracelet` | `/products/chrome-link` |
-| `/products/bracelet-1` | `/products/chrome-lattice` |
-
----
-
-## 5. Theme changes waiting on your go-ahead (uncommitted)
-
-| Surface | Now (committed) | Proposed |
-|---|---|---|
-| Collection filter tabs | ALL · NECKLACES · RINGS · BRACELETS · SETS · AUDIO · TIMEPIECES | **ALL · CHAINS · RINGS · BRACELETS** |
-| Header / footer nav | "Necklaces & Pendants" + "Sets & Mystery Vault" | **Chains · Rings · Bracelets** (audio + timepiece links stay in their own columns) |
-| Home tile 02 | NECKLACES & PENDANTS | **CHAINS & PENDANTS** |
-| Card sub-label | CHAIN + PENDANT / SIGNET RING / LINK BRACELET / TYPE-C AUDIO / ANALOG-DIGITAL | unchanged (only reachable from ALL now) |
-| Search placeholder | "RINGS, NECKLACES, WATCHES, AUDIO…" | **"CHAINS, RINGS, BRACELETS…"** |
-
-The SAVE-badge / price logic from the previous commit stays exactly as is.
-
----
-
-## 6. Before you approve — three things to confirm
-
-1. **Watch, earphones and the ₹1,199 mystery set** stay published as standalone products (not in any of the 3 categories), or do I set them to Draft in the CSV so the store is pure chains/rings/bracelets?
-
-2. **Names I invented** for the three unnamed bracelets — Chrome Lattice / Static Link / Deadbolt (and Chrome Link for the mis-titled one). Swap them if you have real names.
-
-3. **Copy is name-derived.** If a piece looks nothing like its name (e.g. Silver Fang is not a fang, Crimson Web has no web), tell me which and I will rewrite those lines — the spec block stays true regardless.
-
-
-Say "commit" and I will commit the CSV + the 3-category theme changes and push them to PR #12.
