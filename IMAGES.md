@@ -85,6 +85,19 @@ Catalogue is now **23 products**: Chains 12, Rings 4, Bracelets 4, plus watch, e
 
 Stock was also reset for the whole catalogue (every variant was 0 with “stop selling at zero”, which is why 14 products read SOLD OUT): now **35 units each, policy `continue`**.
 
+### A5. Home category tiles (29 Nov)
+
+The four tiles were icon-on-black. They now carry 900×900 frames, all three of the photos cut from your own shots so the page still reads as one photoshoot:
+
+| Tile | File | Source |
+|---|---|---|
+| 01 // MYSTERY — 3-Piece Cyber Vault | `assets/tile-mystery.webp` | Drop 01 trio shot, cropped in on the podium |
+| 02 // 316L STEEL — Chains & Pendants | `assets/tile-chains.webp` | Bonebound Heart studio still, cropped |
+| 03 // TYPE-C DAC — Pink Chrome Audio | `assets/tile-audio.webp` | **generated** — pink-chrome in-ears with a Type-C plug on black satin, single red rim light, no text (no photo of the earphones exists) |
+| 04 // PRE-ORDER — Analog Timepieces | `assets/tile-timepieces.webp` | the watch on the wrist, cooled and vignetted to sit with the studio set |
+
+Each 58–91 KB. Scrim softened to `from-black/90 via-black/45 to-black/5` so the photographs read under the labels.
+
 **Still nothing cut:** the denim flat-lay (two cartoon pack charms on a double chain) has no studio counterpart, so no product was created for it.
 
 ---
