@@ -181,3 +181,30 @@ The moment you upload a real photo to a product, it takes over automatically —
 * disabled entirely under `prefers-reduced-motion: reduce`, alongside the existing loader/lift animations
 
 Live preview of all of it: `image-lab/preview.html` (studio set + category art) and `image-lab/preview-pairs.html` (the two-frame grid with the real hover CSS), served at port 8080 in this session.
+
+## 30 Nov — keychains, new charms, chain variants
+
+**Real studio shots (from your uploads):** the 12 pendants/charms in `product-images/` — re-cropped so the piece fills the frame.
+
+**Upscaled from your cart screenshots (soft on purpose, swap when you send photos):**
+
+| Product | file |
+|---|---|
+| Monster Keychain | `monster-keychain.jpg` |
+| Red Bull Keychain | `red-bull-keychain.jpg` |
+| Marlboro Keychain | `marlboro-keychain.jpg` |
+| Diet Coke Keychain | reuses `scarlet-tonic.jpg` — your cart thumb is cut in half at the bottom |
+| Og Choco Chip Charm | `choco-chip-keychain.jpg` |
+| Mix Wine Bottle | `wine-flight-keychain.jpg` |
+| Spider Couple Keychains | `spider-couple-keychains.jpg` |
+| GTA VI Keychain | `gta-vi-keychain.jpg` |
+| Pink Iced Cross | `pink-iced-cross.jpg` |
+| Red Iced Cross | `red-iced-cross.jpg` |
+| Iced Serpent Cross | `iced-serpent-cross.jpg` |
+| Heart Claw Choker | `heart-claw-choker.jpg` |
+| Heart Sword Couple Ring | `sword-heart-couple-ring.jpg` |
+| Sword Heart Couple Pendant | `sword-heart-couple-pendant.jpg` |
+
+Each thumb was lifted from the order screenshots, the black quantity badge was painted out, then upscaled to 1200×1200. They are ~120 px sources: they read fine on a card, they do not read fine full-screen. Send the originals and I will replace them one-for-one — same file names, no CSV changes needed.
+
+**`assets/tile-keychains.webp`** is the Silver Can studio frame, darkened — the home-grid tile for the new Keychains section.

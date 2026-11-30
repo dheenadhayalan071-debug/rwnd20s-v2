@@ -50,6 +50,7 @@
 {% assign chains_url = collections['chains'].url | default: collections['necklaces'].url | default: routes.all_products_collection_url %}
 {% assign earphones_url = collections['earphones'].url | default: routes.all_products_collection_url %}
 {% assign watches_url = collections['watches'].url | default: routes.all_products_collection_url %}
+{% assign keychains_url = collections['keychains'].url | default: routes.all_products_collection_url %}
 {% assign shipping_page_url = pages['shipping'].url | default: pages['contact'].url | default: routes.all_products_collection_url %}
 
 <!-- ========================================================================= -->
@@ -204,8 +205,14 @@
 <!-- ========================================================================= -->
 <!-- 2.3 CATEGORY SELECTION GRID (2x2 Mobile, 4-Col Desktop)                   -->
 <!-- ========================================================================= -->
+<style>
+  /* five category tiles: 2-up on mobile, 5-up on desktop */
+  @media (min-width: 1024px) {
+    .rwnd-tiles.grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+</style>
 <section class="w-full bg-card p-0.5">
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-0.5 max-w-7xl mx-auto">
+  <div class="rwnd-tiles grid grid-cols-2 lg:grid-cols-4 gap-0.5 max-w-7xl mx-auto">
     <!-- Tile 01: Mystery 3-Piece Set -->
     <a href="{{ cyber_set_url }}" class="group relative aspect-square w-full overflow-hidden border border-line bg-surface p-5 sm:p-6 flex flex-col justify-end transition-all hover:border-brand">
       <div class="absolute inset-0 z-0">
@@ -259,6 +266,20 @@
         <span class="font-mono-tech text-xs font-bold text-brand">04 // PRE-ORDER</span>
         <h3 class="mt-1 font-display text-base sm:text-xl font-bold uppercase text-white leading-tight">ANALOG TIMEPIECES</h3>
         <span class="mt-2 inline-block font-mono-tech text-[10px] uppercase tracking-wider text-muted group-hover:text-white transition-colors">RESERVE →</span>
+      </div>
+    </a>
+
+    <!-- Tile 05: Keychains -->
+    <a href="{{ keychains_url }}" class="group relative aspect-square w-full overflow-hidden border border-line bg-surface p-5 sm:p-6 flex flex-col justify-end transition-all hover:border-brand">
+      <div class="absolute inset-0 z-0">
+        <img src="{{ 'tile-keychains.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
+          class="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5 z-10 transition-opacity group-hover:opacity-80"></div>
+      <div class="relative z-20">
+        <span class="font-mono-tech text-xs font-bold text-brand">05 // ON A CLIP</span>
+        <h3 class="mt-1 font-display text-base sm:text-xl font-bold uppercase text-white leading-tight">KEYCHAINS</h3>
+        <span class="mt-2 inline-block font-mono-tech text-[10px] uppercase tracking-wider text-muted group-hover:text-white transition-colors">PICK YOUR KEYS →</span>
       </div>
     </a>
   </div>
