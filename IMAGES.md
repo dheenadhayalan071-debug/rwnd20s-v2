@@ -208,3 +208,14 @@ Live preview of all of it: `image-lab/preview.html` (studio set + category art) 
 Each thumb was lifted from the order screenshots, the black quantity badge was painted out, then upscaled to 1200×1200. They are ~120 px sources: they read fine on a card, they do not read fine full-screen. Send the originals and I will replace them one-for-one — same file names, no CSV changes needed.
 
 **`assets/tile-keychains.webp`** is the Silver Can studio frame, darkened — the home-grid tile for the new Keychains section.
+
+## 1 Dec — earphones + watches, two colours / five dials
+
+| Product | Files | How it was made |
+|---|---|---|
+| Chrome Wired Earphones (TYPE-C) | `pink-chrome-earphones-type-c.jpg` (both boxes), `y2k-earphones-silver.jpg`, `y2k-earphones-pink.jpg` | your photo of the two retail boxes: full frame as the hero, each box cropped for its colour variant |
+| Y2K Watch | `y2k-watch-black.jpg`, `y2k-watch-blue.jpg`, `y2k-watch-pink.jpg`, `y2k-watch-silver.jpg`, `y2k-watch-red.jpg` | your five "Lb" shots, cropped **above** the white label so no part of it survives, then upscaled to 1200 |
+
+The watermark was removed by framing, not by cloning: each watch frame is cut to the largest square that ends above the white label, so the label never enters the picture. No relighting, no background replacement, no over-sharpening (one mild unsharp pass, contrast +4%) — the hand and packing foam stay as shot, because they are what makes it read as a real photograph.
+
+Dial names used on the store: Black, Cobalt Blue, Rose Mauve, Silver Grid, Wine Red.

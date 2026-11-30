@@ -45,8 +45,8 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 | Spider Couple Keychains | `spider-couple-keychains` | Keychain | ₹399 | ₹799 | 1 | 1 |
 | GTA VI Keychain | `gta-vi-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
 | **_Standalone_** | | | | | | |
-| Y2K WATCH | `y2k-watch` | Watch | ₹1,999 | ₹4,998 | 10 | 1 |
-| Pink Chrome Wired Earphones (TYPE-C) | `pink-chrome-earphones-type-c` | Audio | ₹999 | ₹2,998 | 16 | 1 |
+| Y2K Watch | `y2k-watch` | Watch | ₹1,999 | ₹4,998 | 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 | 6 |
+| Chrome Wired Earphones (TYPE-C) | `pink-chrome-earphones-type-c` | Audio | ₹999 | ₹2,998 | 8 / 8 | 3 |
 | 3-Piece Y2K Mystery Cyber Set | `3-piece-y2k-cyber-set` | Set | ₹1,199 | ₹2,894 | 30 | 1 |
 
 ## Copy
@@ -402,23 +402,25 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 ### Standalone
 
-**Y2K WATCH** — ₹1,999 · was ₹4,998 · `y2k-watch`
+**Y2K Watch** — ₹1,999 · was ₹4,998 · `y2k-watch` — Black, Black, Cobalt Blue, Cobalt Blue, Rose Mauve, Rose Mauve, Silver Grid, Silver Grid, Wine Red, Wine Red
 
-> Unbranded, Y2K-inspired brushed steel timepiece (not Casio, Fossil, or any third-party brand). Phase 2 release unlocks at 10 paid pre-orders. Prepaid ₹1,999 or COD ₹2,199 (requires ₹150 non-refundable UPI advance before dispatch).
+> A steel Y2K watch with a printed grid dial, in five colours — Black, Cobalt Blue, Rose Mauve, Silver Grid and Wine Red. Chunky stainless bracelet, luminous hands, and the kind of dial that reads vintage at arm's length. Prepaid ₹1,999 or COD ₹2,199 (requires a ₹150 non-refundable UPI advance before dispatch).
 
-* Unbranded Y2K-inspired analog-digital steel design
-* Prepaid: ₹1,999 | COD: ₹2,199 (with ₹150 non-refundable UPI advance)
-* Not water resistant — keep away from water and moisture
-* 48-hour 1-for-1 replacement with unboxing video proof
+* Dials: Black · Cobalt Blue · Rose Mauve · Silver Grid · Wine Red
+* Prepaid: ₹1,999 with free shipping · COD: ₹2,199 with ₹150 UPI advance
+* Build: Stainless-steel case and link bracelet, 38mm case, quartz movement
+* Care: Not water resistant — keep away from water and moisture
+* Dispatch: Shipped within 24 hours from Madurai
 
-**Pink Chrome Wired Earphones (TYPE-C)** — ₹999 · was ₹2,998 · `pink-chrome-earphones-type-c`
+**Chrome Wired Earphones (TYPE-C)** — ₹999 · was ₹2,998 · `pink-chrome-earphones-type-c` — Metallic Silver, Pink Metallic
 
-> Type-C only. Not compatible with iPhone 14 and older, or with 3.5mm jack phones. Standard Type-C pink chrome wired earphones with an included carry case—plugs directly into USB-C Android phones and iPhone 15 or newer with no adapter required.
+> Type-C only. Not compatible with iPhone 14 and older, or with 3.5mm jack phones. Chrome wired earphones in two metals — Metallic Silver and Pink Metallic — with an in-line mic and a matching carry case, plugging straight into USB-C Android phones and iPhone 15 or newer.
 
-* Direct USB Type-C plug (Wired, not wireless — no adapter needed)
-* Metallic pink chrome finish with tangle-resistant cord
-* Includes matching carry case in the box
-* Unlocks Free Express Shipping immediately (₹999)
+* Colours: Metallic Silver · Pink Metallic (pick at checkout)
+* Plug: Direct USB Type-C (wired, not wireless — no adapter needed)
+* Finish: Chrome-plated in-ears, tangle-resistant cord, in-line mic + answer button
+* In the box: Matching carry case
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 
 **3-Piece Y2K Mystery Cyber Set** — ₹1,199 · was ₹2,894 · `3-piece-y2k-cyber-set`
 
