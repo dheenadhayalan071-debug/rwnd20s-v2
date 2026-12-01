@@ -48,7 +48,7 @@ Because the photos now define the products, **the copy was rewritten to match th
 `Image Src` in the CSV points at the public raw file in this repo:
 
 ```
-https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/arena/20b2e6b3-rwnd20s-v2/product-images/<handle>.jpg
+https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/<handle>.jpg
 ```
 
 Shopify downloads it during import and stores its own copy, so the link only has to survive the import. `Image Alt Text` and `Image Position` (1) are set too.
@@ -219,3 +219,99 @@ Each thumb was lifted from the order screenshots, the black quantity badge was p
 The watermark was removed by framing, not by cloning: each watch frame is cut to the largest square that ends above the white label, so the label never enters the picture. No relighting, no background replacement, no over-sharpening (one mild unsharp pass, contrast +4%) — the hand and packing foam stay as shot, because they are what makes it read as a real photograph.
 
 Dial names used on the store: Black, Cobalt Blue, Rose Mauve, Silver Grid, Wine Red.
+
+## 1 Dec — sparkle removal, rope frames, earphone re-shoot
+
+**Gemini sparkle (✦) removed.** It sat bottom-right on the satin. Found by flood-filling the isolated bright blob, then patched with a mirrored piece of the surrounding satin and feathered — the charm is never touched. Done on `chain-1`, `chain-2`, `silver-tonic`, `cobalt-tonic`, `scarlet-tonic`, `ivory-carton` (chain-1 and chain-2 each carried two sparkles: the solid one and a fainter ghost above it).
+
+**Black Rope Chain frames** — generated from each product's own studio photo, so the charm stays identical and only the chain changes: `chain-1|2|3-rope.jpg`, `earring-1|2|3-rope.jpg`, `y2k-earrings-rope.jpg`, `y2k-heavy-chain-pendant-rope.jpg`. Each is wired as the `Black Rope Chain` variant image and as a gallery frame.
+
+**Earphones re-shot as studio.** The two box photos were replaced by studio frames of the actual earbuds, in-line mic and Type-C plug on black satin: `y2k-earphones-silver.jpg`, `y2k-earphones-pink.jpg`.
+
+**Second batch (done):** rope frames for `silver-tonic`, `cobalt-tonic`, `scarlet-tonic`, `ivory-carton`, `pink-iced-cross`, `red-iced-cross`, `iced-serpent-cross` — every charm with a Black Rope option now has a Black Rope photograph (15/15).
+
+**The three iced crosses were re-shot.** Their only art was an upscaled cart thumbnail; they now have proper studio frames on a silver chain (`pink-iced-cross-studio.jpg`, `red-iced-cross-studio.jpg`, `iced-serpent-cross-studio.jpg`) plus the rope versions.
+
+**Still queued:** studio re-shoots of the 8 keychains (`monster`, `red-bull`, `diet-coke`, `marlboro`, `choco-chip`, `wine-flight`, `spider-couple`, `gta-vi`) — still upscaled cart thumbnails.
+
+## 2 Dec — round 6: design / material / spec audit
+
+**Keychains re-shot.** All eight now have a studio frame on black satin — one charm, upright, polished trigger clip + split ring: `monster`, `red-bull`, `diet-coke`, `marlboro`, `choco-chip`, `wine-flight`, `spider-couple-keychains`, `gta-vi` (`*-keychain-studio.jpg`, `spider-couple-keychains-studio.jpg`). Diet Coke (two cans side by side) and Marlboro (carton lying on its side, oversized clip) were wrong on the first pass and were re-shot. The eight 120 px cart thumbnails they replace are deleted.
+
+**Length copy, per product type — one wording each.**
+
+| Type | Chain / hardware line |
+|---|---|
+| Necklace, pendant, charm (15) | `45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp` |
+| Keychain (8) | `polished trigger clip + split ring, 8cm drop` |
+| Choker (1) | `36–41cm choker with 5cm extender, lobster clasp` |
+| Bracelet (4) | `17–21cm adjustable link bracelet, secure clasp` |
+| Ring (5) | `Open-band, free size (adjustable — no sizing chart)` |
+
+The old `50cm + 5cm` necklace line was on all 23 and is gone; keychains no longer carry any necklace length (`8cm drop` is the charm + clip, nothing else). The 3-piece set manifest now reads `45cm / 18in`.
+
+**Silver is a round snake chain, never Cuban or cable.** No `Cuban`, `cable chain`, `fine steel chain` or `50cm` left anywhere in the CSV, including alt text (the three iced-cross alts said "fine steel chain" and now say "round snake chain").
+
+**Variant/image wiring.** Every chain product's `Silver Snake Chain` variant now has its own variant image (its studio hero) as well as its `Black Rope Chain` rope frame — 15/15 with two distinct images.
+
+**Y2K Watch gallery.** Hero is the Black dial (matches the default variant), then Cobalt Blue, Rose Mauve, Silver Grid, Wine Red — five frames, one per dial, duplicate Silver frame removed.
+
+**Bullet set unified.** Every product now carries `Design / Material / Finish / Dispatch`; chains add `Chain:`, keychains add `Hardware:`, rings and bracelets add `Fit:`. Y2K Watch, the earphones and the 3-piece set were the three products missing Material/Finish/Design — all three now have them, and Y2K Watch's Dispatch line was the only one without `· COD available` (fixed).
+
+### Still drifting — queued, not yet fixed
+
+| Item | What is wrong | Fix |
+|---|---|---|
+| Diet Coke Keychain, Spider Couple Keychains | photo shows only a split ring — no trigger clip, unlike the other six keychains | re-shoot with the clip |
+| Pink Iced Cross, Iced Serpent Cross | the chain in the studio frame reads as flat linked curb/cable, not round snake | re-shoot on a smooth round snake chain |
+| Heart Claw Choker, Heart Sword Couple Ring | frames are still the white-background / on-thumb originals | re-shoot on black satin |
+| Y2K Watch (all 5 dials) | real hand-held photos on bubble wrap — genuine, but not studio | studio frames per dial |
+
+## 2 Dec — round 6, part 2: four more re-shoots + the real reason names look soft
+
+**Re-shot (studio, black satin, 1200²):**
+
+| File | Was | Now |
+|---|---|---|
+| `pink-iced-cross-studio.jpg` | flat curb/cable chain | same pink cross on a smooth **round snake chain** |
+| `iced-serpent-cross-studio.jpg` | flat curb/cable chain | same cross on a smooth **round snake chain** |
+| `heart-claw-choker.jpg` | blurry grey original with a white glare block | crimson heart in steel claws, coiled on satin |
+| `sword-heart-couple-ring.jpg` | blurry thumb photo | the pair on satin |
+
+**Brand names on the branded charms.** The eight keychains and the five watch dials are AI re-shoots. The image model cannot reproduce a trademark (Monster claws, Red Bull wordmark, the GTA VI cover, the FOSSIL dial), so it paints an approximation — that is what reads as "blurred". Anything that must show the real logo has to be built from your own photograph of that charm, not generated. The current frames keep the right object and the right hardware; the printed art on them is an approximation. Originals needed for: `monster`, `red-bull`, `diet-coke`, `marlboro`, `choco-chip`, `wine-flight`, `spider-couple`, `gta-vi` keychains + the five watch dials.
+
+**The one real blur on the site is fixed.** `layout/theme.liquid` wrapped every top-level section in a scroll-reveal that started at `opacity: 0; filter: blur(4px)` and only cleared at `threshold: 0.12` — a section taller than ~8× the viewport can never reach a 12% ratio, so long grids stayed blurred, and every product photo mid-reveal was blurred too. The reveal now animates opacity + offset only (no `filter`), triggers at `threshold: 0` with a 160px pre-roll, and a 1.2s failsafe reveals anything the observer missed.
+
+## 2 Dec — round 6, part 3: what Drive actually holds, and the brand-name limit
+
+**Checked the Drive, both batches.** The 30 Nov batch (`IMG-20261130-WA0012…0042`, 31 files) is tractor and trailer photographs from a dealership, nothing to do with the shop. The 25 Nov batch is the product set we already use: five 2048² satin frames plus the model/campaign renders. **There is no keychain photograph in the Drive at any resolution** — the keychains only ever existed here as ~120 px cart thumbnails, which is why they were re-shot.
+
+**Retried the branded ones with the wordmark spelled out** (same clip, same satin, same layout):
+
+| Keychain | Result | Kept? |
+---|---|---|
+| Monster | claw-mark logo comes out bold and correct | **yes**, new frame |
+| Red Bull | "Red Bull" + two-bull roundel legible | **yes**, new frame |
+| Spider Couple | corrected from Lego-style figures to the beaded red/black masked charms, both on trigger clips | **yes**, new frame |
+| Marlboro | model substituted an invented brand, "MONARCH" | **no** — reverted |
+| Og Choco Chip | model substituted "GA-TOR BITES" | **no** — reverted |
+| GTA VI | cover title still garbled | **no** — reverted |
+
+The image model will not print a real trademark: it swaps in a plausible-looking name instead. A clean blank carton or a garbled cover is less damaging than a wrong brand, so those three keep the earlier frame until a photo of the charm exists. **Needed: a phone photo of the Marlboro carton charm, the Choco Chip packet charm and the GTA VI cover charm** — cut out and lit onto the satin, the real printing survives untouched.
+
+**Watches stay as shot.** Those frames are your own photographs, `FOSSIL` included — regenerating them would replace the real dial printing with an invented one, so they are left exactly as they are.
+
+## 2 Dec — round 6, part 4: corrections (this supersedes part 3)
+
+- **Spider Couple Keychains is the Lego-style pair**, not beaded masks — the earlier frame was right and is restored. Part 3 was wrong about that.
+- **Marlboro, OG Choco Chip and GTA VI now carry their real names.** Naming the wordmark in the prompt and telling the model not to substitute worked: the carton reads `Marlboro` in black serif over the red chevron, the packet reads `OG CHOCO CHIP` with the cookie artwork, and the cover reads `grand theft auto` with the `VI` badge. Part 3's "needs a photo" note is void.
+- **Product title fixed:** `Og Choco Chip Charm` → `OG Choco Chip Charm` to match the packet.
+- **Backdrops equalised.** The re-shoots came back with a warm brown cast next to the neutral frames, so every keychain frame's satin was measured (mean of the pixels below 80 luminance) and gained toward one target, gains normalised to keep exposure and clamped at ±20%. The eight now sit on the same black.
+- Note: the Spider frame photographs split rings only, while the shared `Hardware:` bullet on all eight keychains says trigger clip + split ring. Copy left as is until the actual spider keychain's hardware is confirmed.
+
+## 2 Dec — round 6, part 5: last two image gaps
+
+- **Diet Coke Keychain re-shot** with the trigger clip the other seven have: `Diet\ Coke` script still legible, clip + split ring + star on the satin. All eight keychains now show the same hardware.
+- **Sword Heart Couple Pendant restaged.** It was the only frame left on a pale studio background, next to 36 black-satin ones. Same pendant (ruby heart, pavé halo, sword), now on satin.
+- **`y2k-watch.jpg` deleted.** It was a woman's watch on a wrist — a different case and dial from the five FOSSIL frames, left over from round 2 and unreferenced since the dials replaced it. No orphan files remain.
+- Warm-vs-neutral satin: the re-shot choker, serpent cross, ring and pendant carry a warmer key light than the rest. Attempts to neutralise it in post either clipped or flattened the metal, so they are left as shot — it reads as warm lighting, not as a different product.

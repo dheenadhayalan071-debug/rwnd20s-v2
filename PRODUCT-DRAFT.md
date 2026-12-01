@@ -7,21 +7,21 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 | Product | Handle | Type | Price | Was | Stock | Images |
 |---|---|---|---|---|---|---|
 | **_Chains & pendants_** | | | | | | |
-| Thorned Romance | `earring-3` | Chain | ₹399 | ₹649 | 0 / 0 | 2 |
-| Nocturne Cross | `earring-2` | Chain | ₹199 | ₹398 | 2 / 1 | 2 |
-| Scarlet Nova | `earring-1` | Chain | ₹299 | ₹598 | 2 / 1 | 2 |
-| Star Sigil | `chain-3` | Chain | ₹549 | ₹1,098 | 5 / 5 | 2 |
-| Crimson Cup | `chain-2` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
-| Milk Drop | `chain-1` | Chain | ₹549 | ₹1,098 | 5 / 5 | 2 |
-| Ruby Edge | `y2k-earrings` | Chain | ₹299 | ₹898 | 13 / 12 | 2 |
-| Bonebound Heart | `y2k-heavy-chain-pendant` | Chain | ₹549 | ₹1,598 | 1 / 1 | 1 |
-| Silver Can | `silver-tonic` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
-| Cobalt Can | `cobalt-tonic` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
-| Cherry Can | `scarlet-tonic` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
-| Ivory Carton | `ivory-carton` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
-| Pink Iced Cross | `pink-iced-cross` | Chain | ₹299 | ₹598 | 2 / 1 | 1 |
-| Red Iced Cross | `red-iced-cross` | Chain | ₹299 | ₹598 | 2 / 1 | 1 |
-| Iced Serpent Cross | `iced-serpent-cross` | Chain | ₹349 | ₹699 | 2 / 1 | 1 |
+| Thorned Romance | `earring-3` | Chain | ₹399 | ₹649 | 0 / 0 | 3 |
+| Nocturne Cross | `earring-2` | Chain | ₹199 | ₹398 | 2 / 1 | 3 |
+| Scarlet Nova | `earring-1` | Chain | ₹299 | ₹598 | 2 / 1 | 3 |
+| Star Sigil | `chain-3` | Chain | ₹549 | ₹1,098 | 5 / 5 | 3 |
+| Crimson Cup | `chain-2` | Chain | ₹549 | ₹1,098 | 3 / 2 | 3 |
+| Milk Drop | `chain-1` | Chain | ₹549 | ₹1,098 | 5 / 5 | 3 |
+| Ruby Edge | `y2k-earrings` | Chain | ₹299 | ₹898 | 13 / 12 | 3 |
+| Bonebound Heart | `y2k-heavy-chain-pendant` | Chain | ₹549 | ₹1,598 | 1 / 1 | 2 |
+| Silver Can | `silver-tonic` | Chain | ₹549 | ₹1,098 | 3 / 2 | 3 |
+| Cobalt Can | `cobalt-tonic` | Chain | ₹549 | ₹1,098 | 3 / 2 | 3 |
+| Cherry Can | `scarlet-tonic` | Chain | ₹549 | ₹1,098 | 3 / 2 | 3 |
+| Ivory Carton | `ivory-carton` | Chain | ₹549 | ₹1,098 | 3 / 2 | 3 |
+| Pink Iced Cross | `pink-iced-cross` | Chain | ₹299 | ₹598 | 2 / 1 | 2 |
+| Red Iced Cross | `red-iced-cross` | Chain | ₹299 | ₹598 | 2 / 1 | 2 |
+| Iced Serpent Cross | `iced-serpent-cross` | Chain | ₹349 | ₹699 | 2 / 1 | 2 |
 | Heart Claw Choker | `heart-claw-choker` | Choker | ₹449 | ₹899 | 1 | 1 |
 | Sword Heart Couple Pendant | `sword-heart-couple-pendant` | Pendant | ₹499 | ₹999 | 1 | 1 |
 | **_Rings_** | | | | | | |
@@ -40,13 +40,13 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 | Red Bull Keychain | `red-bull-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
 | Diet Coke Keychain | `diet-coke-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
 | Marlboro Keychain | `marlboro-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
-| Og Choco Chip Charm | `choco-chip-keychain` | Keychain | ₹249 | ₹499 | 10 | 1 |
+| OG Choco Chip Charm | `choco-chip-keychain` | Keychain | ₹249 | ₹499 | 10 | 1 |
 | Mix Wine Bottle | `wine-flight-keychain` | Keychain | ₹299 | ₹599 | 10 | 1 |
 | Spider Couple Keychains | `spider-couple-keychains` | Keychain | ₹399 | ₹799 | 1 | 1 |
 | GTA VI Keychain | `gta-vi-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
 | **_Standalone_** | | | | | | |
-| Y2K Watch | `y2k-watch` | Watch | ₹1,999 | ₹4,998 | 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 | 6 |
-| Chrome Wired Earphones (TYPE-C) | `pink-chrome-earphones-type-c` | Audio | ₹999 | ₹2,998 | 8 / 8 | 3 |
+| Y2K Watch | `y2k-watch` | Watch | ₹1,999 | ₹4,998 | 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 | 5 |
+| Chrome Wired Earphones (TYPE-C) | `pink-chrome-earphones-type-c` | Audio | ₹999 | ₹2,998 | 8 / 8 | 2 |
 | 3-Piece Y2K Mystery Cyber Set | `3-piece-y2k-cyber-set` | Set | ₹1,199 | ₹2,894 | 30 | 1 |
 
 ## Copy
@@ -59,7 +59,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Crimson heart flanked by steel barbed-wire arms
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -69,7 +69,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Slim cross pendant edged with crimson stones
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -79,7 +79,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Four-point star pendant with a crimson centre
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -89,7 +89,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Engraved pentagram pendant with a spiral centre
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -99,7 +99,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature crimson cup charm with a steel four-point star
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -109,7 +109,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature milk-bottle charm with a steel four-point star
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -119,7 +119,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Dagger pendant with a crimson stone at the guard
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -129,7 +129,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Haloed heart pendant with a steel spike drop
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 * Packaging: Ships in the custom zip pouch with care card
@@ -140,7 +140,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature silver drinks-can charm with a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -150,7 +150,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature cobalt drinks-can charm with a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -160,7 +160,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature silver drinks-can charm with scarlet print and a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -170,7 +170,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature ivory flip-top carton charm with a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -180,7 +180,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Stone-set gothic cross pendant, pink crystals
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -190,7 +190,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Stone-set gothic cross pendant, crimson crystals
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -200,7 +200,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Serpent-wrapped stone-set cross pendant
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Chain: 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -326,7 +326,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature silver drinks-can charm with a steel star and trigger clip
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Hardware: polished trigger clip + split ring, 8cm drop
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -336,7 +336,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature cobalt drinks-can charm with a steel star and trigger clip
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Hardware: polished trigger clip + split ring, 8cm drop
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -346,7 +346,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature silver drinks-can charm with scarlet print and trigger clip
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Hardware: polished trigger clip + split ring, 8cm drop
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -356,17 +356,17 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature red-and-white carton charm with a steel star and trigger clip
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Hardware: polished trigger clip + split ring, 8cm drop
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Og Choco Chip Charm** — ₹249 · was ₹499 · `choco-chip-keychain`
+**OG Choco Chip Charm** — ₹249 · was ₹499 · `choco-chip-keychain`
 
 > A snack pack, shrunk. Og Choco Chip Charm is a sealed packet cast small and hung from a trigger clip — pure Y2K convenience-store nostalgia.
 
 * Design: Miniature choco-chip snack packet charm with trigger clip
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Hardware: polished trigger clip + split ring, 8cm drop
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -376,7 +376,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Mixed miniature wine-bottle charms on a trigger clip
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Hardware: polished trigger clip + split ring, 8cm drop
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -384,9 +384,9 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 > A matched pair. Spider Couple Keychains is two hero charms — one red, one black — on separate split rings, built to be split between two people.
 
-* Design: Matched red-and-black hero charm pair on split rings
+* Design: Matched red-and-black hero charm pair on a trigger clip and split ring
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Hardware: polished trigger clip + split ring, 8cm drop
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -396,7 +396,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 * Design: Miniature game-cover charm with trigger clip
 * Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Hardware: polished trigger clip + split ring, 8cm drop
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
@@ -406,16 +406,21 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 > A steel Y2K watch with a printed grid dial, in five colours — Black, Cobalt Blue, Rose Mauve, Silver Grid and Wine Red. Chunky stainless bracelet, luminous hands, and the kind of dial that reads vintage at arm's length. Prepaid ₹1,999 or COD ₹2,199 (requires a ₹150 non-refundable UPI advance before dispatch).
 
+* Design: Chunky grid-dial Y2K analogue watch
+* Material: 316L surgical stainless steel case and link bracelet
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dials: Black · Cobalt Blue · Rose Mauve · Silver Grid · Wine Red
 * Prepaid: ₹1,999 with free shipping · COD: ₹2,199 with ₹150 UPI advance
 * Build: Stainless-steel case and link bracelet, 38mm case, quartz movement
 * Care: Not water resistant — keep away from water and moisture
-* Dispatch: Shipped within 24 hours from Madurai
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 
 **Chrome Wired Earphones (TYPE-C)** — ₹999 · was ₹2,998 · `pink-chrome-earphones-type-c` — Metallic Silver, Pink Metallic
 
 > Type-C only. Not compatible with iPhone 14 and older, or with 3.5mm jack phones. Chrome wired earphones in two metals — Metallic Silver and Pink Metallic — with an in-line mic and a matching carry case, plugging straight into USB-C Android phones and iPhone 15 or newer.
 
+* Design: Chrome in-ear wired earphones with an in-line mic and answer button
+* Material: Chrome-plated housing, tangle-resistant cord, USB Type-C plug
 * Colours: Metallic Silver · Pink Metallic (pick at checkout)
 * Plug: Direct USB Type-C (wired, not wireless — no adapter needed)
 * Finish: Chrome-plated in-ears, tangle-resistant cord, in-line mic + answer button
@@ -426,10 +431,13 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 
 > [ CLASSIFIED DROP 01 LOADOUT // DISPATCHED FROM MADURAI ]
 
-* 1× Mystery 316L Chain + Pendant (50cm)
+* 1× Mystery 316L Chain + Pendant (45cm / 18in)
 * 1× Mystery Heavyweight Link Bracelet (Adjustable)
 * 1× Mystery Industrial Chrome Ring (Free Size / Adjustable)
 * Material: Anti-tarnish, sweat-proof 316L surgical stainless steel
+* Design: Mystery bundle — one random chain + pendant, one bracelet, one ring
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Fit: Universal free-size / adjustable engineering across all three pieces
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 * Final Sale Notice: Mystery loadouts are final sale and cannot be returned or exchanged for design preference. Replacements apply strictly to manufacturing defects reported within 48 hours of delivery with an uncut unboxing video.
 
