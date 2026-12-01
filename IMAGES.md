@@ -266,3 +266,18 @@ The old `50cm + 5cm` necklace line was on all 23 and is gone; keychains no longe
 | Pink Iced Cross, Iced Serpent Cross | the chain in the studio frame reads as flat linked curb/cable, not round snake | re-shoot on a smooth round snake chain |
 | Heart Claw Choker, Heart Sword Couple Ring | frames are still the white-background / on-thumb originals | re-shoot on black satin |
 | Y2K Watch (all 5 dials) | real hand-held photos on bubble wrap — genuine, but not studio | studio frames per dial |
+
+## 2 Dec — round 6, part 2: four more re-shoots + the real reason names look soft
+
+**Re-shot (studio, black satin, 1200²):**
+
+| File | Was | Now |
+|---|---|---|
+| `pink-iced-cross-studio.jpg` | flat curb/cable chain | same pink cross on a smooth **round snake chain** |
+| `iced-serpent-cross-studio.jpg` | flat curb/cable chain | same cross on a smooth **round snake chain** |
+| `heart-claw-choker.jpg` | blurry grey original with a white glare block | crimson heart in steel claws, coiled on satin |
+| `sword-heart-couple-ring.jpg` | blurry thumb photo | the pair on satin |
+
+**Brand names on the branded charms.** The eight keychains and the five watch dials are AI re-shoots. The image model cannot reproduce a trademark (Monster claws, Red Bull wordmark, the GTA VI cover, the FOSSIL dial), so it paints an approximation — that is what reads as "blurred". Anything that must show the real logo has to be built from your own photograph of that charm, not generated. The current frames keep the right object and the right hardware; the printed art on them is an approximation. Originals needed for: `monster`, `red-bull`, `diet-coke`, `marlboro`, `choco-chip`, `wine-flight`, `spider-couple`, `gta-vi` keychains + the five watch dials.
+
+**The one real blur on the site is fixed.** `layout/theme.liquid` wrapped every top-level section in a scroll-reveal that started at `opacity: 0; filter: blur(4px)` and only cleared at `threshold: 0.12` — a section taller than ~8× the viewport can never reach a 12% ratio, so long grids stayed blurred, and every product photo mid-reveal was blurred too. The reveal now animates opacity + offset only (no `filter`), triggers at `threshold: 0` with a 160px pre-roll, and a 1.2s failsafe reveals anything the observer missed.
