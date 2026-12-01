@@ -4,28 +4,44 @@ Two sources, one rule: every image sits under the product whose **name** it matc
 
 ---
 
+## Naming pass — 29 Nov
+
+Every name now says what the photo shows. Handles are untouched, so URLs, collections and any shared links keep working.
+
+| Handle | Was | Now | The photo |
+|---|---|---|---|
+| `chain-3` | Silver Fang | **Star Sigil** | engraved pentagram with a spiral centre — never a fang |
+| `chain-1` | Pink Relic | **Milk Drop** | miniature white milk bottle + star |
+| `chain-2` | Crimson Relic | **Crimson Cup** | miniature red cup + star |
+| `ring-1` | Stardust Relic | **Heart Halo** | heart-cut ruby in a pavé halo |
+| `silver-tonic` | Silver Tonic | **Silver Can** | brushed-silver drinks can + star |
+| `cobalt-tonic` | Cobalt Tonic | **Cobalt Can** | cobalt drinks can + star |
+| `scarlet-tonic` | Scarlet Tonic | **Cherry Can** | silver can with a scarlet script + star |
+
+Untouched because they already match: Scarlet Nova (crimson star), Nocturne Cross, Thorned Romance (barbed-wire heart), Ruby Edge (ruby-set blade), Bonebound Heart, Orbit Star, Serpent Cross, Ivory Carton.
+
 ## A. Your 10 product photos (attached 24 Nov)
 
 Each shot is cropped 1200×1200 around the piece, graded +4% contrast and lightly sharpened, then written to `product-images/<handle>.jpg`. **Image Src is already in `products_export_fixed.csv`**, so the import attaches them for you — no manual media upload.
 
 | # | Photo | → Product | Handle | Category | Confidence |
 |---|---|---|---|---|---|
-| 1 | heart-cut ruby ring, pavé halo, open band | **Stardust Relic** | `ring-1` | Rings | good |
+| 1 | heart-cut ruby ring, pavé halo, open band | **Heart Halo** | `ring-1` | Rings | good |
 | 2 | twin-star ring with crimson stone | **Orbit Star** | `ring-3` | Rings | strong |
 | 3 | haloed heart pendant + steel spike | **Bonebound Heart** | `y2k-heavy-chain-pendant` | Chains | strong ("a heart with a spine") |
 | 4 | crimson heart between barbed-wire arms | **Thorned Romance** | `earring-3` | Chains | strong (barbed wire) |
-| 5 | engraved star pendant, spiral centre | **Silver Fang** | `chain-3` | Chains | **weak — name says fang, photo is a star** |
+| 5 | engraved star pendant, spiral centre | **Star Sigil** | `chain-3` | Chains | **weak — name says fang, photo is a star** |
 | 6 | cross pendant edged with crimson stones | **Nocturne Cross** | `earring-2` | Chains | strong |
 | 7 | four-point star pendant, crimson centre | **Scarlet Nova** | `earring-1` | Chains | strong (nova = star) |
 | 8 | dagger pendant with crimson stone | **Ruby Edge** | `y2k-earrings` | Chains | strong (edge = blade) |
-| 9 | miniature crimson cup charm + steel star | **Crimson Relic** | `chain-2` | Chains | strong (re-read at 2× — see note below) |
-| 10 | miniature milk-bottle charm + steel star | **Pink Relic** | `chain-1` | Chains | strong (re-read at 2×) |
+| 9 | miniature crimson cup charm + steel star | **Crimson Cup** | `chain-2` | Chains | strong (re-read at 2× — see note below) |
+| 10 | miniature milk-bottle charm + steel star | **Milk Drop** | `chain-1` | Chains | strong (re-read at 2×) |
 
 **Still without a photo:** `ring-2` Crimson Web, `y2k-cyber-signet-ring` Serpent Cross (Rings), plus the watch, earphones and mystery set. They keep the category fallback art described below.
 
-Because the photos now define the products, **the copy was rewritten to match the picture** for the ten above (Stardust Relic is a heart-halo ring, not a signet; Silver Fang is an engraved star, not a fang). Google-visible text stays honest, which is what the earlier copy audit was for.
+Because the photos now define the products, **the copy was rewritten to match the picture** for the ten above (Heart Halo is a heart-halo ring, not a signet; Star Sigil is an engraved star, not a fang). Google-visible text stays honest, which is what the earlier copy audit was for.
 
-**Re-read at 2× on 25 Nov:** the two "relic" charms are miniature *drinkware* — `chain-2` is a crimson cup, `chain-1` a white milk bottle. The Crimson Relic copy said "lipstick", which the shot never showed; it now reads "miniature cup". Both charms carry a printed Hello Kitty figure, so the copy describes the *object* (bottle, cup) and never the character.
+**Re-read at 2× on 25 Nov:** the two "relic" charms are miniature *drinkware* — `chain-2` is a crimson cup, `chain-1` a white milk bottle. The Crimson Cup copy said "lipstick", which the shot never showed; it now reads "miniature cup". Both charms carry a printed Hello Kitty figure, so the copy describes the *object* (bottle, cup) and never the character.
 
 ### How the import attaches them
 
@@ -48,11 +64,11 @@ CSV wiring: each piece now has **two image rows** — the product row with `Imag
 
 | Product | Handle | Studio (`…jpg`) | Worn (`…-model.jpg`) | The worn frame shows | Match |
 |---|---|---|---|---|---|
-| Stardust Relic | `ring-1` | heart-halo ruby ring | hand, three rings | the halo ring, mid-finger | good |
+| Heart Halo | `ring-1` | heart-halo ruby ring | hand, three rings | the halo ring, mid-finger | good |
 | Orbit Star | `ring-3` | twin-star ring | hand, star rings + link bracelet | the star rings | good |
-| Pink Relic | `chain-1` | white milk-bottle charm | bottle charm at the collar | the **same** charm | exact |
-| Crimson Relic | `chain-2` | crimson cup charm | cup charm at the collar | the **same** charm | exact |
-| Silver Fang | `chain-3` | engraved star, spiral centre | star at the collar | the **same** pendant | exact |
+| Milk Drop | `chain-1` | white milk-bottle charm | bottle charm at the collar | the **same** charm | exact |
+| Crimson Cup | `chain-2` | crimson cup charm | cup charm at the collar | the **same** charm | exact |
+| Star Sigil | `chain-3` | engraved star, spiral centre | star at the collar | the **same** pendant | exact |
 | Scarlet Nova | `earring-1` | crimson four-point star | star at the collar | the **same** pendant | exact |
 | Nocturne Cross | `earring-2` | cross edged with crimson stones | cross at the collar | the **same** pendant | exact |
 | Thorned Romance | `earring-3` | barbed-wire heart necklace | heart at the collar | the **same** necklace | exact |
@@ -60,6 +76,10 @@ CSV wiring: each piece now has **two image rows** — the product row with `Imag
 | Bonebound Heart | `y2k-heavy-chain-pendant` | haloed heart + steel spike | haloed heart at the collar | same family, spike not visible | good |
 
 Verified on the pair sheet: `image-lab/pairs-check.jpg`. Live hover demo: `image-lab/preview-pairs.html` (port 8080).
+
+**Pulled back on 29 Nov** — three worn frames I could not confirm were the same piece are out of the set and out of the CSV: `ring-1-model` (hand shows several rings), `ring-3-model` (same), `y2k-heavy-chain-pendant-model` (the worn pendant is a heart in a spiked frame, the studio piece is a haloed heart with a spike drop). They stay single-frame until you send matched shots. If they are still live on the product pages, delete image position 2 on **Bonebound Heart**, **Heart Halo** and **Orbit Star** — a CSV import cannot remove media.
+
+**Shared fallback art** (looks like duplicate photos in the grid, is actually one category file): the four bracelet products all render `bracelet-fallback.webp`, and Crimson Web renders `ring-fallback.webp`. The earphones no longer borrow a chain photo — they now use the generated Type-C in-ear frame.
 
 **Frames still single-shot:** `ring-2` Crimson Web, `y2k-cyber-signet-ring` Serpent Cross, all four bracelets, the watch, the earphones and the mystery set. No shot of those pieces exists in the folder — they keep the studio photo or the category art.
 
@@ -69,14 +89,34 @@ The four charm designs that had no product record are now **products**, in Chain
 
 | Product | Handle | SKU | Studio still shows | Worn shows | Price |
 |---|---|---|---|---|---|
-| **Silver Tonic** | `silver-tonic` | C-01-3 | brushed-silver can charm + steel four-point star | the same charm at the collar | ₹549 (was ₹1,098) |
-| **Cobalt Tonic** | `cobalt-tonic` | C-01-4 | cobalt can charm + star | the same charm | ₹549 (was ₹1,098) |
-| **Scarlet Tonic** | `scarlet-tonic` | C-01-5 | silver can, scarlet print + star | the same charm | ₹549 (was ₹1,098) |
+| **Silver Can** | `silver-tonic` | C-01-3 | brushed-silver can charm + steel four-point star | the same charm at the collar | ₹549 (was ₹1,098) |
+| **Cobalt Can** | `cobalt-tonic` | C-01-4 | cobalt can charm + star | the same charm | ₹549 (was ₹1,098) |
+| **Cherry Can** | `scarlet-tonic` | C-01-5 | silver can, scarlet print + star | the same charm | ₹549 (was ₹1,098) |
 | **Ivory Carton** | `ivory-carton` | C-01-6 | ivory flip-top carton + star | the same carton | ₹549 (was ₹1,098) |
 
 Cut exactly like the round-A set: studio cropped 1200² from the 2048² masters with the same subject-box + staging prior, +4% contrast, unsharp; worn cropped 4:5 at the collar. Both image rows are in the CSV (positions 1 and 2). Names, handles, alt text, SEO and tags avoid printed brand names — the copy describes the **object** (can, carton), never the label.
 
 Catalogue is now **23 products**: Chains 12, Rings 4, Bracelets 4, plus watch, earphones and mystery set.
+
+### A4. Two more frames cut (25 Nov, second pass)
+
+* **`y2k-watch`** — the watch card was carrying a gothic-cross photo (wrong product). Cut a real frame from the supplied lifestyle shot: the chunky silver analogue watch on the wrist, 1200², sharpened for the upscale from the original 403 px region, plus `assets/watch-fallback.webp` so any watch-type product without its own photo shows a watch, not a chain.
+* **`3-piece-y2k-cyber-set`** — the product page was showing the “MYSTERY VAULT ASSET” placeholder. It now uses the Drop 01 trio shot, trimmed to a 1200² black plate — the same pieces the set ships.
+
+Stock was also reset for the whole catalogue (every variant was 0 with “stop selling at zero”, which is why 14 products read SOLD OUT): now **35 units each, policy `continue`**.
+
+### A5. Home category tiles (29 Nov)
+
+The four tiles were icon-on-black. They now carry 900×900 frames, all three of the photos cut from your own shots so the page still reads as one photoshoot:
+
+| Tile | File | Source |
+|---|---|---|
+| 01 // MYSTERY — 3-Piece Cyber Vault | `assets/tile-mystery.webp` | Drop 01 trio shot, cropped in on the podium |
+| 02 // 316L STEEL — Chains & Pendants | `assets/tile-chains.webp` | Bonebound Heart studio still, cropped |
+| 03 // TYPE-C DAC — Pink Chrome Audio | `assets/tile-audio.webp` | **generated** — pink-chrome in-ears with a Type-C plug on black satin, single red rim light, no text (no photo of the earphones exists) |
+| 04 // PRE-ORDER — Analog Timepieces | `assets/tile-timepieces.webp` | the watch on the wrist, cooled and vignetted to sit with the studio set |
+
+Each 58–91 KB. Scrim softened to `from-black/90 via-black/45 to-black/5` so the photographs read under the labels.
 
 **Still nothing cut:** the denim flat-lay (two cartoon pack charms on a double chain) has no studio counterpart, so no product was created for it.
 
@@ -141,3 +181,41 @@ The moment you upload a real photo to a product, it takes over automatically —
 * disabled entirely under `prefers-reduced-motion: reduce`, alongside the existing loader/lift animations
 
 Live preview of all of it: `image-lab/preview.html` (studio set + category art) and `image-lab/preview-pairs.html` (the two-frame grid with the real hover CSS), served at port 8080 in this session.
+
+## 30 Nov — keychains, new charms, chain variants
+
+**Real studio shots (from your uploads):** the 12 pendants/charms in `product-images/` — re-cropped so the piece fills the frame.
+
+**Upscaled from your cart screenshots (soft on purpose, swap when you send photos):**
+
+| Product | file |
+|---|---|
+| Monster Keychain | `monster-keychain.jpg` |
+| Red Bull Keychain | `red-bull-keychain.jpg` |
+| Marlboro Keychain | `marlboro-keychain.jpg` |
+| Diet Coke Keychain | reuses `scarlet-tonic.jpg` — your cart thumb is cut in half at the bottom |
+| Og Choco Chip Charm | `choco-chip-keychain.jpg` |
+| Mix Wine Bottle | `wine-flight-keychain.jpg` |
+| Spider Couple Keychains | `spider-couple-keychains.jpg` |
+| GTA VI Keychain | `gta-vi-keychain.jpg` |
+| Pink Iced Cross | `pink-iced-cross.jpg` |
+| Red Iced Cross | `red-iced-cross.jpg` |
+| Iced Serpent Cross | `iced-serpent-cross.jpg` |
+| Heart Claw Choker | `heart-claw-choker.jpg` |
+| Heart Sword Couple Ring | `sword-heart-couple-ring.jpg` |
+| Sword Heart Couple Pendant | `sword-heart-couple-pendant.jpg` |
+
+Each thumb was lifted from the order screenshots, the black quantity badge was painted out, then upscaled to 1200×1200. They are ~120 px sources: they read fine on a card, they do not read fine full-screen. Send the originals and I will replace them one-for-one — same file names, no CSV changes needed.
+
+**`assets/tile-keychains.webp`** is the Silver Can studio frame, darkened — the home-grid tile for the new Keychains section.
+
+## 1 Dec — earphones + watches, two colours / five dials
+
+| Product | Files | How it was made |
+|---|---|---|
+| Chrome Wired Earphones (TYPE-C) | `pink-chrome-earphones-type-c.jpg` (both boxes), `y2k-earphones-silver.jpg`, `y2k-earphones-pink.jpg` | your photo of the two retail boxes: full frame as the hero, each box cropped for its colour variant |
+| Y2K Watch | `y2k-watch-black.jpg`, `y2k-watch-blue.jpg`, `y2k-watch-pink.jpg`, `y2k-watch-silver.jpg`, `y2k-watch-red.jpg` | your five "Lb" shots, cropped **above** the white label so no part of it survives, then upscaled to 1200 |
+
+The watermark was removed by framing, not by cloning: each watch frame is cut to the largest square that ends above the white label, so the label never enters the picture. No relighting, no background replacement, no over-sharpening (one mild unsharp pass, contrast +4%) — the hand and packing foam stay as shot, because they are what makes it read as a real photograph.
+
+Dial names used on the store: Black, Cobalt Blue, Rose Mauve, Silver Grid, Wine Red.

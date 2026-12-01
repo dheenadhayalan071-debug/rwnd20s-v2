@@ -1,112 +1,59 @@
-# Drop 01 — naming, categories, copy (draft for approval)
+# Drop 01 — product draft
 
-_Nothing here is committed yet. `products_export_fixed.csv` in the repo root is the file to import; this page is the readable version of exactly what it writes._
+_Generated from `products_export_fixed.csv` — the CSV is the source of truth. Names describe what the photo shows; every pendant/charm ships on a **Silver Snake Chain** or a **Black Rope Chain**, same price._
 
----
+## Catalogue — 37 products
 
-## 1. Three categories, nothing else
+| Product | Handle | Type | Price | Was | Stock | Images |
+|---|---|---|---|---|---|---|
+| **_Chains & pendants_** | | | | | | |
+| Thorned Romance | `earring-3` | Chain | ₹399 | ₹649 | 0 / 0 | 2 |
+| Nocturne Cross | `earring-2` | Chain | ₹199 | ₹398 | 2 / 1 | 2 |
+| Scarlet Nova | `earring-1` | Chain | ₹299 | ₹598 | 2 / 1 | 2 |
+| Star Sigil | `chain-3` | Chain | ₹549 | ₹1,098 | 5 / 5 | 2 |
+| Crimson Cup | `chain-2` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
+| Milk Drop | `chain-1` | Chain | ₹549 | ₹1,098 | 5 / 5 | 2 |
+| Ruby Edge | `y2k-earrings` | Chain | ₹299 | ₹898 | 13 / 12 | 2 |
+| Bonebound Heart | `y2k-heavy-chain-pendant` | Chain | ₹549 | ₹1,598 | 1 / 1 | 1 |
+| Silver Can | `silver-tonic` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
+| Cobalt Can | `cobalt-tonic` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
+| Cherry Can | `scarlet-tonic` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
+| Ivory Carton | `ivory-carton` | Chain | ₹549 | ₹1,098 | 3 / 2 | 2 |
+| Pink Iced Cross | `pink-iced-cross` | Chain | ₹299 | ₹598 | 2 / 1 | 1 |
+| Red Iced Cross | `red-iced-cross` | Chain | ₹299 | ₹598 | 2 / 1 | 1 |
+| Iced Serpent Cross | `iced-serpent-cross` | Chain | ₹349 | ₹699 | 2 / 1 | 1 |
+| Heart Claw Choker | `heart-claw-choker` | Choker | ₹449 | ₹899 | 1 | 1 |
+| Sword Heart Couple Pendant | `sword-heart-couple-pendant` | Pendant | ₹499 | ₹999 | 1 | 1 |
+| **_Rings_** | | | | | | |
+| Orbit Star | `ring-3` | Ring | ₹349 | ₹698 | 5 | 1 |
+| Crimson Web | `ring-2` | Ring | ₹349 | ₹698 | 0 | 0 |
+| Heart Halo | `ring-1` | Ring | ₹349 | ₹698 | 0 | 1 |
+| Serpent Cross | `y2k-cyber-signet-ring` | Ring | ₹349 | ₹998 | 40 | 2 |
+| Heart Sword Couple Ring | `heart-sword-couple-ring` | Ring | ₹399 | ₹799 | 1 | 1 |
+| **_Bracelets_** | | | | | | |
+| Deadbolt | `bracelet-3` | Bracelet | ₹549 | ₹1,098 | 0 | 0 |
+| Static Link | `bracelet-2` | Bracelet | ₹549 | ₹1,098 | 0 | 0 |
+| Chrome Lattice | `bracelet-1` | Bracelet | ₹549 | ₹1,098 | 0 | 0 |
+| Chrome Link | `y2k-chain-bracelet` | Bracelet | ₹549 | ₹1,598 | 30 | 0 |
+| **_Keychains_** | | | | | | |
+| Monster Keychain | `monster-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
+| Red Bull Keychain | `red-bull-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
+| Diet Coke Keychain | `diet-coke-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
+| Marlboro Keychain | `marlboro-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
+| Og Choco Chip Charm | `choco-chip-keychain` | Keychain | ₹249 | ₹499 | 10 | 1 |
+| Mix Wine Bottle | `wine-flight-keychain` | Keychain | ₹299 | ₹599 | 10 | 1 |
+| Spider Couple Keychains | `spider-couple-keychains` | Keychain | ₹399 | ₹799 | 1 | 1 |
+| GTA VI Keychain | `gta-vi-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
+| **_Standalone_** | | | | | | |
+| Y2K Watch | `y2k-watch` | Watch | ₹1,999 | ₹4,998 | 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 | 6 |
+| Chrome Wired Earphones (TYPE-C) | `pink-chrome-earphones-type-c` | Audio | ₹999 | ₹2,998 | 8 / 8 | 3 |
+| 3-Piece Y2K Mystery Cyber Set | `3-piece-y2k-cyber-set` | Set | ₹1,199 | ₹2,894 | 30 | 1 |
 
-| Category | Products | Smart-collection rule | Shopify category on each product |
-|---|---|---|---|
-| **Chains** (chains + pendants) | 12 | tag = `chains` | `Apparel & Accessories > Jewelry > Necklaces`, Type = `Chain` |
-| **Rings** | 4 | tag = `rings` | `Apparel & Accessories > Jewelry > Rings`, Type = `Ring` |
-| **Bracelets** | 4 | tag = `bracelets` | `Apparel & Accessories > Jewelry > Bracelets`, Type = `Bracelet` |
-| _Not a category_ — watch / earphones / mystery set | 3 | none (they stay standalone products) | Watches · In-Ear Headphones · Jewelry Sets |
+## Copy
 
-The `rings`, `bracelets` and `chains` collections already exist, so **no new collection is needed** — only the rules above. The `earrings` collection can be deleted; nothing links to it.
+### Chains & pendants
 
-Shopify has no "Chains" taxonomy node, so chains are stored as *Necklaces* and labelled *Chain* via Type + tag. That is the correct place in the product taxonomy; the word "Chains" lives in the collection name and the nav.
-
----
-
-## 2. Names — generic words removed, specific names kept
-
-Every title is now just the piece's name. No "Earring", no "Pendant", no "Bracelet", no "Necklace" in the title itself — the category does that job.
-
-| Handle (unchanged) | Was titled | **New title** | Category | Price |
-|---|---|---|---|---|
-| `chain-1` | Pink Relic | **Pink Relic** | Chains | ₹549 |
-| `chain-2` | Crimson Relic | **Crimson Relic** | Chains | ₹549 |
-| `chain-3` | Silver Fang | **Silver Fang** | Chains | ₹549 |
-| `earring-1` | Scarlet Nova | **Scarlet Nova** | Chains | ₹299 |
-| `earring-2` | Nocturne Cross | **Nocturne Cross** | Chains | ₹199 |
-| `earring-3` | Thorned Romance | **Thorned Romance** | Chains | ₹399 |
-| `y2k-earrings` | Ruby Edge | **Ruby Edge** | Chains | ₹299 |
-| `y2k-heavy-chain-pendant` | Bonebound Heart | **Bonebound Heart** | Chains | ₹549 |
-| `silver-tonic` | (new) | **Silver Tonic** | Chains | ₹549 |
-| `cobalt-tonic` | (new) | **Cobalt Tonic** | Chains | ₹549 |
-| `scarlet-tonic` | (new) | **Scarlet Tonic** | Chains | ₹549 |
-| `ivory-carton` | (new) | **Ivory Carton** | Chains | ₹549 |
-| `ring-1` | Stardust Relic | **Stardust Relic** | Rings | ₹349 |
-| `ring-2` | Crimson Web | **Crimson Web** | Rings | ₹349 |
-| `ring-3` | Orbit Star | **Orbit Star** | Rings | ₹349 |
-| `y2k-cyber-signet-ring` | Serpent Cross | **Serpent Cross** | Rings | ₹349 |
-| `bracelet-1` | bracelet 1 | **Chrome Lattice** | Bracelets | ₹549 |
-| `bracelet-2` | bracelet 2 | **Static Link** | Bracelets | ₹549 |
-| `bracelet-3` | bracelet 3 | **Deadbolt** | Bracelets | ₹549 |
-| `y2k-chain-bracelet` | Metallic Wired Chrome Earphones (TYPE-C) | **Chrome Link** | Bracelets | ₹549 |
-
-`Thorned Romance`, `Ruby Edge` etc. keep the exact name you gave them — only the category prefix/suffix I proposed earlier is gone.
-
----
-
-## 3. Copy — drafted per piece
-
-One description per product: a name-specific opening line, one `Design:` line, then the same verifiable spec block (316L, dimensions, finish, dispatch). No invented stones, colours or materials — anything name-driven (e.g. "crimson in name, chrome in hand") is written so it stays true even if the finish differs.
-
-### Chains
-
-**Pink Relic** — ₹549 · was ₹1,098 · `chain-1`
-
-> A tiny milk bottle, cast and hung as a charm. Pink Relic pairs the bottle with a steel four-point star on a fine chain — the softest object in the drop rendered in the hardest material. Stack it with Crimson Relic.
-
-* Design: Miniature milk-bottle charm with a steel star accent
-* Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
-* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
-* Dispatch: Shipped within 24 hours from Madurai · COD available
-
-**Crimson Relic** — ₹549 · was ₹1,098 · `chain-2`
-
-> A miniature cup, cast in crimson and hung as a charm. Crimson Relic is the drop's novelty piece — a high-gloss red tumbler finished with a steel four-point star on the same chain. Absurd, wearable, and exactly the point of Y2K.
-
-* Design: Miniature crimson cup charm with a steel star accent
-* Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
-* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
-* Dispatch: Shipped within 24 hours from Madurai · COD available
-
-**Silver Fang** — ₹549 · was ₹1,098 · `chain-3`
-
-> An engraved star with a spiral cut into its centre — folk-talisman energy on a fine box chain. Silver Fang is the smallest, quietest pendant in the drop and the one that layers best under everything else.
-
-* Design: Engraved star pendant with a spiral centre
-* Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
-* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
-* Dispatch: Shipped within 24 hours from Madurai · COD available
-
-**Scarlet Nova** — ₹299 · was ₹598 · `earring-1`
-
-> A star caught mid-collapse. Scarlet Nova is a four-point star with a crimson centre on a fine chain — sharp geometry, mirror-polished points, small enough to layer and heavy enough to read as hardware.
-
-* Design: Four-point star pendant with a crimson centre
-* Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
-* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
-* Dispatch: Shipped within 24 hours from Madurai · COD available
-
-**Nocturne Cross** — ₹199 · was ₹398 · `earring-2`
-
-> A cross for the hours nobody photographs. Nocturne Cross is a slim steel cross edged with crimson stones, hung from a fine chain — it catches streetlight instead of daylight and reads expensive from across a room.
-
-* Design: Slim cross pendant edged with crimson stones
-* Material: 316L surgical stainless steel
-* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
-* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
-* Dispatch: Shipped within 24 hours from Madurai · COD available
-
-**Thorned Romance** — ₹399 · was ₹649 · `earring-3`
+**Thorned Romance** — ₹399 · was ₹649 · `earring-3` — Silver Snake Chain, Black Rope Chain
 
 > Barbed wire, softened just enough. Thorned Romance strings a crimson heart between two lengths of steel barb — thorns outward, polish inward. It looks like it was pulled off a fence and cleaned up, which is the point.
 
@@ -116,7 +63,57 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Ruby Edge** — ₹299 · was ₹898 · `y2k-earrings`
+**Nocturne Cross** — ₹199 · was ₹398 · `earring-2` — Silver Snake Chain, Black Rope Chain
+
+> A cross for the hours nobody photographs. Nocturne Cross is a slim steel cross edged with crimson stones, hung from a fine chain — it catches streetlight instead of daylight and reads expensive from across a room.
+
+* Design: Slim cross pendant edged with crimson stones
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**Scarlet Nova** — ₹299 · was ₹598 · `earring-1` — Silver Snake Chain, Black Rope Chain
+
+> A star caught mid-collapse. Scarlet Nova is a four-point star with a crimson centre on a fine chain — sharp geometry, mirror-polished points, small enough to layer and heavy enough to read as hardware.
+
+* Design: Four-point star pendant with a crimson centre
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**Star Sigil** — ₹549 · was ₹1,098 · `chain-3` — Silver Snake Chain, Black Rope Chain
+
+> A five-point star cut into a circle. Star Sigil is an engraved pentagram with a spiral at its centre, hung on a fine box chain — folk-talisman energy, mirror-polished, small enough to layer under everything else.
+
+* Design: Engraved pentagram pendant with a spiral centre
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**Crimson Cup** — ₹549 · was ₹1,098 · `chain-2` — Silver Snake Chain, Black Rope Chain
+
+> A cup, cast small and painted red. Crimson Cup hangs a miniature tumbler beside a steel four-point star on a fine chain — the loudest little object in the drop.
+
+* Design: Miniature crimson cup charm with a steel four-point star
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**Milk Drop** — ₹549 · was ₹1,098 · `chain-1` — Silver Snake Chain, Black Rope Chain
+
+> A bottle the size of a thumbnail. Milk Drop hangs a white milk-bottle charm beside a steel four-point star on a fine chain — the softest object in the drop rendered in the hardest material.
+
+* Design: Miniature milk-bottle charm with a steel four-point star
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**Ruby Edge** — ₹299 · was ₹898 · `y2k-earrings` — Silver Snake Chain, Black Rope Chain
 
 > A blade, worn backwards. Ruby Edge is a dagger silhouette with a crimson stone set at the guard — one hard edge, mirror-polished, hung on a fine chain. The least decorative piece in the drop and the one that gets the most comments.
 
@@ -126,7 +123,7 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Bonebound Heart** — ₹549 · was ₹1,598 · `y2k-heavy-chain-pendant`
+**Bonebound Heart** — ₹549 · was ₹1,598 · `y2k-heavy-chain-pendant` — Silver Snake Chain, Black Rope Chain
 
 > A heart with a spine. Bonebound Heart sets a heart-shaped crimson stone inside a halo of white stones, then finishes the bail with a steel spike — romantic from one angle, weaponised from the other. Double curb chain, lobster clasp.
 
@@ -137,37 +134,37 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 * Packaging: Ships in the custom zip pouch with care card
 
-**Silver Tonic** — ₹549 · was ₹1,098 · `silver-tonic`
+**Silver Can** — ₹549 · was ₹1,098 · `silver-tonic` — Silver Snake Chain, Black Rope Chain
 
-> A can the size of a fingertip. Silver Tonic hangs a brushed-silver can charm beside a steel four-point star on a fine chain — the sort of object that reads as a mistake until you notice the polish.
+> A can the size of a fingertip. Silver Can hangs a brushed-silver drinks can beside a steel four-point star on a fine chain — the sort of object that reads as a mistake until you notice the polish.
 
-* Design: Miniature silver can charm with a steel four-point star
+* Design: Miniature silver drinks-can charm with a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
 * Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Cobalt Tonic** — ₹549 · was ₹1,098 · `cobalt-tonic`
+**Cobalt Can** — ₹549 · was ₹1,098 · `cobalt-tonic` — Silver Snake Chain, Black Rope Chain
 
-> Cold blue, cast small. Cobalt Tonic pairs a cobalt can charm with a steel four-point star — the loudest colour in the drop sitting on the quietest chain, which is exactly why it works.
+> Cold cobalt, cast small. Cobalt Can pairs a blue drinks can with a steel four-point star — the loudest colour in the drop sitting on the quietest chain, which is exactly why it works.
 
-* Design: Miniature cobalt can charm with a steel four-point star
+* Design: Miniature cobalt drinks-can charm with a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
 * Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Scarlet Tonic** — ₹549 · was ₹1,098 · `scarlet-tonic`
+**Cherry Can** — ₹549 · was ₹1,098 · `scarlet-tonic` — Silver Snake Chain, Black Rope Chain
 
-> A silver can with a red flash. Scarlet Tonic sets a scarlet-printed can charm next to a steel four-point star on a fine chain — small, bright, and completely unbothered by the rest of the stack.
+> A silver can with a scarlet script. Cherry Can sets a printed drinks can next to a steel four-point star on a fine chain — small, bright, and completely unbothered by the rest of the stack.
 
-* Design: Miniature silver can charm with scarlet print and a steel four-point star
+* Design: Miniature silver drinks-can charm with scarlet print and a steel four-point star
 * Material: 316L surgical stainless steel + enamel print
 * Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Ivory Carton** — ₹549 · was ₹1,098 · `ivory-carton`
+**Ivory Carton** — ₹549 · was ₹1,098 · `ivory-carton` — Silver Snake Chain, Black Rope Chain
 
 > A flip-top carton, shrunk to charm scale. Ivory Carton is white with a red band and a steel four-point star clipped alongside — the most ordinary object in the drop, and the one people pick up first.
 
@@ -177,13 +174,63 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
+**Pink Iced Cross** — ₹299 · was ₹598 · `pink-iced-cross` — Silver Snake Chain, Black Rope Chain
+
+> A cross set with pink stones. Pink Iced Cross is a gothic pendant with a stone-studded face, hung on the chain you pick — the pink does the work, the steel does the rest.
+
+* Design: Stone-set gothic cross pendant, pink crystals
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**Red Iced Cross** — ₹299 · was ₹598 · `red-iced-cross` — Silver Snake Chain, Black Rope Chain
+
+> The same gothic cross, cut in red. Red Iced Cross sets crimson stones into a steel face and hangs it on the chain you pick — night-out hardware, nothing subtle about it.
+
+* Design: Stone-set gothic cross pendant, crimson crystals
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**Iced Serpent Cross** — ₹349 · was ₹699 · `iced-serpent-cross` — Silver Snake Chain, Black Rope Chain
+
+> A serpent coiled through a stone-set cross. Iced Serpent Cross is the heaviest pendant in the drop — a thick bail, red stones and a snake wrapped around the whole face.
+
+* Design: Serpent-wrapped stone-set cross pendant
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**Heart Claw Choker** — ₹449 · was ₹899 · `heart-claw-choker`
+
+> A clawed heart on a short chain. Heart Claw Choker sits at the throat with a crimson heart held in steel talons — built to be the only thing you wear.
+
+* Design: Crimson heart in a claw setting
+* Material: 316L surgical stainless steel
+* Fit: 36–41cm choker with 5cm extender, lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**Sword Heart Couple Pendant** — ₹499 · was ₹999 · `sword-heart-couple-pendant`
+
+> A sword through a ruby heart, twice over. The Sword Heart couple set is two matching pendants — one for each of you. Pendants only, chains sold separately.
+
+* Design: Sword through a ruby heart, sold as a matching pair
+* Material: 316L surgical stainless steel
+* Note: Pendants only — chains are not included
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
 ### Rings
 
-**Stardust Relic** — ₹349 · was ₹698 · `ring-1`
+**Orbit Star** — ₹349 · was ₹698 · `ring-3`
 
-> A crimson heart under a halo of stones. Stardust Relic is a heart-cut red stone ringed with pavé crystals on an open band — the kind of ring you put on once and stop taking off. High-polish 316L underneath, so the shine outlives the trend.
+> Two stars, one knocked loose. Orbit Star wraps a pair of angular star silhouettes around a crimson centre stone — chunky enough to read across a room, on an open band you can move between fingers.
 
-* Design: Heart-cut crimson stone, pavé halo, open adjustable band
+* Design: Twin star silhouette, crimson centre stone, open band
 * Material: 316L surgical stainless steel
 * Fit: Open-band, free size (adjustable — no sizing chart)
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
@@ -199,11 +246,11 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Orbit Star** — ₹349 · was ₹698 · `ring-3`
+**Heart Halo** — ₹349 · was ₹698 · `ring-1`
 
-> Two stars, one knocked loose. Orbit Star wraps a pair of angular star silhouettes around a crimson centre stone — chunky enough to read across a room, on an open band you can move between fingers.
+> A heart-cut ruby inside a halo of stones. Heart Halo sets a crimson heart in a pavé ring on an open adjustable band — the sparkle does the talking, the 316L does the rest.
 
-* Design: Twin star silhouette, crimson centre stone, open band
+* Design: Heart-cut crimson stone with a pavé halo, open band
 * Material: 316L surgical stainless steel
 * Fit: Open-band, free size (adjustable — no sizing chart)
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
@@ -219,13 +266,23 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
+**Heart Sword Couple Ring** — ₹399 · was ₹799 · `heart-sword-couple-ring`
+
+> Two rings, one blade. The Heart Sword couple set pairs a sword-crossed band with a ruby heart — one for each hand, sold as a matching pair.
+
+* Design: Sword-crossed band with a ruby heart stone
+* Material: 316L surgical stainless steel
+* Fit: Open-band, free size (adjustable — no sizing chart) · sold as a pair
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
 ### Bracelets
 
-**Chrome Lattice** — ₹549 · was ₹1,098 · `bracelet-1`
+**Deadbolt** — ₹549 · was ₹1,098 · `bracelet-3`
 
-> Interlocking links that read as a lattice instead of a chain. Chrome Lattice pairs a secure clasp with an adjustable tail, high-polish so the pattern catches light from every angle. The quietest of the four, and the one people ask about.
+> The archive's heaviest link bracelet and the closest this drop gets to a weapon. Deadbolt sits low on the wrist, 17–21cm adjustable, high-polish chrome over 316L — the same steel family as the Mystery Set pieces.
 
-* Design: Interlocking lattice links, adjustable tail
+* Design: Heavy uniform links, 17–21cm adjustable
 * Material: 316L surgical stainless steel
 * Fit: 17–21cm adjustable link bracelet, secure clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
@@ -241,11 +298,11 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Deadbolt** — ₹549 · was ₹1,098 · `bracelet-3`
+**Chrome Lattice** — ₹549 · was ₹1,098 · `bracelet-1`
 
-> The archive's heaviest link bracelet and the closest this drop gets to a weapon. Deadbolt sits low on the wrist, 17–21cm adjustable, high-polish chrome over 316L — the same steel family as the Mystery Set pieces.
+> Interlocking links that read as a lattice instead of a chain. Chrome Lattice pairs a secure clasp with an adjustable tail, high-polish so the pattern catches light from every angle. The quietest of the four, and the one people ask about.
 
-* Design: Heavy uniform links, 17–21cm adjustable
+* Design: Interlocking lattice links, adjustable tail
 * Material: 316L surgical stainless steel
 * Fit: 17–21cm adjustable link bracelet, secure clasp
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
@@ -261,67 +318,118 @@ One description per product: a name-specific opening line, one `Design:` line, t
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-### Kept exactly as they are (not part of the 3 categories)
+### Keychains
 
-**Y2K WATCH** — ₹1,999 · `y2k-watch`
-> Left byte-for-byte unchanged: its copy carries the live pre-order terms — ₹1,999 prepaid / ₹2,199 COD, ₹150 non-refundable UPI advance, phase-2 unlock at 10 paid orders. Rewriting it risks changing a promise.
+**Monster Keychain** — ₹299 · was ₹599 · `monster-keychain`
 
-**Pink Chrome Wired Earphones (TYPE-C)** — ₹999 · `pink-chrome-earphones-type-c`
-> Left byte-for-byte unchanged: its copy carries hard compatibility promises — Type-C only, not iPhone 14 or older, no 3.5 mm, carry case included. Rewriting it risks changing a promise.
+> A drinks can the size of a fingertip, on a clip instead of a chain. Monster Keychain hangs a brushed-silver can beside a steel four-point star — the same charm as the necklace, built to ride your keys.
 
-**3-Piece Y2K Mystery Cyber Set** — ₹1,199 · `3-piece-y2k-cyber-set`
-> Left byte-for-byte unchanged: its copy carries the final-sale and 48-hour unboxing-video policy for a blind box. Rewriting it risks changing a promise.
+* Design: Miniature silver drinks-can charm with a steel star and trigger clip
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 
----
+**Red Bull Keychain** — ₹299 · was ₹599 · `red-bull-keychain`
 
-## 4. How to upload (you do this, I cannot write to admin)
+> Cold cobalt on a clip. Red Bull Keychain pairs a blue-and-red can with a steel four-point star and a trigger clip — pocket hardware, not a pocket charm.
 
-1. Shopify admin → **Products** → **Import**.
-2. Choose `products_export_fixed.csv` from the repo root.
-3. Tick **"Overwrite any current products that have the same handle"**. Leave "Publish new products" on.
-4. Import. Prices, compare-at prices, SKUs, stock counts, images, variants and metafields in the file are unchanged from your export, so nothing gets zeroed.
-5. Check 3 products afterwards: *Scarlet Nova* (was `earring-1`, now a chain), *Chrome Link* (was titled "…Earphones (TYPE-C)"), *Chrome Lattice* (was `bracelet 1`).
+* Design: Miniature cobalt drinks-can charm with a steel star and trigger clip
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**What the file changes, per product:** Title, Body (HTML), Vendor (`My Store 2` → `RWND20s`), Product Category, Type, Tags, SEO title + description, and the price-band tag (`under-300`/`-500`/`-600`) re-derived from the actual price.
+**Diet Coke Keychain** — ₹299 · was ₹599 · `diet-coke-keychain`
 
-**What it does not change:** price, compare-at price, SKU, inventory, images, option names/values, handles. Handles stay because renaming a handle through CSV import creates a *new* product and strands the old URL.
+> A silver can with a scarlet script, on a clip. Diet Coke Keychain carries the same can as the Cherry Can necklace, hung from a trigger clip instead of a chain.
 
-### If you want clean URLs too
+* Design: Miniature silver drinks-can charm with scarlet print and trigger clip
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 
-Renaming a handle inside the admin product page keeps the product ID and Shopify creates the redirect automatically. Worth doing for these six; I can hand you the list as a checklist:
+**Marlboro Keychain** — ₹299 · was ₹599 · `marlboro-keychain`
 
-| Old URL | New URL |
-|---|---|
-| `/products/earring-1` | `/products/scarlet-nova` |
-| `/products/earring-2` | `/products/nocturne-cross` |
-| `/products/earring-3` | `/products/thorned-romance` |
-| `/products/y2k-earrings` | `/products/ruby-edge` |
-| `/products/y2k-chain-bracelet` | `/products/chrome-link` |
-| `/products/bracelet-1` | `/products/chrome-lattice` |
+> A red-and-white carton the size of a thumbnail. Marlboro Keychain hangs the carton next to a steel four-point star on a trigger clip — the loudest little object on a keyring.
 
----
+* Design: Miniature red-and-white carton charm with a steel star and trigger clip
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 
-## 5. Theme changes waiting on your go-ahead (uncommitted)
+**Og Choco Chip Charm** — ₹249 · was ₹499 · `choco-chip-keychain`
 
-| Surface | Now (committed) | Proposed |
-|---|---|---|
-| Collection filter tabs | ALL · NECKLACES · RINGS · BRACELETS · SETS · AUDIO · TIMEPIECES | **ALL · CHAINS · RINGS · BRACELETS** |
-| Header / footer nav | "Necklaces & Pendants" + "Sets & Mystery Vault" | **Chains · Rings · Bracelets** (audio + timepiece links stay in their own columns) |
-| Home tile 02 | NECKLACES & PENDANTS | **CHAINS & PENDANTS** |
-| Card sub-label | CHAIN + PENDANT / SIGNET RING / LINK BRACELET / TYPE-C AUDIO / ANALOG-DIGITAL | unchanged (only reachable from ALL now) |
-| Search placeholder | "RINGS, NECKLACES, WATCHES, AUDIO…" | **"CHAINS, RINGS, BRACELETS…"** |
+> A snack pack, shrunk. Og Choco Chip Charm is a sealed packet cast small and hung from a trigger clip — pure Y2K convenience-store nostalgia.
 
-The SAVE-badge / price logic from the previous commit stays exactly as is.
+* Design: Miniature choco-chip snack packet charm with trigger clip
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 
----
+**Mix Wine Bottle** — ₹299 · was ₹599 · `wine-flight-keychain`
 
-## 6. Before you approve — three things to confirm
+> Ten bottles on one ring. Mix Wine Bottle is a flight of miniature wine bottles hung together from a trigger clip — bar-cart energy for your keys.
 
-1. **Watch, earphones and the ₹1,199 mystery set** stay published as standalone products (not in any of the 3 categories), or do I set them to Draft in the CSV so the store is pure chains/rings/bracelets?
+* Design: Mixed miniature wine-bottle charms on a trigger clip
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 
-2. **Names I invented** for the three unnamed bracelets — Chrome Lattice / Static Link / Deadbolt (and Chrome Link for the mis-titled one). Swap them if you have real names.
+**Spider Couple Keychains** — ₹399 · was ₹799 · `spider-couple-keychains`
 
-3. **Copy is name-derived.** If a piece looks nothing like its name (e.g. Silver Fang is not a fang, Crimson Web has no web), tell me which and I will rewrite those lines — the spec block stays true regardless.
+> A matched pair. Spider Couple Keychains is two hero charms — one red, one black — on separate split rings, built to be split between two people.
 
+* Design: Matched red-and-black hero charm pair on split rings
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
 
-Say "commit" and I will commit the CSV + the 3-category theme changes and push them to PR #12.
+**GTA VI Keychain** — ₹299 · was ₹599 · `gta-vi-keychain`
+
+> A game case, shrunk to keyring scale. GTA VI Keychain hangs a printed cover from a trigger clip — the piece that starts conversations at the counter.
+
+* Design: Miniature game-cover charm with trigger clip
+* Material: 316L surgical stainless steel
+* Chain: 50cm + 5cm adjustable extender, reinforced lobster clasp
+* Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+### Standalone
+
+**Y2K Watch** — ₹1,999 · was ₹4,998 · `y2k-watch` — Black, Black, Cobalt Blue, Cobalt Blue, Rose Mauve, Rose Mauve, Silver Grid, Silver Grid, Wine Red, Wine Red
+
+> A steel Y2K watch with a printed grid dial, in five colours — Black, Cobalt Blue, Rose Mauve, Silver Grid and Wine Red. Chunky stainless bracelet, luminous hands, and the kind of dial that reads vintage at arm's length. Prepaid ₹1,999 or COD ₹2,199 (requires a ₹150 non-refundable UPI advance before dispatch).
+
+* Dials: Black · Cobalt Blue · Rose Mauve · Silver Grid · Wine Red
+* Prepaid: ₹1,999 with free shipping · COD: ₹2,199 with ₹150 UPI advance
+* Build: Stainless-steel case and link bracelet, 38mm case, quartz movement
+* Care: Not water resistant — keep away from water and moisture
+* Dispatch: Shipped within 24 hours from Madurai
+
+**Chrome Wired Earphones (TYPE-C)** — ₹999 · was ₹2,998 · `pink-chrome-earphones-type-c` — Metallic Silver, Pink Metallic
+
+> Type-C only. Not compatible with iPhone 14 and older, or with 3.5mm jack phones. Chrome wired earphones in two metals — Metallic Silver and Pink Metallic — with an in-line mic and a matching carry case, plugging straight into USB-C Android phones and iPhone 15 or newer.
+
+* Colours: Metallic Silver · Pink Metallic (pick at checkout)
+* Plug: Direct USB Type-C (wired, not wireless — no adapter needed)
+* Finish: Chrome-plated in-ears, tangle-resistant cord, in-line mic + answer button
+* In the box: Matching carry case
+* Dispatch: Shipped within 24 hours from Madurai · COD available
+
+**3-Piece Y2K Mystery Cyber Set** — ₹1,199 · was ₹2,894 · `3-piece-y2k-cyber-set`
+
+> [ CLASSIFIED DROP 01 LOADOUT // DISPATCHED FROM MADURAI ]
+
+* 1× Mystery 316L Chain + Pendant (50cm)
+* 1× Mystery Heavyweight Link Bracelet (Adjustable)
+* 1× Mystery Industrial Chrome Ring (Free Size / Adjustable)
+* Material: Anti-tarnish, sweat-proof 316L surgical stainless steel
+* Fit: Universal free-size / adjustable engineering across all three pieces
+* Final Sale Notice: Mystery loadouts are final sale and cannot be returned or exchanged for design preference. Replacements apply strictly to manufacturing defects reported within 48 hours of delivery with an uncut unboxing video.
+
