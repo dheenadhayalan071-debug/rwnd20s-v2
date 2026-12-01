@@ -1,74 +1,82 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RWND20s — earphone + watch variants</title>
+<title>RWND20s — variant frames</title>
 <style>
- :root{--ink:#07070a;--surface:#101015;--card:#16161c;--line:#2a2a33;--ice:#ececf1;--muted:#8b8b96;--brand:#ff0033}
- *{box-sizing:border-box}
- body{margin:0;background:var(--ink);color:var(--ice);font:13px/1.5 ui-sans-serif,system-ui,Arial,sans-serif}
- .wrap{max-width:900px;margin:0 auto;padding:26px 16px 60px}
+ :root{--ink:#07070a;--card:#16161c;--line:#2a2a33;--ice:#ececf1;--muted:#8b8b96;--brand:#ff0033}
+ *{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--ice);font:13px/1.5 ui-sans-serif,system-ui,Arial,sans-serif}
+ .wrap{max-width:1000px;margin:0 auto;padding:26px 16px 60px}
  .mono{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
- h1{font-size:19px;margin:6px 0 18px;text-transform:uppercase}
- h2{font-size:12px;text-transform:uppercase;letter-spacing:.16em;margin:34px 0 10px;color:var(--brand)}
- .split{display:grid;grid-template-columns:1fr;gap:18px}
- @media(min-width:760px){.split{grid-template-columns:1.1fr .9fr}}
- .hero{border:1px solid var(--line);background:var(--card);aspect-ratio:1/1;overflow:hidden;display:flex;align-items:center;justify-content:center}
- .hero img{width:100%;height:100%;object-fit:contain}
- .thumbs{display:flex;gap:8px;margin-top:8px}
- .thumbs img{width:64px;height:64px;object-fit:cover;border:1px solid var(--line);opacity:.65}
- .thumbs img.on{opacity:1;border-color:var(--brand)}
- h3{margin:0;font-size:15px;text-transform:uppercase}
- .price{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;margin-top:2px}
- .was{font-size:10px;text-decoration:line-through;color:var(--muted);margin-left:6px}
- .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
- .opt{border:1px solid var(--line);padding:6px;width:96px;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:9px;color:var(--muted);letter-spacing:.06em}
- .opt img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px}
- .opt.on{border-color:var(--brand);color:#fff;background:rgba(255,0,51,.12)}
- .note{margin-top:8px;font-size:11px;color:var(--muted)}
- .card{border:1px solid var(--line);background:var(--surface);padding:14px}
+ h1{font-size:19px;margin:6px 0 4px;text-transform:uppercase}
+ h2{font-size:12px;text-transform:uppercase;letter-spacing:.16em;margin:34px 0 12px;color:var(--brand)}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+ .pair{border:1px solid var(--line);background:var(--card);padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}
+ .pair img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid var(--line)}
+ .pair .cap{display:block;font-family:ui-monospace,Menlo,monospace;font-size:8px;letter-spacing:.08em;color:var(--muted);margin-top:3px;text-transform:uppercase}
+ .pair .cap.on{color:var(--brand)}
+ .name{grid-column:1/3;margin:6px 0 0;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+ .ep{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .ep figure{margin:0;border:1px solid var(--line);background:var(--card);padding:8px}
+ .ep img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+ .ep figcaption{font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:.1em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+ .note{margin-top:28px;padding:14px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--muted)}
+ .note b{color:var(--ice)}
 </style></head><body><div class="wrap">
- <p class="mono">1 dec · variant photography</p>
- <h1>Two colours of earphones, five dials of watch</h1>
+ <p class="mono">1 dec · variant frames, sparkle removed</p>
+ <h1>Now every option has its own photograph</h1>
 
- <h2>Chrome Wired Earphones (TYPE-C) — 2 colours</h2>
- <div class="split">
-   <div>
-     <div class="hero"><img src="../product-images/pink-chrome-earphones-type-c.jpg" alt="both colours"></div>
-     <div class="thumbs">
-       <img class="on" src="../product-images/pink-chrome-earphones-type-c.jpg">
-       <img src="../product-images/y2k-earphones-silver.jpg">
-       <img src="../product-images/y2k-earphones-pink.jpg">
-     </div>
-   </div>
-   <div class="card">
-     <h3>Chrome Wired Earphones (TYPE-C)</h3>
-     <div class="price">RS. 999<span class="was">RS. 2,998</span></div>
-     <div class="opts"><div class="opt on"><img src="../product-images/y2k-earphones-silver.jpg" alt=""><span>Metallic Silver</span></div>
-<div class="opt"><img src="../product-images/y2k-earphones-pink.jpg" alt=""><span>Pink Metallic</span></div></div>
-     <p class="note">8 pieces per colour · same price · both ship in the matching carry case</p>
-   </div>
+ <h2>Earphones — studio re-shoot of your photo</h2>
+ <div class="ep">
+   <figure><img src="../product-images/y2k-earphones-silver.jpg" alt=""><figcaption>Metallic Silver</figcaption></figure>
+   <figure><img src="../product-images/y2k-earphones-pink.jpg" alt=""><figcaption>Pink Metallic</figcaption></figure>
  </div>
 
- <h2>Y2K Watch — 5 dials × prepaid / COD</h2>
- <div class="split">
-   <div>
-     <div class="hero"><img src="../product-images/y2k-watch-black.jpg" alt="black dial"></div>
-     <div class="thumbs">
-       <img class="on" src="../product-images/y2k-watch-black.jpg"><img class="" src="../product-images/y2k-watch-blue.jpg"><img class="" src="../product-images/y2k-watch-pink.jpg"><img class="" src="../product-images/y2k-watch-silver.jpg"><img class="" src="../product-images/y2k-watch-red.jpg">
-     </div>
-   </div>
-   <div class="card">
-     <h3>Y2K Watch</h3>
-     <div class="price">RS. 1,999<span class="was">RS. 4,998</span></div>
-     <div class="opts"><div class="opt on"><img src="../product-images/y2k-watch-black.jpg" alt=""><span>Black</span></div>
-<div class="opt"><img src="../product-images/y2k-watch-blue.jpg" alt=""><span>Cobalt Blue</span></div>
-<div class="opt"><img src="../product-images/y2k-watch-pink.jpg" alt=""><span>Rose Mauve</span></div>
-<div class="opt"><img src="../product-images/y2k-watch-silver.jpg" alt=""><span>Silver Grid</span></div>
-<div class="opt"><img src="../product-images/y2k-watch-red.jpg" alt=""><span>Wine Red</span></div></div>
-     <p class="note">2 per dial · prepaid ₹1,999 · COD ₹2,199 with ₹150 advance</p>
-   </div>
+ <h2>Chains — same charm, second chain</h2>
+ <div class="grid">
+  <div class="pair">
+    <div><img src="../product-images/chain-1.jpg" alt=""><span class="cap">Silver Snake Chain</span></div>
+    <div><img src="../product-images/chain-1-rope.jpg" alt=""><span class="cap on">Black Rope Chain</span></div>
+    <p class="name">Milk Drop</p>
+  </div>
+  <div class="pair">
+    <div><img src="../product-images/chain-2.jpg" alt=""><span class="cap">Silver Snake Chain</span></div>
+    <div><img src="../product-images/chain-2-rope.jpg" alt=""><span class="cap on">Black Rope Chain</span></div>
+    <p class="name">Crimson Cup</p>
+  </div>
+  <div class="pair">
+    <div><img src="../product-images/chain-3.jpg" alt=""><span class="cap">Silver Snake Chain</span></div>
+    <div><img src="../product-images/chain-3-rope.jpg" alt=""><span class="cap on">Black Rope Chain</span></div>
+    <p class="name">Star Sigil</p>
+  </div>
+  <div class="pair">
+    <div><img src="../product-images/earring-1.jpg" alt=""><span class="cap">Silver Snake Chain</span></div>
+    <div><img src="../product-images/earring-1-rope.jpg" alt=""><span class="cap on">Black Rope Chain</span></div>
+    <p class="name">Scarlet Nova</p>
+  </div>
+  <div class="pair">
+    <div><img src="../product-images/earring-2.jpg" alt=""><span class="cap">Silver Snake Chain</span></div>
+    <div><img src="../product-images/earring-2-rope.jpg" alt=""><span class="cap on">Black Rope Chain</span></div>
+    <p class="name">Nocturne Cross</p>
+  </div>
+  <div class="pair">
+    <div><img src="../product-images/earring-3.jpg" alt=""><span class="cap">Silver Snake Chain</span></div>
+    <div><img src="../product-images/earring-3-rope.jpg" alt=""><span class="cap on">Black Rope Chain</span></div>
+    <p class="name">Thorned Romance</p>
+  </div>
+  <div class="pair">
+    <div><img src="../product-images/y2k-earrings.jpg" alt=""><span class="cap">Silver Snake Chain</span></div>
+    <div><img src="../product-images/y2k-earrings-rope.jpg" alt=""><span class="cap on">Black Rope Chain</span></div>
+    <p class="name">Ruby Edge</p>
+  </div>
+  <div class="pair">
+    <div><img src="../product-images/y2k-heavy-chain-pendant.jpg" alt=""><span class="cap">Silver Snake Chain</span></div>
+    <div><img src="../product-images/y2k-heavy-chain-pendant-rope.jpg" alt=""><span class="cap on">Black Rope Chain</span></div>
+    <p class="name">Bonebound Heart</p>
+  </div>
  </div>
 
- <div class="note" style="margin-top:26px">
-   Watermarks (“Lb 1–5”) are gone: each frame was cropped above the label, then upscaled to 1200 — no retouching, no relighting, the hand and foam stay as shot.
+ <div class="note">
+   <b>Gemini sparkle:</b> removed from chain-1, chain-2, chain-3's corner areas, Silver Can, Cobalt Can, Cherry Can and Ivory Carton by patching the satin, not by cloning the charm.<br>
+   <b>Still to generate (hit the 10-image cap this turn):</b> black-rope frames for Silver Can, Cobalt Can, Cherry Can, Ivory Carton, Pink Iced Cross, Red Iced Cross, Iced Serpent Cross — plus studio re-shoots of the 8 keychains.
  </div>
 </div></body></html>

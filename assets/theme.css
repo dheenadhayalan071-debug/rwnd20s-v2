@@ -1321,3 +1321,34 @@ html.rwnd-reveal-enabled .rwnd-reveal.rwnd-in {
   }
   .rwnd-page-loader { display: none; }
 }
+
+/* ------------------------------------------------------------------
+   Product-card hover, markup-proof.
+   The .rwnd-media rules above only fire when the section markup has the
+   .rwnd-media wrapper. These selectors also catch an older card render so
+   the zoom works whichever collection/search/storefront file is deployed.
+   ------------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  .product-card-brutal img,
+  .product-card img,
+  .card-product img,
+  .grid a[href*="/products/"] img,
+  .rwnd-media img {
+    transition: transform .65s cubic-bezier(.22,.61,.36,1), filter .45s ease;
+    will-change: transform;
+  }
+  .product-card-brutal:hover img,
+  .product-card:hover img,
+  .card-product:hover img,
+  .grid a[href*="/products/"]:hover img,
+  .rwnd-media:hover img {
+    transform: scale(1.06);
+    filter: saturate(1.08) contrast(1.04) brightness(1.02);
+  }
+  /* a card with a second frame still cross-fades on hover */
+  .grid a[href*="/products/"]:hover .rwnd-media-alt,
+  .product-card-brutal:hover .rwnd-media-alt,
+  .rwnd-media:hover .rwnd-media-alt {
+    opacity: 1;
+  }
+}

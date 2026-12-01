@@ -219,3 +219,13 @@ Each thumb was lifted from the order screenshots, the black quantity badge was p
 The watermark was removed by framing, not by cloning: each watch frame is cut to the largest square that ends above the white label, so the label never enters the picture. No relighting, no background replacement, no over-sharpening (one mild unsharp pass, contrast +4%) — the hand and packing foam stay as shot, because they are what makes it read as a real photograph.
 
 Dial names used on the store: Black, Cobalt Blue, Rose Mauve, Silver Grid, Wine Red.
+
+## 1 Dec — sparkle removal, rope frames, earphone re-shoot
+
+**Gemini sparkle (✦) removed.** It sat bottom-right on the satin. Found by flood-filling the isolated bright blob, then patched with a mirrored piece of the surrounding satin and feathered — the charm is never touched. Done on `chain-1`, `chain-2`, `silver-tonic`, `cobalt-tonic`, `scarlet-tonic`, `ivory-carton` (chain-1 and chain-2 each carried two sparkles: the solid one and a fainter ghost above it).
+
+**Black Rope Chain frames** — generated from each product's own studio photo, so the charm stays identical and only the chain changes: `chain-1|2|3-rope.jpg`, `earring-1|2|3-rope.jpg`, `y2k-earrings-rope.jpg`, `y2k-heavy-chain-pendant-rope.jpg`. Each is wired as the `Black Rope Chain` variant image and as a gallery frame.
+
+**Earphones re-shot as studio.** The two box photos were replaced by studio frames of the actual earbuds, in-line mic and Type-C plug on black satin: `y2k-earphones-silver.jpg`, `y2k-earphones-pink.jpg`.
+
+**Queued** (image-generation cap is 10 per turn): rope frames for `silver-tonic`, `cobalt-tonic`, `scarlet-tonic`, `ivory-carton`, `pink-iced-cross`, `red-iced-cross`, `iced-serpent-cross`, and studio re-shoots of the 8 keychains.
