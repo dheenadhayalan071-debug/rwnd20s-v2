@@ -40,7 +40,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 | Red Bull Keychain | `red-bull-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
 | Diet Coke Keychain | `diet-coke-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
 | Marlboro Keychain | `marlboro-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
-| Og Choco Chip Charm | `choco-chip-keychain` | Keychain | ₹249 | ₹499 | 10 | 1 |
+| OG Choco Chip Charm | `choco-chip-keychain` | Keychain | ₹249 | ₹499 | 10 | 1 |
 | Mix Wine Bottle | `wine-flight-keychain` | Keychain | ₹299 | ₹599 | 10 | 1 |
 | Spider Couple Keychains | `spider-couple-keychains` | Keychain | ₹399 | ₹799 | 1 | 1 |
 | GTA VI Keychain | `gta-vi-keychain` | Keychain | ₹299 | ₹599 | 5 | 1 |
@@ -360,7 +360,7 @@ _Generated from `products_export_fixed.csv` — the CSV is the source of truth. 
 * Finish: High-polish PVD chrome · anti-tarnish, sweat & water resistant
 * Dispatch: Shipped within 24 hours from Madurai · COD available
 
-**Og Choco Chip Charm** — ₹249 · was ₹499 · `choco-chip-keychain`
+**OG Choco Chip Charm** — ₹249 · was ₹499 · `choco-chip-keychain`
 
 > A snack pack, shrunk. Og Choco Chip Charm is a sealed packet cast small and hung from a trigger clip — pure Y2K convenience-store nostalgia.
 

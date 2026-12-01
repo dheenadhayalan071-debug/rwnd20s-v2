@@ -300,3 +300,11 @@ The old `50cm + 5cm` necklace line was on all 23 and is gone; keychains no longe
 The image model will not print a real trademark: it swaps in a plausible-looking name instead. A clean blank carton or a garbled cover is less damaging than a wrong brand, so those three keep the earlier frame until a photo of the charm exists. **Needed: a phone photo of the Marlboro carton charm, the Choco Chip packet charm and the GTA VI cover charm** — cut out and lit onto the satin, the real printing survives untouched.
 
 **Watches stay as shot.** Those frames are your own photographs, `FOSSIL` included — regenerating them would replace the real dial printing with an invented one, so they are left exactly as they are.
+
+## 2 Dec — round 6, part 4: corrections (this supersedes part 3)
+
+- **Spider Couple Keychains is the Lego-style pair**, not beaded masks — the earlier frame was right and is restored. Part 3 was wrong about that.
+- **Marlboro, OG Choco Chip and GTA VI now carry their real names.** Naming the wordmark in the prompt and telling the model not to substitute worked: the carton reads `Marlboro` in black serif over the red chevron, the packet reads `OG CHOCO CHIP` with the cookie artwork, and the cover reads `grand theft auto` with the `VI` badge. Part 3's "needs a photo" note is void.
+- **Product title fixed:** `Og Choco Chip Charm` → `OG Choco Chip Charm` to match the packet.
+- **Backdrops equalised.** The re-shoots came back with a warm brown cast next to the neutral frames, so every keychain frame's satin was measured (mean of the pixels below 80 luminance) and gained toward one target, gains normalised to keep exposure and clamped at ±20%. The eight now sit on the same black.
+- Note: the Spider frame photographs split rings only, while the shared `Hardware:` bullet on all eight keychains says trigger clip + split ring. Copy left as is until the actual spider keychain's hardware is confirmed.
