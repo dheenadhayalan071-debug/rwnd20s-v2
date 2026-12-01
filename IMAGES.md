@@ -48,7 +48,7 @@ Because the photos now define the products, **the copy was rewritten to match th
 `Image Src` in the CSV points at the public raw file in this repo:
 
 ```
-https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/arena/20b2e6b3-rwnd20s-v2/product-images/<handle>.jpg
+https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/<handle>.jpg
 ```
 
 Shopify downloads it during import and stores its own copy, so the link only has to survive the import. `Image Alt Text` and `Image Position` (1) are set too.

@@ -1,6 +1,6 @@
 # Deploy — what goes into Shopify, in order
 
-Branch: `arena/20b2e6b3-rwnd20s-v2` · PR #14. The live store is running rounds 1–3; rounds 4, 5 and 6 are in this branch only.
+Source of truth: `main`. Rounds 1–6 are merged; the live store is still running rounds 1–3, so everything below is what brings it up to date.
 
 ## 1. Theme files (Online Store → Themes → … → Edit code)
 
@@ -37,8 +37,8 @@ After the import, check three things:
 
 Create `keychains` (smart collection: product type = `Keychain`, or tag `keychains` — whichever the theme section expects) and add it to the header nav. Categories in use: chains, rings, bracelets, keychains.
 
-## 5. Last step, after merge
+## 5. Image URLs
 
-Every image URL in the CSV points at
-`https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/arena/20b2e6b3-rwnd20s-v2/product-images/…`
-Once PR #14 is merged, re-point that path segment to `/main/` before importing — otherwise the import pulls from a branch that may be deleted. One find-and-replace of `arena/20b2e6b3-rwnd20s-v2` → `main`.
+Every image URL in the CSV already points at
+`https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/…`
+so the import pulls from `main`. Nothing to change.
