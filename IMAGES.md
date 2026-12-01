@@ -233,3 +233,36 @@ Dial names used on the store: Black, Cobalt Blue, Rose Mauve, Silver Grid, Wine 
 **The three iced crosses were re-shot.** Their only art was an upscaled cart thumbnail; they now have proper studio frames on a silver chain (`pink-iced-cross-studio.jpg`, `red-iced-cross-studio.jpg`, `iced-serpent-cross-studio.jpg`) plus the rope versions.
 
 **Still queued:** studio re-shoots of the 8 keychains (`monster`, `red-bull`, `diet-coke`, `marlboro`, `choco-chip`, `wine-flight`, `spider-couple`, `gta-vi`) — still upscaled cart thumbnails.
+
+## 2 Dec — round 6: design / material / spec audit
+
+**Keychains re-shot.** All eight now have a studio frame on black satin — one charm, upright, polished trigger clip + split ring: `monster`, `red-bull`, `diet-coke`, `marlboro`, `choco-chip`, `wine-flight`, `spider-couple-keychains`, `gta-vi` (`*-keychain-studio.jpg`, `spider-couple-keychains-studio.jpg`). Diet Coke (two cans side by side) and Marlboro (carton lying on its side, oversized clip) were wrong on the first pass and were re-shot. The eight 120 px cart thumbnails they replace are deleted.
+
+**Length copy, per product type — one wording each.**
+
+| Type | Chain / hardware line |
+|---|---|
+| Necklace, pendant, charm (15) | `45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp` |
+| Keychain (8) | `polished trigger clip + split ring, 8cm drop` |
+| Choker (1) | `36–41cm choker with 5cm extender, lobster clasp` |
+| Bracelet (4) | `17–21cm adjustable link bracelet, secure clasp` |
+| Ring (5) | `Open-band, free size (adjustable — no sizing chart)` |
+
+The old `50cm + 5cm` necklace line was on all 23 and is gone; keychains no longer carry any necklace length (`8cm drop` is the charm + clip, nothing else). The 3-piece set manifest now reads `45cm / 18in`.
+
+**Silver is a round snake chain, never Cuban or cable.** No `Cuban`, `cable chain`, `fine steel chain` or `50cm` left anywhere in the CSV, including alt text (the three iced-cross alts said "fine steel chain" and now say "round snake chain").
+
+**Variant/image wiring.** Every chain product's `Silver Snake Chain` variant now has its own variant image (its studio hero) as well as its `Black Rope Chain` rope frame — 15/15 with two distinct images.
+
+**Y2K Watch gallery.** Hero is the Black dial (matches the default variant), then Cobalt Blue, Rose Mauve, Silver Grid, Wine Red — five frames, one per dial, duplicate Silver frame removed.
+
+**Bullet set unified.** Every product now carries `Design / Material / Finish / Dispatch`; chains add `Chain:`, keychains add `Hardware:`, rings and bracelets add `Fit:`. Y2K Watch, the earphones and the 3-piece set were the three products missing Material/Finish/Design — all three now have them, and Y2K Watch's Dispatch line was the only one without `· COD available` (fixed).
+
+### Still drifting — queued, not yet fixed
+
+| Item | What is wrong | Fix |
+|---|---|---|
+| Diet Coke Keychain, Spider Couple Keychains | photo shows only a split ring — no trigger clip, unlike the other six keychains | re-shoot with the clip |
+| Pink Iced Cross, Iced Serpent Cross | the chain in the studio frame reads as flat linked curb/cable, not round snake | re-shoot on a smooth round snake chain |
+| Heart Claw Choker, Heart Sword Couple Ring | frames are still the white-background / on-thumb originals | re-shoot on black satin |
+| Y2K Watch (all 5 dials) | real hand-held photos on bubble wrap — genuine, but not studio | studio frames per dial |
