@@ -281,3 +281,22 @@ The old `50cm + 5cm` necklace line was on all 23 and is gone; keychains no longe
 **Brand names on the branded charms.** The eight keychains and the five watch dials are AI re-shoots. The image model cannot reproduce a trademark (Monster claws, Red Bull wordmark, the GTA VI cover, the FOSSIL dial), so it paints an approximation — that is what reads as "blurred". Anything that must show the real logo has to be built from your own photograph of that charm, not generated. The current frames keep the right object and the right hardware; the printed art on them is an approximation. Originals needed for: `monster`, `red-bull`, `diet-coke`, `marlboro`, `choco-chip`, `wine-flight`, `spider-couple`, `gta-vi` keychains + the five watch dials.
 
 **The one real blur on the site is fixed.** `layout/theme.liquid` wrapped every top-level section in a scroll-reveal that started at `opacity: 0; filter: blur(4px)` and only cleared at `threshold: 0.12` — a section taller than ~8× the viewport can never reach a 12% ratio, so long grids stayed blurred, and every product photo mid-reveal was blurred too. The reveal now animates opacity + offset only (no `filter`), triggers at `threshold: 0` with a 160px pre-roll, and a 1.2s failsafe reveals anything the observer missed.
+
+## 2 Dec — round 6, part 3: what Drive actually holds, and the brand-name limit
+
+**Checked the Drive, both batches.** The 30 Nov batch (`IMG-20261130-WA0012…0042`, 31 files) is tractor and trailer photographs from a dealership, nothing to do with the shop. The 25 Nov batch is the product set we already use: five 2048² satin frames plus the model/campaign renders. **There is no keychain photograph in the Drive at any resolution** — the keychains only ever existed here as ~120 px cart thumbnails, which is why they were re-shot.
+
+**Retried the branded ones with the wordmark spelled out** (same clip, same satin, same layout):
+
+| Keychain | Result | Kept? |
+---|---|---|
+| Monster | claw-mark logo comes out bold and correct | **yes**, new frame |
+| Red Bull | "Red Bull" + two-bull roundel legible | **yes**, new frame |
+| Spider Couple | corrected from Lego-style figures to the beaded red/black masked charms, both on trigger clips | **yes**, new frame |
+| Marlboro | model substituted an invented brand, "MONARCH" | **no** — reverted |
+| Og Choco Chip | model substituted "GA-TOR BITES" | **no** — reverted |
+| GTA VI | cover title still garbled | **no** — reverted |
+
+The image model will not print a real trademark: it swaps in a plausible-looking name instead. A clean blank carton or a garbled cover is less damaging than a wrong brand, so those three keep the earlier frame until a photo of the charm exists. **Needed: a phone photo of the Marlboro carton charm, the Choco Chip packet charm and the GTA VI cover charm** — cut out and lit onto the satin, the real printing survives untouched.
+
+**Watches stay as shot.** Those frames are your own photographs, `FOSSIL` included — regenerating them would replace the real dial printing with an invented one, so they are left exactly as they are.
