@@ -308,3 +308,10 @@ The image model will not print a real trademark: it swaps in a plausible-looking
 - **Product title fixed:** `Og Choco Chip Charm` → `OG Choco Chip Charm` to match the packet.
 - **Backdrops equalised.** The re-shoots came back with a warm brown cast next to the neutral frames, so every keychain frame's satin was measured (mean of the pixels below 80 luminance) and gained toward one target, gains normalised to keep exposure and clamped at ±20%. The eight now sit on the same black.
 - Note: the Spider frame photographs split rings only, while the shared `Hardware:` bullet on all eight keychains says trigger clip + split ring. Copy left as is until the actual spider keychain's hardware is confirmed.
+
+## 2 Dec — round 6, part 5: last two image gaps
+
+- **Diet Coke Keychain re-shot** with the trigger clip the other seven have: `Diet\ Coke` script still legible, clip + split ring + star on the satin. All eight keychains now show the same hardware.
+- **Sword Heart Couple Pendant restaged.** It was the only frame left on a pale studio background, next to 36 black-satin ones. Same pendant (ruby heart, pavé halo, sword), now on satin.
+- **`y2k-watch.jpg` deleted.** It was a woman's watch on a wrist — a different case and dial from the five FOSSIL frames, left over from round 2 and unreferenced since the dials replaced it. No orphan files remain.
+- Warm-vs-neutral satin: the re-shot choker, serpent cross, ring and pendant carry a warmer key light than the rest. Attempts to neutralise it in post either clipped or flattened the metal, so they are left as shot — it reads as warm lighting, not as a different product.
