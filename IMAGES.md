@@ -228,4 +228,8 @@ Dial names used on the store: Black, Cobalt Blue, Rose Mauve, Silver Grid, Wine 
 
 **Earphones re-shot as studio.** The two box photos were replaced by studio frames of the actual earbuds, in-line mic and Type-C plug on black satin: `y2k-earphones-silver.jpg`, `y2k-earphones-pink.jpg`.
 
-**Queued** (image-generation cap is 10 per turn): rope frames for `silver-tonic`, `cobalt-tonic`, `scarlet-tonic`, `ivory-carton`, `pink-iced-cross`, `red-iced-cross`, `iced-serpent-cross`, and studio re-shoots of the 8 keychains.
+**Second batch (done):** rope frames for `silver-tonic`, `cobalt-tonic`, `scarlet-tonic`, `ivory-carton`, `pink-iced-cross`, `red-iced-cross`, `iced-serpent-cross` — every charm with a Black Rope option now has a Black Rope photograph (15/15).
+
+**The three iced crosses were re-shot.** Their only art was an upscaled cart thumbnail; they now have proper studio frames on a silver chain (`pink-iced-cross-studio.jpg`, `red-iced-cross-studio.jpg`, `iced-serpent-cross-studio.jpg`) plus the rope versions.
+
+**Still queued:** studio re-shoots of the 8 keychains (`monster`, `red-bull`, `diet-coke`, `marlboro`, `choco-chip`, `wine-flight`, `spider-couple`, `gta-vi`) — still upscaled cart thumbnails.
