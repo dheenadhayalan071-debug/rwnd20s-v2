@@ -802,7 +802,7 @@ Images: `3-piece-y2k-cyber-set.jpg`
 | Products live on rwnd20s.in today | 7 from the first drop — Star Sigil · Milk Drop · Crimson Cup · Cherry Can · Silver Can · Ivory Carton · Heart Halo — plus the watch, the Type-C earphones and the mystery set |
 | Not live yet | everything added in rounds 4–10: 5 watch dials as variants, 2 earphone colours, 4 bracelets, 3 rings, all 8 keychains, both couple sets, the choker, Ruby Edge earrings, Bonebound Heart |
 | Theme | new `layout/theme.liquid` + `assets/theme.css` + 5 sections + tile images still have to be pasted into the live theme |
-| Images | 62 files ready; 56 product tiles mounted, **6 products still have no image** (listed in §6) |
+| Images | 62 files ready; 32 of the 37 products have at least one image, **6 still have none** (listed in §6) |
 
 ## 5. Steps to finish the site
 
