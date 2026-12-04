@@ -22,7 +22,7 @@ Source of truth: `main`. Rounds 1–6 are merged; the live store is still runnin
 
 ## 2. Product images (Content → Files)
 
-Upload every file the CSV points at — 62 files, all in `product-images/`. The list is exactly the `Image Src` / `Variant Image` values in `products_export_fixed.csv`, so uploading the folder covers it. Keep the file names.
+Upload every file the CSV points at — 68 files, all in `product-images/`. The list is exactly the `Image Src` / `Variant Image` values in `products_export_fixed.csv`, so uploading the folder covers it. Keep the file names.
 
 ## 3. Product data
 

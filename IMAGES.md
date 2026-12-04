@@ -315,3 +315,31 @@ The image model will not print a real trademark: it swaps in a plausible-looking
 - **Sword Heart Couple Pendant restaged.** It was the only frame left on a pale studio background, next to 36 black-satin ones. Same pendant (ruby heart, pavé halo, sword), now on satin.
 - **`y2k-watch.jpg` deleted.** It was a woman's watch on a wrist — a different case and dial from the five FOSSIL frames, left over from round 2 and unreferenced since the dials replaced it. No orphan files remain.
 - Warm-vs-neutral satin: the re-shot choker, serpent cross, ring and pendant carry a warmer key light than the rest. Attempts to neutralise it in post either clipped or flattened the metal, so they are left as shot — it reads as warm lighting, not as a different product.
+
+## Round 10 — the real photos become the reference
+
+Seven frames were rebuilt with the customer's own photos as the reference image, so the render had to copy real hardware instead of inventing it:
+
+| File | What the photo proved |
+|---|---|
+| `marlboro-keychain-studio.jpg` | the charm is a **Marlboro 100's** soft pack — crest with lions, serif wordmark, gold `100's` — not a plain white carton |
+| `diet-coke-keychain-studio.jpg` | a **squat** mini can with a red band and the `Diet Coke` script, not a tall can |
+| `monster-keychain-studio.jpg` | a **black** can with the green claw and `MONSTER ENERGY`, not a bare silver tube |
+| `pink-iced-cross-studio.jpg` · `red-iced-cross-studio.jpg` | straight-armed steel crosses with **one row of square crystals per arm**, not ornate filigree |
+| `ring-3.jpg` | **a slim open band with one small star** and a single crimson stone, not a wide twin-star ring |
+| `sword-heart-couple-pendant.jpg` | a **red enamel heart pierced by a steel sword** plus a companion sword charm with a crimson crystal, not a rhinestone heart |
+
+Copy was rewritten to follow (descriptions and design lines for all seven, alt text and SEO for the two crosses).
+
+**The last six blank tiles are filled.** Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web and Serpent Cross had no image file at all and imported with blank tiles; the four fallback `.webp` frames below are now retired from the CSV.
+
+| Product | File |
+|---|---|
+| Chrome Lattice | `bracelet-1.jpg` — flat lattice cages, hidden box clasp, adjustable tail |
+| Static Link | `bracelet-2.jpg` — staggered rectangular plates on a heavy band |
+| Deadbolt | `bracelet-3.jpg` — heavy uniform curb links, bolt-style bar clasp |
+| Chrome Link | `y2k-chain-bracelet.jpg` — plain uniform links, adjustable tail |
+| Crimson Web | `ring-2.jpg` — spiderweb relief signet, all chrome |
+| Serpent Cross | `y2k-cyber-signet-ring.jpg` — serpent coiled around a cross, deep relief |
+
+The stale Shopify-CDN image row on Serpent Cross (two `whatsapp_image` files that were never uploaded) was deleted, so the CSV is now 93 rows for the same 37 products.
