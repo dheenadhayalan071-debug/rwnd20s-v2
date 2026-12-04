@@ -1,8 +1,8 @@
 # RWND20s — product list and launch report
 
 **Snapshot:** 22 November 2026 · branch `arena/20b2e6b3-rwnd20s-v2` (contains everything on `main`)  
-**Source of truth:** `products_export_fixed.csv` — 94 rows / 37 products, 52 columns, Shopify product-import format  
-**Images:** `product-images/` — 62 files on disk (1200×1200 q85 progressive). 64 distinct images are referenced by the CSV: 62 of those exist, 2 are missing, and 5 products carry no image URL at all — six blank tiles in total, listed in §6.
+**Source of truth:** `products_export_fixed.csv` — 93 rows / 37 products, 52 columns, Shopify product-import format  
+**Images:** `product-images/` — 68 files on disk, all 1200×1200 q85 progressive; 68 distinct images referenced by the CSV. Every product has an image and every referenced file exists.
 
 ## 1. Everything at a glance
 
@@ -33,14 +33,14 @@
 | 23 | Iced Serpent Cross | Necklaces | ₹349 | ₹699 | −50% | 2 | 2 | not yet |
 | 24 | Heart Claw Choker | Necklaces | ₹449 | ₹899 | −50% | single | 1 | not yet |
 | 25 | Sword Heart Couple Pendant | Necklaces | ₹499 | ₹999 | −50% | single | 1 | not yet |
-| 26 | Deadbolt | Bracelets | ₹549 | ₹1,098 | −50% | single | 0 | not yet |
-| 27 | Static Link | Bracelets | ₹549 | ₹1,098 | −50% | single | 0 | not yet |
-| 28 | Chrome Lattice | Bracelets | ₹549 | ₹1,098 | −50% | single | 0 | not yet |
-| 29 | Chrome Link | Bracelets | ₹549 | ₹1,598 | −66% | 1 | 0 | not yet |
+| 26 | Deadbolt | Bracelets | ₹549 | ₹1,098 | −50% | single | 1 | not yet |
+| 27 | Static Link | Bracelets | ₹549 | ₹1,098 | −50% | single | 1 | not yet |
+| 28 | Chrome Lattice | Bracelets | ₹549 | ₹1,098 | −50% | single | 1 | not yet |
+| 29 | Chrome Link | Bracelets | ₹549 | ₹1,598 | −66% | 1 | 1 | not yet |
 | 30 | Orbit Star | Rings | ₹349 | ₹698 | −50% | single | 1 | not yet |
-| 31 | Crimson Web | Rings | ₹349 | ₹698 | −50% | single | 0 | not yet |
+| 31 | Crimson Web | Rings | ₹349 | ₹698 | −50% | single | 1 | not yet |
 | 32 | Heart Halo | Rings | ₹349 | ₹698 | −50% | single | 1 | yes |
-| 33 | Serpent Cross | Rings | ₹349 | ₹998 | −65% | single | 2 | not yet |
+| 33 | Serpent Cross | Rings | ₹349 | ₹998 | −65% | single | 1 | not yet |
 | 34 | Heart Sword Couple Ring | Rings | ₹399 | ₹799 | −50% | single | 1 | not yet |
 | 35 | Y2K Watch | Watches | ₹1,999 | ₹4,998 | −60% | 10 | 5 | not yet |
 | 36 | Chrome Wired Earphones (TYPE-C) | Audio | ₹999 | ₹2,998 | −67% | 2 | 2 | not yet |
@@ -516,7 +516,7 @@ Images: `sword-heart-couple-pendant.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: _none yet — pending, see §6._
+Images: `bracelet-3.jpg`
 
 #### Static Link  
 `bracelet-2` · ₹549 on sale from ₹1,098 (−50%) · tags: `bracelets, y2k-bracelets, under-600`
@@ -532,7 +532,7 @@ Images: _none yet — pending, see §6._
 
 _Single variant — no option picker on the product page._
 
-Images: _none yet — pending, see §6._
+Images: `bracelet-2.jpg`
 
 #### Chrome Lattice  
 `bracelet-1` · ₹549 on sale from ₹1,098 (−50%) · tags: `bracelets, y2k-bracelets, under-600`
@@ -548,7 +548,7 @@ Images: _none yet — pending, see §6._
 
 _Single variant — no option picker on the product page._
 
-Images: _none yet — pending, see §6._
+Images: `bracelet-1.jpg`
 
 #### Chrome Link  
 `y2k-chain-bracelet` · ₹549 on sale from ₹1,598 (−66%) · tags: `bracelets, y2k-bracelets, accessories, cod-available, everyday-drop, phase-1, y2k, under-600`
@@ -564,9 +564,9 @@ Images: _none yet — pending, see §6._
 
 | Variant | Price | Variant image |
 |---------|-------|---------------|
-| Standard Fit (19cm) | ₹549 | `—` |
+| Adjustable (17–21cm) | ₹549 | `—` |
 
-Images: _none yet — pending, see §6._
+Images: `y2k-chain-bracelet.jpg`
 
 ### Rings (5)
 
@@ -600,7 +600,7 @@ Images: `ring-3.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: _none yet — pending, see §6._
+Images: `ring-2.jpg`
 
 #### Heart Halo  
 `ring-1` · ₹349 on sale from ₹698 (−50%) · tags: `rings, y2k-rings, under-500`
@@ -632,7 +632,7 @@ Images: `ring-1.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `b95a4e62b467_whatsapp_image_2026-11-18_at_8_56_43_pm.jpg` ⚠ missing, `7fa8ba96a457_whatsapp_image_2026-11-18_at_10_31_09_pm.jpg` ⚠ missing
+Images: `y2k-cyber-signet-ring.jpg`
 
 #### Heart Sword Couple Ring  
 `heart-sword-couple-ring` · ₹399 on sale from ₹799 (−50%) · tags: `rings, y2k-rings, couple, under-500`
@@ -724,7 +724,7 @@ Images: `3-piece-y2k-cyber-set.jpg`
 
 ## 3. Image inventory
 
-64 distinct images, each used by exactly one product unless noted.
+68 distinct images, each used by exactly one product unless noted.
 
 | File | Used by |
 |------|---------|
@@ -737,7 +737,11 @@ Images: `3-piece-y2k-cyber-set.jpg`
 | `earring-1.jpg` | Scarlet Nova |
 | `earring-1-model.jpg` | Scarlet Nova |
 | `earring-1-rope.jpg` | Scarlet Nova |
+| `bracelet-3.jpg` | Deadbolt |
+| `bracelet-2.jpg` | Static Link |
+| `bracelet-1.jpg` | Chrome Lattice |
 | `ring-3.jpg` | Orbit Star |
+| `ring-2.jpg` | Crimson Web |
 | `ring-1.jpg` | Heart Halo |
 | `chain-3.jpg` | Star Sigil |
 | `chain-3-model.jpg` | Star Sigil |
@@ -758,10 +762,10 @@ Images: `3-piece-y2k-cyber-set.jpg`
 | `y2k-earrings-rope.jpg` | Ruby Edge |
 | `y2k-earphones-silver.jpg` | Chrome Wired Earphones (TYPE-C) |
 | `y2k-earphones-pink.jpg` | Chrome Wired Earphones (TYPE-C) |
+| `y2k-chain-bracelet.jpg` | Chrome Link |
 | `y2k-heavy-chain-pendant.jpg` | Bonebound Heart |
 | `y2k-heavy-chain-pendant-rope.jpg` | Bonebound Heart |
-| `b95a4e62b467_whatsapp_image_2026-11-18_at_8_56_43_pm.jpg` ⚠ **file missing** | Serpent Cross |
-| `7fa8ba96a457_whatsapp_image_2026-11-18_at_10_31_09_pm.jpg` ⚠ **file missing** | Serpent Cross |
+| `y2k-cyber-signet-ring.jpg` | Serpent Cross |
 | `3-piece-y2k-cyber-set.jpg` | 3-Piece Y2K Mystery Cyber Set |
 | `silver-tonic.jpg` | Silver Can |
 | `silver-tonic-model.jpg` | Silver Can |
@@ -798,11 +802,11 @@ Images: `3-piece-y2k-cyber-set.jpg`
 
 | | |
 |---|---|
-| Products in this build | 37 (94 variants + image rows) |
+| Products in this build | 37 products in 93 CSV rows (variants + image rows) |
 | Products live on rwnd20s.in today | 7 from the first drop — Star Sigil · Milk Drop · Crimson Cup · Cherry Can · Silver Can · Ivory Carton · Heart Halo — plus the watch, the Type-C earphones and the mystery set |
 | Not live yet | everything added in rounds 4–10: 5 watch dials as variants, 2 earphone colours, 4 bracelets, 3 rings, all 8 keychains, both couple sets, the choker, Ruby Edge earrings, Bonebound Heart |
 | Theme | new `layout/theme.liquid` + `assets/theme.css` + 5 sections + tile images still have to be pasted into the live theme |
-| Images | 62 files ready; 32 of the 37 products have at least one image, **6 still have none** (listed in §6) |
+| Images | 68 files ready; **every product now has at least one image**, none referenced but missing |
 
 ## 5. Steps to finish the site
 
@@ -816,7 +820,7 @@ Do these in order. Nothing else is pending on my side except the 6 images in §6
 5. Save, then hard-refresh the storefront. Scroll the homepage once: sections should fade in and stay visible. If anything stays invisible, tell me the page and I will re-check the reveal script.
 
 **B. Product images (5 min) — Content → Files**
-The CSV already points every image at a stable URL on this repo, so the import will pull them in by itself. Uploading the 62 files to Content → Files is only needed if you want them served from Shopify's CDN instead of GitHub.
+The CSV already points every image at a stable URL on this repo, so the import will pull them in by itself. Uploading the 68 files to Content → Files is only needed if you want them served from Shopify's CDN instead of GitHub.
 
 **C. Import the catalogue (5 min) — Products → Import**
 1. Download `products_export_fixed.csv` (`https://github.com/dheenadhayalan071-debug/rwnd20s-v2/raw/main/products_export_fixed.csv`).
@@ -841,10 +845,11 @@ The CSV already points every image at a stable URL on this repo, so the import w
 
 ## 6. Known gaps
 
-1. **Six products have no image yet** — Chrome Lattice, Static Link, Deadbolt (bracelets), Chrome Link (bracelet), Crimson Web and Serpent Cross (rings). Five of them carry no image URL at all and Serpent Cross points at two files that were never uploaded, so all six would import with a blank tile. I hit the image-generation cap for this session while starting them; they are the first thing I will produce on your next message, in the same black-satin style as the rest.
+1. **The four bracelets and two rings are single-frame** — Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web and Serpent Cross now each have a studio hero, but only one image, so their cards will not swap on hover the way the chains do. A second angle per piece is the next thing to shoot or render if the hover effect matters on those six.
 2. **Spider Couple Keychains** show two split rings while every other keychain lists a trigger clip + split ring. Either the copy loosens for that one or the photo needs the clips — tell me which.
-3. Three frames (Heart Claw Choker, Iced Serpent Cross, Sword Heart Couple Ring) are still lit warmer than the rest. They read as a set with each other but sit a shade apart from the cool-black group.
-4. Rounds 4–10 exist only in this repo until step C is done — the live store is still running the round-3 catalogue.
+3. **Chrome Link bracelet is priced differently from its siblings** — ₹549 from ₹1,598 (a −66% badge) where Chrome Lattice, Static Link and Deadbolt are ₹549 from ₹1,098 (−50%). Its variant was also labelled "Standard Fit (19cm)" against the 17–21cm adjustable copy for the other three; I renamed it to "Adjustable (17–21cm)" so the four read the same. Say the word if you want the compare-at price matched to ₹1,098 as well.
+4. Three frames (Heart Claw Choker, Iced Serpent Cross, Sword Heart Couple Ring) are still lit warmer than the rest. They read as a set with each other but sit a shade apart from the cool-black group.
+5. Rounds 4–10 exist only in this repo until step C is done — the live store is still running the round-3 catalogue.
 
 ## 7. What changed today
 
@@ -859,5 +864,7 @@ Seven studio images were rebuilt from your photos so the catalogue shows the obj
 | Red Iced Cross | ornate gothic filigree cross | straight-armed steel cross with **square ruby-red crystals** per arm |
 | Orbit Star ring | wide twin-star ring | **slim open band with one small star** and a single crimson stone |
 | Sword Heart Couple Pendant | rhinestone heart | **red enamel heart pierced by a steel sword** + companion sword charm with a crimson crystal |
+
+The six products that had no image at all — Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web, Serpent Cross — now have studio heroes in the same black satin and chrome, and the stale Shopify-CDN image row on Serpent Cross (pointing at a file that was never uploaded) was removed. The CSV is now 93 rows for the same 37 products.
 
 Copy was rewritten to match for all seven products — description and design line — plus the image alt text and SEO description of the two crosses, so the words and the photographs no longer disagree. Compare them side by side in `image-lab/round10-refresh.jpg`.
