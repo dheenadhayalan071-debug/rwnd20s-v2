@@ -1,4 +1,4 @@
-﻿Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Option1 Linked To,Option2 Name,Option2 Value,Option2 Linked To,Option3 Name,Option3 Value,Option3 Linked To,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Unit Price Total Measure,Unit Price Total Measure Unit,Unit Price Base Measure,Unit Price Base Measure Unit,Variant Barcodes,Image Src,Image Position,Image Alt Text,Gift Card,SEO Title,SEO Description,Product Reviews (product.metafields.custom.product_reviews),Color (product.metafields.shopify.color-pattern),Disclosures (product.metafields.shopify.disclosure),Jewelry material (product.metafields.shopify.jewelry-material),Target gender (product.metafields.shopify.target-gender),Variant Image,Variant Weight Unit,Variant Tax Code,Cost per item,Status,Variant Packed Length,Variant Packed Width,Variant Packed Height,Variant Packed Dimension Unit
+Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Option1 Linked To,Option2 Name,Option2 Value,Option2 Linked To,Option3 Name,Option3 Value,Option3 Linked To,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Unit Price Total Measure,Unit Price Total Measure Unit,Unit Price Base Measure,Unit Price Base Measure Unit,Variant Barcodes,Image Src,Image Position,Image Alt Text,Gift Card,SEO Title,SEO Description,Product Reviews (product.metafields.custom.product_reviews),Color (product.metafields.shopify.color-pattern),Disclosures (product.metafields.shopify.disclosure),Jewelry material (product.metafields.shopify.jewelry-material),Target gender (product.metafields.shopify.target-gender),Variant Image,Variant Weight Unit,Variant Tax Code,Cost per item,Status,Variant Packed Length,Variant Packed Width,Variant Packed Height,Variant Packed Dimension Unit
 earring-3,Thorned Romance,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
 <p>Barbed wire, softened just enough. Thorned Romance strings a crimson heart between two lengths of steel barb — thorns outward, polish inward. It looks like it was pulled off a fence and cleaned up, which is the point.</p>
 <ul>
@@ -63,9 +63,9 @@ bracelet-1,Chrome Lattice,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</str
 <li><strong>Dispatch:</strong> Shipped within 24 hours from Madurai · COD available</li>
 </ul>",RWND20s,Apparel & Accessories > Jewelry > Bracelets,Bracelet,"bracelets, y2k-bracelets, under-600",true,Title,Default Title,,,,,,,,,0.0,shopify,0,continue,manual,549.00,1098.00,true,true,,,,,,,,,false,Chrome Lattice | 316L Steel Bracelet | RWND20s,"Interlocking links that read as a lattice instead of a chain. 316L surgical steel, COD across India.",,silver,,stainless-steel,unisex,,g,,,active,,,,
 ring-3,Orbit Star,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
-<p>Two stars, one knocked loose. Orbit Star wraps a pair of angular star silhouettes around a crimson centre stone — chunky enough to read across a room, on an open band you can move between fingers.</p>
+<p>One small star, set with a single crimson stone. Orbit Star is the quietest ring in the drop — a slim open band that never closes, with a lone five-point star sitting just off the knuckle. Slide it on, squeeze it to fit, wear it on whichever finger you like.</p>
 <ul>
-<li><strong>Design:</strong> Twin star silhouette, crimson centre stone, open band</li>
+<li><strong>Design:</strong> Single five-point star with a crimson star-cut stone, slim open band</li>
 <li><strong>Material:</strong> 316L surgical stainless steel</li>
 <li><strong>Fit:</strong> Open-band, free size (adjustable — no sizing chart)</li>
 <li><strong>Finish:</strong> High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant</li>
@@ -277,27 +277,27 @@ ivory-carton,,,,,,,,Chain,Black Rope Chain,,,,,,,,ivory-carton-BRC,0.0,shopify,2
 ivory-carton,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/ivory-carton-model.jpg,2,"Ivory Carton worn — Miniature ivory flip-top carton charm with a steel star accent, 316L stainless steel",,,,,,,,,,,,,,,,,
 ivory-carton,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/ivory-carton-rope.jpg,3,"Ivory Carton on a black rope cord — white and red carton charm and steel star, 316L stainless steel",,,,,,,,,,,,,,,,,
 pink-iced-cross,Pink Iced Cross,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
-<p>A cross set with pink stones. Pink Iced Cross is a gothic pendant with a stone-studded face, hung on the chain you pick — the pink does the work, the steel does the rest.</p>
+<p>A cross built like chain-link, iced in pink. Pink Iced Cross is a straight-armed steel cross on an open grid face, with a row of square pink crystals running down each arm — hung on the chain you pick.</p>
 <ul>
-<li><strong>Design:</strong> Stone-set gothic cross pendant, pink crystals</li>
+<li><strong>Design:</strong> Grid-mesh steel cross pendant, square pink crystals along each arm</li>
 <li><strong>Material:</strong> 316L surgical stainless steel</li>
 <li><strong>Chain:</strong> 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp</li>
 <li><strong>Finish:</strong> High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant</li>
 <li><strong>Dispatch:</strong> Shipped within 24 hours from Madurai · COD available</li>
-</ul>",RWND20s,Apparel & Accessories > Jewelry > Necklaces,Chain,"chains, y2k-chains, under-400",true,Chain,Silver Snake Chain,,,,,,,,pink-iced-cross-SSC,0.0,shopify,2,continue,manual,299.00,598.00,true,true,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/pink-iced-cross-studio.jpg,1,"Pink Iced Cross — stone-set gothic cross on a round snake chain, 316L stainless steel",false,Pink Iced Cross | Stone-Set Cross Pendant | RWND20s,"A pink crystal-set gothic cross on a steel chain. 316L surgical steel, COD across India.",,silver,,stainless-steel,unisex,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/pink-iced-cross-studio.jpg,g,,,active,,,,
+</ul>",RWND20s,Apparel & Accessories > Jewelry > Necklaces,Chain,"chains, y2k-chains, under-400",true,Chain,Silver Snake Chain,,,,,,,,pink-iced-cross-SSC,0.0,shopify,2,continue,manual,299.00,598.00,true,true,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/pink-iced-cross-studio.jpg,1,"Pink Iced Cross — grid-mesh steel cross with square pink crystals, on a round snake chain, 316L stainless steel",false,Pink Iced Cross | Stone-Set Cross Pendant | RWND20s,"A grid-mesh steel cross set with square pink crystals, on a steel chain. 316L surgical steel, COD across India.",,silver,,stainless-steel,unisex,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/pink-iced-cross-studio.jpg,g,,,active,,,,
 pink-iced-cross,,,,,,,,Chain,Black Rope Chain,,,,,,,,pink-iced-cross-BRC,0.0,shopify,1,continue,manual,299.00,598.00,true,true,,,,,,,,,,,,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/pink-iced-cross-rope.jpg,g,,,active,,,,
-pink-iced-cross,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/pink-iced-cross-rope.jpg,2,"Pink Iced Cross on a black rope cord — gothic cross with pink crystals, 316L stainless steel",,,,,,,,,,,,,,,,,
+pink-iced-cross,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/pink-iced-cross-rope.jpg,2,"Pink Iced Cross on a black rope cord — grid-mesh steel cross with square pink crystals, 316L stainless steel",,,,,,,,,,,,,,,,,
 red-iced-cross,Red Iced Cross,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
-<p>The same gothic cross, cut in red. Red Iced Cross sets crimson stones into a steel face and hangs it on the chain you pick — night-out hardware, nothing subtle about it.</p>
+<p>The same grid-mesh cross, cut in red. Red Iced Cross sets rows of square ruby-red crystals down each arm of a steel cross and hangs it on the chain you pick — night-out hardware, nothing subtle about it.</p>
 <ul>
-<li><strong>Design:</strong> Stone-set gothic cross pendant, crimson crystals</li>
+<li><strong>Design:</strong> Grid-mesh steel cross pendant, square ruby-red crystals along each arm</li>
 <li><strong>Material:</strong> 316L surgical stainless steel</li>
 <li><strong>Chain:</strong> 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp</li>
 <li><strong>Finish:</strong> High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant</li>
 <li><strong>Dispatch:</strong> Shipped within 24 hours from Madurai · COD available</li>
-</ul>",RWND20s,Apparel & Accessories > Jewelry > Necklaces,Chain,"chains, y2k-chains, under-400",true,Chain,Silver Snake Chain,,,,,,,,red-iced-cross-SSC,0.0,shopify,2,continue,manual,299.00,598.00,true,true,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/red-iced-cross-studio.jpg,1,"Red Iced Cross — stone-set gothic cross on a round snake chain, 316L stainless steel",false,Red Iced Cross | Stone-Set Cross Pendant | RWND20s,"A red crystal-set gothic cross on a steel chain. 316L surgical steel, COD across India.",,silver,,stainless-steel,unisex,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/red-iced-cross-studio.jpg,g,,,active,,,,
+</ul>",RWND20s,Apparel & Accessories > Jewelry > Necklaces,Chain,"chains, y2k-chains, under-400",true,Chain,Silver Snake Chain,,,,,,,,red-iced-cross-SSC,0.0,shopify,2,continue,manual,299.00,598.00,true,true,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/red-iced-cross-studio.jpg,1,"Red Iced Cross — grid-mesh steel cross with square ruby-red crystals, on a round snake chain, 316L stainless steel",false,Red Iced Cross | Stone-Set Cross Pendant | RWND20s,"A grid-mesh steel cross set with square ruby-red crystals, on a steel chain. 316L surgical steel, COD across India.",,silver,,stainless-steel,unisex,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/red-iced-cross-studio.jpg,g,,,active,,,,
 red-iced-cross,,,,,,,,Chain,Black Rope Chain,,,,,,,,red-iced-cross-BRC,0.0,shopify,1,continue,manual,299.00,598.00,true,true,,,,,,,,,,,,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/red-iced-cross-rope.jpg,g,,,active,,,,
-red-iced-cross,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/red-iced-cross-rope.jpg,2,"Red Iced Cross on a black rope cord — gothic cross with crimson crystals, 316L stainless steel",,,,,,,,,,,,,,,,,
+red-iced-cross,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/red-iced-cross-rope.jpg,2,"Red Iced Cross on a black rope cord — grid-mesh steel cross with square crimson crystals, 316L stainless steel",,,,,,,,,,,,,,,,,
 iced-serpent-cross,Iced Serpent Cross,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
 <p>A serpent coiled through a stone-set cross. Iced Serpent Cross is the heaviest pendant in the drop — a thick bail, red stones and a snake wrapped around the whole face.</p>
 <ul>
@@ -328,18 +328,18 @@ heart-sword-couple-ring,Heart Sword Couple Ring,"<p><strong>[ DROP 01 // 316L SU
 <li><strong>Dispatch:</strong> Shipped within 24 hours from Madurai · COD available</li>
 </ul>",RWND20s,Apparel & Accessories > Jewelry > Rings,Ring,"rings, y2k-rings, couple, under-500",true,Title,Default Title,,,,,,,,heart-sword-couple-ring,0.0,shopify,1,continue,manual,399.00,799.00,true,true,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/sword-heart-couple-ring.jpg,1,"Heart Sword Couple Ring — Sword-crossed band with a ruby heart, sold as a pair, 316L stainless steel",false,Heart Sword Couple Ring | Matching Ring Pair | RWND20s,"A sword-crossed band with a ruby heart, sold as a matching pair. COD across India.",,silver,,stainless-steel,unisex,,g,,,active,,,,
 sword-heart-couple-pendant,Sword Heart Couple Pendant,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
-<p>A sword through a ruby heart, twice over. The Sword Heart couple set is two matching pendants — one for each of you. Pendants only, chains sold separately.</p>
+<p>A sword through a red enamel heart, twice over. The Sword Heart couple set is the heart pendant — smooth red enamel pierced by a polished steel sword — plus its companion sword charm with a crimson crystal in the hilt. One for each of you. Pendants only, chains sold separately.</p>
 <ul>
-<li><strong>Design:</strong> Sword through a ruby heart, sold as a matching pair</li>
+<li><strong>Design:</strong> Red enamel heart pierced by a steel sword, plus a sword charm with crimson crystal — sold as a matching pair</li>
 <li><strong>Material:</strong> 316L surgical stainless steel</li>
 <li><strong>Note:</strong> Pendants only — chains are not included</li>
 <li><strong>Finish:</strong> High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant</li>
 <li><strong>Dispatch:</strong> Shipped within 24 hours from Madurai · COD available</li>
 </ul>",RWND20s,Apparel & Accessories > Jewelry > Necklaces,Pendant,"charms, couple, under-600",true,Title,Default Title,,,,,,,,sword-heart-couple-pendant,0.0,shopify,1,continue,manual,499.00,999.00,true,true,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/sword-heart-couple-pendant.jpg,1,"Sword Heart Couple Pendant — Sword-through-heart pendants, sold as a pair, 316L stainless steel",false,Sword Heart Couple Pendant | Matching Pendant Pair | RWND20s,"Two sword-and-heart pendants, sold as a pair. Chains not included. COD across India.",,silver,,stainless-steel,unisex,,g,,,active,,,,
 monster-keychain,Monster Keychain,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
-<p>A drinks can the size of a fingertip, on a clip instead of a chain. Monster Keychain hangs a brushed-silver can beside a steel four-point star — the same charm as the necklace, built to ride your keys.</p>
+<p>A drinks can the size of a fingertip, on a clip instead of a chain. Monster Keychain hangs a matte-black can with green claw print beside a steel four-point star — the same charm as the necklace, built to ride your keys.</p>
 <ul>
-<li><strong>Design:</strong> Miniature silver drinks-can charm with a steel star and trigger clip</li>
+<li><strong>Design:</strong> Miniature matte-black energy-can charm with green claw print, steel star and trigger clip</li>
 <li><strong>Material:</strong> 316L surgical stainless steel</li>
 <li><strong>Hardware:</strong> polished trigger clip + split ring, 8cm drop</li>
 <li><strong>Finish:</strong> High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant</li>
@@ -355,25 +355,25 @@ red-bull-keychain,Red Bull Keychain,"<p><strong>[ DROP 01 // 316L SURGICAL HARDW
 <li><strong>Dispatch:</strong> Shipped within 24 hours from Madurai · COD available</li>
 </ul>",RWND20s,,Keychain,"keychains, charms, under-400",true,Title,Default Title,,,,,,,,red-bull-keychain,0.0,shopify,5,continue,manual,299.00,599.00,true,true,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/red-bull-keychain-studio.jpg,1,"Red Bull Keychain — Miniature cobalt drinks-can charm with a steel star and trigger clip, 316L stainless steel",false,Red Bull Keychain | Keychain | RWND20s,"Red Bull Keychain — Miniature cobalt drinks-can charm with a steel star and trigger clip. 316L stainless steel, COD across India.",,silver,,stainless-steel,unisex,,g,,,active,,,,
 diet-coke-keychain,Diet Coke Keychain,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
-<p>A silver can with a scarlet script, on a clip. Diet Coke Keychain carries the same can as the Cherry Can necklace, hung from a trigger clip instead of a chain.</p>
+<p>A short silver can with a red script band, on a clip. Diet Coke Keychain is the squat Diet Coke mini can — red band, white script — hung from a trigger clip instead of a chain.</p>
 <ul>
-<li><strong>Design:</strong> Miniature silver drinks-can charm with scarlet print and trigger clip</li>
+<li><strong>Design:</strong> Miniature squat Diet Coke can charm, red band and white script, with trigger clip</li>
 <li><strong>Material:</strong> 316L surgical stainless steel</li>
 <li><strong>Hardware:</strong> polished trigger clip + split ring, 8cm drop</li>
 <li><strong>Finish:</strong> High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant</li>
 <li><strong>Dispatch:</strong> Shipped within 24 hours from Madurai · COD available</li>
 </ul>",RWND20s,,Keychain,"keychains, charms, under-400",true,Title,Default Title,,,,,,,,diet-coke-keychain,0.0,shopify,5,continue,manual,299.00,599.00,true,true,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/diet-coke-keychain-studio.jpg,1,"Diet Coke Keychain — Miniature silver drinks-can charm with scarlet print and trigger clip, 316L stainless steel",false,Diet Coke Keychain | Keychain | RWND20s,"Diet Coke Keychain — Miniature silver drinks-can charm with scarlet print and trigger clip. 316L stainless steel, COD across India.",,silver,,stainless-steel,unisex,,g,,,active,,,,
 marlboro-keychain,Marlboro Keychain,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
-<p>A red-and-white carton the size of a thumbnail. Marlboro Keychain hangs the carton next to a steel four-point star on a trigger clip — the loudest little object on a keyring.</p>
+<p>A Marlboro 100's soft pack the size of a thumbnail — white pack, red chevron, gold 100's. Marlboro Keychain hangs it next to a steel four-point star on a trigger clip: the loudest little object on a keyring.</p>
 <ul>
-<li><strong>Design:</strong> Miniature red-and-white carton charm with a steel star and trigger clip</li>
+<li><strong>Design:</strong> Miniature Marlboro 100's soft-pack charm with a steel star and trigger clip</li>
 <li><strong>Material:</strong> 316L surgical stainless steel</li>
 <li><strong>Hardware:</strong> polished trigger clip + split ring, 8cm drop</li>
 <li><strong>Finish:</strong> High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant</li>
 <li><strong>Dispatch:</strong> Shipped within 24 hours from Madurai · COD available</li>
 </ul>",RWND20s,,Keychain,"keychains, charms, under-400",true,Title,Default Title,,,,,,,,marlboro-keychain,0.0,shopify,5,continue,manual,299.00,599.00,true,true,,,,,,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/marlboro-keychain-studio.jpg,1,"Marlboro Keychain — Miniature red-and-white carton charm with a steel star and trigger clip, 316L stainless steel",false,Marlboro Keychain | Keychain | RWND20s,"Marlboro Keychain — Miniature red-and-white carton charm with a steel star and trigger clip. 316L stainless steel, COD across India.",,silver,,stainless-steel,unisex,,g,,,active,,,,
 choco-chip-keychain,OG Choco Chip Charm,"<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>
-<p>A snack pack, shrunk. Og Choco Chip Charm is a sealed packet cast small and hung from a trigger clip — pure Y2K convenience-store nostalgia.</p>
+<p>A snack pack, shrunk. OG Choco Chip Charm is a sealed packet cast small and hung from a trigger clip — pure Y2K convenience-store nostalgia.</p>
 <ul>
 <li><strong>Design:</strong> Miniature choco-chip snack packet charm with trigger clip</li>
 <li><strong>Material:</strong> 316L surgical stainless steel</li>
