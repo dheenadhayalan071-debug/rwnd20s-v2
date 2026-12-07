@@ -1355,3 +1355,11 @@ html.rwnd-reveal-enabled .rwnd-reveal.rwnd-in {
     opacity: 1;
   }
 }
+
+
+/* Failed product images must never print alt text over the card.
+   The media box carries the category fallback as a background, so a broken
+   or missing CDN image still shows hardware instead of a text box. */
+.rwnd-media-img {
+  color: transparent;
+}

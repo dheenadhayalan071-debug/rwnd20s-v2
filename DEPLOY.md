@@ -22,7 +22,7 @@ Source of truth: `main`. Rounds 1–6 are merged; the live store is still runnin
 
 ## 2. Product images (Content → Files)
 
-Upload every file the CSV points at — 110 files, all in `product-images/`. The list is exactly the `Image Src` / `Variant Image` values in `products_export_fixed.csv`, so uploading the folder covers it. Keep the file names.
+Upload every file the CSV points at — 115 files, all in `product-images/`. The list is exactly the `Image Src` / `Variant Image` values in `products_export_fixed.csv`, so uploading the folder covers it. Keep the file names.
 
 ## 3. Product data
 
@@ -42,3 +42,13 @@ Create `keychains` (smart collection: product type = `Keychain`, or tag `keychai
 Every image URL in the CSV already points at
 `https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/…`
 so the import pulls from `main`. Nothing to change.
+
+### Two fixes for "cards with no picture"
+
+The live collection showed two cards with only their title where the photo should be (Chrome Lattice, Chrome Link) — the image URL had died on Shopify's side, so the browser printed the alt text instead. Three things are now in the theme to stop that happening again:
+
+1. **Every media box carries the category placeholder as a CSS background** (`bracelet-fallback.webp`, `ring-fallback.webp`, `chain-fallback.webp`, `watch-fallback.webp`, `hero-default.webp`), so a dead image still shows hardware, never an empty box.
+2. **`onerror` on the grid image** swaps in the same placeholder for the current card.
+3. **`.rwnd-media-img { color: transparent }`** in `theme.css`, so alt text can never be painted over a card again.
+
+Still to do on your side: **re-upload those two product images** (Chrome Lattice and Chrome Link), and make sure the five fallback `.webp` files plus the five `tile-*.webp` files are uploaded to **Assets** — the archive tiles read them by `asset_url`, and if they're missing the tiles come out blank.

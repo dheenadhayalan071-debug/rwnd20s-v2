@@ -19,6 +19,8 @@
   {% assign is_earphone = true %}
 {% endif %}
 
+{% assign is_one_of_one = false %}
+{% if product.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
 {% assign is_bundle = false %}
 {% if p_cat == 'set' %}
   {% assign is_bundle = true %}
@@ -474,9 +476,12 @@
         </div>
       {% endif %}
 
-      <div class="rwnd-media relative aspect-square w-full flex-1 overflow-hidden border border-white/10 bg-panel p-4 sm:p-6 group">
+      <div class="rwnd-media relative aspect-square w-full flex-1 overflow-hidden border border-white/10 bg-panel p-4 sm:p-6 group"
+           style="background-image:url('{{ pdp_fallback | asset_url }}');background-size:contain;background-position:center;background-repeat:no-repeat;">
         <span class="tech-chip tech-chip--red absolute left-3 top-3 z-10 max-w-[calc(100%-1.5rem)] truncate">
-          {% if is_watch %}
+          {% if is_one_of_one %}
+            1 OF 1 // LIMITED
+          {% elsif is_watch %}
             TIMEPIECE // W-01
           {% elsif is_earphone %}
             AUDIO // EAR-01

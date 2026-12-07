@@ -97,6 +97,8 @@
                 {% if p_cat == 'audio' %}{% assign is_earphone = true %}{% endif %}
                 {% assign is_bundle = false %}
                 {% if p_cat == 'set' %}{% assign is_bundle = true %}{% endif %}
+                {% assign is_one_of_one = false %}
+                {% if product.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
                 {%- assign fallback_asset = 'chain-fallback.webp' -%}
                 {%- if p_cat == 'ring' -%}{%- assign fallback_asset = 'ring-fallback.webp' -%}{%- elsif p_cat == 'bracelet' -%}{%- assign fallback_asset = 'bracelet-fallback.webp' -%}{%- elsif p_cat == 'watch' -%}{%- assign fallback_asset = 'watch-fallback.webp' -%}{%- elsif p_cat == 'set' -%}{%- assign fallback_asset = 'hero-default.webp' -%}{%- endif -%}
 
@@ -111,7 +113,8 @@
 
                 <article class="group flex flex-col justify-between border border-line bg-surface p-4 transition-all duration-300 hover:border-brand rounded-none">
                   <div>
-                    <div class="rwnd-media relative flex aspect-square w-full items-center justify-center overflow-hidden border border-line bg-card p-4 rounded-none">
+                    <div class="rwnd-media relative flex aspect-square w-full items-center justify-center overflow-hidden border border-line bg-card p-4 rounded-none"
+                         style="background-image:url('{{ fallback_asset | asset_url }}');background-size:contain;background-position:center;background-repeat:no-repeat;">
                       <!-- Taxonomy Badges -->
                       {%- comment -%} SAVE keeps the left slot; taxonomy badge takes the right. {%- endcomment -%}
                       <div class="rwnd-badges">

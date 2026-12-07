@@ -106,6 +106,8 @@
         {%- if p_cat == 'ring' -%}{%- assign fallback_asset = 'ring-fallback.webp' -%}{%- elsif p_cat == 'bracelet' -%}{%- assign fallback_asset = 'bracelet-fallback.webp' -%}{%- elsif p_cat == 'watch' -%}{%- assign fallback_asset = 'watch-fallback.webp' -%}{%- elsif p_cat == 'set' -%}{%- assign fallback_asset = 'hero-default.webp' -%}{%- endif -%}
         {% assign is_bundle = false %}
         {% assign is_watch = false %}
+        {% assign is_one_of_one = false %}
+        {% if product.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
         {% if p_cat == 'set' %}{% assign is_bundle = true %}{% endif %}
         {% if p_cat == 'watch' %}{% assign is_watch = true %}{% endif %}
 
@@ -118,7 +120,8 @@
           class="group relative flex flex-col justify-between border border-line bg-surface p-3 sm:p-4 transition-all hover:border-brand"
         >
           <!-- 4:5 Image Canvas -->
-          <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center">
+          <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center"
+               style="background-image:url('{{ fallback_asset | asset_url }}');background-size:contain;background-position:center;background-repeat:no-repeat;">
             <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">
               {% if product.featured_image %}
                 <img 
@@ -127,6 +130,7 @@
                   width="600" 
                   height="750" 
                   loading="lazy" 
+                  onerror="this.onerror=null;this.src='{{ fallback_asset | asset_url }}';"
                   class="rwnd-media-img h-full w-full object-contain"
                 >
                 {%- if product.images.size > 1 -%}
@@ -137,6 +141,7 @@
                   width="600"
                   height="750"
                   loading="lazy"
+                  onerror="this.style.visibility='hidden';"
                   class="rwnd-media-img rwnd-media-alt h-full w-full object-contain"
                 >
               {%- endif -%}
@@ -167,7 +172,7 @@
               {% if collection_saving > 0 %}
                 <span class="rwnd-badge rwnd-badge--save">SAVE {{ collection_saving | money }}</span>
               {% endif %}
-              <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% else %}DROP 01{% endif %}</span>
+              <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle or is_one_of_one %} is-hot{% endif %}">{% if is_one_of_one %}1 OF 1{% elsif is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% else %}DROP 01{% endif %}</span>
             </div>
           </div>
 

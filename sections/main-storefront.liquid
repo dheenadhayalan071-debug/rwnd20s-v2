@@ -409,11 +409,14 @@
       {%- if p_cat == 'ring' -%}{%- assign fallback_asset = 'ring-fallback.webp' -%}{%- elsif p_cat == 'bracelet' -%}{%- assign fallback_asset = 'bracelet-fallback.webp' -%}{%- elsif p_cat == 'watch' -%}{%- assign fallback_asset = 'watch-fallback.webp' -%}{%- elsif p_cat == 'set' -%}{%- assign fallback_asset = 'hero-default.webp' -%}{%- endif -%}
       {% assign is_bundle = false %}
       {% if p_cat == 'set' %}{% assign is_bundle = true %}{% endif %}
+      {% assign is_one_of_one = false %}
+      {% if product.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
       {% assign is_watch = false %}
       {% if p_cat == 'watch' %}{% assign is_watch = true %}{% endif %}
 
       <article class="group relative flex flex-col justify-between border border-line bg-surface p-3 sm:p-4 transition-all hover:border-brand">
-        <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center">
+        <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center"
+             style="background-image:url('{{ fallback_asset | asset_url }}');background-size:contain;background-position:center;background-repeat:no-repeat;">
           <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">
             {% if product.featured_image %}
               <img 

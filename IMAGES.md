@@ -409,3 +409,18 @@ Twelve fresh photos came in (four earphone/ring shots, a heart pendant close-up,
 | `y2k-earphones-pink` | same | same anatomy in pink chrome |
 
 Four products were also renamed out of the "earring" naming — they are pendants: `earring-1` → `scarlet-nova`, `earring-2` → `nocturne-cross`, `earring-3` → `thorned-romance`, `y2k-earrings` → `ruby-edge`. Twelve image files renamed to match, and every CSV reference updated with them.
+
+## Round 14 — limited drops, the third stone, and the archive tiles
+
+Two pendants from the customer's lineup photo finally have products behind them, both single units:
+
+| Product | Handle | Frame | What it is |
+|---|---|---|---|
+| Filigree Beast | `filigree-beast` | `filigree-beast.jpg` + `-detail` | wolf's head cut out of silver lace, oval paperclip chain |
+| Talon Duo | `talon-duo` | `talon-duo.jpg` + `-detail` | silver talon over an engraved plinth, turquoise and coral cabochons |
+
+Both are 45cm chain, ₹399 from ₹649, inventory 1, `one-of-one` tag, and the storefront prints **1 OF 1** instead of `DROP 01`.
+
+**Third stone:** `cat-eye-signet-sapphire.jpg` — the group photo shows a blue cat's-eye alongside the green and purple, so the product now offers Amethyst / Emerald / Sapphire on one shared mount.
+
+**Four archive tiles re-shot** (900×900 webp, replacing the old ones): `tile-mystery` (steel vault box), `tile-chains` (chrome curb coil + red-stone signet), `tile-audio` (pink chrome buds), `tile-timepieces` (steel chronograph, no brand on the dial).
