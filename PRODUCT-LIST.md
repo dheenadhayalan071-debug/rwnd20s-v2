@@ -194,7 +194,7 @@ Images: `gta-vi-keychain-studio.jpg`, `gta-vi-keychain-studio-detail.jpg`
 ### Necklaces (22)
 
 #### Thorned Romance  
-`earring-3` · ₹399 on sale from ₹649 (−39%) · tags: `chains, y2k-chains, under-500`
+`thorned-romance` · ₹399 on sale from ₹649 (−39%) · tags: `chains, y2k-chains, under-500`
 
 > Barbed wire, softened just enough. Thorned Romance strings a crimson heart between two lengths of steel barb — thorns outward, polish inward. It looks like it was pulled off a fence and cleaned up, which is the point.
 
@@ -207,13 +207,13 @@ Images: `gta-vi-keychain-studio.jpg`, `gta-vi-keychain-studio-detail.jpg`
 
 | Variant | Price | Variant image |
 |---------|-------|---------------|
-| Silver Snake Chain | ₹399 | `earring-3.jpg` |
-| Black Rope Chain | ₹399 | `earring-3-rope.jpg` |
+| Silver Snake Chain | ₹399 | `thorned-romance.jpg` |
+| Black Rope Chain | ₹399 | `thorned-romance-rope.jpg` |
 
-Images: `earring-3.jpg`, `earring-3-model.jpg`, `earring-3-rope.jpg`
+Images: `thorned-romance.jpg`, `thorned-romance-model.jpg`, `thorned-romance-rope.jpg`
 
 #### Nocturne Cross  
-`earring-2` · ₹199 on sale from ₹398 (−50%) · tags: `chains, y2k-chains, under-300`
+`nocturne-cross` · ₹199 on sale from ₹398 (−50%) · tags: `chains, y2k-chains, under-300`
 
 > A cross for the hours nobody photographs. Nocturne Cross is a slim steel cross edged with crimson stones, hung from a fine chain — it catches streetlight instead of daylight and reads expensive from across a room.
 
@@ -226,13 +226,13 @@ Images: `earring-3.jpg`, `earring-3-model.jpg`, `earring-3-rope.jpg`
 
 | Variant | Price | Variant image |
 |---------|-------|---------------|
-| Silver Snake Chain | ₹199 | `earring-2.jpg` |
-| Black Rope Chain | ₹199 | `earring-2-rope.jpg` |
+| Silver Snake Chain | ₹199 | `nocturne-cross.jpg` |
+| Black Rope Chain | ₹199 | `nocturne-cross-rope.jpg` |
 
-Images: `earring-2.jpg`, `earring-2-model.jpg`, `earring-2-rope.jpg`
+Images: `nocturne-cross.jpg`, `nocturne-cross-model.jpg`, `nocturne-cross-rope.jpg`
 
 #### Scarlet Nova  
-`earring-1` · ₹299 on sale from ₹598 (−50%) · tags: `chains, y2k-chains, under-300`
+`scarlet-nova` · ₹299 on sale from ₹598 (−50%) · tags: `chains, y2k-chains, under-300`
 
 > A star caught mid-collapse. Scarlet Nova is a four-point star with a crimson centre on a fine chain — sharp geometry, mirror-polished points, small enough to layer and heavy enough to read as hardware.
 
@@ -245,10 +245,10 @@ Images: `earring-2.jpg`, `earring-2-model.jpg`, `earring-2-rope.jpg`
 
 | Variant | Price | Variant image |
 |---------|-------|---------------|
-| Silver Snake Chain | ₹299 | `earring-1.jpg` |
-| Black Rope Chain | ₹299 | `earring-1-rope.jpg` |
+| Silver Snake Chain | ₹299 | `scarlet-nova.jpg` |
+| Black Rope Chain | ₹299 | `scarlet-nova-rope.jpg` |
 
-Images: `earring-1.jpg`, `earring-1-model.jpg`, `earring-1-rope.jpg`
+Images: `scarlet-nova.jpg`, `scarlet-nova-model.jpg`, `scarlet-nova-rope.jpg`
 
 #### Star Sigil  
 `chain-3` · ₹549 on sale from ₹1,098 (−50%) · tags: `chains, y2k-chains, under-600`
@@ -308,7 +308,7 @@ Images: `chain-2.jpg`, `chain-2-model.jpg`, `chain-2-rope.jpg`
 Images: `chain-1.jpg`, `chain-1-model.jpg`, `chain-1-rope.jpg`
 
 #### Ruby Edge  
-`y2k-earrings` · ₹299 on sale from ₹898 (−67%) · tags: `chains, y2k-chains, accessories, cod-available, everyday-drop, phase-1, y2k, under-300`
+`ruby-edge` · ₹299 on sale from ₹898 (−67%) · tags: `chains, y2k-chains, accessories, cod-available, everyday-drop, phase-1, y2k, under-300`
 
 > A blade, worn backwards. Ruby Edge is a dagger silhouette with a crimson stone set at the guard — one hard edge, mirror-polished, hung on a fine chain. The least decorative piece in the drop and the one that gets the most comments.
 
@@ -321,10 +321,10 @@ Images: `chain-1.jpg`, `chain-1-model.jpg`, `chain-1-rope.jpg`
 
 | Variant | Price | Variant image |
 |---------|-------|---------------|
-| Silver Snake Chain | ₹299 | `y2k-earrings.jpg` |
-| Black Rope Chain | ₹299 | `y2k-earrings-rope.jpg` |
+| Silver Snake Chain | ₹299 | `ruby-edge.jpg` |
+| Black Rope Chain | ₹299 | `ruby-edge-rope.jpg` |
 
-Images: `y2k-earrings.jpg`, `y2k-earrings-model.jpg`, `y2k-earrings-rope.jpg`
+Images: `ruby-edge.jpg`, `ruby-edge-model.jpg`, `ruby-edge-rope.jpg`
 
 #### Bonebound Heart  
 `y2k-heavy-chain-pendant` · ₹549 on sale from ₹1,598 (−66%) · tags: `chains, y2k-chains, accessories, cod-available, everyday-drop, phase-1, y2k, under-600`
@@ -926,15 +926,15 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 
 | File | Used by |
 |------|---------|
-| `earring-3.jpg` | Thorned Romance |
-| `earring-3-model.jpg` | Thorned Romance |
-| `earring-3-rope.jpg` | Thorned Romance |
-| `earring-2.jpg` | Nocturne Cross |
-| `earring-2-model.jpg` | Nocturne Cross |
-| `earring-2-rope.jpg` | Nocturne Cross |
-| `earring-1.jpg` | Scarlet Nova |
-| `earring-1-model.jpg` | Scarlet Nova |
-| `earring-1-rope.jpg` | Scarlet Nova |
+| `thorned-romance.jpg` | Thorned Romance |
+| `thorned-romance-model.jpg` | Thorned Romance |
+| `thorned-romance-rope.jpg` | Thorned Romance |
+| `nocturne-cross.jpg` | Nocturne Cross |
+| `nocturne-cross-model.jpg` | Nocturne Cross |
+| `nocturne-cross-rope.jpg` | Nocturne Cross |
+| `scarlet-nova.jpg` | Scarlet Nova |
+| `scarlet-nova-model.jpg` | Scarlet Nova |
+| `scarlet-nova-rope.jpg` | Scarlet Nova |
 | `bracelet-3.jpg` | Deadbolt |
 | `bracelet-3-detail.jpg` | Deadbolt |
 | `bracelet-2.jpg` | Static Link |
@@ -961,9 +961,9 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 | `y2k-watch-pink.jpg` | Y2K Watch |
 | `y2k-watch-silver.jpg` | Y2K Watch |
 | `y2k-watch-red.jpg` | Y2K Watch |
-| `y2k-earrings.jpg` | Ruby Edge |
-| `y2k-earrings-model.jpg` | Ruby Edge |
-| `y2k-earrings-rope.jpg` | Ruby Edge |
+| `ruby-edge.jpg` | Ruby Edge |
+| `ruby-edge-model.jpg` | Ruby Edge |
+| `ruby-edge-rope.jpg` | Ruby Edge |
 | `y2k-earphones-silver.jpg` | Chrome Wired Earphones (TYPE-C) |
 | `y2k-earphones-pink.jpg` | Chrome Wired Earphones (TYPE-C) |
 | `y2k-chain-bracelet.jpg` | Chrome Link |
@@ -1043,7 +1043,7 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 |---|---|
 | Products in this build | 48 |
 | Live on rwnd20s.in today | the 7 from the first drop, the watch, the Type-C earphones and the mystery set |
-| Not live yet | everything from rounds 4–12: 5 watch dials, 2 earphone colours, 4 bracelets, 9 rings, all 8 keychains, both couple sets, 2 chokers, 4 chain-only pieces (Static Cross, Paperclip Chain, Curb Chain, Prism Bar), Ruby Edge earrings, Bonebound Heart |
+| Not live yet | everything from rounds 4–12: 5 watch dials, 2 earphone colours, 4 bracelets, 9 rings, all 8 keychains, both couple sets, 2 chokers, 4 chain-only pieces (Static Cross, Paperclip Chain, Curb Chain, Prism Bar), Ruby Edge and the other pendants, Bonebound Heart |
 | Theme | new `layout/theme.liquid` + `assets/theme.css` + 5 sections + tile art still have to be pasted into the live theme |
 | Images | every product has a hero + hover frame; placeholder art rebuilt |
 
@@ -1083,7 +1083,18 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 
 *A file-by-file image audit is in `ASSET-AUDIT.md` — of the 110 product frames, 28 are broken and 54 are weak; 11 items need a fresh photo from you before I can fix them.*
 
-## 7. What changed in this pass
+## 7. Renamed in the last pass
+
+Four products were filed as earrings but are pendants — the copy, category and price were already pendant-correct, only the handles and image names said earring.
+
+| Old handle | New handle | Product |
+|---|---|---|
+| `earring-1` | `scarlet-nova` | Scarlet Nova |
+| `earring-2` | `nocturne-cross` | Nocturne Cross |
+| `earring-3` | `thorned-romance` | Thorned Romance |
+| `y2k-earrings` | `ruby-edge` | Ruby Edge |
+
+## 7b. What changed in the pass before
 
 **Three more chains from the photo drop** — Paperclip Chain (`paperclip-chain`, ₹599 from ₹1,199), Curb Chain (`curb-chain`, ₹599 from ₹1,199) and Prism Bar (`prism-bar`, ₹549 from ₹1,098), a rectangular pendant paved in red, blue and white crystals.
 
