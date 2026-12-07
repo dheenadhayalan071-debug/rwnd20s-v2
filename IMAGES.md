@@ -29,11 +29,11 @@ Each shot is cropped 1200×1200 around the piece, graded +4% contrast and lightl
 | 1 | heart-cut ruby ring, pavé halo, open band | **Heart Halo** | `ring-1` | Rings | good |
 | 2 | twin-star ring with crimson stone | **Orbit Star** | `ring-3` | Rings | strong |
 | 3 | haloed heart pendant + steel spike | **Bonebound Heart** | `y2k-heavy-chain-pendant` | Chains | strong ("a heart with a spine") |
-| 4 | crimson heart between barbed-wire arms | **Thorned Romance** | `earring-3` | Chains | strong (barbed wire) |
+| 4 | crimson heart between barbed-wire arms | **Thorned Romance** | `thorned-romance` | Chains | strong (barbed wire) |
 | 5 | engraved star pendant, spiral centre | **Star Sigil** | `chain-3` | Chains | **weak — name says fang, photo is a star** |
-| 6 | cross pendant edged with crimson stones | **Nocturne Cross** | `earring-2` | Chains | strong |
-| 7 | four-point star pendant, crimson centre | **Scarlet Nova** | `earring-1` | Chains | strong (nova = star) |
-| 8 | dagger pendant with crimson stone | **Ruby Edge** | `y2k-earrings` | Chains | strong (edge = blade) |
+| 6 | cross pendant edged with crimson stones | **Nocturne Cross** | `nocturne-cross` | Chains | strong |
+| 7 | four-point star pendant, crimson centre | **Scarlet Nova** | `scarlet-nova` | Chains | strong (nova = star) |
+| 8 | dagger pendant with crimson stone | **Ruby Edge** | `ruby-edge` | Chains | strong (edge = blade) |
 | 9 | miniature crimson cup charm + steel star | **Crimson Cup** | `chain-2` | Chains | strong (re-read at 2× — see note below) |
 | 10 | miniature milk-bottle charm + steel star | **Milk Drop** | `chain-1` | Chains | strong (re-read at 2×) |
 
@@ -69,10 +69,10 @@ CSV wiring: each piece now has **two image rows** — the product row with `Imag
 | Milk Drop | `chain-1` | white milk-bottle charm | bottle charm at the collar | the **same** charm | exact |
 | Crimson Cup | `chain-2` | crimson cup charm | cup charm at the collar | the **same** charm | exact |
 | Star Sigil | `chain-3` | engraved star, spiral centre | star at the collar | the **same** pendant | exact |
-| Scarlet Nova | `earring-1` | crimson four-point star | star at the collar | the **same** pendant | exact |
-| Nocturne Cross | `earring-2` | cross edged with crimson stones | cross at the collar | the **same** pendant | exact |
-| Thorned Romance | `earring-3` | barbed-wire heart necklace | heart at the collar | the **same** necklace | exact |
-| Ruby Edge | `y2k-earrings` | ruby-set dagger cross | ruby-set point at the collar | the **same** piece | exact |
+| Scarlet Nova | `scarlet-nova` | crimson four-point star | star at the collar | the **same** pendant | exact |
+| Nocturne Cross | `nocturne-cross` | cross edged with crimson stones | cross at the collar | the **same** pendant | exact |
+| Thorned Romance | `thorned-romance` | barbed-wire heart necklace | heart at the collar | the **same** necklace | exact |
+| Ruby Edge | `ruby-edge` | ruby-set dagger cross | ruby-set point at the collar | the **same** piece | exact |
 | Bonebound Heart | `y2k-heavy-chain-pendant` | haloed heart + steel spike | haloed heart at the collar | same family, spike not visible | good |
 
 Verified on the pair sheet: `image-lab/pairs-check.jpg`. Live hover demo: `image-lab/preview-pairs.html` (port 8080).
@@ -129,7 +129,7 @@ It contains exactly three pieces, one per category, which is why it splits clean
 
 | Piece in the shot | Matched product | Category | Files (4:5 card · 1:1 PDP) |
 |---|---|---|---|
-| Ornate cross pendant on a box chain | **Nocturne Cross** (`earring-2`, ₹199) | Chains & Pendants | `image-lab/out/nocturne-cross-card.*` · `nocturne-cross-square.*` |
+| Ornate cross pendant on a box chain | **Nocturne Cross** (`nocturne-cross`, ₹199) | Chains & Pendants | `image-lab/out/nocturne-cross-card.*` · `nocturne-cross-square.*` |
 | Heavy interlocking link bracelet, lobster clasp | **Deadbolt** (`bracelet-3`, ₹549) | Bracelets | `image-lab/out/deadbolt-card.*` · `deadbolt-square.*` |
 | Star-set signet ring with crimson stone | **Orbit Star** (`ring-3`, ₹349) | Rings | `image-lab/out/orbit-star-card.*` · `orbit-star-square.*` |
 | Whole trio | **3-Piece Y2K Mystery Cyber Set** + site hero | Sets / home | `image-lab/out/hero-drop01.*` → live as `assets/hero-default.webp` |
@@ -224,7 +224,7 @@ Dial names used on the store: Black, Cobalt Blue, Rose Mauve, Silver Grid, Wine 
 
 **Gemini sparkle (✦) removed.** It sat bottom-right on the satin. Found by flood-filling the isolated bright blob, then patched with a mirrored piece of the surrounding satin and feathered — the charm is never touched. Done on `chain-1`, `chain-2`, `silver-tonic`, `cobalt-tonic`, `scarlet-tonic`, `ivory-carton` (chain-1 and chain-2 each carried two sparkles: the solid one and a fainter ghost above it).
 
-**Black Rope Chain frames** — generated from each product's own studio photo, so the charm stays identical and only the chain changes: `chain-1|2|3-rope.jpg`, `earring-1|2|3-rope.jpg`, `y2k-earrings-rope.jpg`, `y2k-heavy-chain-pendant-rope.jpg`. Each is wired as the `Black Rope Chain` variant image and as a gallery frame.
+**Black Rope Chain frames** — generated from each product's own studio photo, so the charm stays identical and only the chain changes: `chain-1|2|3-rope.jpg`, `scarlet-nova|2|3-rope.jpg`, `ruby-edge-rope.jpg`, `y2k-heavy-chain-pendant-rope.jpg`. Each is wired as the `Black Rope Chain` variant image and as a gallery frame.
 
 **Earphones re-shot as studio.** The two box photos were replaced by studio frames of the actual earbuds, in-line mic and Type-C plug on black satin: `y2k-earphones-silver.jpg`, `y2k-earphones-pink.jpg`.
 
@@ -392,3 +392,20 @@ The 22 photos hold more pieces than the first pass pulled. Three more necklaces 
 Every rebuilt hero had its `-detail` hover frame regenerated from the new file.
 
 **Two renders were thrown away rather than shipped:** a skull-charm necklace that came back as a plain cross chain (`bone-drop`) and a ruby cluster that came back as a paved heart (`ruby-nest`). Both files were deleted, no product was invented to fit them, and both pieces go back in the queue.
+
+## Round 13 — rebuilt from the customer's own photos
+
+Twelve fresh photos came in (four earphone/ring shots, a heart pendant close-up, the Marlboro and Diet Coke charms, and a six-necklace lineup). Eight frames were rebuilt from them.
+
+| Frame | Before | Now |
+|---|---|---|
+| `cat-eye-signet-amethyst` | purple dome, white streak, band kinked with a gap through it | round violet cat's-eye with radial fibres and a black slit pupil, four claw prongs, openwork lace shoulders, proper band |
+| `cat-eye-signet-emerald` | hue-shifted copy of the amethyst frame | the same mount with a deep green stone |
+| `thorned-romance` | glass heart with thorn branches ending in mid-air | hollow heart cage: silver openwork over deep crimson, flat bail, box chain |
+| `nocturne-cross` | lumpy arms, mush stones | slim arms with arrowhead points, crimson and clear stones, box chain |
+| `marlboro-keychain-studio` | ivory pack, star charm at an impossible angle | white pack, red roof, gold trim, `Marlboro / MEDIUM / 100's` legible, heart link + trigger clip |
+| `diet-coke-keychain-studio` | `Diel Coke`, cone-shaped can, oversized split ring | silver can, red script legible, shooting-star charm, swivel clip |
+| `y2k-earphones-silver` | chrome beans, no nozzle | buds with stems, mesh grille, USB-C plug |
+| `y2k-earphones-pink` | same | same anatomy in pink chrome |
+
+Four products were also renamed out of the "earring" naming — they are pendants: `earring-1` → `scarlet-nova`, `earring-2` → `nocturne-cross`, `earring-3` → `thorned-romance`, `y2k-earrings` → `ruby-edge`. Twelve image files renamed to match, and every CSV reference updated with them.
