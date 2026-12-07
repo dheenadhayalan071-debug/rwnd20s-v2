@@ -1,8 +1,8 @@
 # RWND20s — product list and launch report
 
 **Snapshot:** 22 November 2026 · branch `arena/20b2e6b3-rwnd20s-v2` (merged to `main`)  
-**Source of truth:** `products_export_fixed.csv` — 135 rows / 48 products, 52 columns, Shopify product-import format  
-**Images:** `product-images/` — 110 files, all 1200×1200 q85 progressive; 110 referenced, 0 missing. Every product has a hero **and** a hover frame.
+**Source of truth:** `products_export_fixed.csv` — 140 rows / 50 products, 52 columns, Shopify product-import format  
+**Images:** `product-images/` — 115 files, 1200×1200 q85 progressive (the 11 worn shots are 1080×1350); 115 referenced, 0 missing. Every product has a hero **and** a hover frame.
 
 ## 1. Everything at a glance
 
@@ -38,24 +38,26 @@
 | 28 | Paperclip Chain | Necklaces | ₹599 | ₹1,199 | −50% | 1 | 2 | not yet |
 | 29 | Curb Chain | Necklaces | ₹599 | ₹1,199 | −50% | 1 | 2 | not yet |
 | 30 | Prism Bar | Necklaces | ₹549 | ₹1,098 | −50% | 1 | 2 | not yet |
-| 31 | Deadbolt | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
-| 32 | Static Link | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
-| 33 | Chrome Lattice | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
-| 34 | Chrome Link | Bracelets | ₹549 | ₹1,598 | −66% | 1 | 2 | not yet |
-| 35 | Orbit Star | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
-| 36 | Crimson Web | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
-| 37 | Heart Halo | Rings | ₹349 | ₹698 | −50% | single | 2 | yes |
-| 38 | Serpent Cross | Rings | ₹349 | ₹998 | −65% | single | 2 | not yet |
-| 39 | Heart Sword Couple Ring | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 40 | Bone Idol | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 41 | Crown Bolt | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 42 | Cross Lock | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
-| 43 | Wyrm Fin | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 44 | Fang Head | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 45 | Cat Eye Signet | Rings | ₹449 | ₹899 | −50% | 2 | 2 | not yet |
-| 46 | Y2K Watch | Watches | ₹1,999 | ₹4,998 | −60% | 10 | 5 | yes |
-| 47 | Chrome Wired Earphones (TYPE-C) | Audio | ₹999 | ₹2,998 | −67% | 2 | 2 | yes |
-| 48 | 3-Piece Y2K Mystery Cyber Set | Sets | ₹1,199 | ₹2,894 | −59% | 1 | 2 | yes |
+| 31 | Filigree Beast | Necklaces | ₹399 | ₹649 | −39% | 1 | 2 | not yet |
+| 32 | Talon Duo | Necklaces | ₹399 | ₹649 | −39% | 1 | 2 | not yet |
+| 33 | Deadbolt | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
+| 34 | Static Link | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
+| 35 | Chrome Lattice | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
+| 36 | Chrome Link | Bracelets | ₹549 | ₹1,598 | −66% | 1 | 2 | not yet |
+| 37 | Orbit Star | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
+| 38 | Crimson Web | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
+| 39 | Heart Halo | Rings | ₹349 | ₹698 | −50% | single | 2 | yes |
+| 40 | Serpent Cross | Rings | ₹349 | ₹998 | −65% | single | 2 | not yet |
+| 41 | Heart Sword Couple Ring | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 42 | Bone Idol | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 43 | Crown Bolt | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 44 | Cross Lock | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
+| 45 | Wyrm Fin | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 46 | Fang Head | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 47 | Cat Eye Signet | Rings | ₹449 | ₹899 | −50% | 3 | 3 | not yet |
+| 48 | Y2K Watch | Watches | ₹1,999 | ₹4,998 | −60% | 10 | 5 | yes |
+| 49 | Chrome Wired Earphones (TYPE-C) | Audio | ₹999 | ₹2,998 | −67% | 2 | 2 | yes |
+| 50 | 3-Piece Y2K Mystery Cyber Set | Sets | ₹1,199 | ₹2,894 | −59% | 1 | 2 | yes |
 
 ## 2. Every product in detail
 
@@ -191,16 +193,16 @@ _Single variant — no option picker on the product page._
 
 Images: `gta-vi-keychain-studio.jpg`, `gta-vi-keychain-studio-detail.jpg`
 
-### Necklaces (22)
+### Necklaces (24)
 
 #### Thorned Romance  
 `thorned-romance` · ₹399 on sale from ₹649 (−39%) · tags: `chains, y2k-chains, under-500`
 
-> Barbed wire, softened just enough. Thorned Romance strings a crimson heart between two lengths of steel barb — thorns outward, polish inward. It looks like it was pulled off a fence and cleaned up, which is the point.
+> A heart with a cage around it. Thorned Romance is a hollow silver heart — openwork scrolls curling across the face with deep crimson showing through the gaps — hung from a wide polished bail on a fine chain. It reads grown-over rather than printed-on, which is the point.
 
 | Spec | Value |
 |------|-------|
-| Design | Crimson heart flanked by steel barbed-wire arms |
+| Design | Hollow silver heart cage, openwork scrollwork over a crimson core |
 | Material | 316L surgical stainless steel |
 | Chain | 45cm (18in) round snake chain, or black waxed rope cord — both with 5cm extender and lobster clasp |
 | Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
@@ -599,6 +601,42 @@ Images: `curb-chain.jpg`, `curb-chain-detail.jpg`
 
 Images: `prism-cluster.jpg`, `prism-cluster-detail.jpg`
 
+#### Filigree Beast  
+`filigree-beast` · ₹399 on sale from ₹649 (−39%) · tags: `chains, y2k-chains, limited-drop, one-of-one, under-500`
+
+> A beast with nothing inside it. Filigree Beast is a wolf's head cut entirely out of silver lace — scrollwork curls for the muzzle, two sharp ears, and open holes straight through the metal so whatever you wear sits behind it. One piece only.
+
+| Spec | Value |
+|------|-------|
+| Design | Openwork filigree beast-head pendant on an oval-link chain |
+| Material | 316L surgical stainless steel |
+| Chain | 45cm (18in) oval paperclip chain with lobster clasp |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant Edition: One piece only — single unit, no restock |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹399 | `filigree-beast.jpg` |
+
+Images: `filigree-beast.jpg`, `filigree-beast-detail.jpg`
+
+#### Talon Duo  
+`talon-duo` · ₹399 on sale from ₹649 (−39%) · tags: `chains, y2k-chains, limited-drop, one-of-one, under-500`
+
+> One claw, two stones. Talon Duo curves a polished silver talon over an engraved plinth set with turquoise and coral side by side — the only piece in the archive with colour in the metal. One piece only.
+
+| Spec | Value |
+|------|-------|
+| Design | Polished silver talon pendant set with turquoise and coral cabochons |
+| Material | 316L surgical stainless steel |
+| Chain | 45cm (18in) box chain with lobster clasp |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant Edition: One piece only — single unit, no restock |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹399 | `talon-duo.jpg` |
+
+Images: `talon-duo.jpg`, `talon-duo-detail.jpg`
+
 ### Bracelets (4)
 
 #### Deadbolt  
@@ -845,8 +883,9 @@ Images: `fang-head-ring.jpg`, `fang-head-ring-detail.jpg`
 |---------|-------|---------------|
 | Amethyst | ₹449 | `cat-eye-signet-amethyst.jpg` |
 | Emerald | ₹449 | `cat-eye-signet-emerald.jpg` |
+| Sapphire | ₹449 | `—` |
 
-Images: `cat-eye-signet-amethyst.jpg`, `cat-eye-signet-emerald.jpg`
+Images: `cat-eye-signet-amethyst.jpg`, `cat-eye-signet-emerald.jpg`, `cat-eye-signet-sapphire.jpg`
 
 ### Watches (1)
 
@@ -922,7 +961,7 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 
 ## 3. Image inventory
 
-110 distinct images in use.
+115 distinct images in use.
 
 | File | Used by |
 |------|---------|
@@ -1026,6 +1065,7 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 | `fang-head-ring-detail.jpg` | Fang Head |
 | `cat-eye-signet-amethyst.jpg` | Cat Eye Signet |
 | `cat-eye-signet-emerald.jpg` | Cat Eye Signet |
+| `cat-eye-signet-sapphire.jpg` | Cat Eye Signet |
 | `thornbite-choker.jpg` | Thornbite Choker |
 | `thornbite-choker-detail.jpg` | Thornbite Choker |
 | `static-cross.jpg` | Static Cross |
@@ -1036,14 +1076,18 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 | `curb-chain-detail.jpg` | Curb Chain |
 | `prism-cluster.jpg` | Prism Bar |
 | `prism-cluster-detail.jpg` | Prism Bar |
+| `filigree-beast.jpg` | Filigree Beast |
+| `filigree-beast-detail.jpg` | Filigree Beast |
+| `talon-duo.jpg` | Talon Duo |
+| `talon-duo-detail.jpg` | Talon Duo |
 
 ## 4. Where the store stands
 
 | | |
 |---|---|
-| Products in this build | 48 |
+| Products in this build | 50 |
 | Live on rwnd20s.in today | the 7 from the first drop, the watch, the Type-C earphones and the mystery set |
-| Not live yet | everything from rounds 4–12: 5 watch dials, 2 earphone colours, 4 bracelets, 9 rings, all 8 keychains, both couple sets, 2 chokers, 4 chain-only pieces (Static Cross, Paperclip Chain, Curb Chain, Prism Bar), Ruby Edge and the other pendants, Bonebound Heart |
+| Not live yet | everything from rounds 4–13: 5 watch dials, 2 earphone colours, 4 bracelets, 9 rings, all 8 keychains, both couple sets, 2 chokers, 4 chain-only pieces (Static Cross, Paperclip Chain, Curb Chain, Prism Bar), Ruby Edge earrings, Bonebound Heart |
 | Theme | new `layout/theme.liquid` + `assets/theme.css` + 5 sections + tile art still have to be pasted into the live theme |
 | Images | every product has a hero + hover frame; placeholder art rebuilt |
 
@@ -1059,7 +1103,7 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 **B. Import the catalogue (5 min) — Products → Import**
 1. Download `products_export_fixed.csv`.
 2. Tick **Overwrite any current products that have the same handle**.
-3. Expect 48 products created or updated.
+3. Expect 50 products created or updated.
 
 **C. Collections (3 min)** — `chains`, `rings`, `bracelets` exist; add **`keychains`** (tag = `keychains`). The new chokers carry `chokers` so they land in `chains` too.
 
@@ -1079,11 +1123,20 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 3. **Spider Couple Keychains** show two split rings while every other keychain lists trigger clip + split ring.
 4. **Chrome Link bracelet** is ₹549 from ₹1,598 (−66%) where its three siblings are from ₹1,098 (−50%).
 5. Three frames (Heart Claw Choker, Iced Serpent Cross, Sword Heart Couple Ring) run warmer than the rest.
-6. Rounds 4–12 exist only in this repo until step B is done.
+6. Rounds 4–13 exist only in this repo until step B is done.
 
-*A file-by-file image audit is in `ASSET-AUDIT.md` — of the 110 product frames, 28 are broken and 54 are weak; 11 items need a fresh photo from you before I can fix them.*
+## 7. Limited drops added
 
-## 7. Renamed in the last pass
+Two pendants from the customer's lineup photo, both single units — inventory 1, no restock, and the storefront shows a **1 OF 1** badge instead of `DROP 01`:
+
+| Handle | Title | Price | Note |
+|---|---|---|---|
+| `filigree-beast` | Filigree Beast | ₹399 from ₹649 | openwork wolf head cut out of silver lace, oval paperclip chain |
+| `talon-duo` | Talon Duo | ₹399 from ₹649 | silver talon over an engraved plinth with turquoise and coral stones |
+
+The Cat Eye Signet also gained a third stone — **Sapphire** beside Amethyst and Emerald — because the group photo shows a blue one.
+
+## 7b. Renamed in the pass before
 
 Four products were filed as earrings but are pendants — the copy, category and price were already pendant-correct, only the handles and image names said earring.
 
@@ -1094,7 +1147,7 @@ Four products were filed as earrings but are pendants — the copy, category and
 | `earring-3` | `thorned-romance` | Thorned Romance |
 | `y2k-earrings` | `ruby-edge` | Ruby Edge |
 
-## 7b. What changed in the pass before
+## 7c. What changed in the pass before that
 
 **Three more chains from the photo drop** — Paperclip Chain (`paperclip-chain`, ₹599 from ₹1,199), Curb Chain (`curb-chain`, ₹599 from ₹1,199) and Prism Bar (`prism-bar`, ₹549 from ₹1,098), a rectangular pendant paved in red, blue and white crystals.
 

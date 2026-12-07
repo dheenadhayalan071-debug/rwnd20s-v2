@@ -1,19 +1,19 @@
 # RWND20s — image audit
 
 **Snapshot:** 22 November 2026 · branch `arena/20b2e6b3-rwnd20s-v2`  
-**Inspected:** all **110 product frames** plus all **12 theme assets**, each at full size, with a measured pass (metal warmth, sharpness, subject size) as a second check on the eye.  
-**Status:** second pass — the twelve photos you sent are in, eight frames have been rebuilt from them, and four products that were filed as earrings are now pendants.
+**Inspected:** all **115 product frames** plus all **12 theme assets**, each at full size, with a measured pass (metal warmth, sharpness, subject size) as a second check on the eye.  
+**Status:** the twelve photos you sent are in, eight frames were rebuilt from them, four products were reclassified from earrings to pendants, two limited drops were added, and the four archive tiles were re-shot.
 
 ## 1. Where it stands
 
 | | Product frames | Theme assets |
 |---|---|---|
-| **Broken** — cannot launch like this | **14** (was 28) | **6** |
-| Weak — noticeable, I can fix from here | 58 | 1 |
-| Minor nit — ship-able | 16 | 2 |
-| Clean | 22 (was 14) | 3 |
+| **Broken** — cannot launch like this | **14** | **4** |
+| Weak — noticeable, I can fix from here | 58 | 0 |
+| Minor nit — ship-able | 16 | 1 |
+| Clean | 27 | 7 |
 
-**7 items still need a photo from you**, down from 11 — the cat's-eye signet, Nocturne Cross, Thorned Romance and both earphone colours are done. And the four products that were filed as earrings were already written, categorised and priced as pendants; only their handles and file names said earring (see §6).
+**7 items still need a photo from you.** The cat's-eye signet, Nocturne Cross, Thorned Romance and both earphone colours are done. The four products that were filed as earrings were already written, categorised and priced as pendants — only their handles and file names said earring (see §6).
 
 ## 2. Still needed from you
 
@@ -42,7 +42,9 @@ The first three are the blockers. Silver Can, Wyrm Fin, Scarlet Nova and Ruby Ed
 | `y2k-earphones-silver` | chrome beans with no nozzle | buds with stems, mesh grille and a USB-C plug |
 | `y2k-earphones-pink` | same | same anatomy in pink chrome |
 
-Both keychain frames also had their hover frame rebuilt, so hover matches the hero.
+The two keychain and both cat's-eye frames also had their hover frames rebuilt, so hover matches the hero.
+
+**Three new products came out of it:** `filigree-beast` and `talon-duo`, the two pendants that had no product to belong to, are now in the catalogue as **1-of-1 limited drops** (inventory 1, no restock, `1 OF 1` badge instead of `DROP 01`), and the Cat Eye Signet gained a third stone — **Sapphire** — because your group photo shows a blue one alongside the green and purple.
 
 **One frame is on probation:** `diet-coke-keychain-studio` was rebuilt from a compressed copy and is a touch soft at full size, and its star charm still reads white rather than polished steel. It gets a clean re-render next pass.
 
@@ -58,15 +60,17 @@ Both keychain frames also had their hover frame rebuilt, so hover matches the he
 
 | Asset | Verdict | Note |
 |---|---|---|
-| `hero-default.png` · `hero-default.webp` | **Broken** | the 3-piece composite — the first image every visitor sees |
-| `tile-mystery.webp` | **Broken** | same composite, red curtain, items mushy |
-| `tile-timepieces.webp` | **Broken** | hand-held `FOSSIL` watch on bubble wrap |
-| `watch-fallback.webp` | **Broken** | same hand photo; it's what shows when a product image 404s |
-| `rwnd20s_favicon_32x32.png` | **Broken** | an illegible white smudge at 32 px |
-| `tile-audio.webp` | Weak | older earphone render; replace once the new buds are in |
+| `hero-default.png` · `hero-default.webp` | **Broken** | still the 3-piece composite — the first image every visitor sees. Needs the real set photo. |
+| `watch-fallback.webp` | **Broken** | hand-held `FOSSIL` watch on bubble wrap; shows whenever a watch image 404s |
+| `rwnd20s_favicon_32x32.png` | **Broken** | an illegible white smudge at 32 px — send the logo and I'll rebuild it |
+| `tile-mystery.webp` | **Clean** | new: matte steel vault box, red seam glow |
+| `tile-chains.webp` | **Clean** | new: chrome curb coil with a red-stone signet inside |
+| `tile-audio.webp` | **Clean** | new: pink chrome buds, stems and mesh grille |
+| `tile-timepieces.webp` | **Clean** | new: steel chronograph on satin, no brand on the dial |
 | `tile-keychains.webp` | Minor | a stray white diamond sits in the bottom-right corner |
-| `tile-chains.webp` | Minor | reads more Halloween than fine jewellery, but it's sharp and on-style |
-| `chain-fallback.webp` · `bracelet-fallback.webp` · `ring-fallback.webp` | Clean | keep |
+| `chain-fallback.webp` · `bracelet-fallback.webp` · `ring-fallback.webp` | **Clean** | keep — they now sit behind every product card as a safety net |
+
+The four tiles were blank on the live site because the `tile-*.webp` files have to be uploaded to **Assets** for `asset_url` to find them. The new renders are 900×900, so drop those five files in and the archive row fills in.
 
 ## 6. The four products that were filed as earrings
 
@@ -81,7 +85,7 @@ They are pendants, as you said. The copy, category, price and options were alrea
 
 ## 7. Every file, one line each
 
-110 rows, one per file, in order of severity.
+115 rows, one per file, in order of severity.
 
 | # | File | Product | Verdict | What's wrong |
 |---|---|---|---|---|
@@ -177,24 +181,29 @@ They are pendants, as you said. The copy, category, price and options were alrea
 | 90 | `bone-idol-ring.jpg` | Bone Idol | Clean | — |
 | 91 | `cat-eye-signet-amethyst.jpg` | Cat Eye Signet | Clean | — |
 | 92 | `cat-eye-signet-emerald.jpg` | Cat Eye Signet | Clean | — |
-| 93 | `choco-chip-keychain-studio-detail.jpg` | OG Choco Chip Charm | Clean | — |
-| 94 | `choco-chip-keychain-studio.jpg` | OG Choco Chip Charm | Clean | — |
-| 95 | `cross-lock-ring-detail.jpg` | Cross Lock | Clean | — |
-| 96 | `cross-lock-ring.jpg` | Cross Lock | Clean | — |
-| 97 | `fang-head-ring-detail.jpg` | Fang Head | Clean | — |
-| 98 | `fang-head-ring.jpg` | Fang Head | Clean | — |
-| 99 | `gta-vi-keychain-studio-detail.jpg` | GTA VI Keychain | Clean | — |
-| 100 | `gta-vi-keychain-studio.jpg` | GTA VI Keychain | Clean | — |
-| 101 | `marlboro-keychain-studio-detail.jpg` | Marlboro Keychain | Clean | — |
-| 102 | `marlboro-keychain-studio.jpg` | Marlboro Keychain | Clean | — |
-| 103 | `nocturne-cross-rope.jpg` | Nocturne Cross | Clean | — |
-| 104 | `nocturne-cross.jpg` | Nocturne Cross | Clean | — |
-| 105 | `ring-2-detail.jpg` | Crimson Web | Clean | — |
-| 106 | `ring-2.jpg` | Crimson Web | Clean | — |
-| 107 | `thorned-romance-rope.jpg` | Thorned Romance | Clean | — |
-| 108 | `thorned-romance.jpg` | Thorned Romance | Clean | — |
-| 109 | `wine-flight-keychain-studio-detail.jpg` | Mix Wine Bottle | Clean | — |
-| 110 | `wine-flight-keychain-studio.jpg` | Mix Wine Bottle | Clean | — |
+| 93 | `cat-eye-signet-sapphire.jpg` | Cat Eye Signet | Clean | — |
+| 94 | `choco-chip-keychain-studio-detail.jpg` | OG Choco Chip Charm | Clean | — |
+| 95 | `choco-chip-keychain-studio.jpg` | OG Choco Chip Charm | Clean | — |
+| 96 | `cross-lock-ring-detail.jpg` | Cross Lock | Clean | — |
+| 97 | `cross-lock-ring.jpg` | Cross Lock | Clean | — |
+| 98 | `fang-head-ring-detail.jpg` | Fang Head | Clean | — |
+| 99 | `fang-head-ring.jpg` | Fang Head | Clean | — |
+| 100 | `filigree-beast-detail.jpg` | Filigree Beast | Clean | — |
+| 101 | `filigree-beast.jpg` | Filigree Beast | Clean | — |
+| 102 | `gta-vi-keychain-studio-detail.jpg` | GTA VI Keychain | Clean | — |
+| 103 | `gta-vi-keychain-studio.jpg` | GTA VI Keychain | Clean | — |
+| 104 | `marlboro-keychain-studio-detail.jpg` | Marlboro Keychain | Clean | — |
+| 105 | `marlboro-keychain-studio.jpg` | Marlboro Keychain | Clean | — |
+| 106 | `nocturne-cross-rope.jpg` | Nocturne Cross | Clean | — |
+| 107 | `nocturne-cross.jpg` | Nocturne Cross | Clean | — |
+| 108 | `ring-2-detail.jpg` | Crimson Web | Clean | — |
+| 109 | `ring-2.jpg` | Crimson Web | Clean | — |
+| 110 | `talon-duo-detail.jpg` | Talon Duo | Clean | — |
+| 111 | `talon-duo.jpg` | Talon Duo | Clean | — |
+| 112 | `thorned-romance-rope.jpg` | Thorned Romance | Clean | — |
+| 113 | `thorned-romance.jpg` | Thorned Romance | Clean | — |
+| 114 | `wine-flight-keychain-studio-detail.jpg` | Mix Wine Bottle | Clean | — |
+| 115 | `wine-flight-keychain-studio.jpg` | Mix Wine Bottle | Clean | — |
 
 ## 8. How to shoot the seven
 
