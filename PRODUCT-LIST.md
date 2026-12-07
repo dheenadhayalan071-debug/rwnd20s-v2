@@ -1,21 +1,21 @@
 # RWND20s — product list and launch report
 
-**Snapshot:** 22 November 2026 · branch `arena/20b2e6b3-rwnd20s-v2` (contains everything on `main`)  
-**Source of truth:** `products_export_fixed.csv` — 93 rows / 37 products, 52 columns, Shopify product-import format  
-**Images:** `product-images/` — 68 files on disk, all 1200×1200 q85 progressive; 68 distinct images referenced by the CSV. Every product has an image and every referenced file exists.
+**Snapshot:** 22 November 2026 · branch `arena/20b2e6b3-rwnd20s-v2` (merged to `main`)  
+**Source of truth:** `products_export_fixed.csv` — 129 rows / 45 products, 52 columns, Shopify product-import format  
+**Images:** `product-images/` — 104 files, all 1200×1200 q85 progressive; 104 referenced, 0 missing. Every product has a hero **and** a hover frame.
 
 ## 1. Everything at a glance
 
 | # | Product | Category | Price | Was | Off | Variants | Images | Live in store |
 |---|---------|----------|-------|-----|-----|----------|--------|---------------|
-| 1 | Monster Keychain | Keychains | ₹299 | ₹599 | −50% | single | 1 | not yet |
-| 2 | Red Bull Keychain | Keychains | ₹299 | ₹599 | −50% | single | 1 | not yet |
-| 3 | Diet Coke Keychain | Keychains | ₹299 | ₹599 | −50% | single | 1 | not yet |
-| 4 | Marlboro Keychain | Keychains | ₹299 | ₹599 | −50% | single | 1 | not yet |
-| 5 | OG Choco Chip Charm | Keychains | ₹249 | ₹499 | −50% | single | 1 | not yet |
-| 6 | Mix Wine Bottle | Keychains | ₹299 | ₹599 | −50% | single | 1 | not yet |
-| 7 | Spider Couple Keychains | Keychains | ₹399 | ₹799 | −50% | single | 1 | not yet |
-| 8 | GTA VI Keychain | Keychains | ₹299 | ₹599 | −50% | single | 1 | not yet |
+| 1 | Monster Keychain | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
+| 2 | Red Bull Keychain | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
+| 3 | Diet Coke Keychain | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
+| 4 | Marlboro Keychain | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
+| 5 | OG Choco Chip Charm | Keychains | ₹249 | ₹499 | −50% | single | 2 | not yet |
+| 6 | Mix Wine Bottle | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
+| 7 | Spider Couple Keychains | Keychains | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 8 | GTA VI Keychain | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
 | 9 | Thorned Romance | Necklaces | ₹399 | ₹649 | −39% | 2 | 3 | not yet |
 | 10 | Nocturne Cross | Necklaces | ₹199 | ₹398 | −50% | 2 | 3 | not yet |
 | 11 | Scarlet Nova | Necklaces | ₹299 | ₹598 | −50% | 2 | 3 | not yet |
@@ -31,24 +31,32 @@
 | 21 | Pink Iced Cross | Necklaces | ₹299 | ₹598 | −50% | 2 | 2 | not yet |
 | 22 | Red Iced Cross | Necklaces | ₹299 | ₹598 | −50% | 2 | 2 | not yet |
 | 23 | Iced Serpent Cross | Necklaces | ₹349 | ₹699 | −50% | 2 | 2 | not yet |
-| 24 | Heart Claw Choker | Necklaces | ₹449 | ₹899 | −50% | single | 1 | not yet |
-| 25 | Sword Heart Couple Pendant | Necklaces | ₹499 | ₹999 | −50% | single | 1 | not yet |
-| 26 | Deadbolt | Bracelets | ₹549 | ₹1,098 | −50% | single | 1 | not yet |
-| 27 | Static Link | Bracelets | ₹549 | ₹1,098 | −50% | single | 1 | not yet |
-| 28 | Chrome Lattice | Bracelets | ₹549 | ₹1,098 | −50% | single | 1 | not yet |
-| 29 | Chrome Link | Bracelets | ₹549 | ₹1,598 | −66% | 1 | 1 | not yet |
-| 30 | Orbit Star | Rings | ₹349 | ₹698 | −50% | single | 1 | not yet |
-| 31 | Crimson Web | Rings | ₹349 | ₹698 | −50% | single | 1 | not yet |
-| 32 | Heart Halo | Rings | ₹349 | ₹698 | −50% | single | 1 | yes |
-| 33 | Serpent Cross | Rings | ₹349 | ₹998 | −65% | single | 1 | not yet |
-| 34 | Heart Sword Couple Ring | Rings | ₹399 | ₹799 | −50% | single | 1 | not yet |
-| 35 | Y2K Watch | Watches | ₹1,999 | ₹4,998 | −60% | 10 | 5 | not yet |
-| 36 | Chrome Wired Earphones (TYPE-C) | Audio | ₹999 | ₹2,998 | −67% | 2 | 2 | not yet |
-| 37 | 3-Piece Y2K Mystery Cyber Set | Sets | ₹1,199 | ₹2,894 | −59% | 1 | 1 | not yet |
+| 24 | Heart Claw Choker | Necklaces | ₹449 | ₹899 | −50% | single | 2 | not yet |
+| 25 | Sword Heart Couple Pendant | Necklaces | ₹499 | ₹999 | −50% | single | 2 | not yet |
+| 26 | Thornbite Choker | Necklaces | ₹449 | ₹899 | −50% | single | 2 | not yet |
+| 27 | Static Cross | Necklaces | ₹549 | ₹1,098 | −50% | 1 | 2 | not yet |
+| 28 | Deadbolt | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
+| 29 | Static Link | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
+| 30 | Chrome Lattice | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
+| 31 | Chrome Link | Bracelets | ₹549 | ₹1,598 | −66% | 1 | 2 | not yet |
+| 32 | Orbit Star | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
+| 33 | Crimson Web | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
+| 34 | Heart Halo | Rings | ₹349 | ₹698 | −50% | single | 2 | yes |
+| 35 | Serpent Cross | Rings | ₹349 | ₹998 | −65% | single | 2 | not yet |
+| 36 | Heart Sword Couple Ring | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 37 | Bone Idol | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 38 | Crown Bolt | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 39 | Cross Lock | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
+| 40 | Wyrm Fin | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 41 | Fang Head | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 42 | Cat Eye Signet | Rings | ₹449 | ₹899 | −50% | 2 | 2 | not yet |
+| 43 | Y2K Watch | Watches | ₹1,999 | ₹4,998 | −60% | 10 | 5 | yes |
+| 44 | Chrome Wired Earphones (TYPE-C) | Audio | ₹999 | ₹2,998 | −67% | 2 | 2 | yes |
+| 45 | 3-Piece Y2K Mystery Cyber Set | Sets | ₹1,199 | ₹2,894 | −59% | 1 | 2 | yes |
 
 ## 2. Every product in detail
 
-Prices in INR. “Was” is the compare-at price that prints the SAVE badge; the badge shows the deeper of the two amounts on a variant pair.
+Prices in INR. “Was” is the compare-at price behind the SAVE badge.
 
 ### Keychains (8)
 
@@ -66,7 +74,7 @@ Prices in INR. “Was” is the compare-at price that prints the SAVE badge; the
 
 _Single variant — no option picker on the product page._
 
-Images: `monster-keychain-studio.jpg`
+Images: `monster-keychain-studio.jpg`, `monster-keychain-studio-detail.jpg`
 
 #### Red Bull Keychain  
 `red-bull-keychain` · ₹299 on sale from ₹599 (−50%) · tags: `keychains, charms, under-400`
@@ -82,7 +90,7 @@ Images: `monster-keychain-studio.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `red-bull-keychain-studio.jpg`
+Images: `red-bull-keychain-studio.jpg`, `red-bull-keychain-studio-detail.jpg`
 
 #### Diet Coke Keychain  
 `diet-coke-keychain` · ₹299 on sale from ₹599 (−50%) · tags: `keychains, charms, under-400`
@@ -98,7 +106,7 @@ Images: `red-bull-keychain-studio.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `diet-coke-keychain-studio.jpg`
+Images: `diet-coke-keychain-studio.jpg`, `diet-coke-keychain-studio-detail.jpg`
 
 #### Marlboro Keychain  
 `marlboro-keychain` · ₹299 on sale from ₹599 (−50%) · tags: `keychains, charms, under-400`
@@ -114,7 +122,7 @@ Images: `diet-coke-keychain-studio.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `marlboro-keychain-studio.jpg`
+Images: `marlboro-keychain-studio.jpg`, `marlboro-keychain-studio-detail.jpg`
 
 #### OG Choco Chip Charm  
 `choco-chip-keychain` · ₹249 on sale from ₹499 (−50%) · tags: `keychains, charms, under-300`
@@ -130,7 +138,7 @@ Images: `marlboro-keychain-studio.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `choco-chip-keychain-studio.jpg`
+Images: `choco-chip-keychain-studio.jpg`, `choco-chip-keychain-studio-detail.jpg`
 
 #### Mix Wine Bottle  
 `wine-flight-keychain` · ₹299 on sale from ₹599 (−50%) · tags: `keychains, charms, under-400`
@@ -146,7 +154,7 @@ Images: `choco-chip-keychain-studio.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `wine-flight-keychain-studio.jpg`
+Images: `wine-flight-keychain-studio.jpg`, `wine-flight-keychain-studio-detail.jpg`
 
 #### Spider Couple Keychains  
 `spider-couple-keychains` · ₹399 on sale from ₹799 (−50%) · tags: `keychains, couple, under-500`
@@ -162,7 +170,7 @@ Images: `wine-flight-keychain-studio.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `spider-couple-keychains-studio.jpg`
+Images: `spider-couple-keychains-studio.jpg`, `spider-couple-keychains-studio-detail.jpg`
 
 #### GTA VI Keychain  
 `gta-vi-keychain` · ₹299 on sale from ₹599 (−50%) · tags: `keychains, charms, under-400`
@@ -178,9 +186,9 @@ Images: `spider-couple-keychains-studio.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `gta-vi-keychain-studio.jpg`
+Images: `gta-vi-keychain-studio.jpg`, `gta-vi-keychain-studio-detail.jpg`
 
-### Necklaces (17)
+### Necklaces (19)
 
 #### Thorned Romance  
 `earring-3` · ₹399 on sale from ₹649 (−39%) · tags: `chains, y2k-chains, under-500`
@@ -482,7 +490,7 @@ Images: `iced-serpent-cross-studio.jpg`, `iced-serpent-cross-rope.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `heart-claw-choker.jpg`
+Images: `heart-claw-choker.jpg`, `heart-claw-choker-detail.jpg`
 
 #### Sword Heart Couple Pendant  
 `sword-heart-couple-pendant` · ₹499 on sale from ₹999 (−50%) · tags: `charms, couple, under-600`
@@ -498,7 +506,41 @@ Images: `heart-claw-choker.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `sword-heart-couple-pendant.jpg`
+Images: `sword-heart-couple-pendant.jpg`, `sword-heart-couple-pendant-detail.jpg`
+
+#### Thornbite Choker  
+`thornbite-choker` · ₹449 on sale from ₹899 (−50%) · tags: `chains, chokers, under-500`
+
+> A chain with fangs. Thornbite Choker sets screw-on cone spikes along a polished curb chain, closing at the back with a T-bar — the loudest thing you can wear at the throat.
+
+| Spec | Value |
+|------|-------|
+| Design | Curb chain with screw-on cone spikes, T-bar toggle |
+| Material | 316L surgical stainless steel |
+| Fit | 36–41cm choker, T-bar toggle with 5cm extender |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+_Single variant — no option picker on the product page._
+
+Images: `thornbite-choker.jpg`, `thornbite-choker-detail.jpg`
+
+#### Static Cross  
+`static-cross` · ₹549 on sale from ₹1,098 (−50%) · tags: `chains, y2k-chains, under-600`
+
+> A cross on a chain, nothing else. Static Cross hangs a plain steel latin cross from a fine round snake chain, with a small steel star beside the clasp and an extender you can actually reach.
+
+| Spec | Value |
+|------|-------|
+| Design | Plain steel latin cross on a round snake chain |
+| Material | 316L surgical stainless steel |
+| Chain | 45cm (18in) round snake chain with 5cm extender and lobster clasp |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹549 | `static-cross.jpg` |
+
+Images: `static-cross.jpg`, `static-cross-detail.jpg`
 
 ### Bracelets (4)
 
@@ -516,7 +558,7 @@ Images: `sword-heart-couple-pendant.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `bracelet-3.jpg`
+Images: `bracelet-3.jpg`, `bracelet-3-detail.jpg`
 
 #### Static Link  
 `bracelet-2` · ₹549 on sale from ₹1,098 (−50%) · tags: `bracelets, y2k-bracelets, under-600`
@@ -532,7 +574,7 @@ Images: `bracelet-3.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `bracelet-2.jpg`
+Images: `bracelet-2.jpg`, `bracelet-2-detail.jpg`
 
 #### Chrome Lattice  
 `bracelet-1` · ₹549 on sale from ₹1,098 (−50%) · tags: `bracelets, y2k-bracelets, under-600`
@@ -548,7 +590,7 @@ Images: `bracelet-2.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `bracelet-1.jpg`
+Images: `bracelet-1.jpg`, `bracelet-1-detail.jpg`
 
 #### Chrome Link  
 `y2k-chain-bracelet` · ₹549 on sale from ₹1,598 (−66%) · tags: `bracelets, y2k-bracelets, accessories, cod-available, everyday-drop, phase-1, y2k, under-600`
@@ -566,9 +608,9 @@ Images: `bracelet-1.jpg`
 |---------|-------|---------------|
 | Adjustable (17–21cm) | ₹549 | `—` |
 
-Images: `y2k-chain-bracelet.jpg`
+Images: `y2k-chain-bracelet.jpg`, `y2k-chain-bracelet-detail.jpg`
 
-### Rings (5)
+### Rings (11)
 
 #### Orbit Star  
 `ring-3` · ₹349 on sale from ₹698 (−50%) · tags: `rings, y2k-rings, under-500`
@@ -584,7 +626,7 @@ Images: `y2k-chain-bracelet.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `ring-3.jpg`
+Images: `ring-3.jpg`, `ring-3-detail.jpg`
 
 #### Crimson Web  
 `ring-2` · ₹349 on sale from ₹698 (−50%) · tags: `rings, y2k-rings, under-500`
@@ -600,7 +642,7 @@ Images: `ring-3.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `ring-2.jpg`
+Images: `ring-2.jpg`, `ring-2-detail.jpg`
 
 #### Heart Halo  
 `ring-1` · ₹349 on sale from ₹698 (−50%) · tags: `rings, y2k-rings, under-500`
@@ -616,7 +658,7 @@ Images: `ring-2.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `ring-1.jpg`
+Images: `ring-1.jpg`, `ring-1-detail.jpg`
 
 #### Serpent Cross  
 `y2k-cyber-signet-ring` · ₹349 on sale from ₹998 (−65%) · tags: `rings, y2k-rings, accessories, cod-available, everyday-drop, phase-1, y2k, under-500`
@@ -632,7 +674,7 @@ Images: `ring-1.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `y2k-cyber-signet-ring.jpg`
+Images: `y2k-cyber-signet-ring.jpg`, `y2k-cyber-signet-ring-detail.jpg`
 
 #### Heart Sword Couple Ring  
 `heart-sword-couple-ring` · ₹399 on sale from ₹799 (−50%) · tags: `rings, y2k-rings, couple, under-500`
@@ -648,7 +690,106 @@ Images: `y2k-cyber-signet-ring.jpg`
 
 _Single variant — no option picker on the product page._
 
-Images: `sword-heart-couple-ring.jpg`
+Images: `sword-heart-couple-ring.jpg`, `sword-heart-couple-ring-detail.jpg`
+
+#### Bone Idol  
+`bone-idol-ring` · ₹399 on sale from ₹799 (−50%) · tags: `rings, y2k-rings, under-500`
+
+> A skull the width of a knuckle. Bone Idol casts a full skull over the finger, two crimson stones sunk in the sockets — the heaviest face in the drop, and the one that catches light in every hollow.
+
+| Spec | Value |
+|------|-------|
+| Design | Cast skull face with crimson stone eyes, open band |
+| Material | 316L surgical stainless steel |
+| Fit | Open-band, free size (adjustable — no sizing chart) |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+_Single variant — no option picker on the product page._
+
+Images: `bone-idol-ring.jpg`, `bone-idol-ring-detail.jpg`
+
+#### Crown Bolt  
+`crown-bolt-ring` · ₹399 on sale from ₹799 (−50%) · tags: `rings, y2k-rings, under-500`
+
+> A crown on a bared head. Crown Bolt sets a full crown over a snarling beast crest — more metal on the finger than anything else in the drop, and it sits heavy.
+
+| Spec | Value |
+|------|-------|
+| Design | Crowned beast-head crest, sculpted band |
+| Material | 316L surgical stainless steel |
+| Fit | Open-band, free size (adjustable — no sizing chart) |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+_Single variant — no option picker on the product page._
+
+Images: `crown-bolt-ring.jpg`, `crown-bolt-ring-detail.jpg`
+
+#### Cross Lock  
+`cross-lock-ring` · ₹349 on sale from ₹698 (−50%) · tags: `rings, y2k-rings, under-500`
+
+> A cross that never leaves your hand. Cross Lock casts a latin cross across the face of an open band, rope-edge finished so the outline stays sharp from every angle.
+
+| Spec | Value |
+|------|-------|
+| Design | Latin cross across the face, rope-edge band |
+| Material | 316L surgical stainless steel |
+| Fit | Open-band, free size (adjustable — no sizing chart) |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+_Single variant — no option picker on the product page._
+
+Images: `cross-lock-ring.jpg`, `cross-lock-ring-detail.jpg`
+
+#### Wyrm Fin  
+`wyrm-fin-ring` · ₹399 on sale from ₹799 (−50%) · tags: `rings, y2k-rings, under-500`
+
+> A dragon fin, mid-rise. Wyrm Fin sweeps a scaled crest up off the finger in cast filigree, a clawed foot gripping the band — the sharpest silhouette in the ring line.
+
+| Spec | Value |
+|------|-------|
+| Design | Filigree dragon fin sweeping over the band |
+| Material | 316L surgical stainless steel |
+| Fit | Open-band, free size (adjustable — no sizing chart) |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+_Single variant — no option picker on the product page._
+
+Images: `wyrm-fin-ring.jpg`, `wyrm-fin-ring-detail.jpg`
+
+#### Fang Head  
+`fang-head-ring` · ₹399 on sale from ₹799 (−50%) · tags: `rings, y2k-rings, under-500`
+
+> A wolf's head, mid-snarl. Fang Head wraps a chased beast face over the finger, ears laid back and two crimson stones in the eyes — animal hardware, not a charm.
+
+| Spec | Value |
+|------|-------|
+| Design | Chased wolf-head face with crimson stone eyes, open band |
+| Material | 316L surgical stainless steel |
+| Fit | Open-band, free size (adjustable — no sizing chart) |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+_Single variant — no option picker on the product page._
+
+Images: `fang-head-ring.jpg`, `fang-head-ring-detail.jpg`
+
+#### Cat Eye Signet  
+`cat-eye-signet` · ₹449 on sale from ₹899 (−50%) · tags: `rings, y2k-rings, under-500`
+
+> One stone, held like it might escape. Cat Eye Signet crowns an oval cat's-eye cabochon in eight claws over an engraved band — the light moves through the stone as you move your hand.
+
+| Spec | Value |
+|------|-------|
+| Design | Claw-set oval cat's-eye cabochon, engraved band |
+| Material | 316L surgical stainless steel |
+| Fit | Open-band, free size (adjustable — no sizing chart) |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Amethyst | ₹449 | `cat-eye-signet-amethyst.jpg` |
+| Emerald | ₹449 | `cat-eye-signet-emerald.jpg` |
+
+Images: `cat-eye-signet-amethyst.jpg`, `cat-eye-signet-emerald.jpg`
 
 ### Watches (1)
 
@@ -720,11 +861,11 @@ Images: `y2k-earphones-silver.jpg`, `y2k-earphones-pink.jpg`
 |---------|-------|---------------|
 | Silver | ₹1,199 | `—` |
 
-Images: `3-piece-y2k-cyber-set.jpg`
+Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 
 ## 3. Image inventory
 
-68 distinct images, each used by exactly one product unless noted.
+104 distinct images in use.
 
 | File | Used by |
 |------|---------|
@@ -738,11 +879,17 @@ Images: `3-piece-y2k-cyber-set.jpg`
 | `earring-1-model.jpg` | Scarlet Nova |
 | `earring-1-rope.jpg` | Scarlet Nova |
 | `bracelet-3.jpg` | Deadbolt |
+| `bracelet-3-detail.jpg` | Deadbolt |
 | `bracelet-2.jpg` | Static Link |
+| `bracelet-2-detail.jpg` | Static Link |
 | `bracelet-1.jpg` | Chrome Lattice |
+| `bracelet-1-detail.jpg` | Chrome Lattice |
 | `ring-3.jpg` | Orbit Star |
+| `ring-3-detail.jpg` | Orbit Star |
 | `ring-2.jpg` | Crimson Web |
+| `ring-2-detail.jpg` | Crimson Web |
 | `ring-1.jpg` | Heart Halo |
+| `ring-1-detail.jpg` | Heart Halo |
 | `chain-3.jpg` | Star Sigil |
 | `chain-3-model.jpg` | Star Sigil |
 | `chain-3-rope.jpg` | Star Sigil |
@@ -763,10 +910,13 @@ Images: `3-piece-y2k-cyber-set.jpg`
 | `y2k-earphones-silver.jpg` | Chrome Wired Earphones (TYPE-C) |
 | `y2k-earphones-pink.jpg` | Chrome Wired Earphones (TYPE-C) |
 | `y2k-chain-bracelet.jpg` | Chrome Link |
+| `y2k-chain-bracelet-detail.jpg` | Chrome Link |
 | `y2k-heavy-chain-pendant.jpg` | Bonebound Heart |
 | `y2k-heavy-chain-pendant-rope.jpg` | Bonebound Heart |
 | `y2k-cyber-signet-ring.jpg` | Serpent Cross |
+| `y2k-cyber-signet-ring-detail.jpg` | Serpent Cross |
 | `3-piece-y2k-cyber-set.jpg` | 3-Piece Y2K Mystery Cyber Set |
+| `3-piece-y2k-cyber-set-detail.jpg` | 3-Piece Y2K Mystery Cyber Set |
 | `silver-tonic.jpg` | Silver Can |
 | `silver-tonic-model.jpg` | Silver Can |
 | `silver-tonic-rope.jpg` | Silver Can |
@@ -786,85 +936,104 @@ Images: `3-piece-y2k-cyber-set.jpg`
 | `iced-serpent-cross-studio.jpg` | Iced Serpent Cross |
 | `iced-serpent-cross-rope.jpg` | Iced Serpent Cross |
 | `heart-claw-choker.jpg` | Heart Claw Choker |
+| `heart-claw-choker-detail.jpg` | Heart Claw Choker |
 | `sword-heart-couple-ring.jpg` | Heart Sword Couple Ring |
+| `sword-heart-couple-ring-detail.jpg` | Heart Sword Couple Ring |
 | `sword-heart-couple-pendant.jpg` | Sword Heart Couple Pendant |
+| `sword-heart-couple-pendant-detail.jpg` | Sword Heart Couple Pendant |
 | `monster-keychain-studio.jpg` | Monster Keychain |
+| `monster-keychain-studio-detail.jpg` | Monster Keychain |
 | `red-bull-keychain-studio.jpg` | Red Bull Keychain |
+| `red-bull-keychain-studio-detail.jpg` | Red Bull Keychain |
 | `diet-coke-keychain-studio.jpg` | Diet Coke Keychain |
+| `diet-coke-keychain-studio-detail.jpg` | Diet Coke Keychain |
 | `marlboro-keychain-studio.jpg` | Marlboro Keychain |
+| `marlboro-keychain-studio-detail.jpg` | Marlboro Keychain |
 | `choco-chip-keychain-studio.jpg` | OG Choco Chip Charm |
+| `choco-chip-keychain-studio-detail.jpg` | OG Choco Chip Charm |
 | `wine-flight-keychain-studio.jpg` | Mix Wine Bottle |
+| `wine-flight-keychain-studio-detail.jpg` | Mix Wine Bottle |
 | `spider-couple-keychains-studio.jpg` | Spider Couple Keychains |
+| `spider-couple-keychains-studio-detail.jpg` | Spider Couple Keychains |
 | `gta-vi-keychain-studio.jpg` | GTA VI Keychain |
-
+| `gta-vi-keychain-studio-detail.jpg` | GTA VI Keychain |
+| `bone-idol-ring.jpg` | Bone Idol |
+| `bone-idol-ring-detail.jpg` | Bone Idol |
+| `crown-bolt-ring.jpg` | Crown Bolt |
+| `crown-bolt-ring-detail.jpg` | Crown Bolt |
+| `cross-lock-ring.jpg` | Cross Lock |
+| `cross-lock-ring-detail.jpg` | Cross Lock |
+| `wyrm-fin-ring.jpg` | Wyrm Fin |
+| `wyrm-fin-ring-detail.jpg` | Wyrm Fin |
+| `fang-head-ring.jpg` | Fang Head |
+| `fang-head-ring-detail.jpg` | Fang Head |
+| `cat-eye-signet-amethyst.jpg` | Cat Eye Signet |
+| `cat-eye-signet-emerald.jpg` | Cat Eye Signet |
+| `thornbite-choker.jpg` | Thornbite Choker |
+| `thornbite-choker-detail.jpg` | Thornbite Choker |
+| `static-cross.jpg` | Static Cross |
+| `static-cross-detail.jpg` | Static Cross |
 
 ## 4. Where the store stands
 
 | | |
 |---|---|
-| Products in this build | 37 products in 93 CSV rows (variants + image rows) |
-| Products live on rwnd20s.in today | 7 from the first drop — Star Sigil · Milk Drop · Crimson Cup · Cherry Can · Silver Can · Ivory Carton · Heart Halo — plus the watch, the Type-C earphones and the mystery set |
-| Not live yet | everything added in rounds 4–10: 5 watch dials as variants, 2 earphone colours, 4 bracelets, 3 rings, all 8 keychains, both couple sets, the choker, Ruby Edge earrings, Bonebound Heart |
-| Theme | new `layout/theme.liquid` + `assets/theme.css` + 5 sections + tile images still have to be pasted into the live theme |
-| Images | 68 files ready; **every product now has at least one image**, none referenced but missing |
+| Products in this build | 45 |
+| Live on rwnd20s.in today | the 7 from the first drop, the watch, the Type-C earphones and the mystery set |
+| Not live yet | everything from rounds 4–11: 5 watch dials, 2 earphone colours, 4 bracelets, 9 rings, all 8 keychains, both couple sets, 2 chokers, Ruby Edge earrings, Bonebound Heart, Static Cross |
+| Theme | new `layout/theme.liquid` + `assets/theme.css` + 5 sections + tile art still have to be pasted into the live theme |
+| Images | every product has a hero + hover frame; placeholder art rebuilt |
 
 ## 5. Steps to finish the site
 
-Do these in order. Nothing else is pending on my side except the 6 images in §6.
-
 **A. Theme files (10 min) — Online Store → Themes → ⋯ → Edit code**
 1. `layout/theme.liquid` → replace the whole file.
-2. `assets/theme.css` → create/replace. Do not hand-edit it afterwards (it is generated).
+2. `assets/theme.css` → create/replace. Do not hand-edit it afterwards.
 3. `sections/` → add the five section files exactly as named.
-4. `assets/` → upload `tile-1.webp … tile-6.webp` and `watch-fallback.webp`.
-5. Save, then hard-refresh the storefront. Scroll the homepage once: sections should fade in and stay visible. If anything stays invisible, tell me the page and I will re-check the reveal script.
+4. `assets/` → upload `tile-1…6.webp`, `watch-fallback.webp`, `chain-fallback.webp`, `ring-fallback.webp`, `bracelet-fallback.webp` (the three fallbacks were rebuilt today).
+5. Save, hard-refresh, scroll the homepage once to confirm the reveal runs.
 
-**B. Product images (5 min) — Content → Files**
-The CSV already points every image at a stable URL on this repo, so the import will pull them in by itself. Uploading the 68 files to Content → Files is only needed if you want them served from Shopify's CDN instead of GitHub.
-
-**C. Import the catalogue (5 min) — Products → Import**
-1. Download `products_export_fixed.csv` (`https://github.com/dheenadhayalan071-debug/rwnd20s-v2/raw/main/products_export_fixed.csv`).
+**B. Import the catalogue (5 min) — Products → Import**
+1. Download `products_export_fixed.csv`.
 2. Tick **Overwrite any current products that have the same handle**.
-3. Import and wait for the summary — expect 37 products updated/created.
+3. Expect 45 products created or updated.
 
-**D. Collections (3 min) — Products → Collections**
-`chains`, `rings`, `bracelets` should already exist; add a **`keychains`** collection (smart collection, condition *Tag equals* `keychains`). The header links resolve as soon as the four collection handles exist — until then the keychain link falls back to `/collections/all`.
+**C. Collections (3 min)** — `chains`, `rings`, `bracelets` exist; add **`keychains`** (tag = `keychains`). The new chokers carry `chokers` so they land in `chains` too.
 
-**E. Spot-check after import (5 min)**
-- Y2K Watch → 5 dial variants, Black dial set as the card image, ₹1,999 prepaid / ₹2,199 COD.
-- Any chain → two variants, *Silver Snake Chain* and *Black Rope Chain*, each with its own image, same price.
-- 3-Piece Mystery Set → single `Silver` variant at ₹1,199.
-- A sale product on the collection grid → SAVE badge prints a number, not a blank pill.
-- Hover a product card → the second image swaps in.
+**D. Spot-check after import (5 min)**
+- Y2K Watch → 5 dials, Black as the card image, ₹1,999 / ₹2,199.
+- Any chain → Silver Snake Chain + Black Rope Chain, each with its own image.
+- Cat Eye Signet → Amethyst + Emerald, each with its own stone.
+- Hover any card → the detail frame swaps in.
+- SAVE badge prints a number.
 
-**F. Store settings to confirm (your side)**
-- Payments: UPI + cards live; COD enabled with the ₹150 advance rule for the watch (tag `cod-advance`).
-- Shipping: India-only zone, free over the prepaid threshold (currently free on prepaid, ₹99 COD fee).
-- Legal pages: shipping, returns, privacy, terms — required by Razorpay/Stripe for live payments.
-- Domain, favicon, and the announcement bar text (`Free shipping on prepaid · COD available`).
+**E. Store settings (your side)** — payments + COD with the ₹150 watch advance, India shipping zone, legal pages, domain, favicon, announcement bar.
 
 ## 6. Known gaps
 
-1. **The four bracelets and two rings are single-frame** — Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web and Serpent Cross now each have a studio hero, but only one image, so their cards will not swap on hover the way the chains do. A second angle per piece is the next thing to shoot or render if the hover effect matters on those six.
-2. **Spider Couple Keychains** show two split rings while every other keychain lists a trigger clip + split ring. Either the copy loosens for that one or the photo needs the clips — tell me which.
-3. **Chrome Link bracelet is priced differently from its siblings** — ₹549 from ₹1,598 (a −66% badge) where Chrome Lattice, Static Link and Deadbolt are ₹549 from ₹1,098 (−50%). Its variant was also labelled "Standard Fit (19cm)" against the 17–21cm adjustable copy for the other three; I renamed it to "Adjustable (17–21cm)" so the four read the same. Say the word if you want the compare-at price matched to ₹1,098 as well.
-4. Three frames (Heart Claw Choker, Iced Serpent Cross, Sword Heart Couple Ring) are still lit warmer than the rest. They read as a set with each other but sit a shade apart from the cool-black group.
-5. Rounds 4–10 exist only in this repo until step C is done — the live store is still running the round-3 catalogue.
+1. **Static Cross has one chain option** — the snake-chain frame exists, the Black Rope frame does not. It imports as a single Silver Snake Chain variant; the rope variant lands next.
+2. **Spider Couple Keychains** show two split rings while every other keychain lists trigger clip + split ring.
+3. **Chrome Link bracelet** is ₹549 from ₹1,598 (−66%) where its three siblings are from ₹1,098 (−50%).
+4. Three frames (Heart Claw Choker, Iced Serpent Cross, Sword Heart Couple Ring) run warmer than the rest.
+5. Rounds 4–11 exist only in this repo until step B is done.
 
 ## 7. What changed today
 
-Seven studio images were rebuilt from your photos so the catalogue shows the object you actually sell:
+**Eight new products, built from your 22 photos.** Five ring designs, a two-stone signet, a spiked choker and a cross necklace — each rendered on the same black satin in the same chrome language as the rest of the catalogue:
 
-| Product | Before | Now |
-|---|---|---|
-| Marlboro Keychain | generic white carton with a red chevron | Marlboro **100's** soft pack — crest, serif wordmark, gold 100's, on the swivel clip with the star |
-| Diet Coke Keychain | tall can, red script label | the **squat** mini can, red band, "Diet Coke" script legible |
-| Monster Keychain | plain silver tube, no branding | matte **black** can, green claw, MONSTER ENERGY legible |
-| Pink Iced Cross | ornate gothic filigree cross | straight-armed steel cross with a row of **square pink crystals** per arm |
-| Red Iced Cross | ornate gothic filigree cross | straight-armed steel cross with **square ruby-red crystals** per arm |
-| Orbit Star ring | wide twin-star ring | **slim open band with one small star** and a single crimson stone |
-| Sword Heart Couple Pendant | rhinestone heart | **red enamel heart pierced by a steel sword** + companion sword charm with a crimson crystal |
+| Product | Handle | Price | From |
+|---|---|---|---|
+| Bone Idol (skull ring, crimson eyes) | `bone-idol-ring` | ₹399 | ₹799 |
+| Crown Bolt (crowned beast crest) | `crown-bolt-ring` | ₹399 | ₹799 |
+| Cross Lock (crucifix ring) | `cross-lock-ring` | ₹349 | ₹698 |
+| Wyrm Fin (dragon-fin filigree) | `wyrm-fin-ring` | ₹399 | ₹799 |
+| Fang Head (wolf-head ring) | `fang-head-ring` | ₹399 | ₹799 |
+| Cat Eye Signet — Amethyst · Emerald | `cat-eye-signet` | ₹449 | ₹899 |
+| Thornbite Choker (cone spikes, T-bar) | `thornbite-choker` | ₹449 | ₹899 |
+| Static Cross (steel cross necklace) | `static-cross` | ₹549 | ₹1,098 |
 
-The six products that had no image at all — Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web, Serpent Cross — now have studio heroes in the same black satin and chrome, and the stale Shopify-CDN image row on Serpent Cross (pointing at a file that was never uploaded) was removed. The CSV is now 93 rows for the same 37 products.
+**Chains no longer read small.** Nine necklaces were re-framed around the charm instead of the full length of chain — Milk Drop, Crimson Cup, Star Sigil, Silver Can, Cobalt Can, Cherry Can, Ivory Carton, Static Cross and Iced Serpent Cross. The pendant is now the subject of the frame rather than a detail lost in the corner.
 
-Copy was rewritten to match for all seven products — description and design line — plus the image alt text and SEO description of the two crosses, so the words and the photographs no longer disagree. Compare them side by side in `image-lab/round10-refresh.jpg`.
+**Hover works on every product.** Twenty single-frame products got a `-detail` frame — a centred crop on the piece itself, sharpened to hold up at card size. Every card now swaps to a closer view on hover, and the nine re-framed chains got theirs rebuilt from the new crop.
+
+**Placeholders rebuilt.** `image-lab/collection-preview.jpg` is a new editorial still life (snake chain, signet with a crimson stone, curb bracelet, star charm), and the three category fallbacks — `chain-`, `ring-`, `bracelet-fallback.webp` — are crops of it, so a product with no image now falls back to a real photograph instead of old AI art.

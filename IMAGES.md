@@ -343,3 +343,28 @@ Copy was rewritten to follow (descriptions and design lines for all seven, alt t
 | Serpent Cross | `y2k-cyber-signet-ring.jpg` — serpent coiled around a cross, deep relief |
 
 The stale Shopify-CDN image row on Serpent Cross (two `whatsapp_image` files that were never uploaded) was deleted, so the CSV is now 93 rows for the same 37 products.
+
+## Round 11 — the asset folder (22 photos)
+
+Twenty-two phone photos landed in the `Rwnd20s assets` Drive folder: nine flat-lays of chains and bracelets on white marble and thirteen of rings on a table. They are reference, not catalogue art — the colour grade, the marble and the depth of field do not belong in this store.
+
+**Eight new products came out of them**, rendered on the same black satin with the same warm key light as every other frame:
+
+| Product | File | Design from the photo |
+|---|---|---|
+| Bone Idol | `bone-idol-ring.jpg` | full skull face, crimson stones in the sockets |
+| Crown Bolt | `crown-bolt-ring.jpg` | crown over a snarling beast crest |
+| Cross Lock | `cross-lock-ring.jpg` | latin cross across an open band, rope edge |
+| Wyrm Fin | `wyrm-fin-ring.jpg` | scaled fin sweeping over the band |
+| Fang Head | `fang-head-ring.jpg` | chased wolf head, crimson eyes |
+| Cat Eye Signet | `cat-eye-signet-amethyst.jpg` · `-emerald.jpg` | claw-set cat's-eye cabochon, engraved band |
+| Thornbite Choker | `thornbite-choker.jpg` | curb chain, screw-on cone spikes, T-bar |
+| Static Cross | `static-cross.jpg` | steel cross on a round snake chain, star at the clasp |
+
+Backdrops were measured after generation and gained toward the set's satin (clamped to ±12%) so the new frames sit in the same light — the choker came back navy and the cross came back brown before that pass.
+
+**Chains were reading small.** Nine necklaces were cropped around the charm instead of the whole chain and rebuilt at 1200²: `chain-1`, `chain-2`, `chain-3`, `silver-tonic`, `cobalt-tonic`, `scarlet-tonic`, `ivory-carton`, `static-cross`, `iced-serpent-cross-studio`. The subject now fills the frame the way the rings and keychains do.
+
+**Hover on every card.** Twenty products had a single image. Each got a `<name>-detail.jpg` — a centred crop on the piece at 78% and a light unsharp — so every card swaps to a closer view on hover. The nine re-framed chains had theirs rebuilt from the new crop at 85% to avoid a double upscale.
+
+**Placeholders.** `image-lab/collection-preview.jpg` is a new editorial still life — snake chain, crimson signet, curb bracelet, star charm on satin. `chain-fallback.webp`, `ring-fallback.webp` and `bracelet-fallback.webp` are now crops of it, so an image-less product falls back to a real photograph.
