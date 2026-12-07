@@ -1,8 +1,8 @@
 # RWND20s — product list and launch report
 
 **Snapshot:** 22 November 2026 · branch `arena/20b2e6b3-rwnd20s-v2` (merged to `main`)  
-**Source of truth:** `products_export_fixed.csv` — 129 rows / 45 products, 52 columns, Shopify product-import format  
-**Images:** `product-images/` — 104 files, all 1200×1200 q85 progressive; 104 referenced, 0 missing. Every product has a hero **and** a hover frame.
+**Source of truth:** `products_export_fixed.csv` — 135 rows / 48 products, 52 columns, Shopify product-import format  
+**Images:** `product-images/` — 110 files, all 1200×1200 q85 progressive; 110 referenced, 0 missing. Every product has a hero **and** a hover frame.
 
 ## 1. Everything at a glance
 
@@ -35,24 +35,27 @@
 | 25 | Sword Heart Couple Pendant | Necklaces | ₹499 | ₹999 | −50% | single | 2 | not yet |
 | 26 | Thornbite Choker | Necklaces | ₹449 | ₹899 | −50% | single | 2 | not yet |
 | 27 | Static Cross | Necklaces | ₹549 | ₹1,098 | −50% | 1 | 2 | not yet |
-| 28 | Deadbolt | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
-| 29 | Static Link | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
-| 30 | Chrome Lattice | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
-| 31 | Chrome Link | Bracelets | ₹549 | ₹1,598 | −66% | 1 | 2 | not yet |
-| 32 | Orbit Star | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
-| 33 | Crimson Web | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
-| 34 | Heart Halo | Rings | ₹349 | ₹698 | −50% | single | 2 | yes |
-| 35 | Serpent Cross | Rings | ₹349 | ₹998 | −65% | single | 2 | not yet |
-| 36 | Heart Sword Couple Ring | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 37 | Bone Idol | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 38 | Crown Bolt | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 39 | Cross Lock | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
-| 40 | Wyrm Fin | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 41 | Fang Head | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
-| 42 | Cat Eye Signet | Rings | ₹449 | ₹899 | −50% | 2 | 2 | not yet |
-| 43 | Y2K Watch | Watches | ₹1,999 | ₹4,998 | −60% | 10 | 5 | yes |
-| 44 | Chrome Wired Earphones (TYPE-C) | Audio | ₹999 | ₹2,998 | −67% | 2 | 2 | yes |
-| 45 | 3-Piece Y2K Mystery Cyber Set | Sets | ₹1,199 | ₹2,894 | −59% | 1 | 2 | yes |
+| 28 | Paperclip Chain | Necklaces | ₹599 | ₹1,199 | −50% | 1 | 2 | not yet |
+| 29 | Curb Chain | Necklaces | ₹599 | ₹1,199 | −50% | 1 | 2 | not yet |
+| 30 | Prism Bar | Necklaces | ₹549 | ₹1,098 | −50% | 1 | 2 | not yet |
+| 31 | Deadbolt | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
+| 32 | Static Link | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
+| 33 | Chrome Lattice | Bracelets | ₹549 | ₹1,098 | −50% | single | 2 | not yet |
+| 34 | Chrome Link | Bracelets | ₹549 | ₹1,598 | −66% | 1 | 2 | not yet |
+| 35 | Orbit Star | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
+| 36 | Crimson Web | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
+| 37 | Heart Halo | Rings | ₹349 | ₹698 | −50% | single | 2 | yes |
+| 38 | Serpent Cross | Rings | ₹349 | ₹998 | −65% | single | 2 | not yet |
+| 39 | Heart Sword Couple Ring | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 40 | Bone Idol | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 41 | Crown Bolt | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 42 | Cross Lock | Rings | ₹349 | ₹698 | −50% | single | 2 | not yet |
+| 43 | Wyrm Fin | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 44 | Fang Head | Rings | ₹399 | ₹799 | −50% | single | 2 | not yet |
+| 45 | Cat Eye Signet | Rings | ₹449 | ₹899 | −50% | 2 | 2 | not yet |
+| 46 | Y2K Watch | Watches | ₹1,999 | ₹4,998 | −60% | 10 | 5 | yes |
+| 47 | Chrome Wired Earphones (TYPE-C) | Audio | ₹999 | ₹2,998 | −67% | 2 | 2 | yes |
+| 48 | 3-Piece Y2K Mystery Cyber Set | Sets | ₹1,199 | ₹2,894 | −59% | 1 | 2 | yes |
 
 ## 2. Every product in detail
 
@@ -188,7 +191,7 @@ _Single variant — no option picker on the product page._
 
 Images: `gta-vi-keychain-studio.jpg`, `gta-vi-keychain-studio-detail.jpg`
 
-### Necklaces (19)
+### Necklaces (22)
 
 #### Thorned Romance  
 `earring-3` · ₹399 on sale from ₹649 (−39%) · tags: `chains, y2k-chains, under-500`
@@ -542,6 +545,60 @@ Images: `thornbite-choker.jpg`, `thornbite-choker-detail.jpg`
 
 Images: `static-cross.jpg`, `static-cross-detail.jpg`
 
+#### Paperclip Chain  
+`paperclip-chain` · ₹599 on sale from ₹1,199 (−50%) · tags: `chains, y2k-chains, under-600`
+
+> Elongated links, no ornament. Paperclip Chain runs long polished links the width of a fingernail end to end, the plainest piece in the drop and the one that stacks with everything.
+
+| Spec | Value |
+|------|-------|
+| Design | Elongated paperclip links, lobster clasp |
+| Material | 316L surgical stainless steel |
+| Chain | 45cm (18in) round snake chain with 5cm extender and lobster clasp |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹599 | `paperclip-chain.jpg` |
+
+Images: `paperclip-chain.jpg`, `paperclip-chain-detail.jpg`
+
+#### Curb Chain  
+`curb-chain` · ₹599 on sale from ₹1,199 (−50%) · tags: `chains, y2k-chains, under-600`
+
+> Weight before detail. Curb Chain is flat-faced curb links at heavy gauge, closed with a solid box clasp — the chain you wear alone, with no pendant to distract from it.
+
+| Spec | Value |
+|------|-------|
+| Design | Heavy flat-faced curb links, box clasp |
+| Material | 316L surgical stainless steel |
+| Chain | 45cm (18in) round snake chain with 5cm extender and lobster clasp |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹599 | `curb-chain.jpg` |
+
+Images: `curb-chain.jpg`, `curb-chain-detail.jpg`
+
+#### Prism Bar  
+`prism-bar` · ₹549 on sale from ₹1,098 (−50%) · tags: `chains, y2k-chains, under-600`
+
+> A bar of broken colour. Prism Bar paves a rectangular pendant edge to edge with square crystals — ruby red, sapphire blue and clear white — so it throws light in three directions at once.
+
+| Spec | Value |
+|------|-------|
+| Design | Rectangular pendant paved with red, blue and white square crystals |
+| Material | 316L surgical stainless steel |
+| Chain | 45cm (18in) round snake chain with 5cm extender and lobster clasp |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹549 | `prism-cluster.jpg` |
+
+Images: `prism-cluster.jpg`, `prism-cluster-detail.jpg`
+
 ### Bracelets (4)
 
 #### Deadbolt  
@@ -865,7 +922,7 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 
 ## 3. Image inventory
 
-104 distinct images in use.
+110 distinct images in use.
 
 | File | Used by |
 |------|---------|
@@ -973,14 +1030,20 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 | `thornbite-choker-detail.jpg` | Thornbite Choker |
 | `static-cross.jpg` | Static Cross |
 | `static-cross-detail.jpg` | Static Cross |
+| `paperclip-chain.jpg` | Paperclip Chain |
+| `paperclip-chain-detail.jpg` | Paperclip Chain |
+| `curb-chain.jpg` | Curb Chain |
+| `curb-chain-detail.jpg` | Curb Chain |
+| `prism-cluster.jpg` | Prism Bar |
+| `prism-cluster-detail.jpg` | Prism Bar |
 
 ## 4. Where the store stands
 
 | | |
 |---|---|
-| Products in this build | 45 |
+| Products in this build | 48 |
 | Live on rwnd20s.in today | the 7 from the first drop, the watch, the Type-C earphones and the mystery set |
-| Not live yet | everything from rounds 4–11: 5 watch dials, 2 earphone colours, 4 bracelets, 9 rings, all 8 keychains, both couple sets, 2 chokers, Ruby Edge earrings, Bonebound Heart, Static Cross |
+| Not live yet | everything from rounds 4–12: 5 watch dials, 2 earphone colours, 4 bracelets, 9 rings, all 8 keychains, both couple sets, 2 chokers, 4 chain-only pieces (Static Cross, Paperclip Chain, Curb Chain, Prism Bar), Ruby Edge earrings, Bonebound Heart |
 | Theme | new `layout/theme.liquid` + `assets/theme.css` + 5 sections + tile art still have to be pasted into the live theme |
 | Images | every product has a hero + hover frame; placeholder art rebuilt |
 
@@ -996,7 +1059,7 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 **B. Import the catalogue (5 min) — Products → Import**
 1. Download `products_export_fixed.csv`.
 2. Tick **Overwrite any current products that have the same handle**.
-3. Expect 45 products created or updated.
+3. Expect 48 products created or updated.
 
 **C. Collections (3 min)** — `chains`, `rings`, `bracelets` exist; add **`keychains`** (tag = `keychains`). The new chokers carry `chokers` so they land in `chains` too.
 
@@ -1011,13 +1074,30 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 
 ## 6. Known gaps
 
-1. **Static Cross has one chain option** — the snake-chain frame exists, the Black Rope frame does not. It imports as a single Silver Snake Chain variant; the rope variant lands next.
-2. **Spider Couple Keychains** show two split rings while every other keychain lists trigger clip + split ring.
-3. **Chrome Link bracelet** is ₹549 from ₹1,598 (−66%) where its three siblings are from ₹1,098 (−50%).
-4. Three frames (Heart Claw Choker, Iced Serpent Cross, Sword Heart Couple Ring) run warmer than the rest.
-5. Rounds 4–11 exist only in this repo until step B is done.
+1. **Four necklaces have one chain option** — Static Cross, Paperclip Chain, Curb Chain and Prism Bar ship on the silver snake chain only; the Black Rope frames do not exist yet, so each imports as a single variant.
+2. **Four frames still read cheap** — the two earphone frames (a coiled cable rather than in-ear chrome), Static Link's clasp and the 3-piece set's red podium. Flagged, not yet re-shot.
+3. **Spider Couple Keychains** show two split rings while every other keychain lists trigger clip + split ring.
+4. **Chrome Link bracelet** is ₹549 from ₹1,598 (−66%) where its three siblings are from ₹1,098 (−50%).
+5. Three frames (Heart Claw Choker, Iced Serpent Cross, Sword Heart Couple Ring) run warmer than the rest.
+6. Rounds 4–12 exist only in this repo until step B is done.
 
-## 7. What changed today
+## 7. What changed in this pass
+
+**Three more chains from the photo drop** — Paperclip Chain (`paperclip-chain`, ₹599 from ₹1,199), Curb Chain (`curb-chain`, ₹599 from ₹1,199) and Prism Bar (`prism-bar`, ₹549 from ₹1,098), a rectangular pendant paved in red, blue and white crystals.
+
+**Five broken frames rebuilt:**
+
+| Product | What was wrong | Now |
+|---|---|---|
+| Crimson Web (`ring-2`) | the band rendered as a black blob under a floating face | clean chrome shank, engraved web face, both lit |
+| Serpent Cross ring | the serpent relief read as a dollar sign | snake with a visible head coiled around the cross |
+| GTA VI Keychain | the cover art was mush, title illegible | "grand theft auto" script and the VI badge legible on the palm-tree artwork |
+| Mix Wine Bottle | flat cartoon bottles | five real glass bottles with labels and foil capsules |
+| Heart Sword Couple Ring | two mangled rings, sword reduced to antennae | two clean chrome bands, one wrapped by a sword, one crowned by a ruby heart |
+
+Two renders were rejected outright — a skull-charm necklace that came back as a plain cross chain and a ruby cluster that came back as a paved heart — so they were deleted rather than shipped, and they are queued for a re-shoot.
+
+## 8. Earlier in this build
 
 **Eight new products, built from your 22 photos.** Five ring designs, a two-stone signet, a spiked choker and a cross necklace — each rendered on the same black satin in the same chrome language as the rest of the catalogue:
 

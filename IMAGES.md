@@ -368,3 +368,27 @@ Backdrops were measured after generation and gained toward the set's satin (clam
 **Hover on every card.** Twenty products had a single image. Each got a `<name>-detail.jpg` — a centred crop on the piece at 78% and a light unsharp — so every card swaps to a closer view on hover. The nine re-framed chains had theirs rebuilt from the new crop at 85% to avoid a double upscale.
 
 **Placeholders.** `image-lab/collection-preview.jpg` is a new editorial still life — snake chain, crimson signet, curb bracelet, star charm on satin. `chain-fallback.webp`, `ring-fallback.webp` and `bracelet-fallback.webp` are now crops of it, so an image-less product falls back to a real photograph.
+
+## Round 12 — the pendants and chains that were still sitting in the folder
+
+The 22 photos hold more pieces than the first pass pulled. Three more necklaces came out of them:
+
+| Product | Handle | File | From the photo |
+|---|---|---|---|
+| Paperclip Chain | `paperclip-chain` | `paperclip-chain.jpg` | long elongated paperclip links, lobster clasp + extender |
+| Curb Chain | `curb-chain` | `curb-chain.jpg` | heavy flat-faced curb links, solid box clasp |
+| Prism Bar | `prism-bar` | `prism-cluster.jpg` | rectangular pendant paved edge to edge in red, blue and white crystals |
+
+**Five frames that read as broken were rebuilt:**
+
+| Product | Problem | Fix |
+|---|---|---|
+| `ring-2` Crimson Web | band rendered as a black blob, face floating | clean chrome shank + engraved web face, both lit |
+| `y2k-cyber-signet-ring` Serpent Cross | the serpent relief read as a **$** | snake with a visible head coiled once around the cross |
+| `gta-vi-keychain-studio` | cover art was mush, title illegible | `grand theft auto` script + `VI` badge legible on the palm-tree art |
+| `wine-flight-keychain-studio` | flat cartoon bottles | five real glass bottles, labels and foil capsules |
+| `sword-heart-couple-ring` | two mangled rings, sword reduced to antennae | two clean bands — one wrapped by a sword, one crowned by a ruby heart |
+
+Every rebuilt hero had its `-detail` hover frame regenerated from the new file.
+
+**Two renders were thrown away rather than shipped:** a skull-charm necklace that came back as a plain cross chain (`bone-drop`) and a ruby cluster that came back as a paved heart (`ruby-nest`). Both files were deleted, no product was invented to fit them, and both pieces go back in the queue.
