@@ -1081,6 +1081,8 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 5. Three frames (Heart Claw Choker, Iced Serpent Cross, Sword Heart Couple Ring) run warmer than the rest.
 6. Rounds 4–12 exist only in this repo until step B is done.
 
+*A file-by-file image audit is in `ASSET-AUDIT.md` — of the 110 product frames, 28 are broken and 54 are weak; 11 items need a fresh photo from you before I can fix them.*
+
 ## 7. What changed in this pass
 
 **Three more chains from the photo drop** — Paperclip Chain (`paperclip-chain`, ₹599 from ₹1,199), Curb Chain (`curb-chain`, ₹599 from ₹1,199) and Prism Bar (`prism-bar`, ₹549 from ₹1,098), a rectangular pendant paved in red, blue and white crystals.
