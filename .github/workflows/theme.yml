@@ -1,0 +1,34 @@
+name: Theme checks
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      # The committed stylesheet must be reproducible from the committed config.
+      # This is the gate that would have caught the hero gradients silently
+      # disappearing when tailwind.css drifted from the markup.
+      - name: Tailwind is up to date
+        run: npm run check:css
+
+      # Structural checks: JSON/schema validity, asset_url targets, duplicate ids,
+      # every Tailwind utility the markup uses, and CSV ↔ product-images parity.
+      - name: Theme structure
+        run: npm run check:theme
+
+      # Unit tests for the founder-fee / free-delivery money math.
+      - name: Cart money tests
+        run: npm test

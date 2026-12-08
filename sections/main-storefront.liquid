@@ -1,30 +1,6 @@
 <!-- sections/main-storefront.liquid -->
-{%- comment -%} Card-frame CSS is inlined so the grid stays correct even if assets/theme.css is an older copy. {%- endcomment -%}
-<style>
-  .rwnd-media{position:relative;isolation:isolate}
-  .rwnd-media-img{transition:transform .6s cubic-bezier(.22,.61,.36,1),filter .45s ease;will-change:transform}
-  .rwnd-media:hover .rwnd-media-img,.group:hover .rwnd-media-img{transform:scale(1.05);filter:saturate(1.06) contrast(1.03)}
-  /* second frame — the worn shot cross-fades over the studio shot, in place */
-  .rwnd-media-alt{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;
-    transition:opacity .4s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
-  .rwnd-media:hover .rwnd-media-alt,.group:hover .rwnd-media-alt{opacity:1}
-  /* badges stack vertically, so a long SAVE can never collide with the taxonomy chip */
-  .rwnd-badges{position:absolute;top:8px;left:8px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;
-    gap:4px;max-width:calc(100% - 16px);pointer-events:none}
-  .rwnd-badges .rwnd-badge{position:static;display:inline-block;max-width:100%;padding:2px 6px;font-size:9px;font-weight:700;
-    line-height:1.4;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    border:1px solid #2a2a33;background:#16161c;color:#8b8b96}
-  .rwnd-badges .rwnd-badge--save{border-color:#ff0033;color:#ff0033}
-  .rwnd-badges .rwnd-badge--type.is-hot{border-color:#ff0033;background:rgba(255,0,51,.18);color:#ff0033}
-  /* prices never split between the currency and the number */
-  .rwnd-price-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;row-gap:0}
-  .rwnd-price-row>span{white-space:nowrap}
-  .rwnd-price-row .rwnd-price--was{font-size:10px;text-decoration:line-through;color:#8b8b96}
-  @media (hover:none){.rwnd-media-alt{display:none}}
-  @media (prefers-reduced-motion:reduce){.rwnd-media-img,.rwnd-media-alt{transition-duration:.01ms!important}}
-</style>
-
-
+{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
+{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 {% assign configured_collection = section.settings.collection %}
 {% if configured_collection != blank %}
   {% assign archive_collection = configured_collection %}
@@ -60,10 +36,27 @@
   {% assign hero_image_url = blank %}
   {% assign hero_image_w = blank %}
   {% assign hero_image_h = blank %}
+  {% assign hero_image_srcset = blank %}
   {% if section.settings.hero_image %}
     {% assign hero_image_url = section.settings.hero_image | image_url: width: 1200 %}
+    {% assign hero_image_w = section.settings.hero_image.width %}
+    {% assign hero_image_h = section.settings.hero_image.height %}
+    {% capture hero_image_srcset -%}
+      {{ section.settings.hero_image | image_url: width: 640 }} 640w,
+      {{ section.settings.hero_image | image_url: width: 960 }} 960w,
+      {{ section.settings.hero_image | image_url: width: 1200 }} 1200w,
+      {{ section.settings.hero_image | image_url: width: 1800 }} 1800w
+    {%- endcapture %}
   {% elsif spotlight_product.featured_image %}
     {% assign hero_image_url = spotlight_product.featured_image | image_url: width: 1200 %}
+    {% assign hero_image_w = spotlight_product.featured_image.width %}
+    {% assign hero_image_h = spotlight_product.featured_image.height %}
+    {% capture hero_image_srcset -%}
+      {{ spotlight_product.featured_image | image_url: width: 640 }} 640w,
+      {{ spotlight_product.featured_image | image_url: width: 960 }} 960w,
+      {{ spotlight_product.featured_image | image_url: width: 1200 }} 1200w,
+      {{ spotlight_product.featured_image | image_url: width: 1800 }} 1800w
+    {%- endcapture %}
   {% else %}
     {% assign hero_image_url = 'hero-default.webp' | asset_url %}
     {% assign hero_image_w = 1671 %}
@@ -83,11 +76,9 @@
     <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
       <img
         src="{{ hero_image_url }}"
+        {% if hero_image_srcset != blank %}srcset="{{ hero_image_srcset | strip }}" sizes="100vw"{% endif %}
         alt=""
-       {% if hero_image_w != blank %}
-        width="{{ hero_image_w }}"
-        height="{{ hero_image_h }}"
-        {% endif %}
+        {% if hero_image_w != blank %}width="{{ hero_image_w }}" height="{{ hero_image_h }}"{% endif %}
         loading="eager"
         decoding="async"
         fetchpriority="high"
@@ -463,7 +454,7 @@
             {% if grid_saving > 0 %}
               <span class="rwnd-badge rwnd-badge--save">SAVE {{ grid_saving | money }}</span>
             {% endif %}
-            <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% else %}DROP 01{% endif %}</span>
+            <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif p_cat == 'keychain' %}HARDWARE CHARM{% else %}DROP 01{% endif %}</span>
           </div>
         </div>
 
@@ -549,7 +540,7 @@
         <p class="mt-1 text-[10px] uppercase text-muted">Classified Mystery Vault</p>
       </a>
       <a href="{{ shipping_page_url }}" class="group border border-line bg-card p-4 transition-all hover:border-brand">
-        <span class="text-xl sm:text-2xl font-bold text-white group-hover:text-brand transition-colors">₹999+</span>
+        <span class="text-xl sm:text-2xl font-bold text-white group-hover:text-brand transition-colors">{{ free_delivery_label }}+</span>
         <p class="mt-1 text-[10px] uppercase text-muted">Free Delivery</p>
       </a>
     </div>
@@ -618,7 +609,7 @@
 
     <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2">
       <a
-        href="https://wa.me/918921946228?text=Yo%20RWND20s%2C%20submitting%20my%20hardware%20fit%20pic%20for%20Community%20Dispatches%3A"
+        href="https://wa.me/{{ settings.support_whatsapp_number | default: '918921946228' }}?text=Yo%20RWND20s%2C%20submitting%20my%20hardware%20fit%20pic%20for%20Community%20Dispatches%3A"
         target="_blank"
         rel="noopener"
         class="inline-flex h-10 items-center justify-center bg-brand px-4 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-brand-dark transition-colors"
@@ -626,7 +617,7 @@
         + SUBMIT YOUR FIT →
       </a>
       <a
-        href="https://instagram.com/rwnd20s"
+        href="https://instagram.com/{{ settings.support_instagram_handle | default: 'rwnd20s' }}"
         target="_blank"
         rel="noopener"
         class="inline-flex h-10 items-center justify-center border border-line bg-surface px-4 text-[11px] font-bold uppercase tracking-wider text-white hover:border-brand transition-colors"
@@ -684,7 +675,7 @@
     {% else %}
       {% for i in (1..6) %}
         <a
-          href="https://wa.me/918921946228?text=Yo%20RWND20s%2C%20submitting%20my%20hardware%20fit%20pic%20for%20Slot%200{{ i }}%3A"
+          href="https://wa.me/{{ settings.support_whatsapp_number | default: '918921946228' }}?text=Yo%20RWND20s%2C%20submitting%20my%20hardware%20fit%20pic%20for%20Slot%200{{ i }}%3A"
           target="_blank"
           rel="noopener"
           class="group relative aspect-square w-full overflow-hidden border border-line bg-surface flex flex-col items-center justify-center p-3 text-center hover:border-brand transition-colors"

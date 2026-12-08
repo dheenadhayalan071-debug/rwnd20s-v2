@@ -1,0 +1,4 @@
+/* Tailwind entry point — compiled into assets/tailwind.css (see package.json). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

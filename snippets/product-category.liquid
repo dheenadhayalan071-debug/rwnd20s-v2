@@ -5,7 +5,7 @@
 
   Renders exactly ONE token, with no surrounding whitespace:
 
-      set | watch | audio | bracelet | necklace | ring
+      set | watch | audio | keychain | bracelet | necklace | ring
 
   Usage:
 
@@ -22,6 +22,11 @@
   Keep the category list here in sync with:
     - sections/main-collection.liquid  (filter tabs + FILTER_SYNONYMS)
     - sections/header.liquid, sections/footer.liquid (nav)
+    - assets/theme.css, sections/main-collection/search badges (type label)
+
+  `keychain` MUST stay above the necklace/bracelet branches: keychain products
+  are tagged `keychains`, and `necklaces/chains` also contains the substring
+  "chain", so a lower branch would silently swallow the whole keychain line.
 {%- endcomment -%}
 {%- assign pc_tags = product.tags -%}
 {%- assign pc_tags_key = product.tags | join: ' ' | downcase -%}
@@ -37,6 +42,8 @@
   {%- assign pc = 'watch' -%}
 {%- elsif pc_tags contains 'earphones' or pc_tags contains 'type-c-earphones' or pc_type contains 'audio' -%}
   {%- assign pc = 'audio' -%}
+{%- elsif pc_tags contains 'keychains' or pc_tags contains 'keychain' or pc_type contains 'keychain' or pc_tags_key contains 'keychain' -%}
+  {%- assign pc = 'keychain' -%}
 {%- elsif pc_tags contains 'bracelets' or pc_tags contains 'bracelet' or pc_tags_key contains 'bracelet' -%}
   {%- assign pc = 'bracelet' -%}
 {%- elsif pc_tags contains 'necklaces' or pc_tags contains 'pendants' or pc_tags contains 'chains' or pc_tags_key contains 'necklace' or pc_tags_key contains 'pendant' or pc_tags_key contains 'chain' -%}
@@ -45,7 +52,9 @@
   {%- assign pc = 'ring' -%}
 {%- else -%}
   {%- comment -%} No taxonomy tags at all — last-resort handle/title guess. {%- endcomment -%}
-  {%- if pc_handle contains 'bracelet' or pc_title contains 'bracelet' -%}
+  {%- if pc_handle contains 'keychain' or pc_title contains 'keychain' -%}
+    {%- assign pc = 'keychain' -%}
+  {%- elsif pc_handle contains 'bracelet' or pc_title contains 'bracelet' -%}
     {%- assign pc = 'bracelet' -%}
   {%- elsif pc_handle contains 'ring' or pc_title contains 'ring' -%}
     {%- assign pc = 'ring' -%}

@@ -15,14 +15,25 @@
 
   var MADURAI_PIN_MIN = 625001;
   var MADURAI_PIN_MAX = 625020;
-  var FREE_DELIVERY_THRESHOLD = 99900; // ₹999 in paise (informational)
-  var FOUNDER_FEE = (function () {
-    var raw = window.RWND_FOUNDER_FEE;
-    var parsed = parseFloat(raw);
-    if (isNaN(parsed)) return 49900; // fallback ₹499, in paise
-    // Theme settings pass the fee in rupees (e.g. 499); treat anything >= 1000 as already paise.
-    return parsed >= 1000 ? Math.round(parsed) : Math.round(parsed * 100);
+  // Free-delivery threshold comes from Settings → Store setup (rupees there,
+  // paise here so it can be compared against /cart.js totals).
+  var FREE_DELIVERY_THRESHOLD_RUPEES = (function () {
+    var parsed = parseFloat(window.RWND_FREE_DELIVERY_THRESHOLD);
+    if (isNaN(parsed) || parsed <= 0) return 999;
+    return Math.round(parsed);
   })();
+  var FREE_DELIVERY_THRESHOLD = FREE_DELIVERY_THRESHOLD_RUPEES * 100;
+  // The theme setting `founder_delivery_fee` is ALWAYS in rupees (its schema
+  // label, min/max and step are all rupees). An earlier "treat >= 1000 as
+  // already paise" guess turned a ₹1000 fee into ₹10 on screen, which is
+  // exactly the kind of mismatch the cart is supposed to avoid.
+  var FOUNDER_FEE_RUPEES = (function () {
+    var parsed = parseFloat(window.RWND_FOUNDER_FEE);
+    if (isNaN(parsed) || parsed < 0) return 499; // fallback ₹499
+    return Math.round(parsed);
+  })();
+  // Everything internal is in paise so it can be folded into /cart.js totals.
+  var FOUNDER_FEE = FOUNDER_FEE_RUPEES * 100;
 
   var state = { cart: null };
 
@@ -179,7 +190,9 @@
 
     container.innerHTML = cart.items.map(function (item) {
       const isEarphone = /earphone|ear-01/i.test(item.product_title + ' ' + (item.handle || ''));
-      const qty = Math.max(1, item.quantity); // never decrement below 1
+      // At qty 1 the decrement control removes the line (standard cart behaviour).
+      // Clamping it to 1 sent a no-op /cart/change.js request and looked broken.
+      const atFloor = item.quantity <= 1;
       return `
         <article class="flex flex-col gap-4 border border-line bg-surface p-4 sm:flex-row sm:items-center">
           <div class="flex h-24 w-24 shrink-0 items-center justify-center border border-line bg-card p-2">
@@ -204,9 +217,9 @@
             </div>
             <div class="mt-auto flex items-center justify-between border-t border-line pt-3">
               <div class="flex items-center border border-line bg-card">
-                <button type="button" data-rwnd-line-key="${escapeHTML(item.key)}" data-rwnd-qty="${Math.max(1, item.quantity - 1)}"
-                  aria-label="Decrease quantity"
-                  class="flex h-10 w-10 items-center justify-center font-mono-tech text-sm font-bold text-muted transition-colors hover:text-bone cursor-pointer select-none">−</button>
+                <button type="button" data-rwnd-line-key="${escapeHTML(item.key)}" data-rwnd-qty="${atFloor ? 0 : item.quantity - 1}"
+                  aria-label="${atFloor ? 'Remove item' : 'Decrease quantity'}"
+                  class="flex h-10 w-10 items-center justify-center font-mono-tech text-sm font-bold transition-colors cursor-pointer select-none ${atFloor ? 'text-muted/50 hover:text-brand' : 'text-muted hover:text-bone'}">−</button>
                 <span class="w-8 text-center font-mono-tech text-xs font-bold text-bone">${item.quantity}</span>
                 <button type="button" data-rwnd-line-key="${escapeHTML(item.key)}" data-rwnd-qty="${item.quantity + 1}"
                   aria-label="Increase quantity"
@@ -249,9 +262,10 @@
     const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - (cart.total_price || 0));
     const thresholdText = document.getElementById('rwnd-shipping-threshold-text');
     if (thresholdText) {
+      var thresholdLabel = '₹' + FREE_DELIVERY_THRESHOLD_RUPEES.toLocaleString('en-IN');
       thresholdText.textContent = remaining === 0
-        ? '✓ FREE DELIVERY THRESHOLD MET (₹999+)'
-        : 'ADD ' + formatMoney(remaining, cart.currency) + ' FOR FREE DELIVERY (₹999+)';
+        ? '✓ FREE DELIVERY THRESHOLD MET (' + thresholdLabel + '+)'
+        : 'ADD ' + formatMoney(remaining, cart.currency) + ' FOR FREE DELIVERY (' + thresholdLabel + '+)';
     }
 
     const shippingBar = document.getElementById('rwnd-cart-shipping-bar');
@@ -389,7 +403,7 @@
         attributes: {
           'Dispatch Mode': activeDispatchMode(),
           'Dispatch Fee': activeDispatchMode().indexOf('Hand Delivery by Founders') !== -1
-            ? '₹' + Math.round(FOUNDER_FEE / 100)
+            ? '₹' + FOUNDER_FEE_RUPEES
             : 'Standard',
           'Madurai Delivery PIN': activePin()
         }
@@ -533,7 +547,8 @@
     refresh: refreshCart,
     add: addToCart,
     changeLine: changeLine,
-    isMaduraiPin: isMaduraiPin
+    isMaduraiPin: isMaduraiPin,
+    founderFeeRupees: FOUNDER_FEE_RUPEES
   };
 
   window.handleMainCartCheckout = goToCheckout;

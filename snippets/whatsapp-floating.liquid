@@ -1,7 +1,7 @@
 <!-- snippets/whatsapp-floating.liquid -->
 <aside aria-label="Direct Dispatch Inquiries" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-[140]">
   <a 
-    href="https://wa.me/918921946228?text=Hey!%20I%20have%20a%20question%20about%20RWND20S%20products." 
+    href="https://wa.me/{{ settings.support_whatsapp_number | default: '918921946228' }}?text=Hey!%20I%20have%20a%20question%20about%20RWND20S%20products." 
     target="_blank" 
     rel="noopener noreferrer"
     aria-label="Chat with RWND20s on WhatsApp"

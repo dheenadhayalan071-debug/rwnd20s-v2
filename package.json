@@ -1,0 +1,19 @@
+{
+  "name": "rwnd20s-theme",
+  "version": "2.0.0",
+  "private": true,
+  "description": "RWND20s Shopify theme \u2014 build tooling for the precompiled Tailwind stylesheet.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i input.css -o assets/tailwind.css --minify",
+    "check:css": "node scripts/check-css.mjs",
+    "check:theme": "node scripts/check-theme.mjs",
+    "test": "node scripts/test-cart-money.mjs",
+    "check": "npm run check:theme && npm test"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.16"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
