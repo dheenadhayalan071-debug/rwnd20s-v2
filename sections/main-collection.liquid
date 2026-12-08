@@ -172,20 +172,20 @@
                   {% else %}CHAIN + PENDANT
                 {% endcase %}
               </p>
-              <h3 class="mt-1 font-display text-xs sm:text-sm font-bold uppercase text-white line-clamp-1">
+              <h3 class="mt-1 font-display text-xs sm:text-sm font-bold uppercase text-white rwnd-card-title">
                 <a href="{{ product.url }}">{{ product.title | escape }}</a>
               </h3>
               
               <div class="rwnd-price-row mt-1 font-mono-tech text-xs sm:text-sm font-bold text-white">
                 {% if product.price_varies %}
-                  <span>FROM {{ product.price_min | money }}</span>
+                  <span>FROM {{ product.price_min | money_without_trailing_zeros }}</span>
                   {% if product.compare_at_price_min > product.price_min %}
-                    <span class="rwnd-price--was">{{ product.compare_at_price_min | money }}</span>
+                    <span class="rwnd-price--was">{{ product.compare_at_price_min | money_without_trailing_zeros }}</span>
                   {% endif %}
                 {% else %}
-                  <span>{{ product.price | money }}</span>
+                  <span>{{ product.price | money_without_trailing_zeros }}</span>
                   {% if product.compare_at_price > product.price %}
-                    <span class="rwnd-price--was">{{ product.compare_at_price | money }}</span>
+                    <span class="rwnd-price--was">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
                   {% endif %}
                 {% endif %}
               </div>

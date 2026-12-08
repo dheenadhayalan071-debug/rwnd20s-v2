@@ -272,3 +272,36 @@ Replaced with a real touch gesture:
 ### 10.6 Still worth re-shooting — the on-model frames
 
 The 30 `-model` frames are one template: same torso, same hoodie, same neckline, pendant swapped. They are each a different photograph, so no two cards share a file — but at card size they are near-identical, and a perceptual-hash sweep groups them together (`cobalt-tonic-model` ↔ `chain-1-model` come out at distance 0). Since the second frame is exactly what the new hover reveals, the next pass should re-frame a dozen of them: cuff shot, hand-held shot, neck close-up from the side, and a macro on the clasp. That is a photography change, not a code change, and it is the last thing standing between the catalogue and a hover that is worth performing.
+
+## 11. Round 17 — the card-grid and floating-button defects
+
+Five things the screenshots kept showing, all of them type/overflow problems rather than broken features.
+
+### 11.1 Product names were being cut in half
+
+Every grid title was `line-clamp-1`, so `Heart Claw Choker` and `3-Piece Y2K Cyber Set` were chopped to `HEART CLAW CH…`. Titles now use `.rwnd-card-title` in `theme.css`: **two lines allowed, and the two-line height is reserved** (`min-height: 2.3em`), so a one-word name and a four-word name still share a baseline across the row instead of the grid going ragged.
+
+### 11.2 Prices wrapped mid-value
+
+Two causes, both fixed:
+
+- `{{ price | money }}` returned `Rs. 1,098.00`. On a 2-up mobile card — roughly 150px of usable width — `Rs. 999.00` plus a struck `Rs. 2,998.00` is about 162px, so the struck price dropped to a second line and the card read as broken. **Every price in the theme now uses `money_without_trailing_zeros`** (`Rs. 999`, `Rs. 2,998`), which fits at ~121px. 31 price prints changed across five sections; nothing reads a formatted price back in JS, so no behaviour moved.
+- `.rwnd-price-row` is now defined once in `theme.css` (it had three copies), with `white-space: nowrap` on every child so the currency and the number can never split.
+
+### 11.3 The floating WhatsApp button sat on the price
+
+It was `fixed bottom-20 right-4` with `z-[140]` — directly over the bottom-right price and the `PHOTO PENDING` note on the last row, and over the sticky total on the product and cart pages.
+
+- Positioning moved out of utility classes into `.rwnd-wa-float` in `theme.css`.
+- On `body.template-product` and `body.template-cart` it now lifts above the fixed add-to-bag / checkout bar instead of covering the total.
+- A `✕` collapses it for the rest of the session (`sessionStorage`), because a chat launcher that cannot be dismissed will always end up on top of something. Header and footer links stay available.
+
+### 11.4 The status chips clipped
+
+`.pdp-status-chips` wrapped, but a single chip longer than the container still overflowed and `ADJUSTABLE FIT` lost its tail. Chips now have `min-width: 0` on the row, `flex: 0 1 auto`, `max-width: 100%` and an ellipsis fallback.
+
+### 11.5 The empty band under the hero
+
+The hero was `min-h-[100dvh]` with `justify-center`, and the `EXPLORE ARCHIVE` cue was `mt-auto` in the flow — on short viewports that combination leaves a dead strip under the content with the cue floating in it. The cue is now pinned (`absolute bottom-4`), the hero measures against `100svh` and reserves `pb-24`, so there is no leftover band at any height.
+
+The `CLASSIFIED MYSTERY DROP` badge on the spotlight image also got `z-10`, `pointer-events: none` and `max-w-[calc(100%-1.5rem)]` with a 90%-opaque background, so it stays legible on the photo instead of colliding with the frame edge.

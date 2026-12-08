@@ -52,7 +52,7 @@
                     </aside>
                   {% endif %}
                 </div>
-                <span class="shrink-0 font-mono-tech text-sm font-bold text-bone sm:text-base">{{ item.final_line_price | money }}</span>
+                <span class="shrink-0 font-mono-tech text-sm font-bold text-bone sm:text-base">{{ item.final_line_price | money_without_trailing_zeros }}</span>
               </div>
 
               <div class="mt-auto flex items-center justify-between border-t border-line pt-3">
@@ -120,12 +120,12 @@
         <div class="space-y-3 py-4 font-mono-tech text-xs border-t border-line">
           <div class="flex justify-between gap-3 text-muted">
             <span>ITEMS SUBTOTAL</span>
-            <span id="rwnd-main-cart-subtotal" class="font-bold text-bone">{{ cart.items_subtotal_price | money }}</span>
+            <span id="rwnd-main-cart-subtotal" class="font-bold text-bone">{{ cart.items_subtotal_price | money_without_trailing_zeros }}</span>
           </div>
 
           <div id="rwnd-promo-discount-row" class="{% if cart.total_discount > 0 %}flex{% else %}hidden{% endif %} justify-between gap-3 text-success">
             <span>SHOPIFY DISCOUNT</span>
-            <span id="rwnd-promo-discount-amount" class="font-bold">−{{ cart.total_discount | money }}</span>
+            <span id="rwnd-promo-discount-amount" class="font-bold">−{{ cart.total_discount | money_without_trailing_zeros }}</span>
           </div>
 
           <div class="flex justify-between gap-3 text-muted">
@@ -217,7 +217,7 @@
 
         <div class="mb-3 flex items-baseline justify-between border-t border-line pt-4">
           <span class="font-display text-sm font-bold uppercase text-bone">SHOPIFY TOTAL</span>
-          <span id="rwnd-main-cart-total" class="font-mono-tech text-2xl font-extrabold text-bone">{{ cart.total_price | money }}</span>
+          <span id="rwnd-main-cart-total" class="font-mono-tech text-2xl font-extrabold text-bone">{{ cart.total_price | money_without_trailing_zeros }}</span>
         </div>
 
         <div class="mb-4 border border-brand/50 bg-brand/10 px-3 py-2.5">
@@ -227,7 +227,7 @@
           </div>
           <div class="flex items-baseline justify-between gap-3">
             <span class="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-bone">ESTIMATED TOTAL</span>
-            <span id="rwnd-main-cart-estimated-total" class="font-mono-tech text-lg font-extrabold text-brand">{{ cart.total_price | money }}</span>
+            <span id="rwnd-main-cart-estimated-total" class="font-mono-tech text-lg font-extrabold text-brand">{{ cart.total_price | money_without_trailing_zeros }}</span>
           </div>
         </div>
 
@@ -288,7 +288,7 @@
   >
     <div class="min-w-0">
       <span class="block font-mono-tech text-[9px] uppercase text-muted">ESTIMATED TOTAL</span>
-      <span class="font-mono-tech text-sm font-bold text-bone" id="rwnd-main-cart-mobile-total">{{ cart.total_price | money }}</span>
+      <span class="font-mono-tech text-sm font-bold text-bone" id="rwnd-main-cart-mobile-total">{{ cart.total_price | money_without_trailing_zeros }}</span>
     </div>
     <a
       href="/checkout"
