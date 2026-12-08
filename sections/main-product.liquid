@@ -10,6 +10,16 @@
 {%- comment -%} Category comes from one shared snippet so the PDP, cards, search and filters can never disagree. {%- endcomment -%}
 {%- capture p_cat -%}{%- render 'product-category', product: product -%}{%- endcapture -%}
 {%- assign p_cat = p_cat | strip -%}
+{%- assign ph_cat = '316L STEEL' -%}
+{%- case p_cat -%}
+  {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}
+  {%- when 'bracelet' -%}{%- assign ph_cat = 'BRACELET' -%}
+  {%- when 'chain' -%}{%- assign ph_cat = 'CHAIN' -%}
+  {%- when 'watch' -%}{%- assign ph_cat = 'TIMEPIECE' -%}
+  {%- when 'set' -%}{%- assign ph_cat = 'MYSTERY SET' -%}
+  {%- when 'audio' -%}{%- assign ph_cat = 'AUDIO' -%}
+  {%- when 'keychain' -%}{%- assign ph_cat = 'KEYCHAIN' -%}
+{%- endcase -%}
 
 {% assign is_watch = false %}
 {% if p_cat == 'watch' %}
@@ -478,8 +488,8 @@
         </div>
       {% endif %}
 
-      <div class="rwnd-media relative aspect-square w-full flex-1 overflow-hidden border border-white/10 bg-panel p-4 sm:p-6 group"
-           style="background-image:url('{{ pdp_fallback | asset_url }}');background-size:contain;background-position:center;background-repeat:no-repeat;">
+      <div class="rwnd-media relative aspect-square w-full flex-1 overflow-hidden border border-white/10 bg-panel p-4 sm:p-6 group">
+        {% render 'product-placeholder', ph_title: product.title, ph_cat: ph_cat %}
         <span class="tech-chip tech-chip--red absolute left-3 top-3 z-10 max-w-[calc(100%-1.5rem)] truncate">
           {% if is_one_of_one %}
             1 OF 1 // LIMITED
@@ -503,17 +513,11 @@
               width="1200" 
               height="1200" 
               fetchpriority="high"
+              onerror="this.style.display='none';"
               class="rwnd-media-img h-full w-full object-contain"
             >
-          {% else %}
-            <img
-              src="{{ pdp_fallback | asset_url }}"
-              alt="{{ product.title | escape }} — 316L stainless steel hardware"
-              width="1000"
-              height="1000"
-              class="rwnd-media-img h-full w-full object-contain opacity-95"
-            >
           {% endif %}
+          {%- comment -%} No photo (or a dead URL): the per-product placeholder underneath carries the title. {%- endcomment -%}
         </div>
       </div>
     </div>

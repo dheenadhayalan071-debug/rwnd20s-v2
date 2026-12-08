@@ -424,3 +424,27 @@ Both are 45cm chain, ₹399 from ₹649, inventory 1, `one-of-one` tag, and the 
 **Third stone:** `cat-eye-signet-sapphire.jpg` — the group photo shows a blue cat's-eye alongside the green and purple, so the product now offers Amethyst / Emerald / Sapphire on one shared mount.
 
 **Four archive tiles re-shot** (900×900 webp, replacing the old ones): `tile-mystery` (steel vault box), `tile-chains` (chrome curb coil + red-stone signet), `tile-audio` (pink chrome buds), `tile-timepieces` (steel chronograph, no brand on the dial).
+
+## Round 15 — one shared placeholder, six "duplicate" products
+
+The storefront was showing the same photograph — a red-stone ring with a curb chain and a star — on **Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web and Star Sigil**. That picture was `bracelet-fallback.webp`, a category placeholder standing in for six products whose own images never made it onto Shopify. Six products, one photo: it read as duplicate listings.
+
+Fixed two ways:
+
+1. **The photo-like fallbacks are no longer used as card art.** Every card now renders `snippets/product-placeholder.liquid` underneath the product photo: the product's own name, its category, and `PHOTO PENDING` on a hatched dark panel. If the photo loads it covers the placeholder; if the URL dies, the card shows that product's name. Two cards can never look alike again.
+2. **`products_repair_images.csv`** holds just those six products (and only their rows), so the images can be re-imported with Overwrite without re-submitting all 140 rows — the smaller request is much less likely to be throttled, which is the probable reason those six failed the first time.
+
+A perceptual-hash sweep of all 50 hero frames found exactly **one** genuine near-duplicate pair in the catalogue: `cobalt-tonic` and `scarlet-tonic` (two can charms laid at the same angle). **Cobalt Can was re-shot** — the can now stands upright with the `Red Bull` lettering correct and the star charm lying in front — so the two no longer read as the same picture.
+
+## Round 16 — the earphones, rebuilt from your photos
+
+The two Type-C earbud frames were the last product shots in the catalogue that didn't come from a real reference — the silver one was a chrome blob with no case, and the pink one didn't read as the same product. Both are now rebuilt **from your eleven uploads**, chosen so the pair is shown the way the wholesale photos show it: on the tray, inside the open clear-lid case.
+
+| Frame | File | Built from |
+|---|---|---|
+| Silver | `product-images/y2k-earphones-silver.jpg` | `WA0003` (chrome pair in the clear-lid box) + `WA0006` (bud shape and the cable exit) |
+| Pink | `product-images/y2k-earphones-pink.jpg` | `WA0010` (rose-chrome pair in the box) + `WA0000` (pink promo, packaging and pair layout) |
+
+What was kept from the reference: the half-moon shell with the flat round face, the thin straight stem, the cable leaving the bottom of the stem, the mirrored pair on a white tray, and the hinged clear lid standing open. What was changed: the background is black satin instead of white, the key light is warm amber, and **the promo lettering / liquid-metal graphics in WA0000 and WA0007 are deliberately not reproduced** — that lockup belongs to the wholesaler, not to RWND20s.
+
+Side-by-side reference sheet: `image-lab/round16-earbuds.jpg`. Both files are 1200×1200, JPEG q86, square-cropped on the product with a 14% margin so the case fills the card the way every other hero does. The pink frame had its amber cast pulled back 55% so it can't be mistaken for gold.

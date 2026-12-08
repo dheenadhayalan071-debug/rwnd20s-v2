@@ -72,9 +72,18 @@
                 {% assign is_bundle = false %}
                 {% if p_cat == 'set' %}{% assign is_bundle = true %}{% endif %}
                 {% assign is_one_of_one = false %}
-                {% if product.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
-                {%- assign fallback_asset = 'chain-fallback.webp' -%}
-                {%- if p_cat == 'ring' -%}{%- assign fallback_asset = 'ring-fallback.webp' -%}{%- elsif p_cat == 'bracelet' -%}{%- assign fallback_asset = 'bracelet-fallback.webp' -%}{%- elsif p_cat == 'watch' -%}{%- assign fallback_asset = 'watch-fallback.webp' -%}{%- elsif p_cat == 'set' -%}{%- assign fallback_asset = 'hero-default.webp' -%}{%- endif -%}
+                {% if item.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
+                {%- assign ph_cat = '316L STEEL' -%}
+                    {%- case p_cat -%}
+                      {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}
+                      {%- when 'bracelet' -%}{%- assign ph_cat = 'BRACELET' -%}
+                      {%- when 'chain' -%}{%- assign ph_cat = 'CHAIN' -%}
+                      {%- when 'watch' -%}{%- assign ph_cat = 'TIMEPIECE' -%}
+                      {%- when 'set' -%}{%- assign ph_cat = 'MYSTERY SET' -%}
+                      {%- when 'audio' -%}{%- assign ph_cat = 'AUDIO' -%}
+                      {%- when 'keychain' -%}{%- assign ph_cat = 'KEYCHAIN' -%}
+                    {%- endcase -%}
+
 
                 {% assign search_saving = 0 %}
                 {% if item.price_varies %}
@@ -87,13 +96,13 @@
 
                 <article class="group flex flex-col justify-between border border-line bg-surface p-4 transition-all duration-300 hover:border-brand rounded-none">
                   <div>
-                    <div class="rwnd-media relative flex aspect-square w-full items-center justify-center overflow-hidden border border-line bg-card p-4 rounded-none"
-                         style="background-image:url('{{ fallback_asset | asset_url }}');background-size:contain;background-position:center;background-repeat:no-repeat;">
+                    <div class="rwnd-media relative flex aspect-square w-full items-center justify-center overflow-hidden border border-line bg-card p-4 rounded-none">
+                      {% render 'product-placeholder', ph_title: item.title, ph_cat: ph_cat %}
                       <!-- Taxonomy Badges -->
                       {%- comment -%} SAVE keeps the left slot; taxonomy badge takes the right. {%- endcomment -%}
                       <div class="rwnd-badges">
                         {% if search_saving > 0 %}
-                          <span class="rwnd-badge rwnd-badge--save">SAVE {{ search_saving | money }}</span>
+                          <span class="rwnd-badge rwnd-badge--save">SAVE {{ search_saving | money_without_trailing_zeros }}</span>
                         {% endif %}
                         <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif is_earphone %}TYPE-C AUDIO{% elsif p_cat == 'keychain' %}HARDWARE CHARM{% else %}DROP 01{% endif %}</span>
                       </div>
@@ -106,6 +115,7 @@
                             width="600"
                             height="600"
                             loading="lazy"
+                            onerror="this.style.display='none';"
                             class="rwnd-media-img h-full w-full object-contain"
                           >
                           {%- if item.images.size > 1 -%}
@@ -118,17 +128,11 @@
                               class="rwnd-media-img rwnd-media-alt h-full w-full object-contain"
                             >
                           {%- endif -%}
-                        {% else %}
-                          <img
-                            src="{{ fallback_asset | asset_url }}"
-                            alt="{{ item.title | escape }} — 316L stainless steel hardware"
-                            width="1000"
-                            height="1000"
-                            loading="lazy"
-                            class="rwnd-media-img h-full w-full object-contain opacity-95"
-                          >
                         {% endif %}
                       </a>
+                      {%- if item.featured_image and item.images.size > 1 -%}
+                        <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
+                      {%- endif -%}
                     </div>
 
                     <div class="mt-4">

@@ -558,9 +558,23 @@ textarea:focus {
   opacity: 1;
 }
 
-/* Touch devices never fire :hover — keep the studio frame as the only paint. */
+/* Touch devices never fire :hover, so the second frame was previously hidden
+   outright and nothing happened on tap. Instead the tap now flips the card:
+   first tap reveals the second photo, second tap opens the product. */
 @media (hover: none) {
-  .rwnd-media-alt { display: none; }
+  .rwnd-media-alt { display: block; }
+  .rwnd-media .rwnd-photo-dots { display: inline-flex; }
+  .rwnd-media.is-flipped .rwnd-media-alt { opacity: 1; }
+  .rwnd-media.is-flipped .rwnd-media-img:not(.rwnd-media-alt) { opacity: 0; }
+  .rwnd-media.is-flipped::after { opacity: 0 !important; }
+  .rwnd-media-img { transition: opacity 0.25s ease; }
+}
+
+/* Every card keeps the cross-fade honest even if a section ships its own
+   inline <style> with an older rule set. */
+@media (hover: hover) and (pointer: fine) {
+  .rwnd-media:hover .rwnd-media-alt,
+  .group:hover .rwnd-media-alt { opacity: 1; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1382,3 +1396,83 @@ html.rwnd-reveal-enabled .rwnd-reveal.rwnd-in {
 .rwnd-media-img {
   color: transparent;
 }
+
+
+/* ---------------------------------------------------------------------------
+   Per-product image placeholder.
+   Never a shared photo: the title is printed, so no two cards can look alike.
+   --------------------------------------------------------------------------- */
+.rwnd-ph {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 9%;
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.055), transparent 62%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 10px),
+    #0b0b0d;
+}
+.rwnd-ph-cat,
+.rwnd-ph-note {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.rwnd-ph-cat {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #8a8a95;
+}
+.rwnd-ph-title {
+  font-family: Syne, Inter, system-ui, -apple-system, sans-serif;
+  font-size: clamp(11px, 3.2vw, 15px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ececf2;
+  max-width: 94%;
+}
+.rwnd-ph-note {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #c8102e;
+}
+.rwnd-media { position: relative; }
+
+/* The primary photo has to sit above the placeholder panel, but the hover
+   frame (.rwnd-media-alt) must stay absolutely positioned on top of it —
+   otherwise the two images stack in flow and the cross-fade dies. */
+.rwnd-media-img:not(.rwnd-media-alt) { position: relative; z-index: 1; }
+
+/* Two-photo affordance: only drawn on devices without hover, where the tap
+   gesture replaces the cross-fade. */
+.rwnd-photo-dots {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.4rem;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.rwnd-photo-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+}
+.rwnd-photo-dots i:first-child { background: #ff0033; }
+.rwnd-media.is-flipped .rwnd-photo-dots i:first-child { background: rgba(255, 255, 255, 0.32); }
+.rwnd-media.is-flipped .rwnd-photo-dots i:last-child { background: #ff0033; }

@@ -96,20 +96,46 @@ Every image URL in the CSV points at
 `https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/…`
 so the import pulls from `main`. Nothing to change.
 
-### Fallbacks already in the theme
+### Cards that show one shared photo — fixed
 
-So a card can never render as an empty box with just alt text:
+The storefront was showing the *same* ring-and-chain photograph on Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web and Star Sigil. That picture was `bracelet-fallback.webp`: a category placeholder standing in for six products whose own images had never made it onto Shopify, which made six different products look like one duplicate.
 
-1. Every media box carries the category placeholder as a CSS background
-   (`bracelet-fallback.webp`, `ring-fallback.webp`, `chain-fallback.webp`,
-   `watch-fallback.webp`, `hero-default.webp`).
-2. `onerror` on the grid image swaps in the same placeholder for that card.
-3. `.rwnd-media-img { color: transparent }` in `theme.css`, so alt text can never
-   be painted over a card.
+That's replaced. Every card now renders a **per-product placeholder**
+(`snippets/product-placeholder.liquid`) under the photo — the product's own name,
+its category, and `PHOTO PENDING`, on a dark hatched panel. If the photo loads it
+covers the placeholder; if it's missing or the CDN URL dies, the card shows that
+product's name, so two cards can never look alike again.
 
-Still to do on your side: make sure the five fallback `.webp` files plus the five
-`tile-*.webp` files are present in **Assets** — the archive tiles read them by
-`asset_url`, and `npm run check:theme` verifies the files exist in `assets/`.
+**To actually get the six real photos onto the shop**, import
+`products_repair_images.csv` (Overwrite) — it contains only those six products,
+so it's a much smaller request than the full 140-row file, which is the likely
+reason those image fetches failed in the first place:
+
+| Handle | Product | Images to attach |
+|---|---|---|
+| `bracelet-1` | Chrome Lattice | `bracelet-1.jpg`, `bracelet-1-detail.jpg` |
+| `bracelet-2` | Static Link | `bracelet-2.jpg`, `bracelet-2-detail.jpg` |
+| `bracelet-3` | Deadbolt | `bracelet-3.jpg`, `bracelet-3-detail.jpg` |
+| `y2k-chain-bracelet` | Chrome Link | `y2k-chain-bracelet.jpg`, `y2k-chain-bracelet-detail.jpg` |
+| `ring-2` | Crimson Web | `ring-2.jpg`, `ring-2-detail.jpg` |
+| `chain-3` | Star Sigil | `chain-3.jpg`, `chain-3-model.jpg`, `chain-3-rope.jpg` |
+
+If the import still refuses, drag those files straight into each product's media
+panel in Shopify admin — two images per product, six products.
+
+### Older fix — the first "cards with no picture"
+
+Kept from that pass:
+
+1. **`onerror` on every grid image** — a dead URL hides itself instead of printing
+   alt text.
+2. **`.rwnd-media-img { color: transparent }`** in `theme.css`, so alt text can
+   never be painted over a card.
+3. The per-product placeholder above sits underneath every card.
+
+Still to do on your side: upload the five `tile-*.webp` files to **Assets** — the
+archive row reads them by `asset_url`, and `npm run check:theme` verifies the
+files exist in `assets/`.
 
 ## 8. Fonts
 

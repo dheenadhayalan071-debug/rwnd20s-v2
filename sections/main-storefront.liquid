@@ -1,6 +1,25 @@
 <!-- sections/main-storefront.liquid -->
 {%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
 {%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
+<style>
+  /* media hover / second-frame / touch-flip rules live in assets/theme.css so
+     there is exactly one source of truth for them. */
+  .rwnd-media{position:relative;isolation:isolate}
+  /* badges stack vertically, so a long SAVE can never collide with the taxonomy chip */
+  .rwnd-badges{position:absolute;top:8px;left:8px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;
+    gap:4px;max-width:calc(100% - 16px);pointer-events:none}
+  .rwnd-badges .rwnd-badge{position:static;display:inline-block;max-width:100%;padding:2px 6px;font-size:9px;font-weight:700;
+    line-height:1.4;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    border:1px solid #2a2a33;background:#16161c;color:#8b8b96}
+  .rwnd-badges .rwnd-badge--save{border-color:#ff0033;color:#ff0033}
+  .rwnd-badges .rwnd-badge--type.is-hot{border-color:#ff0033;background:rgba(255,0,51,.18);color:#ff0033}
+  /* prices never split between the currency and the number */
+  .rwnd-price-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;row-gap:0}
+  .rwnd-price-row>span{white-space:nowrap}
+  .rwnd-price-row .rwnd-price--was{font-size:10px;text-decoration:line-through;color:#8b8b96}
+</style>
+
+
 {% assign configured_collection = section.settings.collection %}
 {% if configured_collection != blank %}
   {% assign archive_collection = configured_collection %}
@@ -402,12 +421,23 @@
       {% if p_cat == 'set' %}{% assign is_bundle = true %}{% endif %}
       {% assign is_one_of_one = false %}
       {% if product.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
+        {%- assign ph_cat = '316L STEEL' -%}
+        {%- case p_cat -%}
+          {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}
+          {%- when 'bracelet' -%}{%- assign ph_cat = 'BRACELET' -%}
+          {%- when 'chain' -%}{%- assign ph_cat = 'CHAIN' -%}
+          {%- when 'watch' -%}{%- assign ph_cat = 'TIMEPIECE' -%}
+          {%- when 'set' -%}{%- assign ph_cat = 'MYSTERY SET' -%}
+          {%- when 'audio' -%}{%- assign ph_cat = 'AUDIO' -%}
+          {%- when 'keychain' -%}{%- assign ph_cat = 'KEYCHAIN' -%}
+        {%- endcase -%}
+
       {% assign is_watch = false %}
       {% if p_cat == 'watch' %}{% assign is_watch = true %}{% endif %}
 
       <article class="group relative flex flex-col justify-between border border-line bg-surface p-3 sm:p-4 transition-all hover:border-brand">
-        <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center"
-             style="background-image:url('{{ fallback_asset | asset_url }}');background-size:contain;background-position:center;background-repeat:no-repeat;">
+        <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center">
+          {% render 'product-placeholder', ph_title: product.title, ph_cat: ph_cat %}
           <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">
             {% if product.featured_image %}
               <img 
@@ -429,17 +459,11 @@
                   class="rwnd-media-img rwnd-media-alt h-full w-full object-contain"
                 >
               {%- endif -%}
-            {% else %}
-              <img
-                src="{{ fallback_asset | asset_url }}"
-                alt="{{ product.title | escape }} — 316L stainless steel hardware"
-                width="1000"
-                height="1000"
-                loading="lazy"
-                class="rwnd-media-img h-full w-full object-contain opacity-95"
-              >
             {% endif %}
           </a>
+            {%- if product.featured_image and product.images.size > 1 -%}
+              <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
+            {%- endif -%}
 
            <!-- Badges: SAVE takes the left slot, taxonomy keeps the right. -->
           {% assign grid_saving = 0 %}
@@ -452,7 +476,7 @@
           {% endif %}
           <div class="rwnd-badges">
             {% if grid_saving > 0 %}
-              <span class="rwnd-badge rwnd-badge--save">SAVE {{ grid_saving | money }}</span>
+              <span class="rwnd-badge rwnd-badge--save">SAVE {{ grid_saving | money_without_trailing_zeros }}</span>
             {% endif %}
             <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif p_cat == 'keychain' %}HARDWARE CHARM{% else %}DROP 01{% endif %}</span>
           </div>
