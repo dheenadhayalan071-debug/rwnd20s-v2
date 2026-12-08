@@ -558,9 +558,23 @@ textarea:focus {
   opacity: 1;
 }
 
-/* Touch devices never fire :hover — keep the studio frame as the only paint. */
+/* Touch devices never fire :hover, so the second frame was previously hidden
+   outright and nothing happened on tap. Instead the tap now flips the card:
+   first tap reveals the second photo, second tap opens the product. */
 @media (hover: none) {
-  .rwnd-media-alt { display: none; }
+  .rwnd-media-alt { display: block; }
+  .rwnd-media .rwnd-photo-dots { display: inline-flex; }
+  .rwnd-media.is-flipped .rwnd-media-alt { opacity: 1; }
+  .rwnd-media.is-flipped .rwnd-media-img:not(.rwnd-media-alt) { opacity: 0; }
+  .rwnd-media.is-flipped::after { opacity: 0 !important; }
+  .rwnd-media-img { transition: opacity 0.25s ease; }
+}
+
+/* Every card keeps the cross-fade honest even if a section ships its own
+   inline <style> with an older rule set. */
+@media (hover: hover) and (pointer: fine) {
+  .rwnd-media:hover .rwnd-media-alt,
+  .group:hover .rwnd-media-alt { opacity: 1; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1412,4 +1426,34 @@ html.rwnd-reveal-enabled .rwnd-reveal.rwnd-in {
   color: #c8102e;
 }
 .rwnd-media { position: relative; }
-.rwnd-media-img { position: relative; z-index: 1; }
+
+/* The primary photo has to sit above the placeholder panel, but the hover
+   frame (.rwnd-media-alt) must stay absolutely positioned on top of it —
+   otherwise the two images stack in flow and the cross-fade dies. */
+.rwnd-media-img:not(.rwnd-media-alt) { position: relative; z-index: 1; }
+
+/* Two-photo affordance: only drawn on devices without hover, where the tap
+   gesture replaces the cross-fade. */
+.rwnd-photo-dots {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.4rem;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.rwnd-photo-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+}
+.rwnd-photo-dots i:first-child { background: #ff0033; }
+.rwnd-media.is-flipped .rwnd-photo-dots i:first-child { background: rgba(255, 255, 255, 0.32); }
+.rwnd-media.is-flipped .rwnd-photo-dots i:last-child { background: #ff0033; }

@@ -1,13 +1,9 @@
 <!-- sections/main-search.liquid -->
 {%- comment -%} Card-frame CSS is inlined so the grid stays correct even if assets/theme.css is an older copy. {%- endcomment -%}
 <style>
+  /* media hover / second-frame / touch-flip rules live in assets/theme.css so
+     there is exactly one source of truth for them. */
   .rwnd-media{position:relative;isolation:isolate}
-  .rwnd-media-img{transition:transform .6s cubic-bezier(.22,.61,.36,1),filter .45s ease;will-change:transform}
-  .rwnd-media:hover .rwnd-media-img,.group:hover .rwnd-media-img{transform:scale(1.05);filter:saturate(1.06) contrast(1.03)}
-  /* second frame — the worn shot cross-fades over the studio shot, in place */
-  .rwnd-media-alt{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;
-    transition:opacity .4s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
-  .rwnd-media:hover .rwnd-media-alt,.group:hover .rwnd-media-alt{opacity:1}
   /* badges stack vertically, so a long SAVE can never collide with the taxonomy chip */
   .rwnd-badges{position:absolute;top:8px;left:8px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;
     gap:4px;max-width:calc(100% - 16px);pointer-events:none}
@@ -20,8 +16,6 @@
   .rwnd-price-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;row-gap:0}
   .rwnd-price-row>span{white-space:nowrap}
   .rwnd-price-row .rwnd-price--was{font-size:10px;text-decoration:line-through;color:#8b8b96}
-  @media (hover:none){.rwnd-media-alt{display:none}}
-  @media (prefers-reduced-motion:reduce){.rwnd-media-img,.rwnd-media-alt{transition-duration:.01ms!important}}
 </style>
 
 
@@ -128,7 +122,7 @@
                       {%- comment -%} SAVE keeps the left slot; taxonomy badge takes the right. {%- endcomment -%}
                       <div class="rwnd-badges">
                         {% if search_saving > 0 %}
-                          <span class="rwnd-badge rwnd-badge--save">SAVE {{ search_saving | money }}</span>
+                          <span class="rwnd-badge rwnd-badge--save">SAVE {{ search_saving | money_without_trailing_zeros }}</span>
                         {% endif %}
                         <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif is_earphone %}TYPE-C AUDIO{% else %}DROP 01{% endif %}</span>
                       </div>
@@ -156,6 +150,9 @@
                           {%- endif -%}
                         {% endif %}
                       </a>
+                      {%- if item.featured_image and item.images.size > 1 -%}
+                        <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
+                      {%- endif -%}
                     </div>
 
                     <div class="mt-4">

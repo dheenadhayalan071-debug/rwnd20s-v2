@@ -227,3 +227,48 @@ The cards now fall back to a **per-product placeholder** with the product's own 
 3. `products_export_fixed.csv` image references, `PRODUCT-LIST.md`, `IMAGES.md` and `DEPLOY.md` are updated in the same commit, and the CSV is merged so the import link stays correct.
 
 Nothing here blocks the CSV from importing — every handle has a hero and a hover frame, no file is missing, and no product has fewer than two frames. It blocks the store from looking finished.
+
+## 10. Round 16 — why the hover effects were dead, and what was fixed
+
+"Hover does nothing" turned out to be four separate faults stacked on top of each other. All four are fixed in `assets/theme.css` + `assets/theme.js`.
+
+### 10.1 The second frame was knocked out of position
+
+`theme.css` ended with `.rwnd-media-img { position: relative; z-index: 1 }` — a rule added to keep the photo above the per-product placeholder. `.rwnd-media-alt` (the hover frame) also carries `rwnd-media-img`, and the tail rule came **later in the file**, so it silently overrode `position: absolute`. The hover frame dropped back into normal flow: it sat *under* the primary photo, the card grew taller than its frame, and the opacity cross-fade had nothing to reveal.
+
+Fixed by narrowing the rule to the primary frame only:
+
+```css
+.rwnd-media-img:not(.rwnd-media-alt) { position: relative; z-index: 1; }
+```
+
+Checked mechanically: across the whole of `theme.css` there is now exactly **one** declaration of `position` that can match `.rwnd-media-img`, and it excludes `.rwnd-media-alt`, which keeps `position:absolute; inset:0; z-index:1` and paints above the primary frame by DOM order.
+
+### 10.2 Every card section was re-declaring the hover rules — badly
+
+`main-collection`, `main-storefront` and `main-search` each carried a private copy of the media CSS inside an inline `<style>` block. Inline styles load **after** `theme.css`, so on equal specificity the section copy won, and the section copy was the stale one. The hover system now exists in exactly one place (`assets/theme.css`); the sections keep only their own grid/badge/price rules and a comment saying where the hover rules live.
+
+### 10.3 Touch devices had the second frame switched off
+
+All four copies of the CSS contained `@media (hover: none) { .rwnd-media-alt { display: none } }`. On a phone — which is where most of the traffic is — hover never fires and the second frame was deleted outright, so the cards were genuinely inert. That is almost certainly what "nothing works" describes.
+
+Replaced with a real touch gesture:
+
+- the second frame stays in the DOM and cross-fades on tap;
+- first tap flips the card, second tap opens the product (`assets/theme.js`);
+- tapping another card resets the previous one;
+- a two-dot indicator (`.rwnd-photo-dots`, red = current frame) is drawn on the image, touch only;
+- `:active` press feedback added for `.rwnd-lift` and card links so taps feel alive;
+- desktop behaviour is unchanged — the CSS hover cross-fade still runs.
+
+### 10.4 The SAVE badge printed a long, wrapping price
+
+`{{ saving | money }}` emits `Rs. 1,098.00`, which is why the badge wrapped to two lines on tight cards. All three sections now use `money_without_trailing_zeros`.
+
+### 10.5 CSV hygiene found while tracing the workflow
+
+`products_export_fixed.csv` had a **UTF-8 BOM** in front of the first header cell (`\ufeffHandle`) — a real import hazard, since Shopify matches columns by exact header name. The file is now written plain UTF-8 with no BOM. `Variant Weight Unit` was split between `kg` (7 rows) and `g` (70 rows) with 85 g expressed as `85.0 kg`; all weight-bearing rows now use `g` with a category-appropriate weight (ring 18 g, bracelet 32 g, chain 40 g, keychain 60 g, earphones 85 g, set 180 g, timepiece 220 g). Structure re-verified: 52 columns on all 140 rows.
+
+### 10.6 Still worth re-shooting — the on-model frames
+
+The 30 `-model` frames are one template: same torso, same hoodie, same neckline, pendant swapped. They are each a different photograph, so no two cards share a file — but at card size they are near-identical, and a perceptual-hash sweep groups them together (`cobalt-tonic-model` ↔ `chain-1-model` come out at distance 0). Since the second frame is exactly what the new hover reveals, the next pass should re-frame a dozen of them: cuff shot, hand-held shot, neck close-up from the side, and a macro on the clasp. That is a photography change, not a code change, and it is the last thing standing between the catalogue and a hover that is worth performing.
