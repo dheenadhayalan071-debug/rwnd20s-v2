@@ -1363,3 +1363,53 @@ html.rwnd-reveal-enabled .rwnd-reveal.rwnd-in {
 .rwnd-media-img {
   color: transparent;
 }
+
+
+/* ---------------------------------------------------------------------------
+   Per-product image placeholder.
+   Never a shared photo: the title is printed, so no two cards can look alike.
+   --------------------------------------------------------------------------- */
+.rwnd-ph {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 9%;
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.055), transparent 62%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 10px),
+    #0b0b0d;
+}
+.rwnd-ph-cat,
+.rwnd-ph-note {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.rwnd-ph-cat {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #8a8a95;
+}
+.rwnd-ph-title {
+  font-family: Syne, Inter, system-ui, -apple-system, sans-serif;
+  font-size: clamp(11px, 3.2vw, 15px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ececf2;
+  max-width: 94%;
+}
+.rwnd-ph-note {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #c8102e;
+}
+.rwnd-media { position: relative; }
+.rwnd-media-img { position: relative; z-index: 1; }

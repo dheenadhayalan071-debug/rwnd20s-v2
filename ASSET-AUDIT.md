@@ -83,6 +83,12 @@ They are pendants, as you said. The copy, category, price and options were alrea
 | `earring-3` | `thorned-romance` | Thorned Romance |
 | `y2k-earrings` | `ruby-edge` | Ruby Edge |
 
+## 6b. Cards that showed one shared photo
+
+Six products (Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web, Star Sigil) were showing the same picture on the live store — `bracelet-fallback.webp`, the category placeholder, doing its job too well. Two of those six have perfectly good frames in this repo; they simply never reached Shopify.
+
+The cards now fall back to a **per-product placeholder** with the product's own name on it rather than a shared photo, and `products_repair_images.csv` lets those six products be re-imported on their own so their real images can land. A perceptual-hash sweep of all 50 hero frames found one true near-duplicate pair — Cobalt Can and Cherry Can — and Cobalt Can has been re-shot.
+
 ## 7. Every file, one line each
 
 115 rows, one per file, in order of severity.

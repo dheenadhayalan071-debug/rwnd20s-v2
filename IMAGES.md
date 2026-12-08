@@ -424,3 +424,14 @@ Both are 45cm chain, ₹399 from ₹649, inventory 1, `one-of-one` tag, and the 
 **Third stone:** `cat-eye-signet-sapphire.jpg` — the group photo shows a blue cat's-eye alongside the green and purple, so the product now offers Amethyst / Emerald / Sapphire on one shared mount.
 
 **Four archive tiles re-shot** (900×900 webp, replacing the old ones): `tile-mystery` (steel vault box), `tile-chains` (chrome curb coil + red-stone signet), `tile-audio` (pink chrome buds), `tile-timepieces` (steel chronograph, no brand on the dial).
+
+## Round 15 — one shared placeholder, six "duplicate" products
+
+The storefront was showing the same photograph — a red-stone ring with a curb chain and a star — on **Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web and Star Sigil**. That picture was `bracelet-fallback.webp`, a category placeholder standing in for six products whose own images never made it onto Shopify. Six products, one photo: it read as duplicate listings.
+
+Fixed two ways:
+
+1. **The photo-like fallbacks are no longer used as card art.** Every card now renders `snippets/product-placeholder.liquid` underneath the product photo: the product's own name, its category, and `PHOTO PENDING` on a hatched dark panel. If the photo loads it covers the placeholder; if the URL dies, the card shows that product's name. Two cards can never look alike again.
+2. **`products_repair_images.csv`** holds just those six products (and only their rows), so the images can be re-imported with Overwrite without re-submitting all 140 rows — the smaller request is much less likely to be throttled, which is the probable reason those six failed the first time.
+
+A perceptual-hash sweep of all 50 hero frames found exactly **one** genuine near-duplicate pair in the catalogue: `cobalt-tonic` and `scarlet-tonic` (two can charms laid at the same angle). **Cobalt Can was re-shot** — the can now stands upright with the `Red Bull` lettering correct and the star charm lying in front — so the two no longer read as the same picture.
