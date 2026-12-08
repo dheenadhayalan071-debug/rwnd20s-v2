@@ -411,12 +411,23 @@
       {% if p_cat == 'set' %}{% assign is_bundle = true %}{% endif %}
       {% assign is_one_of_one = false %}
       {% if product.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
+        {%- assign ph_cat = '316L STEEL' -%}
+        {%- case p_cat -%}
+          {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}
+          {%- when 'bracelet' -%}{%- assign ph_cat = 'BRACELET' -%}
+          {%- when 'chain' -%}{%- assign ph_cat = 'CHAIN' -%}
+          {%- when 'watch' -%}{%- assign ph_cat = 'TIMEPIECE' -%}
+          {%- when 'set' -%}{%- assign ph_cat = 'MYSTERY SET' -%}
+          {%- when 'audio' -%}{%- assign ph_cat = 'AUDIO' -%}
+          {%- when 'keychain' -%}{%- assign ph_cat = 'KEYCHAIN' -%}
+        {%- endcase -%}
+
       {% assign is_watch = false %}
       {% if p_cat == 'watch' %}{% assign is_watch = true %}{% endif %}
 
       <article class="group relative flex flex-col justify-between border border-line bg-surface p-3 sm:p-4 transition-all hover:border-brand">
-        <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center"
-             style="background-image:url('{{ fallback_asset | asset_url }}');background-size:contain;background-position:center;background-repeat:no-repeat;">
+        <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center">
+          {% render 'product-placeholder', ph_title: product.title, ph_cat: ph_cat %}
           <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">
             {% if product.featured_image %}
               <img 
@@ -438,15 +449,6 @@
                   class="rwnd-media-img rwnd-media-alt h-full w-full object-contain"
                 >
               {%- endif -%}
-            {% else %}
-              <img
-                src="{{ fallback_asset | asset_url }}"
-                alt="{{ product.title | escape }} — 316L stainless steel hardware"
-                width="1000"
-                height="1000"
-                loading="lazy"
-                class="rwnd-media-img h-full w-full object-contain opacity-95"
-              >
             {% endif %}
           </a>
 

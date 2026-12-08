@@ -1,0 +1,17 @@
+{%- comment -%}
+  Per-product image placeholder.
+
+  Sits UNDER the product photo inside a .rwnd-media box. If the photo loads it
+  covers this completely. If the product has no photo, or the CDN URL has died
+  and the img errors out, the card shows this instead — carrying the product's
+  own title, so two cards can never look like duplicates of each other.
+
+  Accepts:
+    ph_title  {String} product title (required)
+    ph_cat    {String} category word shown above the title (optional)
+{%- endcomment -%}
+<div class="rwnd-ph" aria-hidden="true">
+  <span class="rwnd-ph-cat">{{ ph_cat | default: '316L STEEL' | escape }}</span>
+  <span class="rwnd-ph-title">{{ ph_title | escape }}</span>
+  <span class="rwnd-ph-note">PHOTO PENDING</span>
+</div>

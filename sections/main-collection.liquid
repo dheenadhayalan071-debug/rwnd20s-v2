@@ -108,6 +108,17 @@
         {% assign is_watch = false %}
         {% assign is_one_of_one = false %}
         {% if product.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
+        {%- assign ph_cat = '316L STEEL' -%}
+        {%- case p_cat -%}
+          {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}
+          {%- when 'bracelet' -%}{%- assign ph_cat = 'BRACELET' -%}
+          {%- when 'chain' -%}{%- assign ph_cat = 'CHAIN' -%}
+          {%- when 'watch' -%}{%- assign ph_cat = 'TIMEPIECE' -%}
+          {%- when 'set' -%}{%- assign ph_cat = 'MYSTERY SET' -%}
+          {%- when 'audio' -%}{%- assign ph_cat = 'AUDIO' -%}
+          {%- when 'keychain' -%}{%- assign ph_cat = 'KEYCHAIN' -%}
+        {%- endcase -%}
+
         {% if p_cat == 'set' %}{% assign is_bundle = true %}{% endif %}
         {% if p_cat == 'watch' %}{% assign is_watch = true %}{% endif %}
 
@@ -120,8 +131,8 @@
           class="group relative flex flex-col justify-between border border-line bg-surface p-3 sm:p-4 transition-all hover:border-brand"
         >
           <!-- 4:5 Image Canvas -->
-          <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center"
-               style="background-image:url('{{ fallback_asset | asset_url }}');background-size:contain;background-position:center;background-repeat:no-repeat;">
+          <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center">
+            {% render 'product-placeholder', ph_title: product.title, ph_cat: ph_cat %}
             <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">
               {% if product.featured_image %}
                 <img 
@@ -130,7 +141,7 @@
                   width="600" 
                   height="750" 
                   loading="lazy" 
-                  onerror="this.onerror=null;this.src='{{ fallback_asset | asset_url }}';"
+                  onerror="this.style.display='none';"
                   class="rwnd-media-img h-full w-full object-contain"
                 >
                 {%- if product.images.size > 1 -%}
@@ -145,16 +156,7 @@
                   class="rwnd-media-img rwnd-media-alt h-full w-full object-contain"
                 >
               {%- endif -%}
-              {% else %}
-                {%- comment -%} No product photo yet: use the category hardware shot so the grid never shows a text box. {%- endcomment -%}
-                <img
-                  src="{{ fallback_asset | asset_url }}"
-                  alt="{{ product.title | escape }} — 316L stainless steel hardware"
-                  width="1000"
-                  height="1000"
-                  loading="lazy"
-                  class="rwnd-media-img h-full w-full object-contain opacity-95"
-                >
+              {%- comment -%} No photo: the per-product placeholder underneath carries the title, so nothing else is needed here. {%- endcomment -%}
               {% endif %}
             </a>
 
