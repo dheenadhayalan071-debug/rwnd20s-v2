@@ -82,7 +82,7 @@
               "addressCountry": "IN"
             },
             "sameAs": [
-              "https://www.instagram.com/rwnd20s"
+              "https://www.instagram.com/{{ settings.support_instagram_handle | default: 'rwnd20s' }}"
             ]
           }
         ]
@@ -101,9 +101,15 @@
           {% assign rating_sum = rating_sum | plus: rev_rating %}
         {% endif %}
       {% endfor %}
+      {% comment %}
+        Liquid's divided_by truncates when both operands are integers, so
+        `rating_sum | divided_by: total_reviews | round: 1` produced 4 instead of
+        4.7. Scale by 10 first to keep one decimal, same trick main-product uses.
+      {% endcomment %}
       {% assign avg_rating = 0 %}
       {% if total_reviews > 0 %}
-        {% assign avg_rating = rating_sum | divided_by: total_reviews | round: 1 %}
+        {% assign avg_x10 = rating_sum | times: 10 | divided_by: total_reviews %}
+        {% assign avg_rating = avg_x10 | divided_by: 10.0 | round: 1 %}
       {% endif %}
 
       <script type="application/ld+json">
@@ -163,12 +169,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
-    <!-- Druk Wide (display / headline font). COMMERCIAL TYPE — per the
-         license, embedding is for web-font use only; it is not to be
-         redistributed as a file or converted into other formats. Served via
-         the webfont host under the commercial "web font use" clause.
-         Syne / Inter / system fonts remain as fallbacks. -->
-    <link href="https://db.onlinewebfonts.com/c/2206d6cc490084998d531e8c1b2cbb4a?family=Druk+Wide+Bold" rel="stylesheet">
+    <!-- Display font.
+         The headline face used to be pulled from db.onlinewebfonts.com — a
+         third-party host with no SLA that also served a commercial font without
+         a redistribution right. Both are unacceptable for a page-critical asset,
+         so the display stack now resolves to Syne (already licensed and loaded
+         above) with the system stack as the final fallback. To use a licensed
+         Druk Wide file instead, self-host it in assets/ and add an @font-face
+         rule in theme.css; the font stacks in theme.css and tailwind.config.js
+         already list 'Druk Wide Bold' first, so no other change is needed. -->
 
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     <!-- Precompiled Tailwind stylesheet (compiled from this repo's content) —
@@ -198,10 +207,17 @@
     <a href="#MainContent" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:border focus:border-brand focus:bg-black focus:px-4 focus:py-3 focus:font-mono-tech focus:text-xs focus:uppercase focus:text-white">
       {{ 'general.accessibility.skip_to_text' | t }}
     </a>
-    <!-- Ambient Mobile Fixed Background -->
-    <div 
-      class="fixed inset-0 pointer-events-none -z-10 bg-cover bg-center bg-no-repeat opacity-35" 
-      style="background-image: url('https://cdn.shopify.com/s/files/1/0851/2746/3165/files/file_000000001b1c820ba8f9b582c6371f3f.jpg?v=1793812649');"
+    <!-- Ambient fixed background.
+         Was an absolute cdn.shopify.com URL pinned to one file version
+         (?v=1793812649), which 404s the moment the file is replaced. Themed
+         asset + image_url keeps it versioned by Shopify instead. -->
+    <div
+      class="fixed inset-0 pointer-events-none -z-10 bg-cover bg-center bg-no-repeat opacity-35"
+      {% if settings.ambient_background %}
+        style="background-image: url('{{ settings.ambient_background | image_url: width: 1600 }}');"
+      {% else %}
+        style="background-image: url('{{ 'hero-default.webp' | asset_url }}');"
+      {% endif %}
     ></div>
     <div class="fixed inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#000000]/85 via-transparent to-[#000000]/95"></div>
     <div class="rwnd-ambient-glow" aria-hidden="true"></div>
@@ -244,8 +260,9 @@
     </script>
 
     <script>
-      // Indicative founder hand-delivery fee (₹). Checkout stays authoritative.
+      // Store-level constants for cart.js. All rupee values; checkout stays authoritative.
       window.RWND_FOUNDER_FEE = {{ settings.founder_delivery_fee | default: 499 }};
+      window.RWND_FREE_DELIVERY_THRESHOLD = {{ settings.free_delivery_threshold | default: 999 }};
     </script>
 
     <script>

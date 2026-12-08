@@ -1,24 +1,4 @@
 <!-- sections/main-search.liquid -->
-{%- comment -%} Card-frame CSS is inlined so the grid stays correct even if assets/theme.css is an older copy. {%- endcomment -%}
-<style>
-  /* media hover / second-frame / touch-flip rules live in assets/theme.css so
-     there is exactly one source of truth for them. */
-  .rwnd-media{position:relative;isolation:isolate}
-  /* badges stack vertically, so a long SAVE can never collide with the taxonomy chip */
-  .rwnd-badges{position:absolute;top:8px;left:8px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;
-    gap:4px;max-width:calc(100% - 16px);pointer-events:none}
-  .rwnd-badges .rwnd-badge{position:static;display:inline-block;max-width:100%;padding:2px 6px;font-size:9px;font-weight:700;
-    line-height:1.4;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    border:1px solid #2a2a33;background:#16161c;color:#8b8b96}
-  .rwnd-badges .rwnd-badge--save{border-color:#ff0033;color:#ff0033}
-  .rwnd-badges .rwnd-badge--type.is-hot{border-color:#ff0033;background:rgba(255,0,51,.18);color:#ff0033}
-  /* prices never split between the currency and the number */
-  .rwnd-price-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;row-gap:0}
-  .rwnd-price-row>span{white-space:nowrap}
-  .rwnd-price-row .rwnd-price--was{font-size:10px;text-decoration:line-through;color:#8b8b96}
-</style>
-
-
 <div class="relative w-full min-h-screen bg-transparent py-10 px-4 sm:px-6 lg:px-12 font-mono-tech text-bone">
   <div class="mx-auto max-w-7xl">
     <!-- Breadcrumb Nav -->
@@ -47,10 +27,10 @@
       {% endif %}
 
       <form action="{{ routes.search_url }}" method="get" class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-xl">
-        <label for="rwnd-search-input" class="sr-only">Search products</label>
+        <label for="rwnd-search-page-input" class="sr-only">Search products</label>
         <input
           type="search"
-          id="rwnd-search-input"
+          id="rwnd-search-page-input"
           name="q"
           value="{{ search.terms | escape }}"
           placeholder="CHAINS, RINGS, BRACELETS..."
@@ -124,7 +104,7 @@
                         {% if search_saving > 0 %}
                           <span class="rwnd-badge rwnd-badge--save">SAVE {{ search_saving | money_without_trailing_zeros }}</span>
                         {% endif %}
-                        <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif is_earphone %}TYPE-C AUDIO{% else %}DROP 01{% endif %}</span>
+                        <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif is_earphone %}TYPE-C AUDIO{% elsif p_cat == 'keychain' %}HARDWARE CHARM{% else %}DROP 01{% endif %}</span>
                       </div>
 
                       <a href="{{ item.url }}" class="flex h-full w-full items-center justify-center">
@@ -161,6 +141,7 @@
                           {% when 'watch' %}TIMEPIECES
                           {% when 'set' %}JEWELRY SETS
                           {% when 'audio' %}AUDIO
+                          {% when 'keychain' %}KEYCHAINS
                           {% when 'bracelet' %}BRACELETS
                           {% when 'ring' %}RINGS
                           {% else %}CHAINS &amp; PENDANTS

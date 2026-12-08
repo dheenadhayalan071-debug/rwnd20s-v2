@@ -3,11 +3,12 @@
   Floating dispatch line. Positioning lives in assets/theme.css (.rwnd-wa-float)
   so it can lift clear of the mobile add-to-bag / checkout bars — it used to
   park on top of the price. The ✕ hides it for the rest of the session; the
-  footer and header links stay available either way.
+  header, footer and size-guide links stay available either way.
+  The number still comes from settings.support_whatsapp_number.
 {%- endcomment -%}
-<aside class="rwnd-wa-float" aria-label="Direct dispatch inquiries">
+<aside class="rwnd-wa-float" aria-label="Direct Dispatch Inquiries">
   <a
-    href="https://wa.me/918921946228?text=Hey!%20I%20have%20a%20question%20about%20RWND20S%20products."
+    href="https://wa.me/{{ settings.support_whatsapp_number | default: '918921946228' }}?text=Hey!%20I%20have%20a%20question%20about%20RWND20S%20products."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat with RWND20s on WhatsApp"

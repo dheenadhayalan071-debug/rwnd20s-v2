@@ -1,4 +1,6 @@
 <!-- sections/header.liquid -->
+{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
+{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 <style>
   @media (min-width: 1024px) {
     #rwnd-mega-menu.rwnd-open {
@@ -192,7 +194,7 @@
 <aside class="announcement-bar" role="region" aria-label="Announcement">
   <div class="announcement-inner mono-tag">
     <span class="pulse-pip"></span>
-    <span class="announcement-text">FREE SHIPPING ₹999+ · DISPATCHED FROM THE MADURAI VAULT</span>
+    <span class="announcement-text">FREE SHIPPING {{ free_delivery_label }}+ · DISPATCHED FROM THE MADURAI VAULT</span>
   </div>
 </aside>
 
@@ -353,9 +355,9 @@
 
       <div class="mt-8 border-t border-white/10 pt-4 font-mono-tech text-[10px] text-muted">
         <div class="flex items-center gap-4 mb-2 text-white">
-          <a href="https://instagram.com/rwnd20s" target="_blank" rel="noopener" class="hover:text-brand">Instagram</a>
+          <a href="https://instagram.com/{{ settings.support_instagram_handle | default: 'rwnd20s' }}" target="_blank" rel="noopener" class="hover:text-brand">Instagram</a>
           <span>·</span>
-          <a href="https://wa.me/918921946228" target="_blank" rel="noopener" class="hover:text-brand">WhatsApp</a>
+          <a href="https://wa.me/{{ settings.support_whatsapp_number | default: '918921946228' }}" target="_blank" rel="noopener" class="hover:text-brand">WhatsApp</a>
         </div>
         <p class="uppercase tracking-widest text-brand">DISPATCHED FROM MADURAI</p>
       </div>

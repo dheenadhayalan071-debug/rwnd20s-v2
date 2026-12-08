@@ -1,4 +1,8 @@
 <!-- sections/main-cart.liquid -->
+{%- comment -%} Free-delivery threshold: rupees from settings, paise for the cart comparisons. {%- endcomment -%}
+{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
+{%- assign free_delivery_paise = free_delivery_rupees | times: 100 -%}
+{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 <section class="relative mx-auto w-full max-w-7xl px-4 py-8 font-mono-tech text-bone sm:px-6 sm:py-12 sm:pb-12 lg:px-8{% if cart.item_count > 0 %} pb-28{% endif %}">
   <header class="mb-8 flex items-end justify-between border-b border-line pb-4">
     <div>
@@ -53,11 +57,13 @@
 
               <div class="mt-auto flex items-center justify-between border-t border-line pt-3">
                 <div class="flex items-center border border-line bg-card">
+                  {%- comment -%} At qty 1 the decrement control removes the line; clamping it to 1 was a no-op submit. {%- endcomment -%}
+                  {% assign dec_qty = item.quantity | minus: 1 %}
                   <form action="{{ routes.cart_change_url }}" method="post">
                     <input type="hidden" name="id" value="{{ item.key }}">
                     <input type="hidden" name="line" value="{{ forloop.index }}">
-                    <input type="hidden" name="quantity" value="{{ item.quantity | minus: 1 }}">
-                    <button type="submit" aria-label="Decrease quantity" class="flex h-10 w-10 items-center justify-center font-mono-tech text-sm font-bold text-muted transition-colors hover:text-bone cursor-pointer select-none">−</button>
+                    <input type="hidden" name="quantity" value="{{ dec_qty }}">
+                    <button type="submit" aria-label="{% if dec_qty == 0 %}Remove item{% else %}Decrease quantity{% endif %}" class="flex h-10 w-10 items-center justify-center font-mono-tech text-sm font-bold transition-colors cursor-pointer select-none {% if dec_qty == 0 %}text-muted/50 hover:text-brand{% else %}text-muted hover:text-bone{% endif %}">−</button>
                   </form>
                   <span class="w-8 text-center font-mono-tech text-xs font-bold text-bone">{{ item.quantity }}</span>
                   <form action="{{ routes.cart_change_url }}" method="post">
@@ -129,16 +135,16 @@
 
           <div class="space-y-1.5 pt-1">
             <div class="h-1.5 w-full border border-line bg-card overflow-hidden">
-              {% assign main_prog = cart.total_price | times: 100 | divided_by: 99900 %}
+              {% assign main_prog = cart.total_price | times: 100 | divided_by: free_delivery_paise %}
               {% if main_prog > 100 %}{% assign main_prog = 100 %}{% endif %}
               <div id="rwnd-cart-shipping-bar" class="h-full bg-brand transition-all duration-300" style="width:{{ main_prog }}%"></div>
             </div>
             <p id="rwnd-shipping-threshold-text" class="text-[10px] text-muted uppercase tracking-wider">
-              {% if cart.total_price >= 99900 %}
-                ✓ FREE DELIVERY THRESHOLD MET (₹999+)
+              {% if cart.total_price >= free_delivery_paise %}
+                ✓ FREE DELIVERY THRESHOLD MET ({{ free_delivery_label }}+)
               {% else %}
-                {% assign main_needed = 99900 | minus: cart.total_price %}
-                ADD {{ main_needed | money_without_trailing_zeros }} FOR FREE DELIVERY (₹999+)
+                {% assign main_needed = free_delivery_paise | minus: cart.total_price %}
+                ADD {{ main_needed | money }} FOR FREE DELIVERY ({{ free_delivery_label }}+)
               {% endif %}
             </p>
           </div>

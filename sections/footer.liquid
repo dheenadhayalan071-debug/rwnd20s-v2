@@ -1,6 +1,8 @@
 <!-- sections/footer.liquid -->
 {%- comment -%} Guarded destinations: fall back to the catalogue/contact desk if a handle is missing. {%- endcomment -%}
 {% assign all_url = routes.all_products_collection_url %}
+{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
+{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 {% assign rings_url = collections['rings'].url | default: all_url %}
 {% assign chains_url = collections['chains'].url | default: collections['necklaces'].url | default: all_url %}
 {% assign bracelets_url = collections['bracelets'].url | default: all_url %}
@@ -23,7 +25,7 @@
     <!-- Top Notice Box -->
     <div class="border-l-2 border-brand bg-surface p-4 text-xs mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
       <div>
-        <p class="font-bold text-white uppercase">⚠ NOTICE: FREE DELIVERY ON ORDERS ₹999+ · DELIVERED IN 48 HOURS IN SOUTH INDIA</p>
+        <p class="font-bold text-white uppercase">⚠ NOTICE: FREE DELIVERY ON ORDERS {{ free_delivery_label }}+ · DELIVERED IN 48 HOURS IN SOUTH INDIA</p>
         <p class="text-[11px] text-muted mt-0.5">Dispatched directly from our Madurai logistics facility.</p>
       </div>
       <a href="{{ all_url }}" class="text-[10px] font-bold text-brand uppercase hover:underline shrink-0">ORDER ARCHIVE →</a>
@@ -129,10 +131,10 @@
           CONNECT
         </h3>
         <ul class="space-y-2 text-muted">
-          <li><a href="https://instagram.com/rwnd20s" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a></li>
+          <li><a href="https://instagram.com/{{ settings.support_instagram_handle | default: 'rwnd20s' }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a></li>
           <li><a href="mailto:rwnd20s@gmail.com" class="hover:text-white transition-colors">Email</a></li>
           <li class="pt-3">
-            <a href="https://wa.me/918921946228?text=Hey!%20Connecting%20from%20RWND20S%20storefront." target="_blank" class="inline-flex h-9 items-center justify-center border border-brand bg-surface px-3 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-brand transition-colors">
+            <a href="https://wa.me/{{ settings.support_whatsapp_number | default: '918921946228' }}?text=Hey!%20Connecting%20from%20RWND20S%20storefront." target="_blank" class="inline-flex h-9 items-center justify-center border border-brand bg-surface px-3 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-brand transition-colors">
               CHAT ON WHATSAPP →
             </a>
           </li>

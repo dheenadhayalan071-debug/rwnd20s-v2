@@ -7,3 +7,11 @@ image-lab/**/*.py
 
 # local liquid validation scratch
 /.tmpcheck/
+
+# Node tooling: the repo ships the compiled stylesheet, not node_modules
+node_modules/
+.npm/
+
+# Image-audit scratch (composites, preview HTML, round-by-round build shots).
+# Inputs and working files, not deliverables — keep them out of the theme repo.
+/image-lab/

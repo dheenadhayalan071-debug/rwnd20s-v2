@@ -1,6 +1,8 @@
 <!-- sections/main-product.liquid -->
 {% assign current_variant = product.selected_or_first_available_variant %}
 {% assign title_key = product.title | downcase %}
+{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
+{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 {% assign handle_key = product.handle | downcase %}
 
 {% assign tags_key = product.tags | join: ' ' | downcase %}
@@ -654,7 +656,31 @@
 
           <div class="variant-chips-container" role="radiogroup" aria-label="Select Specification">
             {% if product.has_only_default_variant %}
-              <label class="cyber-chip cyber-chip--active">
+              {%- comment -%}
+                Carry the same data-* contract as multi-variant chips so
+                updateVariantUI can always resolve price / stock / CTA text.
+              {%- endcomment -%}
+              {%- assign d_compare_text = '' -%}
+              {%- if current_variant.compare_at_price > current_variant.price -%}{%- assign d_compare_text = current_variant.compare_at_price | money -%}{%- endif -%}
+              {%- assign d_save_text = '' -%}
+              {%- if current_variant.compare_at_price > current_variant.price -%}
+                {%- assign d_savings = current_variant.compare_at_price | minus: current_variant.price -%}
+                {%- assign d_savings_pct = d_savings | times: 100 | divided_by: current_variant.compare_at_price -%}
+                {%- assign d_savings_label = d_savings | money -%}
+                {%- assign d_save_text = 'SAVE ' | append: d_savings_pct | append: '% [' | append: d_savings_label | append: ' OFF]' -%}
+              {%- endif -%}
+              {%- assign d_add_text = 'ADD TO HARDWARE BAG' -%}
+              {%- if is_bundle -%}{%- assign d_add_text = 'CLAIM HARDWARE LOADOUT' -%}{%- endif -%}
+              <label
+                class="rwnd-var-btn cyber-chip cyber-chip--active"
+                data-variant-id="{{ current_variant.id }}"
+                data-variant-price="{{ current_variant.price | money }}"
+                {% if current_variant.available %}data-variant-available="true"{% else %}data-variant-available="false"{% endif %}
+                data-compare-at-text="{{ d_compare_text }}"
+                data-save-text="{{ d_save_text }}"
+                data-stock-text="{% if current_variant.available %}STATUS: IN STOCK · READY FOR 24H DISPATCH{% else %}DEPLETED: BATCH SOLD OUT{% endif %}"
+                data-add-text="{% if current_variant.available %}{{ d_add_text }}{% else %}SOLD OUT{% endif %}"
+              >
                 <input type="radio" name="specification" value="{{ current_variant.title | escape }}" checked class="chip-input">
                 <span class="chip-pip"></span>
                 <span class="chip-label">
@@ -875,7 +901,7 @@
             <ul class="list-disc pl-4 space-y-1">
               <li><strong class="text-white">South India:</strong> Delivered in 48–72 hours.</li>
               <li><strong class="text-white">Rest of India:</strong> Delivered in 3–5 business days.</li>
-              <li>Free delivery on orders ₹999+ (₹49 flat under ₹999).</li>
+              <li>Free delivery on orders {{ free_delivery_label }}+ (₹49 flat under {{ free_delivery_label }}).</li>
             </ul>
           </div>
         </details>
@@ -1216,8 +1242,12 @@
 
       if (!response.ok) throw new Error('Transmission failed.');
 
+      // Shopify always answers /contact with 200, so success has to be read out
+      // of the returned page. Match the error markup broadly instead of two
+      // exact strings — a false SUCCESS here silently loses a review.
       const html = await response.text();
-      if (html.includes('form-status--error') || html.includes('class="errors"')) {
+      const looksLikeError = /form-status--error|class="errors"|form__message[^>]*error|aria-invalid="true"|contact-form-error/i.test(html);
+      if (looksLikeError) {
         throw new Error('Review was rejected. Check your details and try again.');
       }
 
@@ -1227,7 +1257,19 @@
       statusEl.style.color = '#00FF88';
       window.setTimeout(closeRwndReviewModal, 2200);
     } catch (error) {
-      statusEl.textContent = '✕ ' + (error.message || 'TRANSMISSION ERROR — TRY AGAIN');
+      statusEl.innerHTML = '';
+      const line = document.createElement('span');
+      line.textContent = '✕ ' + (error.message || 'TRANSMISSION ERROR — TRY AGAIN');
+      const fallback = document.createElement('a');
+      // product.title is injected with | json so a quote or backslash in the
+      // title cannot break out of this string literal.
+      fallback.href = 'https://wa.me/{{ settings.support_whatsapp_number | default: '918921946228' }}?text=' +
+        encodeURIComponent('Review for ' + {{ product.title | json }} + ' — form did not go through.');
+      fallback.target = '_blank';
+      fallback.rel = 'noopener noreferrer';
+      fallback.className = 'underline';
+      fallback.textContent = ' SEND IT ON WHATSAPP';
+      statusEl.append(line, fallback);
       statusEl.style.color = '#FF0033';
     } finally {
       btn.disabled = false;
