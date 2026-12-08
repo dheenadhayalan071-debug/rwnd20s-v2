@@ -1457,3 +1457,83 @@ html.rwnd-reveal-enabled .rwnd-reveal.rwnd-in {
 .rwnd-photo-dots i:first-child { background: #ff0033; }
 .rwnd-media.is-flipped .rwnd-photo-dots i:first-child { background: rgba(255, 255, 255, 0.32); }
 .rwnd-media.is-flipped .rwnd-photo-dots i:last-child { background: #ff0033; }
+
+/* ==========================================================================
+   CARD TYPE + PRICE — the two things that used to break a 2-up mobile grid
+   ========================================================================== */
+
+/* A product name is never cut in half. Two lines are allowed and their height
+   is reserved, so every card in a row keeps the same baseline whether the name
+   is "Deadbolt" or "Heart Claw Choker". */
+.rwnd-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.15;
+  min-height: 2.3em;
+  overflow-wrap: anywhere;
+}
+
+/* The currency symbol and its number are one token, and a struck price follows
+   the live one on the same line. Only if the card is genuinely too narrow do
+   they stack — never mid-number. */
+.rwnd-price-row,
+.pdp-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  row-gap: 0;
+  min-width: 0;
+}
+.rwnd-price-row > *,
+.pdp-price-row > * {
+  white-space: nowrap;
+}
+.rwnd-price-row .rwnd-price--was {
+  font-size: 10px;
+  text-decoration: line-through;
+  color: #8b8b96;
+}
+
+/* ==========================================================================
+   FLOATING WHATSAPP — never sits on top of a price again
+   ========================================================================== */
+.rwnd-wa-float {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 140;
+}
+@media (min-width: 640px) {
+  .rwnd-wa-float { right: 1.5rem; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+/* Pages with a fixed add-to-bag / checkout bar lift the float clear of it. */
+body.template-product .rwnd-wa-float,
+body.template-cart .rwnd-wa-float {
+  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 640px) {
+  body.template-product .rwnd-wa-float,
+  body.template-cart .rwnd-wa-float { bottom: 1.5rem; }
+}
+html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
+
+.rwnd-wa-toggle {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: flex;
+  height: 18px;
+  width: 18px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #121212;
+  color: #8b8b96;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+}
+.rwnd-wa-toggle:hover { border-color: var(--red-core); color: var(--red-core); }
