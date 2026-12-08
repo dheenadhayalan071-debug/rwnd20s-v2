@@ -435,3 +435,16 @@ Fixed two ways:
 2. **`products_repair_images.csv`** holds just those six products (and only their rows), so the images can be re-imported with Overwrite without re-submitting all 140 rows — the smaller request is much less likely to be throttled, which is the probable reason those six failed the first time.
 
 A perceptual-hash sweep of all 50 hero frames found exactly **one** genuine near-duplicate pair in the catalogue: `cobalt-tonic` and `scarlet-tonic` (two can charms laid at the same angle). **Cobalt Can was re-shot** — the can now stands upright with the `Red Bull` lettering correct and the star charm lying in front — so the two no longer read as the same picture.
+
+## Round 16 — the earphones, rebuilt from your photos
+
+The two Type-C earbud frames were the last product shots in the catalogue that didn't come from a real reference — the silver one was a chrome blob with no case, and the pink one didn't read as the same product. Both are now rebuilt **from your eleven uploads**, chosen so the pair is shown the way the wholesale photos show it: on the tray, inside the open clear-lid case.
+
+| Frame | File | Built from |
+|---|---|---|
+| Silver | `product-images/y2k-earphones-silver.jpg` | `WA0003` (chrome pair in the clear-lid box) + `WA0006` (bud shape and the cable exit) |
+| Pink | `product-images/y2k-earphones-pink.jpg` | `WA0010` (rose-chrome pair in the box) + `WA0000` (pink promo, packaging and pair layout) |
+
+What was kept from the reference: the half-moon shell with the flat round face, the thin straight stem, the cable leaving the bottom of the stem, the mirrored pair on a white tray, and the hinged clear lid standing open. What was changed: the background is black satin instead of white, the key light is warm amber, and **the promo lettering / liquid-metal graphics in WA0000 and WA0007 are deliberately not reproduced** — that lockup belongs to the wholesaler, not to RWND20s.
+
+Side-by-side reference sheet: `image-lab/round16-earbuds.jpg`. Both files are 1200×1200, JPEG q86, square-cropped on the product with a 14% margin so the case fills the card the way every other hero does. The pink frame had its amber cast pulled back 55% so it can't be mistaken for gold.

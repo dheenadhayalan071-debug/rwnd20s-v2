@@ -30,3 +30,47 @@
 
   window.showRwndToast = showRwndToast;
 })();
+
+/**
+ * Two-photo product cards on touch devices.
+ * A phone never fires :hover, so a card whose second frame is a hover-only
+ * cross-fade simply looked dead. Now the first tap on the image reveals the
+ * second frame, a tap on the same card opens the product, and tapping any
+ * other card resets the previous one. Desktop is untouched — it keeps the
+ * pure-CSS hover cross-fade.
+ */
+(function () {
+  'use strict';
+
+  var hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function resetOthers(current) {
+    var flipped = document.querySelectorAll('.rwnd-media.is-flipped');
+    for (var i = 0; i < flipped.length; i++) {
+      if (flipped[i] !== current) flipped[i].classList.remove('is-flipped');
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    if (hoverCapable.matches) return;
+    var target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    var media = target.closest('.rwnd-media');
+    if (!media) {
+      resetOthers(null);
+      return;
+    }
+    if (!media.querySelector('.rwnd-media-alt')) return;
+    if (media.classList.contains('is-flipped')) return; // second tap: follow the link
+
+    if (event.cancelable) event.preventDefault();
+    event.stopPropagation();
+    resetOthers(media);
+    media.classList.add('is-flipped');
+  }, true);
+
+  hoverCapable.addEventListener('change', function (event) {
+    if (event.matches) resetOthers(null);
+  });
+})();
