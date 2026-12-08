@@ -54,7 +54,7 @@
         <p class="text-[10px] text-muted">Transmit wrist or finger dimensions directly to our dispatch operator.</p>
       </div>
       <a 
-        href="https://wa.me/918921946228?text=Hey!%20Need%20help%20confirming%20my%20size%20for%20RWND20S%20pieces." 
+        href="https://wa.me/{{ settings.support_whatsapp_number | default: '918921946228' }}?text=Hey!%20Need%20help%20confirming%20my%20size%20for%20RWND20S%20pieces." 
         target="_blank" 
         rel="noopener noreferrer"
         class="h-10 px-5 bg-[#25D366] text-white font-mono-tech text-[11px] font-bold uppercase tracking-wider flex items-center justify-center shrink-0 hover:opacity-90"

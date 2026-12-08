@@ -578,33 +578,52 @@ textarea:focus {
 }
 
 /* --------------------------------------------------------------------------
-   CARD BADGES — SAVE on the left, taxonomy chip on the right.
+   CARD BADGES — stacked, not side-by-side.
    On a two-up mobile grid a long SAVE value (watch: "SAVE Rs. 2,999") used to
-   slide under the PRE-ORDER chip. Both now share one positioning system: the
-   SAVE pill truncates, the taxonomy pill never shrinks, and neither can cover
-   the other.
+   slide under the PRE-ORDER chip. The badges now live in one flex column, so a
+   long SAVE truncates and the taxonomy chip stacks underneath it; neither can
+   ever cover the other. This is the single source of truth — the duplicated
+   inline copy that used to live in main-collection/main-search is gone.
    -------------------------------------------------------------------------- */
-.rwnd-badge {
+.rwnd-badges {
   position: absolute;
-  top: 0.5rem;
-  z-index: 3;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: calc(100% - 16px);
+  pointer-events: none;
+}
+
+.rwnd-badges .rwnd-badge {
+  position: static;
+  display: inline-block;
+  max-width: 100%;
   padding: 2px 6px;
   font-size: 9px;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
   white-space: nowrap;
-}
-
-.rwnd-badge--save {
-  left: 0.5rem;
-  max-width: calc(100% - 5.5rem);
   overflow: hidden;
   text-overflow: ellipsis;
+  border: 1px solid #2a2a33;
+  background: #16161c;
+  color: #8b8b96;
 }
 
-.rwnd-badge--type {
-  right: 0.5rem;
-  flex: 0 0 auto;
+.rwnd-badges .rwnd-badge--save {
+  border-color: #ff0033;
+  color: #ff0033;
+}
+
+.rwnd-badges .rwnd-badge--type.is-hot {
+  border-color: #ff0033;
+  background: rgba(255, 0, 51, 0.18);
+  color: #ff0033;
 }
 
 /* --------------------------------------------------------------------------

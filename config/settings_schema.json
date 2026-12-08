@@ -1,14 +1,43 @@
 [
   {
     "type": "header",
+    "id": "store_setup_header",
+    "name": "Store setup"
+  },
+  {
+    "type": "number",
+    "id": "free_delivery_threshold",
+    "label": "Free delivery threshold (\u20b9)",
+    "info": "Used by the announcement bar, the cart progress bar and the PDP detail line. Informational only \u2014 Shopify checkout is the source of truth.",
+    "default": 999,
+    "min": 0,
+    "max": 100000,
+    "step": 50
+  },
+  {
+    "type": "text",
+    "id": "support_whatsapp_number",
+    "label": "Support WhatsApp number",
+    "info": "Digits only, with country code and no plus sign. Example: 918921946228",
+    "default": "918921946228"
+  },
+  {
+    "type": "text",
+    "id": "support_instagram_handle",
+    "label": "Instagram handle",
+    "info": "Handle only, without the @. Example: rwnd20s",
+    "default": "rwnd20s"
+  },
+  {
+    "type": "header",
     "id": "founder_delivery_group",
     "name": "Founder delivery"
   },
   {
     "type": "number",
     "id": "founder_delivery_fee",
-    "label": "Founder hand-delivery fee (₹)",
-    "info": "Shown as the indicative fee in the cart when the Madurai PIN is valid. Checkout remains authoritative. Use 0 to disable the fee.",
+    "label": "Founder hand-delivery fee (\u20b9)",
+    "info": "Shown as the indicative fee in the cart when the Madurai PIN is valid. Checkout remains authoritative. Use 0 to disable the fee. This value is always rupees.",
     "default": 499,
     "min": 0,
     "max": 9999,
@@ -18,5 +47,11 @@
     "type": "image_picker",
     "id": "share_image",
     "label": "Share image"
+  },
+  {
+    "type": "image_picker",
+    "id": "ambient_background",
+    "label": "Ambient page background",
+    "info": "Optional. Falls back to the bundled hero asset."
   }
 ]
