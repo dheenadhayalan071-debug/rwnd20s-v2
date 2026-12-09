@@ -23,7 +23,17 @@
       <p class="mt-2 text-xs uppercase tracking-wider text-muted">
         <span id="rwnd-product-count">{{ collection.all_products_count | default: collection.products.size }}</span> PIECES · ALL 316L STAINLESS & NOCTURNAL AUDIO · DISPATCHED FROM MADURAI
       </p>
+      {% if collection.description != blank %}
+        <div class="mt-3 font-sans text-sm leading-relaxed text-muted">{{ collection.description }}</div>
+      {% endif %}
     </header>
+
+    {%- comment -%}
+      Category copy and cross-links. Five pages that only said "Chains" above a
+      grid gave Google nothing to rank and a first-time visitor nothing to read.
+      The copy lives in snippets/collection-copy.liquid, keyed on the handle.
+    {%- endcomment -%}
+    {% render 'collection-copy', mode: 'body' %}
 
     <!-- 5.2 STICKY FILTER & SORT BAR -->
     {% if section.settings.show_category_tabs %}

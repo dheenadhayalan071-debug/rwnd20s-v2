@@ -1,0 +1,98 @@
+{%- comment -%}
+  Category copy for the collection pages.
+
+  Shopify's own collection description prints in the header, but a store with
+  five categories and no copy underneath them gives Google five thin pages that
+  say "Chains" and then a grid. This snippet holds the copy in the theme so it
+  ships with the code, keyed on the collection handle, and degrades to the
+  merchant's own description (or nothing) when a collection is renamed or new.
+
+  Counts and price ranges here were measured against
+  `products_export_fixed.csv` — if the catalogue shifts, re-measure rather than
+  rounding up. Wrong numbers in category copy are worse than no copy.
+
+  Usage:
+    {% render 'collection-copy', mode: 'body' %}   → intro, notes, cross-links
+    {% capture m %}{% render 'collection-copy', mode: 'meta' %}{% endcapture %}
+      → one-line meta description, used only when the collection has none
+{%- endcomment -%}
+
+{%- assign cc_handle = collection.handle | default: '' -%}
+{%- assign cc_intro = '' -%}
+{%- assign cc_notes = '' -%}
+{%- assign cc_meta = '' -%}
+
+{%- case cc_handle -%}
+  {%- when 'chains', 'necklaces', 'y2k-chains', 'chain' -%}
+    {%- assign cc_group = 'chains' -%}
+    {%- assign cc_intro = "The archive's centre of gravity: twenty-seven chains and pendants, each on a 45cm chain with a 5cm extender, priced from ₹199 to ₹599. Crosses, hearts, stars and keychain cans in solid 316L surgical stainless steel — nothing plated, so the finish does not rub off on your collarbone." -%}
+    {%- assign cc_notes = "45cm chain + 5cm extender on every piece|Steel snake chain, or black waxed rope on most|Layer one heavy pendant over two fine chains" -%}
+    {%- assign cc_meta = "Twenty-seven steel chains and pendants from ₹199 — crosses, hearts and stars in 316L surgical stainless steel on 45cm chains. COD across India." -%}
+
+  {%- when 'rings' -%}
+    {%- assign cc_group = 'rings' -%}
+    {%- assign cc_intro = "Eleven rings, ₹349 to ₹449, every one an open band — which means no sizing chart, no ring sizer in the post, and a fit that moves to whichever finger you switch it to. Signets, serpents, skulls and stone-set faces, cast in 316L surgical stainless steel." -%}
+    {%- assign cc_notes = "Open band = free size, no sizing chart|Cast relief, not a glued-on stone|₹349–₹449, COD available" -%}
+    {%- assign cc_meta = "Eleven open-band steel rings from ₹349 — signets, serpents and stone-set faces in 316L surgical stainless steel. Adjustable fit, COD across India." -%}
+
+  {%- when 'bracelets' -%}
+    {%- assign cc_group = 'bracelets' -%}
+    {%- assign cc_intro = "Four bracelets at ₹549, all adjustable between 17 and 21cm, all heavy enough to sit still on the wrist instead of sliding under your sleeve. Lattice, box and curb links in solid 316L surgical stainless steel, closed with a lobster clasp or a solid box clasp." -%}
+    {%- assign cc_notes = "Adjustable 17–21cm, no sizing needed|Solid links, not hollow tubes|₹549 each, COD available" -%}
+    {%- assign cc_meta = "Four adjustable steel bracelets at ₹549 — lattice, box and curb links in 316L surgical stainless steel, 17–21cm. COD across India." -%}
+
+  {%- when 'keychains' -%}
+    {%- assign cc_group = 'keychains' -%}
+    {%- assign cc_intro = "Eight charms on a polished trigger clip, ₹249 to ₹399 — the same pieces as the necklaces without the chain. Drinks cans, monsters, spiders and a pair of matching figures, so the hardware goes on your keys the way it goes around your neck." -%}
+    {%- assign cc_notes = "Trigger clip + split ring, 8cm drop|Same charms as the necklaces, no chain|₹249–₹399, COD available" -%}
+    {%- assign cc_meta = "Eight steel keychains from ₹249 — drinks cans, monsters and spiders on a polished trigger clip. 316L stainless steel, COD across India." -%}
+
+  {%- when 'watches' -%}
+    {%- assign cc_group = 'watches' -%}
+    {%- assign cc_intro = "One watch: an analog-digital hybrid in 316L surgical stainless steel at ₹1,999, with the dial doing double duty — hands for the time you can read at a glance, digits for the alarms you actually set. Comes on the steel bracelet with a spare link." -%}
+    {%- assign cc_notes = "Analog hands + digital readout|316L steel case and bracelet, spare link included|₹1,999, COD available" -%}
+    {%- assign cc_meta = "A single analog-digital hybrid watch at ₹1,999 — 316L steel case and bracelet with a spare link. Dispatched from Madurai, COD across India." -%}
+
+  {%- when 'audio' -%}
+    {%- assign cc_group = 'audio' -%}
+    {%- assign cc_intro = "One thing that is not jewellery: chrome-wired Type-C earphones at ₹999, braided from the plug to the split. Built for the phone with no headphone jack, which is most of them now." -%}
+    {%- assign cc_notes = "USB Type-C, no adapter needed|Braided cable, in-line mic|₹999, COD available" -%}
+    {%- assign cc_meta = "Chrome-wired USB Type-C earphones at ₹999 — braided cable and in-line mic, no adapter needed. Dispatched from Madurai, COD across India." -%}
+{%- endcase -%}
+
+{%- if mode == 'meta' -%}
+  {%- if cc_meta != '' -%}{{ cc_meta }}{%- elsif collection.description != blank -%}{{ collection.description | strip_html | truncate: 160 }}{%- endif -%}
+{%- elsif mode == 'body' and cc_intro != '' -%}
+  <div class="mb-8 grid grid-cols-1 gap-6 border-b border-line pb-6 lg:grid-cols-3">
+    <p class="font-sans text-sm leading-relaxed text-muted lg:col-span-2">{{ cc_intro }}</p>
+    <ul class="space-y-1.5">
+      {%- assign cc_notes_list = cc_notes | split: '|' -%}
+      {%- for note in cc_notes_list -%}
+        <li class="flex items-start gap-2 text-[11px] uppercase tracking-wider text-muted">
+          <span class="mt-0.5 text-brand">/</span><span>{{ note }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  {%- comment -%}
+    Internal links between the five categories. Every link is guarded: a
+    collection that has not been created yet falls back to the archive rather
+    than 404ing.
+  {%- endcomment -%}
+  {%- assign link_all = routes.all_products_collection_url -%}
+  {%- assign link_chains = collections['chains'].url | default: collections['necklaces'].url | default: link_all -%}
+  {%- assign link_rings = collections['rings'].url | default: link_all -%}
+  {%- assign link_bracelets = collections['bracelets'].url | default: link_all -%}
+  {%- assign link_keychains = collections['keychains'].url | default: link_all -%}
+  {%- assign link_watches = collections['watches'].url | default: link_all -%}
+  <nav aria-label="Other collections" class="mb-8 flex flex-wrap items-center gap-2">
+    <span class="text-[10px] uppercase tracking-wider text-muted">Elsewhere in the archive:</span>
+    {%- unless cc_group == 'chains' -%}<a href="{{ link_chains }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Chains</a>{%- endunless -%}
+    {%- unless cc_group == 'rings' -%}<a href="{{ link_rings }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Rings</a>{%- endunless -%}
+    {%- unless cc_group == 'bracelets' -%}<a href="{{ link_bracelets }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Bracelets</a>{%- endunless -%}
+    {%- unless cc_group == 'keychains' -%}<a href="{{ link_keychains }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Keychains</a>{%- endunless -%}
+    {%- unless cc_group == 'watches' -%}<a href="{{ link_watches }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Watches</a>{%- endunless -%}
+    <a href="{{ link_all }}" class="border border-brand bg-brand px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-dark">All hardware</a>
+  </nav>
+{%- endif -%}

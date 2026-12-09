@@ -183,25 +183,28 @@ if (product) {
   }
 }
 
-const crumbs = byType('BreadcrumbList');
-check('BreadcrumbList', Boolean(crumbs), 'no BreadcrumbList node parsed');
+// Two breadcrumbs: the product's (Home / Archive / product) and the
+// collection's (Home / Shop / category). Every one must be three rungs deep
+// with positions in order.
+const crumbSets = nodes.filter((n) => n?.['@type'] === 'BreadcrumbList');
+check('BreadcrumbList', crumbSets.length >= 2, `found ${crumbSets.length}, expected product + collection`);
 
-if (crumbs) {
+crumbSets.forEach((crumbs, setIdx) => {
   const items = crumbs.itemListElement ?? [];
   check(
-    'BreadcrumbList.depth',
+    `BreadcrumbList[${setIdx}].depth`,
     items.length === 3,
-    `expected Home / Archive / product, got ${items.length} rungs`
+    `expected three rungs, got ${items.length}`
   );
   items.forEach((item, idx) => {
     check(
-      `BreadcrumbList[${idx}].position`,
+      `BreadcrumbList[${setIdx}][${idx}].position`,
       item.position === idx + 1,
       `position ${item.position} out of order`
     );
-    check(`BreadcrumbList[${idx}].item`, Boolean(item.item), 'missing absolute item URL');
+    check(`BreadcrumbList[${setIdx}][${idx}].item`, Boolean(item.item), 'missing absolute item URL');
   });
-}
+});
 
 check(
   'ItemList',
