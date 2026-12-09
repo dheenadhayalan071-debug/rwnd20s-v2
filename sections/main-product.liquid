@@ -548,19 +548,23 @@
       <div>
         <h1 class="pdp-title">{{ product.title | escape }}</h1>
         <div class="pdp-sub-row">
-          <a href="#reviews" class="inline-flex items-center gap-2">
-            {% if review_count > 0 %}
-              {% assign avg_r = rating_sum | divided_by: review_count | round %}
+          {%- comment -%}
+            No reviews means no rating to show. "NO TRANSMISSIONS YET — BE THE
+            FIRST" was pointing at the reviews section, which is now absent
+            until the first one lands, so the whole row goes rather than leaving
+            a link to nowhere.
+          {%- endcomment -%}
+          {% if review_count > 0 %}
+            {% assign avg_r = rating_sum | divided_by: review_count | round %}
+            <a href="#reviews" class="inline-flex items-center gap-2">
               <span class="text-xs tracking-wider" aria-label="{{ avg_display }} out of 5 stars">
                 {% for i in (1..5) %}{% if i <= avg_r %}<span class="text-brand">★</span>{% else %}<span class="text-[#3A3A3F]">☆</span>{% endif %}{% endfor %}
               </span>
               <span class="font-mono-tech text-[11px] uppercase text-white">
                 {{ avg_display }} <span class="text-muted">({{ review_count }} TRANSMISSIONS)</span>
               </span>
-            {% else %}
-              <span class="font-mono-tech text-[11px] uppercase text-muted">NO TRANSMISSIONS YET — BE THE FIRST</span>
-            {% endif %}
-          </a>
+            </a>
+          {% endif %}
           <span class="font-mono-tech text-[10px] uppercase tracking-wider text-muted">MDU_DISPATCH // TAMIL NADU</span>
         </div>
       </div>
@@ -850,6 +854,22 @@
 
       </div>
 
+      {%- comment -%}
+        While there are no approved reviews the whole "FIELD VERIFIED LOGS"
+        section is hidden — an empty social-proof block is worse than none. The
+        terminal to leave one stays reachable, or the next review could never
+        arrive.
+      {%- endcomment -%}
+      {% if review_count == 0 %}
+        <button
+          type="button"
+          onclick="openRwndReviewModal()"
+          class="mt-4 inline-flex h-11 items-center border border-white/15 bg-transparent px-4 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-muted hover:border-brand hover:text-brand transition-colors cursor-pointer"
+        >
+          + OWN THIS PIECE? LOG A TRANSMISSION
+        </button>
+      {% endif %}
+
       <!-- Accordions (Clean Flush Line Dividers) -->
       <div class="flex flex-col">
         <details class="accordion-item" open>
@@ -955,7 +975,8 @@
       </div>
     </section>
 
-    <!-- REVIEWS TERMINAL -->
+    <!-- REVIEWS TERMINAL — only rendered once there is an approved review -->
+    {% if review_count > 0 %}
     <section id="reviews" class="mt-16 border border-brand/40 border-t-2 border-t-brand bg-[#0D0D10] p-5 sm:p-8 shadow-[0_0_40px_rgba(255,0,51,0.08)]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5 mb-6">
         <div>
@@ -1009,13 +1030,10 @@
               </div>
             {% endif %}
           {% endfor %}
-        {% else %}
-          <div class="review-entry">
-            <p class="entry-quote">No approved reviews yet. Reviews appear here after moderation — submit yours with the button above.</p>
-          </div>
         {% endif %}
       </div>
     </section>
+    {% endif %}
   </div>
 
 <!-- FULL-SCREEN WRITE REVIEW MODAL (z-210) -->
