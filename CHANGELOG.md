@@ -1,5 +1,44 @@
 # Changelog
 
+## Round 23b — structured data that actually validates
+
+The theme emitted four JSON-LD blocks, and three of them were wrong in ways that
+never show up on the page.
+
+### Fixed
+
+- **`Organization` had two `logo` keys.** The first was a bare string
+  (`favicon_32x32`), the second an `ImageObject` at 512×512. Last-one-wins parsing
+  hid it, but it is invalid JSON and it is the one node Google reads for the brand
+  panel. The string is gone; the 512 logo remains.
+- **`lowPrice`/`highPrice` were sitting on a plain `Offer`.** Those are
+  `AggregateOffer` properties. Price-varying products now emit a real
+  `AggregateOffer` with an `offerCount`; single-price products keep a plain
+  `Offer`. Availability on the aggregate follows the product, not one variant.
+- **The product breadcrumb had two rungs** (`Home → product`). It now has the
+  middle rung the PDP already links to — `Home → Archive → product` — using
+  `routes.all_products_collection_url`, so the markup and the visible "← ARCHIVE"
+  link agree.
+- **`identifier_exists: false`** is declared. The pieces are made in small batches
+  and carry no GTIN or MPN; saying so stops Merchant Center flagging all 53.
+- **`sku` is omitted when blank** instead of emitting `"sku": ""`.
+- **`image` is now the gallery** (up to four frames, the same four the PDP shows)
+  rather than the lead shot alone, so a product can be indexed on its detail and
+  alt frames.
+- **Collection pages had no `ItemList`.** They now emit one in grid order, first
+  page only, capped at the 24 the template renders — no paginated duplicates.
+
+### Added
+
+- `scripts/check-structured-data.mjs` (`npm run check:schema`) renders those
+  blocks through a small Liquid subset — first arm of each conditional, one pass
+  of each loop — and `JSON.parse()`s each one. A stray comma inside an `{% if %}`
+  does not break the page, it silently drops the whole graph, and Search Console
+  leaves you guessing for weeks. The check is wired into `npm run check` and into
+  CI. Verified by breaking a comma on purpose and watching it fail.
+
+---
+
 ## Round 21 — real photography only, and a shoot order
 
 ### Imagery

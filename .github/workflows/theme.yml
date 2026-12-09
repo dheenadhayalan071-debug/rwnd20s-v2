@@ -29,6 +29,11 @@ jobs:
       - name: Theme structure
         run: npm run check:theme
 
+      # JSON-LD syntax: a stray comma inside a Liquid conditional silently
+      # drops the whole graph, and Search Console only tells you weeks later.
+      - name: Structured data
+        run: npm run check:schema
+
       # Unit tests for the founder-fee / free-delivery money math.
       - name: Cart money tests
         run: npm test

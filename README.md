@@ -249,7 +249,7 @@ Everything below runs in GitHub Actions on every push
 
 ```bash
 npm ci
-npm run check      # structure checks + cart unit tests
+npm run check      # structure + schema checks + cart unit tests
 npm run check:css  # Tailwind build is reproducible / not stale
 ```
 
@@ -264,6 +264,15 @@ npm run check:css  # Tailwind build is reproducible / not stale
 - every Tailwind-shaped class used in markup exists in `assets/tailwind.css`;
 - every image referenced by `products_export_fixed.csv` exists in
   `product-images/`.
+
+`npm run check:schema` (`scripts/check-structured-data.mjs`) renders the four
+JSON-LD blocks in `layout/theme.liquid` through a small Liquid subset and
+`JSON.parse()`s the result. A stray comma inside an `{% if %}` does not break the
+page — it silently drops the entire graph, and Search Console reports nothing
+until weeks later — so this is the gate for that. It also asserts the shapes
+that were wrong before: a duplicated `logo` key, an `Offer` carrying
+`lowPrice`/`highPrice` (those belong on `AggregateOffer`), and a two-rung
+product breadcrumb.
 
 `npm test` (`scripts/test-cart-money.mjs`) boots `assets/cart.js` in a fake
 browser and asserts the founder-fee and Madurai-PIN rules, including the
