@@ -2159,6 +2159,15 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
    layout, no filters, and it all collapses to a static frame when the visitor
    has asked for reduced motion.
    ========================================================================== */
+.rwnd-hero-rule {
+  display: block;
+  width: clamp(28px, 9vw, 52px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red-core, #ff0033));
+}
+.rwnd-hero-rule:last-child {
+  background: linear-gradient(90deg, var(--red-core, #ff0033), transparent);
+}
 .rwnd-hero-inline {
   opacity: 0;
   transform: translate3d(0, 18px, 0);

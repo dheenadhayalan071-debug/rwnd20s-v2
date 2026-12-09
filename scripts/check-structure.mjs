@@ -227,7 +227,10 @@ if (existsSync(PREVIEW)) {
   if (stillLiquid > 0) {
     problems.push(`preview-rwnd20s/index.html still contains ${stillLiquid} unresolved Liquid tag(s)`);
   }
-  for (const needed of ['data-stage="hero"', 'data-stage="reel"']) {
+  // Only assert what the storefront actually ships. This list used to demand a
+  // reel stage, and went red the moment the reel was removed on request — a
+  // guard that fails on a deliberate change teaches you to ignore guards.
+  for (const needed of ['data-stage="hero"']) {
     if (!html.includes(needed)) problems.push(`preview-rwnd20s/index.html is missing ${needed} — it is out of date`);
   }
 }
