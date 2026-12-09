@@ -13,7 +13,7 @@
     <button
       type="button"
       id="close-welcome-modal"
-      class="absolute top-4 right-4 h-8 w-8 flex items-center justify-center text-xs font-bold text-muted hover:text-brand cursor-pointer"
+      class="absolute top-3 right-3 flex h-11 w-11 items-center justify-center text-xs font-bold text-muted hover:text-brand cursor-pointer"
       aria-label="Close"
     >
       ✕
@@ -30,7 +30,7 @@
 
       {%- if form.posted_successfully? -%}
         <div id="welcome-success-state" class="border border-brand bg-surface p-5 text-center space-y-2.5">
-          <h2 id="rwnd-welcome-title" class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-white leading-none">
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-white leading-none">
             DISPATCH<br>ACCESS GRANTED.
           </h2>
           <div class="inline-block bg-brand px-3 py-1 font-mono-tech text-sm font-extrabold tracking-widest text-white">

@@ -319,7 +319,7 @@
       <div>
         <div class="flex items-center justify-between border-b border-white/10 pb-4">
           <span class="font-display text-xl font-black tracking-tight text-white">rwnd20s<span class="text-brand">.</span></span>
-          <button type="button" id="close-mobile-menu" class="h-8 w-8 flex items-center justify-center text-muted hover:text-white cursor-pointer text-lg">
+          <button type="button" id="close-mobile-menu" class="h-11 w-11 flex items-center justify-center text-muted hover:text-white cursor-pointer text-lg">
             ✕
           </button>
         </div>
@@ -374,6 +374,7 @@
     <div class="w-full max-w-2xl mt-12">
       <span class="font-mono-tech text-[10px] uppercase tracking-widest text-brand block mb-2">// QUERY ARCHIVE</span>
       <form action="{{ routes.search_url }}" method="get" class="flex flex-col sm:flex-row gap-3">
+        <label for="rwnd-search-input" class="sr-only">Search products</label>
         <input
           type="search"
           id="rwnd-search-input"

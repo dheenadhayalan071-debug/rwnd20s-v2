@@ -34,6 +34,12 @@ jobs:
       - name: Structured data
         run: npm run check:schema
 
+      # Structural HTML: duplicate ids, interactive nested in interactive,
+      # heading order, controls with no accessible name, unlabelled inputs.
+      # Parses the Liquid as HTML rather than regexing it.
+      - name: Structure and accessibility
+        run: npm run check:structure
+
       # Scroll-motion guards: the .js reveal gate, no transition on a
       # scroll-written property, svh not vh on stages, sticky not trapped inside
       # overflow:hidden, vendored licences, and script load order.

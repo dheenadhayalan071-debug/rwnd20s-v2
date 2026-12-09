@@ -9,12 +9,14 @@
     "check:theme": "node scripts/check-theme.mjs",
     "check:schema": "node scripts/check-structured-data.mjs",
     "test": "node scripts/test-cart-money.mjs",
-    "check": "npm run check:theme && npm run check:motion && npm run check:schema && npm run test:motion && npm run test:marquee && npm -s test",
+    "check": "npm run check:theme && npm run check:motion && npm run check:structure && npm run check:schema && npm run test:motion && npm run test:marquee && npm -s test",
     "check:motion": "node scripts/check-motion.mjs",
     "test:motion": "node scripts/test-motion.mjs",
-    "test:marquee": "node scripts/test-marquee.mjs"
+    "test:marquee": "node scripts/test-marquee.mjs",
+    "check:structure": "node scripts/check-structure.mjs"
   },
   "devDependencies": {
+    "parse5": "^8.1.1",
     "tailwindcss": "3.4.16"
   },
   "engines": {
