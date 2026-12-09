@@ -23,7 +23,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageStat
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZE = 1600
@@ -100,6 +100,78 @@ def frame(path, pad=0.14, centre=True):
     return grade(crop)
 
 
+# --------------------------------------------------- light-field frames ----
+def _field_colour(a, frac=0.08):
+    """Sample the photo's own background from its bottom band — never invent it."""
+    h = a.shape[0]
+    band = a[int(h * (1 - frac)):].reshape(-1, 3)
+    return np.median(band, axis=0)
+
+
+def light_card(path, box=None, size=SIZE, wb=(1.02, 1.0, 0.968), sharp=10):
+    """A frame shot on white paper or a white wall.
+
+    The caller supplies a crop that already frames the piece with margin. The
+    crop is cover-fitted to a square, so nothing is padded with invented cloth,
+    nothing is mirrored, and nothing is composited — only white balance, a
+    uniform LUT and a light vignette.
+    """
+    img = Image.open(path).convert("RGB")
+    w, h = img.size
+    if box:
+        x0, y0, x1, y1 = box
+        img = img.crop((int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h)))
+
+    a = np.asarray(img).astype(np.float32)
+    field = _field_colour(a)
+
+    # even out the paper's own lighting so the frame reads as a studio field
+    r = max(24, int(min(img.size) * 0.22))
+    low = np.asarray(img.filter(ImageFilter.GaussianBlur(r))).astype(np.float32) + 1e-3
+    a = np.clip(a / low * field, 0, 255) * np.array(wb, dtype=np.float32)
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+
+    # frame on the piece itself (the crop box only has to isolate it)
+    luma = a.mean(axis=2)
+    peak = float(np.percentile(luma, 92))
+    mx, mn = a.max(axis=2), a.min(axis=2)
+    sat = (mx - mn) / np.maximum(mx, 1.0)
+    mask = (luma < peak * 0.86) | (sat > 0.22)
+    ys, xs = np.where(mask)
+    if len(ys) > 200:
+        y0, y1 = np.percentile(ys, 0.5), np.percentile(ys, 99.5)
+        x0, x1 = np.percentile(xs, 0.5), np.percentile(xs, 99.5)
+        mw, mh = (x1 - x0) * 0.10, (y1 - y0) * 0.10
+        x0, y0 = max(0, x0 - mw), max(0, y0 - mh)
+        x1, y1 = min(img.width, x1 + mw), min(img.height, y1 + mh)
+        if x1 - x0 > 40 and y1 - y0 > 40:
+            img = img.crop((int(x0), int(y0), int(x1), int(y1)))
+
+    # contain, then centre on the photo's own field colour, feathered so the
+    # join is invisible and nothing is ever clipped
+    field2 = _field_colour(np.asarray(img).astype(np.float32))
+    k = size / max(img.size)
+    img = img.resize((max(1, int(img.width * k)), max(1, int(img.height * k))),
+                     Image.LANCZOS)
+    if sharp:
+        img = img.filter(ImageFilter.UnsharpMask(radius=1.2, percent=sharp, threshold=4))
+
+    canvas = Image.new("RGB", (size, size), tuple(int(v) for v in field2))
+    ox, oy = (size - img.width) // 2, (size - img.height) // 2
+    if (img.width, img.height) == (size, size):
+        canvas = img
+    else:
+        feather = 40
+        mask = Image.new("L", img.size, 255)
+        d = ImageDraw.Draw(mask)
+        for i in range(feather):
+            v = int(255 * (i / feather) ** 0.7)
+            d.rectangle([i, i, img.width - 1 - i, img.height - 1 - i], outline=v)
+        canvas.paste(img, (ox, oy), mask)
+    return grade(canvas, contrast=1.04, lift=0.0, shadow_lift=0.0, grain=0.0,
+                 vignette=0.12)
+
+
 def detail(preview, box=(0.22, 0.20, 0.80, 0.78)):
     w, h = preview.size
     c = preview.crop((int(box[0] * w), int(box[1] * h),
@@ -115,6 +187,11 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "product-images"))
     ap.add_argument("--review", action="store_true")
     ap.add_argument("--no-detail", action="store_true")
+    ap.add_argument("--field", choices=("dark", "light"), default="dark",
+                    help="dark = shot on black cloth; light = shot on white paper/wall")
+    ap.add_argument("--box", default=None,
+                    help="x0,y0,x1,y1 as fractions of the frame")
+
     args = ap.parse_args()
 
     paths = []
@@ -127,7 +204,8 @@ def main():
             print("  missing:", p)
             continue
         name = args.handle or os.path.splitext(os.path.basename(p))[0].lower()
-        img = frame(p)
+        box = tuple(float(v) for v in args.box.split(",")) if args.box else None
+        img = (light_card(p, box=box) if args.field == "light" else frame(p))
         os.makedirs(args.out, exist_ok=True)
         img.save(os.path.join(args.out, name + ".jpg"), quality=88,
                  optimize=True, progressive=True)

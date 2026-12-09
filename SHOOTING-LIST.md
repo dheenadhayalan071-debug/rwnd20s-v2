@@ -53,15 +53,15 @@ one detail of the charm close up.
 
 | Handle | Product | Status |
 |---|---|---|
-| `diet-coke-keychain` | Diet Coke Keychain | 🟡 photo exists on white — reshoot on cloth |
-| `marlboro-keychain` | Marlboro Keychain | 🟡 photo exists on white — reshoot on cloth |
-| `red-bull-keychain` | Red Bull Keychain | 🟡 photo exists on white — reshoot on cloth |
+| `diet-coke-keychain` | Diet Coke Keychain | ✅ real frame live — upgrade to satin on reshoot |
+| `marlboro-keychain` | Marlboro Keychain | ✅ real frame live — upgrade to satin on reshoot |
+| `red-bull-keychain` | Red Bull Keychain | ✅ real frame live — upgrade to satin on reshoot |
 | `monster-keychain` | Monster Keychain | ⬜ never photographed |
 | `choco-chip-keychain` | Chocobee | ⬜ never photographed |
 | `wine-flight-keychain` | Mix Wine Bottle | ⬜ never photographed |
 | `spider-couple-keychains` | Spider Couple Keychains | ⬜ never photographed — both figures in one frame |
 | `gta-vi-keychain` | GTA VI Keychain | ⬜ never photographed |
-| `ivory-carton` | Ivory Carton | 🟡 possible match in your 4 Dec shots — confirm before I use it |
+| `ivory-carton` | Ivory Carton | ✅ real frame live — upgrade to satin on reshoot |
 
 ## Session B — can necklaces (3)
 
@@ -85,18 +85,18 @@ shot is a bonus, not a substitute.
 | `chain-1` | Kitty Milk | ✅ done — main + close-up live; worn shot still missing |
 | `chain-2` | Hello Kitty Strawberry | ⬜ never photographed |
 | `chain-3` | Star Sigil | 🔴 placeholder — see Priority 1 |
-| `thorned-romance` | Thorned Romance | 🟡 photo exists on white — reshoot on cloth |
+| `thorned-romance` | Thorned Romance | ✅ real frame live — upgrade to satin on reshoot |
 | `nocturne-cross` | Nocturne Cross | ⬜ never photographed |
 | `scarlet-nova` | Scarlet Nova | ⬜ never photographed |
 | `ruby-edge` | Ruby Edge | ⬜ never photographed |
-| `pink-iced-cross` | Pink Iced Cross | 🟡 photo exists on white — reshoot on cloth |
-| `red-iced-cross` | Red Iced Cross | 🟡 photo exists on white — reshoot on cloth |
+| `pink-iced-cross` | Pink Iced Cross | ✅ real frame live — upgrade to satin on reshoot |
+| `red-iced-cross` | Red Iced Cross | ✅ real frame live — upgrade to satin on reshoot |
 | `iced-serpent-cross` | Iced Serpent Cross | ⬜ never photographed |
 | `static-cross` | Static Cross | ⬜ never photographed |
 | `heart-chrome` | Chrome Heart | ⬜ never photographed |
 | `skull-cross` | Skull Cross | ⬜ never photographed |
-| `zombie-fingers-heart` | Zombie Fingers Heart | 🟡 possible match in your 4 Dec shots — confirm |
-| `sword-heart-couple-pendant` | Sword Heart Couple Pendant | 🟡 possible match in your 4 Dec shots — confirm |
+| `zombie-fingers-heart` | Zombie Fingers Heart | ✅ real frame live — upgrade to satin on reshoot |
+| `sword-heart-couple-pendant` | Sword Heart Couple Pendant | ✅ real frame live — upgrade to satin on reshoot |
 | `heart-claw-choker` | Heart Claw Choker | ⬜ never photographed — shoot as a choker, laid in a ring |
 | `thornbite-choker` | Thornbite Choker | ⬜ never photographed — as above |
 | `y2k-heavy-chain-pendant` | Bonebound Heart | ⬜ never photographed |
@@ -131,7 +131,7 @@ under the band stops it rolling — don't prop it on paper.
 | `fang-head-ring` | Fang Head | ⬜ never photographed |
 | `y2k-cyber-signet-ring` | Serpent Cross | ⬜ never photographed |
 | `heart-sword-couple-ring` | Heart Sword Couple Ring | ⬜ never photographed |
-| `cat-eye-signet` | Cat Eye Signet | 🟡 amethyst photo exists on white — reshoot all three stones |
+| `cat-eye-signet` | Cat Eye Signet | ✅ amethyst live — emerald and sapphire still have no photo |
 
 ## Session F — bracelets (4)
 
@@ -170,22 +170,35 @@ Skip the wholesaler promo graphics entirely — the buds and the case only.
 
 | | Count |
 |---|---|
-| Real photograph, live | 1 |
-| Real photograph, but on white — needs reshoot | 12 |
+| Real photograph live | 11 |
+| Photo exists, still needs a reshoot on cloth | 2 |
 | Placeholder frame — nothing real at all | 6 |
 | Never photographed | 34 |
 | **Products** | **53** |
 
-## Open questions I won't guess at
+Eleven products now show a real photograph: Kitty Milk (the only one on satin so far),
+and Marlboro, Diet Coke, Red Bull, Pink Iced Cross, Red Iced Cross, Thorned Romance,
+Zombie Fingers Heart, Sword Heart Couple Pendant, Ivory Carton and Cat Eye Signet
+(amethyst) on their own light field, shot on paper. Those eleven move to satin as soon
+as the reshoot lands — nothing needs re-deciding, the same file name is just replaced.
 
-1. `ivory-carton`, `zombie-fingers-heart`, `sword-heart-couple-pendant` — your 4 Dec
-   shots contain a white cigarette carton, a clawed heart and a sword-and-heart pair.
-   Are those the same three pieces? If yes they move out of the placeholder pile today.
-2. Your 7 Dec shots include two rings — one purple oval stone, one ornate silver. Which
-   handles are they? I assumed `cat-eye-signet` (amethyst) for the purple.
-3. `silver-tonic` / `cobalt-tonic` / `scarlet-tonic` — three can pendants on chains, and
-   you also have `diet-coke-keychain` and `red-bull-keychain`. Can charms are shared
-   across both families, so tell me which can belongs to which product.
+Still carrying a generated frame despite a real main frame: `thorned-romance` and
+`ivory-carton` have a worn/model frame that was never shot. Those two are the only
+AI images left on an otherwise real product.
+
+## Resolved
+
+- The white carton, clawed heart and sword-and-heart pair from the 4 Dec set are
+  `ivory-carton`, `zombie-fingers-heart` and `sword-heart-couple-pendant`. Confirmed,
+  built and live.
+- The purple oval ring is `cat-eye-signet` (amethyst). Confirmed and live.
+
+## Still open
+
+- `silver-tonic` / `cobalt-tonic` / `scarlet-tonic` — three can pendants on chains,
+  alongside `diet-coke-keychain` and `red-bull-keychain`. The same can charm appears in
+  both families, so tell me which can goes with which product before I touch those three.
+- The second ring in the 7 Dec set (ornate silver) — which handle?
 
 ---
 
