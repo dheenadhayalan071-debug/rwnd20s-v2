@@ -1,5 +1,35 @@
 # Changelog
 
+## Round 21 — real photography only, and a shoot order
+
+### Imagery
+
+- **`chain-1` (Kitty Milk) is now the actual necklace.** The generated stand-in
+  is gone; the frame is the owner's own photograph of the piece on black satin,
+  cropped and graded only — no compositing, no invented pixels. Same for the
+  second frame, a native-resolution close-up of the bottle charm and star.
+- **The cut-out approach was tried, measured and abandoned.** Four variants
+  (luminance key, saturation rescue, edge closing, flat-field darkening) were
+  built against the real 4–7 Dec frames. Every one fragments: a white-silver
+  charm on white paper has no luminance edge to matte on, and this toolchain has
+  no background-removal model. Nothing from that experiment shipped, and the
+  script was deleted rather than left in `scripts/` where it could be run over
+  live product images.
+- **`scripts/satin_frame.py` is the production path**: a photo shot on dark cloth
+  becomes a 1600×1600 catalogue frame — auto-centred on the subject, squared on
+  the cloth, single uniform LUT (never per-channel gamma), mild shadow lift so
+  the folds survive compression, vignette. `--review` builds a contact sheet.
+- **`SHOOTING-LIST.md`** is the work order for the remaining 52 products: the one
+  cloth-and-window setup, six products on placeholder frames to shoot first, then
+  one session per family. 13 products have a real photograph (1 live, 12 shot on
+  white and needing a reshoot); 6 sit on placeholders; 34 have never been
+  photographed.
+
+### Not changed
+
+- No Liquid, CSS or Tailwind change this round; `product-images/` is the only
+  shipped directory touched apart from the script and the two docs.
+
 ## Round 18 — badges, background, CTA system, imagery, SEO
 
 ### Storefront

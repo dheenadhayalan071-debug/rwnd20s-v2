@@ -1,0 +1,200 @@
+# Shooting list
+
+53 products. **13 have a real photograph. 40 have none.** Every frame currently in
+`product-images/` that isn't backed by a photo of the actual piece is a generated
+stand-in, and those are what make the store look sloppy.
+
+This file is the work order. Shoot one family per session, name the file after the
+handle, drop it in `refs/`, and I run it through `scripts/satin_frame.py` — crop,
+grade, 1600×1600, no compositing, no invented pixels.
+
+---
+
+## The setup (one recipe, every product)
+
+The reference frame is Kitty Milk: `product-images/chain-1.jpg` (live now).
+
+| | |
+|---|---|
+| **Cloth** | Black satin or black cotton. Not velvet (it shines unevenly), not a bedsheet (wrinkles read as damage). One metre, draped, slight folds. |
+| **Light** | One window, from the side, piece at about 45°. No flash, no ceiling light, no ring light. |
+| **Camera** | Phone, full resolution, 1× lens, about 30cm away. |
+| **Framing** | One piece per file. Piece fills 60–80% of the frame. Leave cloth visible on every edge. |
+| **Hands** | Out of frame, unless you are deliberately shooting a worn/model shot — those are separate files. |
+| **Files** | `refs/<handle>.jpg`, plus `refs/<handle>-detail.jpg` for a close-up if the piece has engraving or stones. |
+| **Don't** | Don't put two pieces in one frame. Don't include paper, price tags, your other stock, or anything with lettering. |
+
+Dark cloth is the whole trick: on black there is nothing to cut out, so the frame is
+honest and the grade is just light. On white paper there is no edge to find, which is
+why the white-background shots you already have can't be turned into satin frames.
+
+---
+
+## Priority 1 — six products sitting on placeholder frames
+
+These are the six with no photograph at all, currently showing a stand-in. Shoot these
+first; they are the visible defects.
+
+| Handle | Product | Shoot |
+|---|---|---|
+| `bracelet-1` | Chrome Lattice | On the wrist, clasp closed, plus flat lay with the tail showing |
+| `bracelet-2` | Static Link | Flat lay, links square to the camera, plus worn |
+| `bracelet-3` | Deadbolt | Flat lay, full length, plus clasp macro |
+| `y2k-chain-bracelet` | Chrome Link | Flat lay coiled, plus clasp macro |
+| `ring-2` | Crimson Web | Face-on macro, plus the band from the side |
+| `chain-3` | Star Sigil | Pendant flat on cloth, chain leading out of frame |
+
+---
+
+## Session A — keychains (9)
+
+Clasp open or closed doesn't matter; just be consistent. Shoot the charm face-on, then
+one detail of the charm close up.
+
+| Handle | Product | Status |
+|---|---|---|
+| `diet-coke-keychain` | Diet Coke Keychain | 🟡 photo exists on white — reshoot on cloth |
+| `marlboro-keychain` | Marlboro Keychain | 🟡 photo exists on white — reshoot on cloth |
+| `red-bull-keychain` | Red Bull Keychain | 🟡 photo exists on white — reshoot on cloth |
+| `monster-keychain` | Monster Keychain | ⬜ never photographed |
+| `choco-chip-keychain` | Chocobee | ⬜ never photographed |
+| `wine-flight-keychain` | Mix Wine Bottle | ⬜ never photographed |
+| `spider-couple-keychains` | Spider Couple Keychains | ⬜ never photographed — both figures in one frame |
+| `gta-vi-keychain` | GTA VI Keychain | ⬜ never photographed |
+| `ivory-carton` | Ivory Carton | 🟡 possible match in your 4 Dec shots — confirm before I use it |
+
+## Session B — can necklaces (3)
+
+Same charm, three colourways. Shoot all three in one sitting on the same cloth so the
+light matches.
+
+| Handle | Product | Status |
+|---|---|---|
+| `silver-tonic` | Silver Can | ⬜ never photographed |
+| `cobalt-tonic` | Cobalt Can | ⬜ never photographed |
+| `scarlet-tonic` | Cherry Can | ⬜ never photographed |
+
+## Session C — pendants and necklace chains (21)
+
+The biggest session, and the one that fixes the "30 model frames, one torso" problem:
+shoot each pendant **flat on cloth with the chain led out of frame**, not worn. A worn
+shot is a bonus, not a substitute.
+
+| Handle | Product | Status |
+|---|---|---|
+| `chain-1` | Kitty Milk | ✅ done — main + close-up live; worn shot still missing |
+| `chain-2` | Hello Kitty Strawberry | ⬜ never photographed |
+| `chain-3` | Star Sigil | 🔴 placeholder — see Priority 1 |
+| `thorned-romance` | Thorned Romance | 🟡 photo exists on white — reshoot on cloth |
+| `nocturne-cross` | Nocturne Cross | ⬜ never photographed |
+| `scarlet-nova` | Scarlet Nova | ⬜ never photographed |
+| `ruby-edge` | Ruby Edge | ⬜ never photographed |
+| `pink-iced-cross` | Pink Iced Cross | 🟡 photo exists on white — reshoot on cloth |
+| `red-iced-cross` | Red Iced Cross | 🟡 photo exists on white — reshoot on cloth |
+| `iced-serpent-cross` | Iced Serpent Cross | ⬜ never photographed |
+| `static-cross` | Static Cross | ⬜ never photographed |
+| `heart-chrome` | Chrome Heart | ⬜ never photographed |
+| `skull-cross` | Skull Cross | ⬜ never photographed |
+| `zombie-fingers-heart` | Zombie Fingers Heart | 🟡 possible match in your 4 Dec shots — confirm |
+| `sword-heart-couple-pendant` | Sword Heart Couple Pendant | 🟡 possible match in your 4 Dec shots — confirm |
+| `heart-claw-choker` | Heart Claw Choker | ⬜ never photographed — shoot as a choker, laid in a ring |
+| `thornbite-choker` | Thornbite Choker | ⬜ never photographed — as above |
+| `y2k-heavy-chain-pendant` | Bonebound Heart | ⬜ never photographed |
+| `filigree-beast` | Filigree Beast | ⬜ never photographed |
+| `talon-duo` | Talon Duo | ⬜ never photographed |
+| `prism-bar` | Prism Bar | ⬜ never photographed (file is `prism-cluster.jpg`) |
+
+## Session D — bare chains (2)
+
+Shoot along the length so the link pattern reads; a diagonal across the cloth is the
+shot that sells these.
+
+| Handle | Product | Status |
+|---|---|---|
+| `paperclip-chain` | Paperclip Chain | ⬜ never photographed |
+| `curb-chain` | Curb Chain | ⬜ never photographed |
+
+## Session E — rings (11)
+
+Face-on at about 20cm, then the band side-on. A ring box or a small block of cloth
+under the band stops it rolling — don't prop it on paper.
+
+| Handle | Product | Status |
+|---|---|---|
+| `ring-1` | Heart Halo | ⬜ never photographed |
+| `ring-2` | Crimson Web | 🔴 placeholder — see Priority 1 |
+| `ring-3` | Orbit Star | ⬜ never photographed |
+| `bone-idol-ring` | Bone Idol | ⬜ never photographed |
+| `crown-bolt-ring` | Crown Bolt | ⬜ never photographed |
+| `cross-lock-ring` | Cross Lock | ⬜ never photographed |
+| `wyrm-fin-ring` | Wyrm Fin | ⬜ never photographed |
+| `fang-head-ring` | Fang Head | ⬜ never photographed |
+| `y2k-cyber-signet-ring` | Serpent Cross | ⬜ never photographed |
+| `heart-sword-couple-ring` | Heart Sword Couple Ring | ⬜ never photographed |
+| `cat-eye-signet` | Cat Eye Signet | 🟡 amethyst photo exists on white — reshoot all three stones |
+
+## Session F — bracelets (4)
+
+| Handle | Product | Status |
+|---|---|---|
+| `bracelet-1` | Chrome Lattice | 🔴 placeholder — see Priority 1 |
+| `bracelet-2` | Static Link | 🔴 placeholder — see Priority 1 |
+| `bracelet-3` | Deadbolt | 🔴 placeholder — see Priority 1 |
+| `y2k-chain-bracelet` | Chrome Link | 🔴 placeholder — see Priority 1 |
+
+## Session G — watches (1 product, 6 frames)
+
+One shoot covers the whole product. Six colourways, same angle, same cloth.
+
+| Handle | Product | Status |
+|---|---|---|
+| `y2k-watch` | Y2K Watch | 🟡 five worn shots exist on grey — reshoot flat on black: black, blue, pink, silver, red, rainbow |
+
+## Session H — earphones (1 product, 2 frames)
+
+Skip the wholesaler promo graphics entirely — the buds and the case only.
+
+| Handle | Product | Status |
+|---|---|---|
+| `pink-chrome-earphones-type-c` | Chrome Wired Earphones (TYPE-C) | 🟡 hand-held photos exist on grey — reshoot flat on black: silver, pink |
+
+## Session I — the set (1)
+
+| Handle | Product | Status |
+|---|---|---|
+| `3-piece-y2k-cyber-set` | 3-Piece Y2K Mystery Cyber Set | ⬜ never photographed — three pieces arranged in one frame is fine here, it's a set |
+
+---
+
+## Totals
+
+| | Count |
+|---|---|
+| Real photograph, live | 1 |
+| Real photograph, but on white — needs reshoot | 12 |
+| Placeholder frame — nothing real at all | 6 |
+| Never photographed | 34 |
+| **Products** | **53** |
+
+## Open questions I won't guess at
+
+1. `ivory-carton`, `zombie-fingers-heart`, `sword-heart-couple-pendant` — your 4 Dec
+   shots contain a white cigarette carton, a clawed heart and a sword-and-heart pair.
+   Are those the same three pieces? If yes they move out of the placeholder pile today.
+2. Your 7 Dec shots include two rings — one purple oval stone, one ornate silver. Which
+   handles are they? I assumed `cat-eye-signet` (amethyst) for the purple.
+3. `silver-tonic` / `cobalt-tonic` / `scarlet-tonic` — three can pendants on chains, and
+   you also have `diet-coke-keychain` and `red-bull-keychain`. Can charms are shared
+   across both families, so tell me which can belongs to which product.
+
+---
+
+## What happens to a file once it's shot
+
+```bash
+python3 scripts/satin_frame.py refs/kitty-milk.jpg --handle chain-1
+```
+
+That writes `product-images/chain-1.jpg` plus `-detail.jpg` at 1600×1600, and
+`--review` builds a contact sheet so you can see the batch before it goes near the
+store.
