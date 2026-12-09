@@ -1,8 +1,8 @@
 # RWND20s — product list and launch report
 
 **Snapshot:** 22 November 2026 · branch `arena/20b2e6b3-rwnd20s-v2` (merged to `main`)  
-**Source of truth:** `products_export_fixed.csv` — 140 rows / 50 products, 52 columns, Shopify product-import format  
-**Images:** `product-images/` — 115 files, 1200×1200 q85 progressive (the 11 worn shots are 1080×1350); 115 referenced, 0 missing. Every product has a hero **and** a hover frame.
+**Source of truth:** `products_export_fixed.csv` — 149 rows / 53 products, 52 columns, Shopify product-import format  
+**Images:** `product-images/` — 122 files, 1200×1200 q86 progressive; 122 referenced, 0 missing. Every product has a hero **and** a hover frame.
 
 ## 1. Everything at a glance
 
@@ -12,7 +12,7 @@
 | 2 | Red Bull Keychain | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
 | 3 | Diet Coke Keychain | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
 | 4 | Marlboro Keychain | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
-| 5 | OG Choco Chip Charm | Keychains | ₹249 | ₹499 | −50% | single | 2 | not yet |
+| 5 | Chocobee | Keychains | ₹249 | ₹499 | −50% | single | 2 | not yet |
 | 6 | Mix Wine Bottle | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
 | 7 | Spider Couple Keychains | Keychains | ₹399 | ₹799 | −50% | single | 2 | not yet |
 | 8 | GTA VI Keychain | Keychains | ₹299 | ₹599 | −50% | single | 2 | not yet |
@@ -20,8 +20,8 @@
 | 10 | Nocturne Cross | Necklaces | ₹199 | ₹398 | −50% | 2 | 3 | not yet |
 | 11 | Scarlet Nova | Necklaces | ₹299 | ₹598 | −50% | 2 | 3 | not yet |
 | 12 | Star Sigil | Necklaces | ₹549 | ₹1,098 | −50% | 2 | 3 | yes |
-| 13 | Crimson Cup | Necklaces | ₹549 | ₹1,098 | −50% | 2 | 3 | yes |
-| 14 | Milk Drop | Necklaces | ₹549 | ₹1,098 | −50% | 2 | 3 | yes |
+| 13 | Hello Kitty Strawberry | Necklaces | ₹549 | ₹1,098 | −50% | 2 | 3 | yes |
+| 14 | Kitty Milk | Necklaces | ₹549 | ₹1,098 | −50% | 2 | 3 | yes |
 | 15 | Ruby Edge | Necklaces | ₹299 | ₹898 | −67% | 2 | 3 | not yet |
 | 16 | Bonebound Heart | Necklaces | ₹549 | ₹1,598 | −66% | 2 | 2 | not yet |
 | 17 | Silver Can | Necklaces | ₹549 | ₹1,098 | −50% | 2 | 3 | yes |
@@ -129,10 +129,10 @@ _Single variant — no option picker on the product page._
 
 Images: `marlboro-keychain-studio.jpg`, `marlboro-keychain-studio-detail.jpg`
 
-#### OG Choco Chip Charm  
+#### Chocobee  
 `choco-chip-keychain` · ₹249 on sale from ₹499 (−50%) · tags: `keychains, charms, under-300`
 
-> A snack pack, shrunk. OG Choco Chip Charm is a sealed packet cast small and hung from a trigger clip — pure Y2K convenience-store nostalgia.
+> A snack pack, shrunk. Chocobee is a sealed packet cast small and hung from a trigger clip — pure Y2K convenience-store nostalgia.
 
 | Spec | Value |
 |------|-------|
@@ -271,10 +271,10 @@ Images: `scarlet-nova.jpg`, `scarlet-nova-model.jpg`, `scarlet-nova-rope.jpg`
 
 Images: `chain-3.jpg`, `chain-3-model.jpg`, `chain-3-rope.jpg`
 
-#### Crimson Cup  
+#### Hello Kitty Strawberry  
 `chain-2` · ₹549 on sale from ₹1,098 (−50%) · tags: `chains, y2k-chains, under-600`
 
-> A cup, cast small and painted red. Crimson Cup hangs a miniature tumbler beside a steel four-point star on a fine chain — the loudest little object in the drop.
+> A cup, cast small and painted red. Hello Kitty Strawberry hangs a miniature tumbler beside a steel four-point star on a fine chain — the loudest little object in the drop.
 
 | Spec | Value |
 |------|-------|
@@ -290,10 +290,10 @@ Images: `chain-3.jpg`, `chain-3-model.jpg`, `chain-3-rope.jpg`
 
 Images: `chain-2.jpg`, `chain-2-model.jpg`, `chain-2-rope.jpg`
 
-#### Milk Drop  
+#### Kitty Milk  
 `chain-1` · ₹549 on sale from ₹1,098 (−50%) · tags: `chains, y2k-chains, under-600`
 
-> A bottle the size of a thumbnail. Milk Drop hangs a white milk-bottle charm beside a steel four-point star on a fine chain — the softest object in the drop rendered in the hardest material.
+> A bottle the size of a thumbnail. Kitty Milk hangs a white milk-bottle charm beside a steel four-point star on a fine chain — the softest object in the drop rendered in the hardest material.
 
 | Spec | Value |
 |------|-------|
@@ -989,12 +989,12 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 | `chain-3.jpg` | Star Sigil |
 | `chain-3-model.jpg` | Star Sigil |
 | `chain-3-rope.jpg` | Star Sigil |
-| `chain-2.jpg` | Crimson Cup |
-| `chain-2-model.jpg` | Crimson Cup |
-| `chain-2-rope.jpg` | Crimson Cup |
-| `chain-1.jpg` | Milk Drop |
-| `chain-1-model.jpg` | Milk Drop |
-| `chain-1-rope.jpg` | Milk Drop |
+| `chain-2.jpg` | Hello Kitty Strawberry |
+| `chain-2-model.jpg` | Hello Kitty Strawberry |
+| `chain-2-rope.jpg` | Hello Kitty Strawberry |
+| `chain-1.jpg` | Kitty Milk |
+| `chain-1-model.jpg` | Kitty Milk |
+| `chain-1-rope.jpg` | Kitty Milk |
 | `y2k-watch-black.jpg` | Y2K Watch |
 | `y2k-watch-blue.jpg` | Y2K Watch |
 | `y2k-watch-pink.jpg` | Y2K Watch |
@@ -1045,8 +1045,8 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 | `diet-coke-keychain-studio-detail.jpg` | Diet Coke Keychain |
 | `marlboro-keychain-studio.jpg` | Marlboro Keychain |
 | `marlboro-keychain-studio-detail.jpg` | Marlboro Keychain |
-| `choco-chip-keychain-studio.jpg` | OG Choco Chip Charm |
-| `choco-chip-keychain-studio-detail.jpg` | OG Choco Chip Charm |
+| `choco-chip-keychain-studio.jpg` | Chocobee |
+| `choco-chip-keychain-studio-detail.jpg` | Chocobee |
 | `wine-flight-keychain-studio.jpg` | Mix Wine Bottle |
 | `wine-flight-keychain-studio-detail.jpg` | Mix Wine Bottle |
 | `spider-couple-keychains-studio.jpg` | Spider Couple Keychains |
@@ -1178,8 +1178,31 @@ Two renders were rejected outright — a skull-charm necklace that came back as 
 | Thornbite Choker (cone spikes, T-bar) | `thornbite-choker` | ₹449 | ₹899 |
 | Static Cross (steel cross necklace) | `static-cross` | ₹549 | ₹1,098 |
 
-**Chains no longer read small.** Nine necklaces were re-framed around the charm instead of the full length of chain — Milk Drop, Crimson Cup, Star Sigil, Silver Can, Cobalt Can, Cherry Can, Ivory Carton, Static Cross and Iced Serpent Cross. The pendant is now the subject of the frame rather than a detail lost in the corner.
+**Chains no longer read small.** Nine necklaces were re-framed around the charm instead of the full length of chain — Kitty Milk, Hello Kitty Strawberry, Star Sigil, Silver Can, Cobalt Can, Cherry Can, Ivory Carton, Static Cross and Iced Serpent Cross. The pendant is now the subject of the frame rather than a detail lost in the corner.
 
 **Hover works on every product.** Twenty single-frame products got a `-detail` frame — a centred crop on the piece itself, sharpened to hold up at card size. Every card now swaps to a closer view on hover, and the nine re-framed chains got theirs rebuilt from the new crop.
 
 **Placeholders rebuilt.** `image-lab/collection-preview.jpg` is a new editorial still life (snake chain, signet with a crimson stone, curb bracelet, star charm), and the three category fallbacks — `chain-`, `ring-`, `bracelet-fallback.webp` — are crops of it, so a product with no image now falls back to a real photograph instead of old AI art.
+
+
+---
+
+## Round 18 additions
+
+Three pieces from the brand list that had no listing, plus a sixth watch dial. All
+three are 45 cm snake chain, ₹549 from ₹1,598, stock 5, tags
+`chains, y2k-chains, under-600, drop-01`, with a hero and a detail frame.
+
+| Product | Handle | Frames | Note |
+|---|---|---|---|
+| Chrome Heart | `heart-chrome` | `heart-chrome.jpg`, `-detail` | solid mirror-polished heart, no stones |
+| Skull Cross | `skull-cross` | `skull-cross.jpg`, `-detail` | chrome skull on a slim steel cross |
+| Zombie Fingers Heart | `zombie-fingers-heart` | `zombie-fingers-heart.jpg`, `-detail` | steel heart in skeletal hands, red enamel centre |
+
+**Y2K Watch** gained a sixth dial, `Rainbow` (`y2k-watch-rainbow.jpg`), with the
+same two checkout tiers as the other five (`W-01-6P` prepaid ₹1,999 /
+`W-01-6C` COD ₹2,199).
+
+**Renamed to the brand's own words:** Kitty Milk (was Milk Drop), Hello Kitty
+Strawberry (was Crimson Cup), Chocobee (was OG Choco Chip Charm). Handles are
+unchanged so no existing link breaks.
