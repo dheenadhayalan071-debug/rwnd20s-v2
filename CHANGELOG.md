@@ -1,5 +1,52 @@
 # Changelog
 
+## Round 18 — badges, background, CTA system, imagery, SEO
+
+### Storefront
+
+- **`DROP 01` removed from every product card.** It was decorative, it sat on
+  the photograph, and it was the only badge most products had. Cards now show a
+  badge only when it carries meaning (`1 OF 1`, `PRE-ORDER`, `MYSTERY VAULT`,
+  `HARDWARE CHARM`, `TYPE-C AUDIO`, and the real `SAVE` amount); badges are
+  smaller (8.5px), translucent, and capped to the frame width.
+- **The red-moon gothic background is restored.** The layout had fallen back to
+  a generic `hero-default.webp`. The red-moon plate is the default again, painted
+  over a bundled `assets/ambient-red-moon.jpg` so the room survives a missing CDN
+  file.
+- **One CTA component on every page.** `.rwnd-cta` (56px, 13px, one label per
+  action) replaces 18 ad-hoc buttons across PDP, collection, search, storefront,
+  cart and the sticky mobile bar. The sticky bar no longer says `+ ADD TO BAG`
+  while the page says `ADD TO HARDWARE BAG`.
+- **`sections/main-storefront.liquid` no longer re-declares card CSS.** The last
+  stale copy of the badge/price rules is gone; `assets/theme.css` is the only
+  source.
+
+### Imagery
+
+- 21 frames re-cropped: square re-frame around the piece with an 18% margin when
+  the subject covered under half the plate.
+- 88 frames exposure-normalised (83 had a mean luminance under 50; `scarlet-nova`
+  and `ruby-edge` were at 8–10 and read as black rectangles on a card). Luminance
+  lift only, with the satin's colour cast suppressed in the shadows so nothing
+  reads gold.
+- `3-piece-y2k-cyber-set` and its detail frame re-shot: black-satin flat-lay of
+  the chain, bracelet and ring, replacing a red-lit podium on a grid.
+- `assets/social-share.jpg` (1200×630) and `assets/logo-512.png` added — the
+  store had no `og:image` outside product pages.
+
+### SEO
+
+- `og:image` / `twitter:image` on **every** template, with width, height and alt.
+- `og:locale=en_IN`, `twitter:site`.
+- `robots`: `index,follow,max-image-preview:large` everywhere except search and
+  cart, which are `noindex,follow`.
+- `WebSite` gains a `SearchAction` (sitelinks searchbox); `Organization` gains
+  logo, image, slogan, areaServed, currenciesAccepted, paymentAccepted and a
+  `ContactPoint`.
+- New theme setting `SEO & search`: Google Search Console verification token,
+  support WhatsApp number, optional share image.
+
+
 ## Unreleased — correctness, reproducibility and CI
 
 Everything here was found in a full-repo review. Ordered by how much it affects

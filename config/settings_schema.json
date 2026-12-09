@@ -7,8 +7,8 @@
   {
     "type": "number",
     "id": "free_delivery_threshold",
-    "label": "Free delivery threshold (\u20b9)",
-    "info": "Used by the announcement bar, the cart progress bar and the PDP detail line. Informational only \u2014 Shopify checkout is the source of truth.",
+    "label": "Free delivery threshold (₹)",
+    "info": "Used by the announcement bar, the cart progress bar and the PDP detail line. Informational only — Shopify checkout is the source of truth.",
     "default": 999,
     "min": 0,
     "max": 100000,
@@ -36,7 +36,7 @@
   {
     "type": "number",
     "id": "founder_delivery_fee",
-    "label": "Founder hand-delivery fee (\u20b9)",
+    "label": "Founder hand-delivery fee (₹)",
     "info": "Shown as the indicative fee in the cart when the Madurai PIN is valid. Checkout remains authoritative. Use 0 to disable the fee. This value is always rupees.",
     "default": 499,
     "min": 0,
@@ -53,5 +53,28 @@
     "id": "ambient_background",
     "label": "Ambient page background",
     "info": "Optional. Falls back to the bundled hero asset."
+  },
+  {
+    "name": "SEO & search",
+    "settings": [
+      {
+        "type": "text",
+        "id": "google_site_verification",
+        "label": "Google Search Console verification token",
+        "info": "Paste only the content value from the HTML-tag verification method. It is printed as <meta name=\"google-site-verification\"> on every page."
+      },
+      {
+        "type": "text",
+        "id": "support_whatsapp_number",
+        "label": "Support WhatsApp number",
+        "info": "Digits only, with country code, e.g. 918921946228."
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Social share image",
+        "info": "1200x630. Defaults to the committed brand card assets/social-share.jpg."
+      }
+    ]
   }
 ]

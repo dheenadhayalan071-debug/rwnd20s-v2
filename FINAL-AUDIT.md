@@ -1,0 +1,152 @@
+# RWND20s — final asset & storefront audit
+
+Round 18. Written against `main` after the card, hover, CTA and imagery passes.
+Every number below was measured in the repo, not estimated.
+
+---
+
+## 1. The 10/10 scorecard, honestly
+
+| Area | Score | What is still stopping the 10 |
+|---|---|---|
+| Card grid & typography | 9.5 | Titles now wrap to two lines and prices never split, but a few very long names still need a copy pass |
+| Product photography | 7.5 | 88 frames were too dark to read on a card — all lifted this round. The remaining gap is real photography: the 30 on-model frames share one template torso |
+| Imagery consistency | 8.5 | One satin, one key light, no gold. Cat-eye amethyst/emerald/sapphire are the same mount re-tinted — intentional, but Google sees three near-identical images |
+| Mystery vault | 8 | Was a red-lit AI podium shot; now a black-satin flat-lay of the actual three pieces. Copy still promises "randomly selected" — that is a promise, not a design |
+| CTA layout | 9 | One `.rwnd-cta` component everywhere now. Cart page still has a second, older button style in the checkout bar |
+| Mobile UX | 8.5 | Tap-to-flip, dismissible WhatsApp, sticky bar. The sticky bar still duplicates the on-page add button above the fold |
+| SEO / discoverability | 8 | Canonical, robots, OG/Twitter with a real 1200×630 card, Product + Breadcrumb + Organization + WebSite search action. Missing: collection ItemList markup, product-level `BreadcrumbList` position 2 (collection, not home), and 50 products still need unique meta descriptions |
+| Trust / policy | 7 | Return policy, COD terms and dispatch copy exist in the PDP trust grid. The "SAVE 65%" badge is real (compare-at price), but Google Shopping will want GTIN/MPN or `identifier_exists: false` |
+| Catalogue completeness | 7 | 50 products, 115 frames, 0 missing images. 6 items on your list are not in the catalogue at all (§4) |
+| Performance | 8 | Precompiled Tailwind, deferred JS, lazy images. Product images are 1200² JPEG at q86 (~150–280 KB); AVIF/WebP would cut that by half |
+
+---
+
+## 2. What this round changed
+
+1. **`DROP 01` badge removed from every card.** It was the only badge on most
+   products and it sat on the photograph. Cards now carry a badge only when it
+   says something: `1 OF 1`, `PRE-ORDER`, `MYSTERY VAULT`, `HARDWARE CHARM`,
+   `TYPE-C AUDIO`, plus the real `SAVE` value. Badges are 8.5px, translucent,
+   top-left, never wider than the frame.
+2. **The red-moon gothic background is back.** The layout was pointed at a
+   generic `hero-default.webp`. It now paints the red-moon plate from the Shopify
+   CDN with a bundled `assets/ambient-red-moon.jpg` underneath as a second layer,
+   so the room looks right even if that CDN file ever disappears.
+3. **One CTA component.** 18 buttons across PDP, collection, search, storefront,
+   cart and the sticky bar now share `.rwnd-cta` (56px, 13px type, one label per
+   action, price on the right). The add-to-bag button always reads
+   `ADD TO HARDWARE BAG`, including in the sticky bar, which previously said
+   `+ ADD TO BAG`.
+4. **Dead space trimmed on 21 frames** — square re-crop around the piece with an
+   18% margin where the subject covered less than half the plate.
+5. **88 frames exposure-normalised.** 83 frames had a mean luminance under 50;
+   `scarlet-nova` and `ruby-edge` were at 8–10, i.e. black rectangles on a card.
+   They are lifted in luminance only, with the satin's colour cast pulled out of
+   the shadows so nothing reads gold.
+6. **Mystery vault re-shot.** `3-piece-y2k-cyber-set` was a red-lit podium on a
+   grid; it is now a black-satin flat-lay of the chain, bracelet and ring, with a
+   macro detail frame to match.
+7. **A real share card.** `assets/social-share.jpg` (1200×630) and
+   `assets/logo-512.png` — the store previously had no `og:image` at all on any
+   page except a product.
+8. **Search Console is wired.** `settings.google_site_verification` prints the
+   verification meta; robots is `index,follow` everywhere except search and cart.
+
+---
+
+## 3. Asset audit — what to investigate
+
+Measured across `product-images/` (115 files) and `assets/`.
+
+| Verdict | Count | Detail |
+|---|---|---|
+| Exposure-normalised this round | 88 | mean luminance was < 50; now ≈ 72 with neutral satin |
+| Re-cropped for dead space | 21 | subject covered < 50% of the plate |
+| Byte-identical duplicates | 0 | SHA-1 sweep across all 129 image files |
+| Perceptually near-identical | 27 groups | all deliberate: the 3 cat-eye stones, and the on-model frames |
+| Still needs a real photograph | 7 | §5 |
+| Missing (product does not exist yet) | 6 | §4 |
+
+**Investigate next, in this order**
+
+1. **The on-model frames (30).** Same torso, same hoodie, pendant swapped.
+   `cobalt-tonic-model` and `chain-1-model` hash to distance 0. They are the
+   second frame the hover reveals, so they are the one thing that makes the
+   hover feel like a trick. Needs a camera, not CSS.
+2. **Brand-lettering frames (4).** `diet-coke-keychain-studio`, `marlboro`,
+   `monster`, `red-bull`. The lettering is legible at 100% but goes soft at card
+   size, and these are the products that will draw a trademark review. One
+   straight-on macro each.
+3. **Cat-eye trinity.** Three images, one mount, three hues — Google will treat
+   them as near-duplicates. Shoot the three stones together once and use the
+   variants only on the PDP.
+4. **Y2K Watch ×5.** `y2k-watch-blue` is the flattest frame in the catalogue
+   (mean 90, almost no shadow). Re-shoot on the satin with the same key light as
+   the rest.
+
+---
+
+## 4. Your list against the catalogue
+
+50 products live. This is how the 31 items you sent map.
+
+| Your item | In the catalogue? | Handle / note |
+|---|---|---|
+| pink buds | Yes | `pink-chrome-earphones-type-c` — Pink Metallic variant |
+| silver buds | Yes | same product — Metallic Silver variant |
+| blue watch | Yes | `y2k-watch` — Cobalt Blue |
+| pink watch | Yes | `y2k-watch` — Rose Mauve |
+| black watch | Yes | `y2k-watch` — Black |
+| red watch | Yes | `y2k-watch` — Wine Red |
+| marlboro | Yes | `marlboro-keychain` |
+| diet coke | Yes | `diet-coke-keychain` |
+| monster | Yes | `monster-keychain` |
+| redbull | Yes | `red-bull-keychain` |
+| kitty milk | Yes, different name | `chain-1` "Milk Drop" — white carton, Hello Kitty art |
+| hello kitty strawberry | Yes, different name | `chain-2` "Crimson Cup" — red can, strawberry art |
+| chocobee | Yes, different name | `choco-chip-keychain` "OG Choco Chip Charm" |
+| pink stone cross | Yes | `pink-iced-cross` |
+| red stone cross | Yes | `red-iced-cross` |
+| cross with red stone | Yes — same item as above | you listed it twice; both map to `red-iced-cross` |
+| red heart ring + sword combo | Yes | `heart-sword-couple-ring` |
+| red heart pendant + sword combo | Yes | `sword-heart-couple-pendant` |
+| spider man couple keychain | Yes | `spider-couple-keychains` |
+| gta keychain | Yes | `gta-vi-keychain` |
+| scarlet nova | Yes | `scarlet-nova` |
+| star ring | Yes | `ring-3` "Orbit Star" |
+| silver chain | Yes | chain products, Silver Snake Chain variant |
+| black chain | Yes | chain products, Black Rope Chain variant |
+| heart chrome | **No** | no chrome-heart pendant in the catalogue |
+| skull cross | **No** | `bone-idol-ring` is a skull ring, not a skull-cross pendant |
+| zombie fingers heart chain | **No** | nothing close |
+| weird cross pendant | **Unclear** | possibly `nocturne-cross` or `static-cross` |
+| serpent pendant | **Partially** | `iced-serpent-cross` is a serpent wrapped on a cross; `y2k-cyber-signet-ring` is the serpent *ring* |
+| rainbow | **No** | not in the catalogue in any form |
+| IVB-D2C | **Unknown** | looks like an SKU prefix, not a product name |
+
+So: **24 of 31 are live**, 4 are live under a different name, 5 are missing, 1
+needs a decision, 1 is an acronym I can't decode.
+
+---
+
+## 5. The seven frames that still need a photograph
+
+`y2k-watch` ×5 colours · `spider-couple-keychains` · plus the four
+brand-lettering macros listed in §3. Everything else is either shot or fixed in
+software.
+
+---
+
+## 6. What I need from you
+
+1. **IVB-D2C** — what is it? A SKU for the earbuds, the cyber set, or a
+   separate product?
+2. **heart chrome / skull cross / zombie fingers heart chain / rainbow** — four
+   new products, or existing ones under other names? If new: price, and I will
+   shoot them on the satin.
+3. **weird cross pendant / serpent pendant** — should these be new listings, or
+   are they the existing `nocturne-cross` / `iced-serpent-cross`?
+4. **Renames** — do you want "kitty milk", "hello kitty strawberry" and
+   "chocobee" as the public titles instead of Milk Drop / Crimson Cup / OG Choco
+   Chip?

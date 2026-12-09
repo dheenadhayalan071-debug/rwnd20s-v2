@@ -2,21 +2,9 @@
 {%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
 {%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 <style>
-  /* media hover / second-frame / touch-flip rules live in assets/theme.css so
-     there is exactly one source of truth for them. */
-  .rwnd-media{position:relative;isolation:isolate}
-  /* badges stack vertically, so a long SAVE can never collide with the taxonomy chip */
-  .rwnd-badges{position:absolute;top:8px;left:8px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;
-    gap:4px;max-width:calc(100% - 16px);pointer-events:none}
-  .rwnd-badges .rwnd-badge{position:static;display:inline-block;max-width:100%;padding:2px 6px;font-size:9px;font-weight:700;
-    line-height:1.4;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    border:1px solid #2a2a33;background:#16161c;color:#8b8b96}
-  .rwnd-badges .rwnd-badge--save{border-color:#ff0033;color:#ff0033}
-  .rwnd-badges .rwnd-badge--type.is-hot{border-color:#ff0033;background:rgba(255,0,51,.18);color:#ff0033}
-  /* prices never split between the currency and the number */
-  .rwnd-price-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;row-gap:0}
-  .rwnd-price-row>span{white-space:nowrap}
-  .rwnd-price-row .rwnd-price--was{font-size:10px;text-decoration:line-through;color:#8b8b96}
+  /* Card chrome (media hover, second frame, touch flip, badges, price rows,
+     CTA sizing) all lives in assets/theme.css. Nothing is re-declared here —
+     a stale local copy is what silently killed the hover system before. */
 </style>
 
 
@@ -153,13 +141,13 @@
     <div class="mt-6 flex w-full max-w-[340px] flex-col gap-3">
       <a 
         href="#shop" 
-        class="rwnd-lift flex h-[52px] w-full items-center justify-center gap-2 bg-brand font-mono-tech text-[13px] font-bold uppercase tracking-[1.5px] text-white shadow-[0_4px_20px_rgba(255,0,51,0.35)] transition-all active:scale-[0.98] active:bg-brand-dark hover:bg-brand-dark"
+        class="rwnd-cta rwnd-cta--lg"
       >
         SHOP DROP 01 →
       </a>
       <a 
         href="#about" 
-        class="flex h-[52px] w-full items-center justify-center border border-white/30 bg-transparent font-mono-tech text-[13px] font-medium uppercase tracking-[1.5px] text-white transition-all active:scale-[0.98] active:border-white active:bg-white/5 hover:border-white"
+        class="rwnd-cta rwnd-cta--ghost rwnd-cta--lg"
       >
         VIEW MANIFESTO
       </a>
@@ -478,7 +466,9 @@
             {% if grid_saving > 0 %}
               <span class="rwnd-badge rwnd-badge--save">SAVE {{ grid_saving | money_without_trailing_zeros }}</span>
             {% endif %}
-            <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif p_cat == 'keychain' %}HARDWARE CHARM{% else %}DROP 01{% endif %}</span>
+            {%- assign card_badge = '' -%}
+            {%- if is_bundle -%}{%- assign card_badge = 'MYSTERY VAULT' -%}{%- elsif is_watch -%}{%- assign card_badge = 'PRE-ORDER' -%}{%- elsif p_cat == 'keychain' -%}{%- assign card_badge = 'HARDWARE CHARM' -%}{%- endif -%}
+            {%- if card_badge != '' -%}<span class="rwnd-badge rwnd-badge--type is-hot">{{ card_badge }}</span>{%- endif -%}
           </div>
         </div>
 
@@ -503,7 +493,7 @@
           </div>
 
           {% if product.price_varies %}
-            <a href="{{ product.url }}" class="mt-3 flex h-10 w-full items-center justify-center border border-line bg-card font-mono-tech text-[10px] font-bold uppercase tracking-wider text-white hover:border-brand transition-colors">
+            <a href="{{ product.url }}" class="rwnd-cta rwnd-cta--ghost rwnd-cta--sm mt-3">
               VIEW OPTIONS
             </a>
           {% elsif product.available %}
@@ -511,13 +501,13 @@
               <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
               <button
                 type="submit"
-                class="w-full h-10 border border-line bg-card font-mono-tech text-[10px] font-bold uppercase tracking-wider text-white hover:bg-brand hover:border-brand transition-colors cursor-pointer"
+                class="rwnd-cta rwnd-cta--sm"
               >
                 + QUICK ADD
               </button>
             </form>
           {% else %}
-            <button type="button" disabled class="mt-3 w-full h-10 border border-line bg-card font-mono-tech text-[10px] font-bold uppercase tracking-wider text-muted cursor-not-allowed">
+            <button type="button" disabled class="rwnd-cta rwnd-cta--sm mt-3">
               SOLD OUT
             </button>
           {% endif %}

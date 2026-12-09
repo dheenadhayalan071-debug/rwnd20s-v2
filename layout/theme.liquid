@@ -15,6 +15,20 @@
 
     <link rel="canonical" href="{{ canonical_url }}">
 
+    {%- comment -%}
+      Indexing policy. Everything Shopify can rank is indexable with large
+      image previews; the two templates that only ever duplicate content
+      (search results and the cart) are kept out of the index.
+    {%- endcomment -%}
+    {% if template.name == 'search' or template.name == 'cart' %}
+      <meta name="robots" content="noindex,follow">
+    {% else %}
+      <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    {% endif %}
+    {% if settings.google_site_verification != blank %}
+      <meta name="google-site-verification" content="{{ settings.google_site_verification }}">
+    {% endif %}
+
     <title>
       {% if template.name == 'index' %}
         RWND20s &ndash; Y2K 316L Stainless Steel Hardware &amp; Audio
@@ -43,17 +57,45 @@
     <meta property="og:description" content="{{ meta_description | escape }}">
     <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
     <meta property="og:url" content="{{ canonical_url }}">
+    {%- comment -%}
+      One share image on every page — product photo where there is one, the
+      settings.share_image if the merchant uploads one, and the committed
+      brand card (assets/social-share.jpg, 1200x630) otherwise. Without this
+      fallback a link to the store had no preview at all.
+    {%- endcomment -%}
+    <meta property="og:locale" content="en_IN">
     {% if template.name == 'product' and product.featured_image %}
-      <meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+      {% assign share_image = product.featured_image | image_url: width: 1200 %}
+      {% assign share_image_w = 1200 %}
+      {% assign share_image_h = 1200 %}
+      {% assign share_image_alt = product.title | escape %}
     {% elsif settings.share_image %}
-      <meta property="og:image" content="https:{{ settings.share_image | image_url: width: 1200 }}">
+      {% assign share_image = settings.share_image | image_url: width: 1200 %}
+      {% assign share_image_w = 1200 %}
+      {% assign share_image_h = 1200 %}
+      {% assign share_image_alt = shop.name | escape %}
+    {% else %}
+      {% assign share_image = 'social-share.jpg' | asset_url %}
+      {% assign share_image_w = 1200 %}
+      {% assign share_image_h = 630 %}
+      {% assign share_image_alt = 'RWND20s — Y2K 316L stainless steel hardware, dispatched from Madurai' %}
     {% endif %}
+    {% if share_image contains '//' %}
+      {% assign share_image_abs = share_image | prepend: 'https:' %}
+    {% else %}
+      {% assign share_image_abs = share_image %}
+    {% endif %}
+    <meta property="og:image" content="{{ share_image_abs }}">
+    <meta property="og:image:secure_url" content="{{ share_image_abs }}">
+    <meta property="og:image:width" content="{{ share_image_w }}">
+    <meta property="og:image:height" content="{{ share_image_h }}">
+    <meta property="og:image:alt" content="{{ share_image_alt }}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@rwnd20s">
     <meta name="twitter:title" content="{{ page_title | escape }}">
     <meta name="twitter:description" content="{{ meta_description | escape }}">
-    {% if template.name == 'product' and product.featured_image %}
-      <meta name="twitter:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
-    {% endif %}
+    <meta name="twitter:image" content="{{ share_image_abs }}">
+    <meta name="twitter:image:alt" content="{{ share_image_alt }}">
 
     <!-- Brand Entity & Knowledge Graph Schema -->
     <script type="application/ld+json">
@@ -66,7 +108,13 @@
             "url": "{{ shop.url }}/",
             "name": "RWND20s",
             "alternateName": ["rwnd20s", "rwnd20s.", "RWND20s India"],
-            "publisher": { "@id": "{{ shop.url }}/#organization" }
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "{{ shop.url }}/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": { "@type": "EntryPoint", "urlTemplate": "{{ shop.url }}/search?q={search_term_string}" },
+              "query-input": "required name=search_term_string"
+            }
           },
           {
             "@type": "Organization",
@@ -75,11 +123,30 @@
             "alternateName": ["rwnd20s", "rwnd20s."],
             "url": "{{ shop.url }}/",
             "logo": "https:{{ 'rwnd20s_favicon_32x32.png' | asset_url }}",
+            "slogan": "Y2K hardware after dark.",
+            "description": "RWND20s sells 316L surgical stainless steel chains, pendants, rings, bracelets, keychains and Type-C audio, dispatched from Madurai, Tamil Nadu.",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https:{{ 'logo-512.png' | asset_url }}",
+              "width": 512,
+              "height": 512
+            },
+            "image": {{ 'social-share.jpg' | asset_url | prepend: 'https:' | json }},
+            "areaServed": { "@type": "Country", "name": "India" },
+            "currenciesAccepted": "INR",
+            "paymentAccepted": "UPI, Cards, Cash on Delivery",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Madurai",
               "addressRegion": "Tamil Nadu",
               "addressCountry": "IN"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "telephone": "+91-8921946228",
+              "availableLanguage": ["en", "ta"],
+              "areaServed": "IN"
             },
             "sameAs": [
               "https://www.instagram.com/{{ settings.support_instagram_handle | default: 'rwnd20s' }}"
@@ -207,16 +274,21 @@
     <a href="#MainContent" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:border focus:border-brand focus:bg-black focus:px-4 focus:py-3 focus:font-mono-tech focus:text-xs focus:uppercase focus:text-white">
       {{ 'general.accessibility.skip_to_text' | t }}
     </a>
-    <!-- Ambient fixed background.
-         Was an absolute cdn.shopify.com URL pinned to one file version
-         (?v=1793812649), which 404s the moment the file is replaced. Themed
-         asset + image_url keeps it versioned by Shopify instead. -->
+    <!-- Ambient fixed background — the red-moon gothic plate.
+         The room was rebuilt around this image, so it is the default again.
+         Layer order, top to bottom:
+           1. settings.ambient_background, if the merchant picks one;
+           2. the red-moon plate from the Shopify CDN (the URL the store was
+              built on — deliberately without the ?v= pin, which 404s when the
+              file is re-uploaded);
+           3. the bundled fallback asset, so the page is never flat black even
+              if the CDN file is gone. CSS paints the first URL that loads. -->
     <div
-      class="fixed inset-0 pointer-events-none -z-10 bg-cover bg-center bg-no-repeat opacity-35"
+      class="fixed inset-0 pointer-events-none -z-10 bg-cover bg-center bg-no-repeat opacity-40"
       {% if settings.ambient_background %}
         style="background-image: url('{{ settings.ambient_background | image_url: width: 1600 }}');"
       {% else %}
-        style="background-image: url('{{ 'hero-default.webp' | asset_url }}');"
+        style="background-image: url('https://cdn.shopify.com/s/files/1/0851/2746/3165/files/file_000000001b1c820ba8f9b582c6371f3f.jpg'), url('{{ 'ambient-red-moon.jpg' | asset_url }}');"
       {% endif %}
     ></div>
     <div class="fixed inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#000000]/85 via-transparent to-[#000000]/95"></div>

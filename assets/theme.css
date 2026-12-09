@@ -602,14 +602,16 @@ textarea:focus {
   position: static;
   display: inline-block;
   max-width: 100%;
-  padding: 2px 6px;
-  font-size: 9px;
+  padding: 1px 5px;
+  font-size: 8.5px;
   font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  background: rgba(10, 10, 12, 0.78);
+  backdrop-filter: blur(2px);
   border: 1px solid #2a2a33;
   background: #16161c;
   color: #8b8b96;
@@ -1537,3 +1539,63 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   cursor: pointer;
 }
 .rwnd-wa-toggle:hover { border-color: var(--red-core); color: var(--red-core); }
+
+/* ==========================================================================
+   CTA SYSTEM — one primary button, every page
+   --------------------------------------------------------------------------
+   Before this, the same action was 52px here, 48px there and 40px in a grid,
+   at three different type sizes, with the label changing between "ADD TO
+   HARDWARE BAG", "+ ADD TO BAG" and "+ QUICK ADD". One component now:
+     .rwnd-cta          primary, 56px, solid red
+     .rwnd-cta--ghost   secondary, outlined
+     .rwnd-cta--split   label left / price right
+     .rwnd-cta--sm      46px, for dense card grids
+     .rwnd-cta--lg      60px, hero and cart
+   ========================================================================== */
+.rwnd-cta {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--red-core, #ff0033);
+  background: var(--red-core, #ff0033);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+              transform 0.12s ease, filter 0.18s ease;
+}
+.rwnd-cta:hover { background: #d4002a; border-color: #d4002a; filter: brightness(1.04); }
+.rwnd-cta:active { transform: scale(0.992); }
+.rwnd-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.rwnd-cta[disabled], .rwnd-cta:disabled {
+  background: #17171c;
+  border-color: #2a2a33;
+  color: #6f6f7a;
+  cursor: not-allowed;
+  filter: none;
+}
+.rwnd-cta--ghost { background: transparent; border-color: rgba(255, 255, 255, 0.18); color: #fff; }
+.rwnd-cta--ghost:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--red-core, #ff0033); }
+.rwnd-cta--split { justify-content: space-between; }
+.rwnd-cta--split > span:last-child { letter-spacing: 0.04em; font-weight: 700; }
+.rwnd-cta--sm { min-height: 46px; font-size: 11px; letter-spacing: 0.1em; padding: 0.6rem 0.75rem; }
+.rwnd-cta--lg { min-height: 60px; font-size: 14px; }
+.rwnd-cta--full { width: 100%; }
+
+/* Quantity stepper + primary action stack on phones and sit side by side from
+   the sm breakpoint, so the add button is never squeezed to 60% width. */
+.rwnd-cta-row { display: flex; width: 100%; flex-direction: column; gap: 0.6rem; }
+@media (min-width: 640px) {
+  .rwnd-cta-row { flex-direction: row; align-items: stretch; }
+  .rwnd-cta-row .rwnd-cta { flex: 1 1 auto; }
+}
