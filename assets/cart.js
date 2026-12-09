@@ -243,8 +243,23 @@
       if (element) element.textContent = value;
     };
 
-    setText('rwnd-main-cart-subtotal', formatMoney(cart.items_subtotal_price, cart.currency));
-    setText('rwnd-main-cart-total', formatMoney(cart.total_price, cart.currency));
+    // Money is counted up to the server's figure, never towards one we worked
+    // out. tickNumber only interpolates between the string already on screen
+    // and the string Shopify just returned, and bails out to the raw text when
+    // either is not numeric.
+    const setMoney = (id, value) => {
+      const element = document.getElementById(id);
+      if (!element) return;
+      const motion = window.RwndMotion;
+      if (motion && typeof motion.tickNumber === 'function') {
+        motion.tickNumber(element, value);
+      } else {
+        element.textContent = value;
+      }
+    };
+
+    setMoney('rwnd-main-cart-subtotal', formatMoney(cart.items_subtotal_price, cart.currency));
+    setMoney('rwnd-main-cart-total', formatMoney(cart.total_price, cart.currency));
     setText('rwnd-cart-shipping-msg', 'CALCULATED AT CHECKOUT');
 
     const discountRow = document.getElementById('rwnd-promo-discount-row');

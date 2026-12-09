@@ -170,9 +170,8 @@ The highest-commercial-value page. Hero image pins, the specs/price column scrol
 
 ## Build status
 
-Phases 0–4 are **shipped in this PR**. Phase 5 and 6 are deliberately not in it: a WebGL canvas and a
-number ticker are the two things most likely to cost us the "0 long tasks during scroll" promise, and
-they deserve to be judged on their own, not smuggled in behind a hero rewrite. They stay open below.
+All six phases are shipped. Two of them changed shape once they were built, and
+those changes are noted rather than quietly dropped.
 
 | Phase | Status |
 |---|---|
@@ -180,9 +179,36 @@ they deserve to be judged on their own, not smuggled in behind a hero rewrite. T
 | 1 — Hero stage | ✅ Pinned 320svh, three alpha layers + apron, copy beats |
 | 2 — Category reel | ✅ 240svh sideways reel, all five tiles kept |
 | 3 — PDP stage | ✅ Bare pin + scale settle (no frame-swapping) |
-| 4 — Grids and reveals | ✅ `data-reveal` + stagger on storefront, collection, search |
-| 5 — Ambient shader | ⬜ not started |
-| 6 — Polish | ⬜ not started |
+| 4 — Grids and reveals | ✅ Every page, not just the storefront |
+| 5 — Ambient shader | ✅ One WebGL wash on the mystery vault, CSS fallback |
+| 6 — Polish | ✅ Marquee, money ticker, empty and sold-out states |
+
+### Where the build departed from the plan
+
+**The shader is Chromium-only in effect, and that is fine.** One instance, on the
+vault, behind `Save-Data`, reduced-motion and a ≥768px gate, with a painted CSS
+gradient underneath so a failure to compile costs nothing but the animation.
+Rendering at half resolution and capping at ~30fps keeps it off the long-task
+budget. It never runs on a phone: a red wash you cannot see behind a headline is
+not worth a mid-range Android's battery.
+
+**The "frame sequence" idea was dropped for the PDP.** The house style calls for
+scrubbing frames on `<video>` or an image sequence. On a real product page with
+thumbnails, swapping `src` per frame fights the thumbnail buttons and produces
+visible flicker on slow connections. The gallery settles on scale instead, which
+delivers the same sense of weight with no second source of truth for "which
+image is showing".
+
+**The marquee was rebuilt, not restyled.** It was translating a 200%-wide track
+by `-50%`, which only works if both copies are exactly the same width. They are
+not, at every breakpoint. It now measures a real group and clones until the run
+covers the viewport, holding a constant 80px/s. `scripts/test-marquee.mjs`
+asserts that across three widths.
+
+**The money ticker interpolates, never computes.** It reads the string Shopify
+already returned and counts towards it, replacing only the numeric run so
+grouping and currency survive. Under reduced motion, or with frames that never
+fire, it snaps to the server's string rather than hanging mid-count.
 
 ### Phase 5 — Ambient shaders (optional, last)
 

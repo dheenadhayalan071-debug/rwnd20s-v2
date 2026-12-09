@@ -9,9 +9,10 @@
     "check:theme": "node scripts/check-theme.mjs",
     "check:schema": "node scripts/check-structured-data.mjs",
     "test": "node scripts/test-cart-money.mjs",
-    "check": "npm run check:theme && npm run check:motion && npm run check:schema && npm run test:motion && npm -s test",
+    "check": "npm run check:theme && npm run check:motion && npm run check:schema && npm run test:motion && npm run test:marquee && npm -s test",
     "check:motion": "node scripts/check-motion.mjs",
-    "test:motion": "node scripts/test-motion.mjs"
+    "test:motion": "node scripts/test-motion.mjs",
+    "test:marquee": "node scripts/test-marquee.mjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.16"
