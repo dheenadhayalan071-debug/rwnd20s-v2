@@ -25,6 +25,24 @@
   white and needing a reshoot); 6 sit on placeholders; 34 have never been
   photographed.
 
+### Real frames, batch 1
+
+- **Eleven products now show a photograph of the actual piece**: Kitty Milk
+  (satin), plus Marlboro, Diet Coke, Red Bull, Pink Iced Cross, Red Iced Cross,
+  Thorned Romance, Zombie Fingers Heart, Sword Heart Couple Pendant, Ivory
+  Carton and Cat Eye Signet (amethyst) — nineteen frames, all cut from the
+  owner's own 4–7 Dec photographs, none generated.
+- **`scripts/satin_frame.py` gained a light-field path** for photos shot on paper
+  or a white wall: the piece is framed from the image itself, the paper is
+  flat-fielded to its own sampled colour so the square canvas joins invisibly,
+  and the grade is a single uniform LUT. Nothing is composited, mirrored or
+  invented, so there is no seam and no clipped edge.
+- The white-background frames sit on a light field, not the black satin of the
+  drop. They are the honest interim; `SHOOTING-LIST.md` has the reshoot that puts
+  them on satin, and the file names never change when it lands.
+- `thorned-romance` and `ivory-carton` still carry a generated worn frame — the
+  only AI images left on an otherwise real product.
+
 ### Not changed
 
 - No Liquid, CSS or Tailwind change this round; `product-images/` is the only
