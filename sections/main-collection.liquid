@@ -65,6 +65,7 @@
         <!-- Filter Selectors & Sort Dropdown -->
         <div class="flex items-center gap-2">
           <!-- Price Sort -->
+          <label for="rwnd-archive-sort" class="sr-only">Sort products</label>
           <select id="rwnd-archive-sort" class="flex-1 lg:flex-none border border-line bg-surface px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-white focus:border-brand focus:outline-none cursor-pointer">
             <option value="featured">SORT: FEATURED ▾</option>
             <option value="price-asc">PRICE: LOW TO HIGH ▾</option>
@@ -72,6 +73,7 @@
           </select>
 
           <!-- Quick Search -->
+          <label for="rwnd-archive-search" class="sr-only">Filter products by name</label>
           <input 
             type="text" 
             id="rwnd-archive-search" 
@@ -189,9 +191,9 @@
                   {% else %}CHAIN + PENDANT
                 {% endcase %}
               </p>
-              <h3 class="mt-1 font-display text-xs sm:text-sm font-bold uppercase text-white rwnd-card-title">
+              <h2 class="mt-1 font-display text-xs sm:text-sm font-bold uppercase text-white rwnd-card-title">
                 <a href="{{ product.url }}">{{ product.title | escape }}</a>
-              </h3>
+              </h2>
               
               <div class="rwnd-price-row mt-1 font-mono-tech text-xs sm:text-sm font-bold text-white">
                 {% if product.price_varies %}
@@ -234,7 +236,7 @@
     </div>
 
     <!-- 5.3b EMPTY STATE (shown when no product matches the filter) -->
-    <div id="rwnd-no-results" class="hidden mt-4 border border-line bg-surface p-10 text-center">
+    <div id="rwnd-no-results" data-reveal class="hidden mt-4 border border-line bg-surface p-10 text-center">
       <span class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-brand">// NO MATCHES</span>
       <p class="mt-2 font-mono-tech text-xs text-muted uppercase tracking-wider">Nothing fits this filter &amp; query.</p>
       <button type="button" id="rwnd-filter-reset-inline" class="mt-4 h-10 border border-brand bg-brand px-6 font-mono-tech text-[10px] font-bold uppercase tracking-widest text-white hover:bg-brand-dark transition-colors cursor-pointer">

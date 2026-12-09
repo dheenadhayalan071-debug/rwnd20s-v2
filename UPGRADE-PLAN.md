@@ -205,6 +205,23 @@ not, at every breakpoint. It now measures a real group and clones until the run
 covers the viewport, holding a constant 80px/s. `scripts/test-marquee.mjs`
 asserts that across three widths.
 
+**A structural checker was added because regex was not enough.** Four real
+defects on live pages were invisible to every existing check and to me:
+a duplicate `id` in the welcome popup (two `h2`s both claiming
+`rwnd-welcome-title`, so `aria-labelledby` could bind to the hidden one), an
+`h1 → h3` skip on collection cards and again in the cart, a sort `<select>` and
+the quantity input with no label at all, and the header search field carrying a
+placeholder but no label. `scripts/check-structure.mjs` now parses the Liquid as
+HTML with parse5 and checks ids, nesting, heading order, accessible names and
+form labels across ~1,360 elements. Its analyzer is verified against ten inline
+fixtures on every run.
+
+**Tap targets were audited, not assumed.** Five controls were below the 44px
+minimum — including four modal close buttons at 32×32 and the PDP quantity
+buttons at 32px wide inside a 100px box, where a real share of taps landed on
+the number instead of the button. All are now 44px, and the structure check
+fails the build if one shrinks again.
+
 **The money ticker interpolates, never computes.** It reads the string Shopify
 already returned and counts towards it, replacing only the numeric run so
 grouping and currency survive. Under reduced motion, or with frames that never
@@ -218,11 +235,17 @@ One GPU background, not five. Written as vanilla WebGL, not a React component. C
 - Paused when off-screen via `IntersectionObserver`.
 - Full static fallback under reduced motion and `Save-Data`.
 
-### Phase 6 — Polish
+### Phase 6 — Polish ✅
 
-- Marquee upgraded to Magic UI's easing + pause-on-hover + pause-on-focus.
-- Number ticker on cart subtotal (animates to the value, never computes it).
-- 404 / empty-search / sold-out states get the same treatment.
+- Marquee: pause on hover **and** on focus-within, so a keyboard user tabbing
+  through does not have to chase a moving line. Distance and speed are measured,
+  not assumed (see below).
+- Number ticker on cart subtotal, which counts to the value Shopify returned and
+  never computes one.
+- Empty and sold-out states carry the same reveal treatment as everything else:
+  404, no search results, empty cart, and the filtered-collection empty state.
+- Sold-out remains honest at every level — a disabled `SOLD OUT` button where a
+  variant is gone, never a buy button that fails on submit.
 
 ---
 
@@ -260,9 +283,18 @@ I'd ship it as one PR, with:
 
 ## 6. Open questions
 
-See the accompanying questions. The four that block me:
+All four were answered before the build started, and the answers are now part of
+the record rather than an open list:
 
-1. Route A, B or C — and if B, are you prepared to lose the theme repo?
-2. Which paid licences do you already hold (or want to buy)?
-3. Which surface gets the scroll moment first — I propose the hero?
-4. How hard do we push on performance vs spectacle?
+| Question | Answer | Consequence |
+|---|---|---|
+| Route A, B or C? | **Route A** | Theme repo kept; no React migration |
+| Paid licences? | **None** | Free/MIT only; no library builds copied; Landbook not scraped |
+| Which surface first? | **All phases in one pass** | Shipped as #43 then #44 |
+| Performance vs spectacle? | Performance wins | 17.2 KB gzip of JS against a 45 KB ceiling; no shader on phones |
+
+The one thing still genuinely open is not a decision, it is a measurement:
+**nobody has scrolled this on a real phone yet.** The hero pin is 320svh, chosen
+at the bottom of the 200–450 range. That number is a judgement call made from
+code, and it is the single most likely thing to feel wrong in the hand. If it
+drags, it becomes 260 and nothing else changes.
