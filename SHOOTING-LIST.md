@@ -166,6 +166,35 @@ Skip the wholesaler promo graphics entirely — the buds and the case only.
 
 ---
 
+## What has been checked, and what is still sitting in Drive
+
+| Source | Frames | Verdict |
+|---|---|---|
+| 4 Dec phone batch (`IMG_20261204_1829–1831`) | 6 | Used — keychains, crosses, clawed heart, sword-heart, two rings |
+| 7 Dec phone batch (`IMG_20261207_2311–2312`) | 6 | Used — Marlboro, Diet Coke, Ivory Carton, Thorned Romance, Cat Eye, Crown Bolt |
+| 30 Nov WhatsApp (`WA0007–0011`) | 5 | Used — the five watch dials |
+| 17 Nov WhatsApp earbuds (`WA0006/0007/0010`) | 3 | Used — silver and pink earphones |
+| 17 Nov WhatsApp line-ups (`WA0016/0017`) | 2 | **Not usable** — six pieces per sheet, but each piece is only ~200 px in the source, so a 1600 frame comes out soft and mushy. Kept as reference only |
+| **7 Dec 22:30–22:32 batch, in Google Drive** | **22** | **Never seen.** 8160×6144, 5–9 MB each. This is the highest-resolution set that exists and it has not been processed |
+
+The Drive batch is the next unlock. It cannot be pulled through the Drive connector —
+that returns the file as base64 inside the conversation, and a 7 MB JPEG becomes about
+10 MB of text, which does not fit. Copies uploaded straight into the chat land in the
+workspace and can be processed at full resolution.
+
+### Pieces seen in the 17 Nov line-ups that have no frame of their own
+
+These are real products in the line-up sheets, waiting for a proper shot. The talon was
+identified against `talon-duo`; the rest need naming:
+
+- a filigree crest / flame pendant on a paperclip chain
+- an open heart wrapped in thorns, single red stone
+- a barbed cross with red stones
+- a pink pavé heart with thorned edges
+- a paperclip chain bracelet with a rectangular stone
+
+---
+
 ## Totals
 
 | | Count |
