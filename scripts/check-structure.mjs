@@ -17,7 +17,7 @@
  *
  * Run: npm run check:structure
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse, serialize } from 'parse5';
 
@@ -206,6 +206,30 @@ function analyse(doc) {
   }
 
   return [...new Set(found)];
+}
+
+/* ------------------------------------------------ preview must not be blank */
+
+/*
+ * The preview is how the work actually gets looked at, and it shipped once with
+ * nine <img src=""> because the Liquid stripper ate `{{ 'x.webp' | asset_url }}`.
+ * A blank hero is indistinguishable from "no changes were made", which is
+ * exactly the wrong thing to hand someone. If the preview exists, prove it.
+ */
+const PREVIEW = join(ROOT, 'preview-rwnd20s/index.html');
+if (existsSync(PREVIEW)) {
+  const html = readFileSync(PREVIEW, 'utf8');
+  const blank = (html.match(/src=""/g) || []).length;
+  if (blank > 0) {
+    problems.push(`preview-rwnd20s/index.html has ${blank} image(s) with an empty src — run npm run preview; a blank hero looks identical to an unchanged site`);
+  }
+  const stillLiquid = (html.match(/\{\{|\{%/g) || []).length;
+  if (stillLiquid > 0) {
+    problems.push(`preview-rwnd20s/index.html still contains ${stillLiquid} unresolved Liquid tag(s)`);
+  }
+  for (const needed of ['data-stage="hero"', 'data-stage="reel"']) {
+    if (!html.includes(needed)) problems.push(`preview-rwnd20s/index.html is missing ${needed} — it is out of date`);
+  }
 }
 
 /* -------------------------------------------- prove the checker still bites */
