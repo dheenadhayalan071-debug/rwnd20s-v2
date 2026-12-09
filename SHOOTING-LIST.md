@@ -211,10 +211,12 @@ Zombie Fingers Heart, Sword Heart Couple Pendant, Ivory Carton, Cat Eye Signet
 Earphones. All sixteen move to satin as soon as the reshoot lands — nothing needs
 re-deciding, the same file name is just replaced.
 
-Still carrying a generated frame despite a real main frame: `thorned-romance`,
-`ivory-carton`, `silver-tonic` and `cobalt-tonic` all have a worn/model or second-angle
-frame that was never shot. Those are the only AI images left on an otherwise real
-product.
+**No generated frames remain on a product that has a real photograph.** The worn and
+second-angle slots on `thorned-romance`, `ivory-carton`, `silver-tonic` and
+`cobalt-tonic` were deleted rather than left on the gallery — six images and six CSV
+rows. `thorned-romance` and `ivory-carton` keep a real close-up as their second frame;
+the two can pendants are down to one image each until they're shot again. Variant
+images that pointed at the deleted files were repointed at the real main frame.
 
 ## Resolved
 
