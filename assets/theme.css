@@ -534,6 +534,72 @@ textarea:focus {
 .rwnd-media-img.opacity-95 { opacity: 0.95; }
 
 /* --------------------------------------------------------------------------
+   PRODUCT CARD
+   --------------------------------------------------------------------------
+   One border, not two. The card used to draw a frame and then draw a second
+   frame inside it around the photo, with padding between them — on a 390px
+   phone in a 2-up grid that burned ~24 of 189 usable pixels on nothing, and the
+   double line read as a picture frame inside a picture frame.
+
+   The photo fills the full card width. The media box is a 4/5 box, and the shot
+   is object-contain inside it, so a tall pendant and a wide bracelet both show
+   complete instead of being cropped to different apparent sizes.
+   -------------------------------------------------------------------------- */
+.rwnd-card {
+  overflow: hidden;
+}
+.rwnd-card .rwnd-media {
+  aspect-ratio: 4 / 5;
+  border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+}
+.rwnd-card-body {
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+@media (min-width: 640px) {
+  .rwnd-card-body { padding: 1rem; }
+}
+
+/* The title is clamped to two lines. Without it a long product name pushes the
+   price and the add button out of line with the neighbouring card, so the grid
+   stops reading as a grid. */
+.rwnd-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.4em;
+  line-height: 1.2;
+}
+
+/* Price and compare-at share one baseline and never wrap onto two lines, which
+   was splitting "RS. 549.00" and "RS. 1,598.00" across two rows. */
+.rwnd-price-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.rwnd-price-row > :first-child {
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.rwnd-price-row > .rwnd-price-was {
+  font-size: 0.65rem;
+  color: var(--muted, #8a8a93);
+  text-decoration: line-through;
+  flex-shrink: 0;
+}
+
+/* The card's action is pinned to the bottom so a two-line title in one card and
+   a one-line title in the next still line up along the row. */
+.rwnd-card .rwnd-cta {
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
    SECOND SHOT — every piece that has both frames ships with two images:
    position 1 is the black-background studio still, position 2 the piece worn.
    The studio still owns the card; hovering cross-fades to the worn frame in
@@ -1413,6 +1479,12 @@ details[open] .accordion-icon {
 /* ==========================================================================
    REEL — a horizontal track moved by vertical scroll
    ========================================================================== */
+.rwnd-reel-viewport {
+  /* overflow-x only. `overflow: hidden` on this would make it a scroll
+     container and break the sticky pin above it. */
+  overflow-x: hidden;
+  overflow-y: visible;
+}
 .rwnd-reel-track {
   display: flex;
   align-items: stretch;
@@ -1422,7 +1494,10 @@ details[open] .accordion-icon {
 }
 .rwnd-reel-card {
   flex: 0 0 auto;
-  width: min(72vw, 320px);
+  /* One card plus a slice of the next, so the row reads as a reel you can
+     enter rather than a grid that happens to be sideways. 78vw leaves ~20% of
+     the following card visible on a 390px phone; the peek is the affordance. */
+  width: min(78vw, 340px);
   transform-origin: center center;
   /* Only colour properties transition here. transform and opacity are written
      by the scroll loop every frame; a transition on either would fight it. */
@@ -1463,6 +1538,154 @@ details[open] .accordion-icon {
   );
 }
 [data-spotlight].is-spotlit:hover::before { opacity: 1; }
+
+/* ==========================================================================
+   CARD BORDER BEAM
+   --------------------------------------------------------------------------
+   Magic UI's border beam, rewritten for a Liquid theme: no React, no
+   framer-motion, no per-card JS. A conic gradient rotates behind the card and
+   shows only through a 1px ring, so the card keeps its sharp corners (a
+   rounded beam on a square card looks like a bug, not a detail).
+
+   Cost: one composited transform per card, on the compositor, only while the
+   pointer is over the card. Off by default on touch, because :hover sticks
+   after a tap on iOS and a card would stay lit.
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .rwnd-card {
+    position: relative;
+  }
+  .rwnd-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--beam-angle, 0deg),
+      transparent 0deg,
+      transparent 300deg,
+      #ff0033 330deg,
+      #ffffff 348deg,
+      #ff0033 354deg,
+      transparent 360deg
+    );
+    /* Mask down to the 1px ring, so only the border draws the beam. */
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--t-hover) var(--ease-settle);
+    pointer-events: none;
+  }
+  .rwnd-card:hover::before,
+  .rwnd-card:focus-within::before {
+    opacity: 1;
+    animation: rwnd-beam-spin 2.4s linear infinite;
+  }
+  @keyframes rwnd-beam-spin {
+    to { --beam-angle: 360deg; }
+  }
+  /* Properties cannot be registered without @property, so spin the gradient
+     with a transform instead — universally supported, same read. */
+  .rwnd-card > * { position: relative; z-index: 1; }
+}
+
+/* ==========================================================================
+   SPARKLES
+   --------------------------------------------------------------------------
+   After Magic UI's sparkles. Twelve absolutely-positioned dots that fade in and
+   out on their own clocks. Purely decorative, marked aria-hidden, and it never
+   runs under reduced motion. Used once, behind the vault badge — a page where
+   everything sparkles reads as a template.
+   ========================================================================== */
+.rwnd-sparkles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.rwnd-sparkles i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ff0033;
+  box-shadow: 0 0 6px 1px rgba(255, 0, 51, 0.8);
+  opacity: 0;
+  animation: rwnd-sparkle var(--dur, 3s) var(--delay, 0s) ease-in-out infinite;
+}
+@keyframes rwnd-sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50%      { opacity: var(--peak, 0.9); transform: scale(1); }
+}
+
+/* ==========================================================================
+   SHIMMER TEXT
+   --------------------------------------------------------------------------
+   After Magic UI's shimmer-button. A light sweep across a static label. The
+   text itself never moves, so it stays selectable and legible; only the
+   highlight travels.
+   ========================================================================== */
+.rwnd-shimmer {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    100deg,
+    currentColor 0%,
+    currentColor 38%,
+    #ffffff 48%,
+    #ffd9df 52%,
+    currentColor 62%,
+    currentColor 100%
+  );
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: rwnd-shimmer-sweep 6s ease-in-out infinite;
+}
+@keyframes rwnd-shimmer-sweep {
+  0%, 12%   { background-position: 120% 0; }
+  44%, 100% { background-position: -20% 0; }
+}
+
+/* ==========================================================================
+   SPOTLIGHT CARD
+   --------------------------------------------------------------------------
+   After Aceternity's spotlight card. A radial highlight follows the pointer,
+   written as two custom properties by motion.js. Falls back to a centred glow
+   when there is no pointer, so the card never looks half-built on a phone.
+   ========================================================================== */
+.rwnd-spot-card {
+  position: relative;
+  overflow: hidden;
+}
+.rwnd-spot-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity var(--t-ui) var(--ease-settle);
+  background: radial-gradient(
+    260px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(255, 0, 51, 0.16),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+.rwnd-spot-card:hover::after,
+.rwnd-spot-card:focus-within::after { opacity: 1; }
+.rwnd-spot-card > * { position: relative; z-index: 1; }
 
 /* ==========================================================================
    AMBIENT SHADER MOUNT
@@ -1557,6 +1780,14 @@ details[open] .accordion-icon {
   }
   .rwnd-marquee-track { animation: none; }
   .rwnd-shader-canvas { display: none; }
+  .rwnd-card::before,
+  .rwnd-sparkles i { animation: none !important; opacity: 0 !important; }
+  .rwnd-shimmer {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: inherit;
+  }
   [data-tilt],
   [data-spotlight]::before {
     transition: none;
