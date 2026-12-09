@@ -42,7 +42,13 @@
       {% if template.name == 'product' %}
         {% assign meta_description = product.description | strip_html | truncate: 160 %}
       {% elsif template.name == 'collection' %}
-        {% assign meta_description = collection.description | strip_html | truncate: 160 %}
+        {%- comment -%}
+          Collection pages with no description of their own fall back to the
+          category line in snippets/collection-copy.liquid instead of the
+          shop-wide sentence, so five categories are five distinct snippets.
+        {%- endcomment -%}
+        {% capture cc_meta %}{% render 'collection-copy', mode: 'meta' %}{% endcapture %}
+        {% assign meta_description = cc_meta | strip | truncate: 160 %}
       {% elsif template.name == 'page' %}
         {% assign meta_description = page.content | strip_html | truncate: 160 %}
       {% endif %}
@@ -292,6 +298,23 @@
               "name": {{ item.title | json }}
             }{% unless forloop.last %},{% endunless %}
             {% endfor %}
+          ]
+        }
+      </script>
+
+      {%- comment -%}
+        Collection pages had no breadcrumb at all, so the only path Google saw
+        was home → category, with no name for the middle step. Same three rungs
+        as the visible breadcrumb in the section.
+      {%- endcomment -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+            { "@type": "ListItem", "position": 2, "name": "Shop", "item": {{ shop.url | append: routes.all_products_collection_url | json }} },
+            { "@type": "ListItem", "position": 3, "name": {{ collection.title | json }}, "item": {{ shop.url | append: collection.url | json }} }
           ]
         }
       </script>

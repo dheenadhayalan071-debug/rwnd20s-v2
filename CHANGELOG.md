@@ -1,5 +1,41 @@
 # Changelog
 
+## Round 23e — five category pages with something on them
+
+`/collections/chains` said "Chains" above a grid. So did the other four. Five thin
+pages with the same sentence and a different filter bar is not a category —
+it is a query parameter.
+
+### What each page now has
+
+- **An intro paragraph with real numbers**: chains "twenty-seven … ₹199 to ₹599,
+  45cm chain with a 5cm extender", rings "eleven, ₹349 to ₹449, every one an open
+  band", bracelets "four at ₹549, adjustable 17–21cm", keychains "eight, ₹249 to
+  ₹399", watches "one, ₹1,999, analog-digital". Every count and range was measured
+  against `products_export_fixed.csv`; re-measure if the catalogue moves.
+- **Three buying notes**, because that is what a customer actually needs: no ring
+  sizer, this length, this clasp.
+- **Cross-links to the other four categories** plus the full archive. Every link
+  is guarded — a collection that has not been created yet falls back to
+  `/collections/all` rather than 404ing.
+- **A three-rung `BreadcrumbList`** (Home → Shop → category). Collection pages had
+  none at all, so Google had no name for the middle step.
+- **A meta description per category**, used when the collection has none of its
+  own. Before this, all five fell back to the same shop-wide sentence.
+
+The copy lives in `snippets/collection-copy.liquid`, keyed on the handle, so it
+ships with the theme instead of living in Shopify admin where it can drift. It is
+rendered in two modes: `body` prints the markup, `meta` returns the one-liner that
+`layout/theme.liquid` captures for `meta_description`.
+
+`DEPLOY.md` §5 gained the admin-side table — which SEO fields to fill for the five
+categories, and the warning that renaming a collection in admin drops its copy.
+
+`check-structured-data.mjs` now validates every `BreadcrumbList` in the theme
+rather than the first one, since there are two.
+
+---
+
 ## Round 23d — the last three designs became products
 
 Three renders had been sitting unmatched since the batch, because nothing in the

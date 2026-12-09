@@ -76,6 +76,22 @@ in `snippets/product-category.liquid`, and the collection filter bar has a
 **KEYCHAINS** tab that matches it. Without the collection the nav link falls back
 to `/collections/all` and the tab filters an empty set.
 
+### Category copy and its SEO fields
+
+`chains`, `rings`, `bracelets`, `keychains` and `watches` each render an intro
+paragraph, three buying notes and links to the other four, all from
+`snippets/collection-copy.liquid`. It is keyed on the handle, so a collection
+renamed in admin loses its copy and falls back to whatever description you typed
+there — worth knowing before you rename one.
+
+Two things to fill in per collection **in admin**, because the theme cannot:
+
+| Field | What to put |
+| --- | --- |
+| Description | Leave blank if you like the theme copy — the collection's own description prints above it when present, and takes over the meta description when set. |
+| SEO title | `Chains — 316L Steel Pendants & Necklaces | RWND20s` and the equivalent for each category. |
+| SEO description | Optional; when blank the theme uses the one-line summary in `collection-copy.liquid`. |
+
 ## 6. Pages the theme links to
 
 The theme links to these page handles and falls back to the contact page when a
