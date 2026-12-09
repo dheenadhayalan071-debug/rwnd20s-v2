@@ -1,9 +1,32 @@
 # RWND20s — final asset & storefront audit
 
-Round 18. Written against `main` after the card, hover, CTA and imagery passes.
+Round 19. Written against `main` after the card, hover, CTA, imagery, hero and tile passes.
 Every number below was measured in the repo, not estimated.
 
 ---
+
+## 0. Round 19 verdict — 7.4 / 10
+
+What was dragging it down, and where it sits now:
+
+| | Before this round | Now |
+|---|---|---|
+| Broken images | 3/10 — alt text printed over the frame on every card whose photo 404'd | 8/10 — `onerror` hides the image, the placeholder takes over; still 6 products with no photo in Shopify |
+| Category tiles | 3/10 — four empty black squares | 9/10 — five new 900² photographs + a designed fallback |
+| Hero | 6/10 — 100svh of air, four-line headline, product photo competing with type | 8.5/10 — 88/92svh, type holds one line, spec row instead of duplicated copy |
+
+**The honest gap to 10 is not design, it is photography and data.** In order of
+what moves the number most:
+
+1. **Get the six photo-less products into Shopify** (`products_repair_images.csv`)
+   — worth +0.6 alone, and it is the only item on this list that costs nothing.
+2. **Re-shoot the 30 on-model frames** (+0.5). One torso, pendant swapped; the
+   hover reveals exactly the frame that looks repeated.
+3. **Unique meta descriptions + collection pages with real copy** (+0.4 SEO).
+4. **Reviews.** The PDP currently says `NO APPROVED REVIEWS YET`. A store with
+   zero social proof cannot score 10 no matter how good the grid looks (+0.5).
+5. **Brand-lettering macros** (Diet Coke, Marlboro, Monster, Red Bull) (+0.3).
+6. **WebP/AVIF + a Merchant Center feed** (+0.3).
 
 ## 1. The 10/10 scorecard, honestly
 

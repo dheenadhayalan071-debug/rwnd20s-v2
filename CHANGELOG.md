@@ -38,7 +38,31 @@
   columns on every row, 0 missing files, 0 unreferenced files, 0 duplicate
   variant combinations.
 
-### Imagery
+### Round 19 — broken-image alt text, hero reframe, tile artwork
+
+- **Broken product images no longer print their alt text over the card.** The
+  `Chrome Lattice` / `Chrome Link` cards were showing a browser broken-image icon
+  with the product name set over the frame, because those two products' photos
+  never reached Shopify. Every card image in the storefront, collection and
+  search grids now carries `onerror="this.style.display='none'"`, so a dead URL
+  reveals the per-product placeholder instead of white text on black.
+  `assets/theme.css` already sets `color: transparent` on `.rwnd-media-img` as a
+  second line of defence.
+- **Category tiles rebuilt.** All five `tile-*.webp` were re-shot at 900² in the
+  house grade (satin, chrome, amber key, no gold): vault box, chain coil +
+  pendant, pink chrome buds, two steel watches on blank dials, charm cluster.
+  Each tile also gained `.rwnd-tile-fallback` — a hatched panel with the category
+  word in outline — so a tile whose artwork is missing still looks designed.
+- **Hero reframed.** The section was 100svh of mostly air with a four-line
+  headline. It now sits at 88/92svh, the type scale is down (`Y2K HARDWARE` holds
+  one line at 390px), the duplicated "dispatched from Madurai" pill became a
+  factual spec row (`316L STEEL · 53 PIECES · COD AVAILABLE`), and the backdrop
+  is the red-moon plate rather than a cropped product photo behind four lines of
+  type.
+- **`products_repair_images.csv` regenerated** from the current catalogue: 14
+  rows covering the six products whose images never reached Shopify
+  (Chrome Lattice, Static Link, Deadbolt, Chrome Link, Crimson Web, Star Sigil).
+
 
 - 21 frames re-cropped: square re-frame around the piece with an 18% margin when
   the subject covered under half the plate.
