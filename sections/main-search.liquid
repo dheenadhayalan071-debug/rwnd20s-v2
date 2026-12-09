@@ -94,9 +94,9 @@
                   {% assign search_saving = item.compare_at_price | minus: item.price %}
                 {% endif %}
 
-                <article data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}" class="group flex flex-col justify-between border border-line bg-surface p-4 transition-all duration-300 hover:border-brand rounded-none">
+                <article data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}" class="rwnd-card group flex flex-col border border-line bg-surface transition-all duration-300 hover:border-brand rounded-none">
                   <div>
-                    <div class="rwnd-media relative flex aspect-square w-full items-center justify-center overflow-hidden border border-line bg-card p-4 rounded-none">
+                    <div class="rwnd-media relative flex w-full items-center justify-center overflow-hidden bg-card rounded-none">
                       {% render 'product-placeholder', ph_title: item.title, ph_cat: ph_cat %}
                       {%- comment -%}
                         Only SAVE sits on the photo. The taxonomy chip used to be
@@ -135,7 +135,7 @@
                       {%- endif -%}
                     </div>
 
-                    <div class="mt-4">
+                    <div class="rwnd-card-body flex flex-1 flex-col">
                       <p class="font-mono-tech text-[10px] uppercase font-bold tracking-[0.12em] text-muted">
                         {% if is_bundle %}<span class="text-brand">MYSTERY VAULT · </span>{% elsif is_watch %}<span class="text-brand">PRE-ORDER · </span>{% elsif is_earphone %}<span class="text-brand">TYPE-C AUDIO · </span>{% elsif p_cat == 'keychain' %}<span class="text-brand">HARDWARE CHARM · </span>{% endif %}
                         {% case p_cat %}

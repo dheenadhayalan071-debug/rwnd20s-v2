@@ -265,11 +265,17 @@
     var title = stage.querySelector('[data-stage-title]');
     var scrim = stage.querySelector('[data-stage-scrim]');
 
-    // 0.00–0.20  the plate is still, the copy is up
-    // 0.05–0.62  the camera pushes through: near layers travel furthest
-    // 0.10–0.34  the copy resolves out before the handoff
-    // 0.72–1.00  the apron fills the frame and hands over to the red marquee
-    var BEATS = { settle: [0, 0.2], push: [0.05, 0.62], copyOut: [0.1, 0.34], handoff: [0.72, 1] };
+    // 0.00–0.22  the plate is still, the copy is up and readable
+    // 0.10–0.68  the camera pushes through: near layers travel furthest
+    // 0.58–0.78  the copy resolves out -- LATE, not early
+    // 0.80–1.00  the apron fills the frame and hands over to the red marquee
+    //
+    // The copy used to be gone by 0.34, which meant the visitor spent two
+    // thirds of a three-screen pin looking at an empty hero wondering whether
+    // the page had stalled. It now leaves in the last quarter of the pin, just
+    // before the handoff, so the pin reads as one continuous move rather than
+    // "content, then nothing, then a red bar".
+    var BEATS = { settle: [0, 0.22], push: [0.1, 0.68], copyOut: [0.58, 0.78], handoff: [0.8, 1] };
 
     var still = reducedQuery.matches;
 
@@ -281,24 +287,29 @@
       // the travel to a gentle drift instead of a camera move.
       var depth = still ? 0.18 : 1;
 
+      // Depth is sold by *differential* travel, not by absolute distance. The
+      // gaps between these multipliers are what the eye reads; a uniform push
+      // just looks like a slow zoom. Ratio roughly 1 : 5 : 12 : 20.
       if (layers.far) {
-        setTransform(layers.far, lerp(0, -6 * depth, push), lerp(1.12, 1, easeOutCubic(range(p, 0, 0.5))));
+        setTransform(layers.far, lerp(0, -14 * depth, push), lerp(1.16, 1.02, easeOutCubic(range(p, 0, 0.6))));
       }
       if (layers.mid) {
-        setTransform(layers.mid, lerp(4, -18 * depth, push), lerp(1.04, 1.02, push));
+        setTransform(layers.mid, lerp(6, -48 * depth, push), lerp(1.06, 1.0, push));
       }
       if (layers.near) {
-        setTransform(layers.near, lerp(10, -46 * depth, push) - handoff * 40, lerp(1.02, 1.16, push));
-        layers.near.style.opacity = String(1 - handoff * 0.35);
+        setTransform(layers.near, lerp(14, -120 * depth, push) - handoff * 60, lerp(1.0, 1.18, push));
+        layers.near.style.opacity = String(1 - handoff * 0.4);
       }
       if (layers.foreground) {
-        setTransform(layers.foreground, lerp(0, 24 * depth, push) - handoff * 70, lerp(1, 1.08, push));
+        setTransform(layers.foreground, lerp(-6, 140 * depth, push) - handoff * 110, lerp(1.04, 1.14, push));
       }
 
       if (title) {
         var out = range(p, BEATS.copyOut[0], BEATS.copyOut[1]);
-        title.style.opacity = String(1 - out);
-        title.style.transform = 'translate3d(0,' + (-out * 40).toFixed(2) + 'px,0)';
+        // Only the last third of the exit reaches zero, so the headline stays
+        // legible while it lifts rather than dissolving as it starts to move.
+        title.style.opacity = String(1 - smoothstep(out));
+        title.style.transform = 'translate3d(0,' + (-out * 64).toFixed(2) + 'px,0)';
         title.style.pointerEvents = out > 0.6 ? 'none' : '';
       }
       if (scrim) {
@@ -728,6 +739,38 @@
     });
   }
 
+  /* ------------------------------------------------------- spotlight cards */
+
+  /**
+   * Writes the pointer position into --spot-x / --spot-y so a CSS radial
+   * gradient can follow it. No layout read per frame beyond one rect on enter,
+   * and the rect is cached for the duration of the hover.
+   *
+   * Pointer only: on touch the card keeps its centred fallback glow, because a
+   * "spotlight" pinned to wherever a finger last tapped is just a smudge.
+   */
+  function initSpotCards() {
+    if (reducedQuery.matches) return;
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.rwnd-spot-card'), function (card) {
+      var rect = null;
+      function onEnter() {
+        rect = card.getBoundingClientRect();
+      }
+      function onMove(event) {
+        if (!rect) rect = card.getBoundingClientRect();
+        var x = ((event.clientX - rect.left) / rect.width) * 100;
+        var y = ((event.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--spot-x', x.toFixed(1) + '%');
+        card.style.setProperty('--spot-y', y.toFixed(1) + '%');
+      }
+      card.addEventListener('mouseenter', onEnter, { passive: true });
+      card.addEventListener('mousemove', onMove, { passive: true });
+      card.addEventListener('mouseleave', function () { rect = null; }, { passive: true });
+    });
+  }
+
   /* ------------------------------------------------------------------ boot */
 
   function boot() {
@@ -740,6 +783,7 @@
     initSpotlight();
     initMarquee();
     initAmbient();
+    initSpotCards();
   }
 
   if (document.readyState === 'loading') {
