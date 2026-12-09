@@ -32,8 +32,8 @@ why the white-background shots you already have can't be turned into satin frame
 
 ## Priority 1 — six products sitting on placeholder frames
 
-These are the six with no photograph at all, currently showing a stand-in. Shoot these
-first; they are the visible defects.
+These are the five frames with nothing behind them at all. Shoot these first; they are
+the visible defects. (`chain-3` Star Sigil left this list when a rendered frame arrived.)
 
 | Handle | Product | Shoot |
 |---|---|---|
@@ -72,7 +72,7 @@ light matches.
 |---|---|---|
 | `silver-tonic` | Silver Can | ✅ real frame live — upgrade to satin on reshoot |
 | `cobalt-tonic` | Cobalt Can | ✅ real frame live — upgrade to satin on reshoot |
-| `scarlet-tonic` | Cherry Can | ⬜ never photographed |
+| `scarlet-tonic` | Cherry Can | 🎨 rendered frame live — still needs a photograph |
 
 ## Session C — pendants and necklace chains (21)
 
@@ -84,11 +84,11 @@ shot is a bonus, not a substitute.
 |---|---|---|
 | `chain-1` | Kitty Milk | ✅ done — main + close-up live; worn shot still missing |
 | `chain-2` | Hello Kitty Strawberry | ⬜ never photographed |
-| `chain-3` | Star Sigil | 🔴 placeholder — see Priority 1 |
+| `chain-3` | Star Sigil | 🎨 rendered frame live — still needs a photograph |
 | `thorned-romance` | Thorned Romance | ✅ real frame live — upgrade to satin on reshoot |
 | `nocturne-cross` | Nocturne Cross | ⬜ never photographed |
 | `scarlet-nova` | Scarlet Nova | ⬜ never photographed |
-| `ruby-edge` | Ruby Edge | ⬜ never photographed |
+| `ruby-edge` | Ruby Edge | 🎨 rendered frame live — still needs a photograph |
 | `pink-iced-cross` | Pink Iced Cross | ✅ real frame live — upgrade to satin on reshoot |
 | `red-iced-cross` | Red Iced Cross | ✅ real frame live — upgrade to satin on reshoot |
 | `iced-serpent-cross` | Iced Serpent Cross | ⬜ never photographed |
@@ -121,9 +121,9 @@ under the band stops it rolling — don't prop it on paper.
 
 | Handle | Product | Status |
 |---|---|---|
-| `ring-1` | Heart Halo | ⬜ never photographed |
+| `ring-1` | Heart Halo | 🎨 rendered frame live — still needs a photograph |
 | `ring-2` | Crimson Web | 🔴 placeholder — see Priority 1 |
-| `ring-3` | Orbit Star | ⬜ never photographed |
+| `ring-3` | Orbit Star | 🎨 rendered frame live — still needs a photograph |
 | `bone-idol-ring` | Bone Idol | ⬜ never photographed |
 | `crown-bolt-ring` | Crown Bolt | ✅ real frame live — upgrade to satin on reshoot |
 | `cross-lock-ring` | Cross Lock | ⬜ never photographed |
@@ -162,7 +162,7 @@ Skip the wholesaler promo graphics entirely — the buds and the case only.
 
 | Handle | Product | Status |
 |---|---|---|
-| `3-piece-y2k-cyber-set` | 3-Piece Y2K Mystery Cyber Set | ⬜ never photographed — three pieces arranged in one frame is fine here, it's a set |
+| `3-piece-y2k-cyber-set` | 3-Piece Y2K Mystery Cyber Set | 🎨 rendered frame live — a set shot is fine here, still not a photograph |
 
 ---
 
@@ -200,9 +200,13 @@ identified against `talon-duo`; the rest need naming:
 | | Count |
 |---|---|
 | Real photograph live | 16 |
-| Placeholder frame — nothing real at all | 6 |
-| Never photographed | 31 |
+| Rendered frame live — still needs a photograph | 6 |
+| Placeholder frame — nothing at all | 5 |
+| Never photographed | 26 |
 | **Products** | **53** |
+
+Legend: 🎨 = a rendered image, supplied by the owner and converted to a catalogue
+frame. It is not a photograph of the piece and it is listed so it can be replaced.
 
 Sixteen products now show a real photograph: Kitty Milk (the only one on satin so far),
 plus Marlboro, Diet Coke, Red Bull, Pink Iced Cross, Red Iced Cross, Thorned Romance,
