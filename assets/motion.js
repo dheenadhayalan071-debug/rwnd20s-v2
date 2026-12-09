@@ -777,7 +777,10 @@
     startScroll();
     watchReveals(document);
     initLayeredStage();
-    initReel();
+    // initReel() is intentionally not called: the category reel was removed
+    // from the storefront. The function stays because the markup pattern is
+    // still documented in the plan and costs nothing when no [data-stage="reel"]
+    // exists — it returns immediately.
     initProductStage();
     initTilt();
     initSpotlight();
