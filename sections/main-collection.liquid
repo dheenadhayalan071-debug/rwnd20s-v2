@@ -159,21 +159,24 @@
             {% elsif product.compare_at_price > product.price %}
               {% assign collection_saving = product.compare_at_price | minus: product.price %}
             {% endif %}
-            {%- comment -%} SAVE always wins the left slot; the taxonomy badge keeps the right slot. {%- endcomment -%}
-            <div class="rwnd-badges">
-              {% if collection_saving > 0 %}
+            {%- comment -%}
+              Only the SAVE chip may sit on the photo. The taxonomy chip
+              ("MYSTERY VAULT", "PRE-ORDER", "1 OF 1") used to be burned over
+              the product shot too and collided with the piece; that word now
+              lives in the caption line under the image.
+            {%- endcomment -%}
+            {% if collection_saving > 0 %}
+              <div class="rwnd-badges">
                 <span class="rwnd-badge rwnd-badge--save">SAVE {{ collection_saving | money_without_trailing_zeros }}</span>
-              {% endif %}
-              {%- assign card_badge = '' -%}
-              {%- if is_one_of_one -%}{%- assign card_badge = '1 OF 1' -%}{%- elsif is_bundle -%}{%- assign card_badge = 'MYSTERY VAULT' -%}{%- elsif is_watch -%}{%- assign card_badge = 'PRE-ORDER' -%}{%- endif -%}
-              {%- if card_badge != '' -%}<span class="rwnd-badge rwnd-badge--type is-hot">{{ card_badge }}</span>{%- endif -%}
-            </div>
+              </div>
+            {% endif %}
           </div>
 
           <!-- Product Details -->
           <div class="mt-3 flex flex-1 flex-col justify-between">
             <div>
               <p class="text-[9px] uppercase tracking-wider text-muted">
+                {% if is_one_of_one %}<span class="text-brand">1 OF 1 · </span>{% elsif is_bundle %}<span class="text-brand">MYSTERY VAULT · </span>{% elsif is_watch %}<span class="text-brand">PRE-ORDER · </span>{% endif %}
                 {% case p_cat %}
                   {% when 'watch' %}ANALOG-DIGITAL
                   {% when 'set' %}3-PIECE HARDWARE
@@ -213,8 +216,9 @@
                 <button
                   type="submit"
                   class="rwnd-cta rwnd-cta--sm"
+                  data-rwnd-ripple
                 >
-                  + QUICK ADD
+                  + ADD TO BAG
                 </button>
               </form>
             {% else %}

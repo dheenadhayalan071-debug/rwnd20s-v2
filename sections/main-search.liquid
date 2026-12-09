@@ -98,16 +98,15 @@
                   <div>
                     <div class="rwnd-media relative flex aspect-square w-full items-center justify-center overflow-hidden border border-line bg-card p-4 rounded-none">
                       {% render 'product-placeholder', ph_title: item.title, ph_cat: ph_cat %}
-                      <!-- Taxonomy Badges -->
-                      {%- comment -%} SAVE keeps the left slot; taxonomy badge takes the right. {%- endcomment -%}
-                      <div class="rwnd-badges">
-                        {% if search_saving > 0 %}
+                      {%- comment -%}
+                        Only SAVE sits on the photo. The taxonomy chip used to be
+                        burned over the shot as well; it now lives in the caption.
+                      {%- endcomment -%}
+                      {% if search_saving > 0 %}
+                        <div class="rwnd-badges">
                           <span class="rwnd-badge rwnd-badge--save">SAVE {{ search_saving | money_without_trailing_zeros }}</span>
-                        {% endif %}
-                        {%- assign card_badge = '' -%}
-                        {%- if is_bundle -%}{%- assign card_badge = 'MYSTERY VAULT' -%}{%- elsif is_watch -%}{%- assign card_badge = 'PRE-ORDER' -%}{%- elsif is_earphone -%}{%- assign card_badge = 'TYPE-C AUDIO' -%}{%- elsif p_cat == 'keychain' -%}{%- assign card_badge = 'HARDWARE CHARM' -%}{%- endif -%}
-                        {%- if card_badge != '' -%}<span class="rwnd-badge rwnd-badge--type is-hot">{{ card_badge }}</span>{%- endif -%}
-                      </div>
+                        </div>
+                      {% endif %}
 
                       <a href="{{ item.url }}" class="flex h-full w-full items-center justify-center">
                         {% if item.featured_image %}
@@ -138,6 +137,7 @@
 
                     <div class="mt-4">
                       <p class="font-mono-tech text-[10px] uppercase font-bold tracking-[0.12em] text-muted">
+                        {% if is_bundle %}<span class="text-brand">MYSTERY VAULT · </span>{% elsif is_watch %}<span class="text-brand">PRE-ORDER · </span>{% elsif is_earphone %}<span class="text-brand">TYPE-C AUDIO · </span>{% elsif p_cat == 'keychain' %}<span class="text-brand">HARDWARE CHARM · </span>{% endif %}
                         {% case p_cat %}
                           {% when 'watch' %}TIMEPIECES
                           {% when 'set' %}JEWELRY SETS
@@ -161,16 +161,15 @@
                       {% if item.price_varies %}FROM {{ item.price_min | money_without_trailing_zeros }}{% else %}{{ item.price | money_without_trailing_zeros }}{% endif %}
                     </span>
 
-                    <div class="flex items-center gap-2">
-                      <a
-                        href="{{ item.url }}"
-                        class="rwnd-cta rwnd-cta--ghost rwnd-cta--sm"
-                      >
-                        VIEW
-                      </a>
+                    {%- comment -%}
+                      One action, same slot, same label as every other card on
+                      the site. This used to offer VIEW + OPTIONS + ADD side by
+                      side, which is three competing buttons on a search result.
+                    {%- endcomment -%}
+                    <div class="shrink-0">
                       {% if item.price_varies %}
-                        <a href="{{ item.url }}" class="rwnd-cta rwnd-cta--sm">
-                          OPTIONS
+                        <a href="{{ item.url }}" class="rwnd-cta rwnd-cta--ghost rwnd-cta--sm">
+                          VIEW OPTIONS
                         </a>
                       {% elsif item.available %}
                         <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data">
@@ -179,8 +178,9 @@
                             type="submit"
                             name="add"
                             class="rwnd-cta rwnd-cta--sm"
+                            data-rwnd-ripple
                           >
-                            + BAG
+                            + ADD TO BAG
                           </button>
                         </form>
                       {% else %}
