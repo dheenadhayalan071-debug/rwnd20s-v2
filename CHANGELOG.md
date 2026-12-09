@@ -21,6 +21,23 @@
   stale copy of the badge/price rules is gone; `assets/theme.css` is the only
   source.
 
+### Catalogue (round 18b)
+
+- **Three missing pieces added**, all 45 cm snake chain, ₹549 from ₹1,598:
+  `heart-chrome` (Chrome Heart), `skull-cross` (Skull Cross),
+  `zombie-fingers-heart` (Zombie Fingers Heart) — hero + detail frame each, shot
+  on the same satin as the rest of the drop.
+- **Y2K Watch gained a sixth dial, `Rainbow`**, with both checkout tiers
+  (`W-01-6P` ₹1,999 prepaid, `W-01-6C` ₹2,199 COD) — the first version of this
+  row shipped with only the prepaid tier, which would have made the dial
+  unbuyable on COD.
+- **Renamed to the brand's own words:** Milk Drop → **Kitty Milk**,
+  Crimson Cup → **Hello Kitty Strawberry**, OG Choco Chip Charm → **Chocobee**.
+  Titles, SEO titles and alt text updated; handles untouched so no URL breaks.
+- `products_export_fixed.csv`: **149 rows / 53 products / 122 images**, 52
+  columns on every row, 0 missing files, 0 unreferenced files, 0 duplicate
+  variant combinations.
+
 ### Imagery
 
 - 21 frames re-cropped: square re-frame around the piece with an 18% margin when

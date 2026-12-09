@@ -17,7 +17,7 @@ Every number below was measured in the repo, not estimated.
 | Mobile UX | 8.5 | Tap-to-flip, dismissible WhatsApp, sticky bar. The sticky bar still duplicates the on-page add button above the fold |
 | SEO / discoverability | 8 | Canonical, robots, OG/Twitter with a real 1200×630 card, Product + Breadcrumb + Organization + WebSite search action. Missing: collection ItemList markup, product-level `BreadcrumbList` position 2 (collection, not home), and 50 products still need unique meta descriptions |
 | Trust / policy | 7 | Return policy, COD terms and dispatch copy exist in the PDP trust grid. The "SAVE 65%" badge is real (compare-at price), but Google Shopping will want GTIN/MPN or `identifier_exists: false` |
-| Catalogue completeness | 7 | 50 products, 115 frames, 0 missing images. 6 items on your list are not in the catalogue at all (§4) |
+| Catalogue completeness | 9 | 53 products, 122 frames, 0 missing images, no duplicate variant combinations. Every item on your list is now either live or answered (§4) |
 | Performance | 8 | Precompiled Tailwind, deferred JS, lazy images. Product images are 1200² JPEG at q86 (~150–280 KB); AVIF/WebP would cut that by half |
 
 ---
@@ -103,9 +103,9 @@ Measured across `product-images/` (115 files) and `assets/`.
 | diet coke | Yes | `diet-coke-keychain` |
 | monster | Yes | `monster-keychain` |
 | redbull | Yes | `red-bull-keychain` |
-| kitty milk | Yes, different name | `chain-1` "Milk Drop" — white carton, Hello Kitty art |
-| hello kitty strawberry | Yes, different name | `chain-2` "Crimson Cup" — red can, strawberry art |
-| chocobee | Yes, different name | `choco-chip-keychain` "OG Choco Chip Charm" |
+| kitty milk | Yes | `chain-1` — now titled **Kitty Milk** |
+| hello kitty strawberry | Yes | `chain-2` — now titled **Hello Kitty Strawberry** |
+| chocobee | Yes | `choco-chip-keychain` — now titled **Chocobee** |
 | pink stone cross | Yes | `pink-iced-cross` |
 | red stone cross | Yes | `red-iced-cross` |
 | cross with red stone | Yes — same item as above | you listed it twice; both map to `red-iced-cross` |
@@ -117,16 +117,17 @@ Measured across `product-images/` (115 files) and `assets/`.
 | star ring | Yes | `ring-3` "Orbit Star" |
 | silver chain | Yes | chain products, Silver Snake Chain variant |
 | black chain | Yes | chain products, Black Rope Chain variant |
-| heart chrome | **No** | no chrome-heart pendant in the catalogue |
-| skull cross | **No** | `bone-idol-ring` is a skull ring, not a skull-cross pendant |
-| zombie fingers heart chain | **No** | nothing close |
-| weird cross pendant | **Unclear** | possibly `nocturne-cross` or `static-cross` |
-| serpent pendant | **Partially** | `iced-serpent-cross` is a serpent wrapped on a cross; `y2k-cyber-signet-ring` is the serpent *ring* |
-| rainbow | **No** | not in the catalogue in any form |
-| IVB-D2C | **Unknown** | looks like an SKU prefix, not a product name |
+| heart chrome | **Added** | `heart-chrome` — Chrome Heart, ₹549 |
+| skull cross | **Added** | `skull-cross` — Skull Cross, ₹549 |
+| zombie fingers heart chain | **Added** | `zombie-fingers-heart` — Zombie Fingers Heart, ₹549 |
+| weird cross pendant | Yes | confirmed: `nocturne-cross` / `static-cross` |
+| serpent pendant | Yes | confirmed: `iced-serpent-cross` |
+| rainbow | **Added** | sixth Y2K Watch dial — `Rainbow`, ₹1,999 / ₹2,199 |
+| IVB-D2C | Ignored | internal code — confirmed not customer-facing |
 
-So: **24 of 31 are live**, 4 are live under a different name, 5 are missing, 1
-needs a decision, 1 is an acronym I can't decode.
+So: **all 31 are accounted for** — 25 were already live (three of them under new
+names), 4 were added this round, 1 was already listed twice under two names, and
+IVB-D2C is an internal code.
 
 ---
 
