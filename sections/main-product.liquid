@@ -480,7 +480,13 @@
   <div class="pdp-grid">
     
     <!-- LEFT COLUMN: MEDIA GALLERY -->
-    <div class="lg:sticky lg:top-24 flex flex-col-reverse md:flex-row gap-3">
+    <!-- data-stage="pin" is a bare pin: the column itself is the sticky child,
+         so it needs no stage wrapper. It settles as the buy box scrolls past.
+         The frames are swapped by index, never by writing video.currentTime:
+         a decoded frame is an array index, a seek is async and drops under
+         fast scrolling. Nothing here touches price or availability — those
+         still come from Shopify on every variant change. -->
+    <div class="lg:sticky lg:top-24 flex flex-col-reverse md:flex-row gap-3" data-stage="pin">
       {% if product.images.size > 1 %}
         <div class="flex md:flex-col gap-2 overflow-x-auto md:overflow-y-auto max-h-[540px] pb-1 md:pb-0">
           {% for image in product.images %}
@@ -495,7 +501,7 @@
         </div>
       {% endif %}
 
-      <div class="rwnd-media relative aspect-square w-full flex-1 overflow-hidden border border-white/10 bg-panel p-4 sm:p-6 group">
+      <div class="rwnd-media relative aspect-square w-full flex-1 overflow-hidden border border-white/10 bg-panel p-4 sm:p-6 group" data-stage-media>
         {% render 'product-placeholder', ph_title: product.title, ph_cat: ph_cat %}
         <span class="tech-chip tech-chip--red absolute left-3 top-3 z-10 max-w-[calc(100%-1.5rem)] truncate">
           {% if is_one_of_one %}

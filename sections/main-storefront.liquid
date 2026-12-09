@@ -50,128 +50,183 @@
 <!-- that fires on load (not on scroll), a focus glow behind the type, and a   -->
 <!-- backdrop pinned so the composition does not slide under the type.         -->
 <!-- ========================================================================= -->
-<section class="rwnd-hero relative flex min-h-[92svh] w-full flex-col items-center justify-center overflow-hidden border-b border-line bg-[#050505] px-5 pb-24 pt-16 sm:min-h-[94svh] sm:pb-28 sm:pt-20">
-  {% assign hero_image_url = blank %}
-  {% assign hero_image_w = blank %}
-  {% assign hero_image_h = blank %}
-  {% assign hero_image_srcset = blank %}
-  {% if section.settings.hero_image %}
-    {% assign hero_image_url = section.settings.hero_image | image_url: width: 1200 %}
-    {% assign hero_image_w = section.settings.hero_image.width %}
-    {% assign hero_image_h = section.settings.hero_image.height %}
-    {% capture hero_image_srcset -%}
-      {{ section.settings.hero_image | image_url: width: 640 }} 640w,
-      {{ section.settings.hero_image | image_url: width: 960 }} 960w,
-      {{ section.settings.hero_image | image_url: width: 1200 }} 1200w,
-      {{ section.settings.hero_image | image_url: width: 1800 }} 1800w
-    {%- endcapture %}
-  {% else %}
-    {%- comment -%}
-      No merchant hero image: use the red-moon gothic plate. This used to fall
-      back to the spotlight product photo, which put a cropped pendant behind
-      four lines of type — the type read badly and the photo read worse. The
-      product spotlight further down carries the product.
-    {%- endcomment -%}
-    {% assign hero_image_url = 'ambient-red-moon.jpg' | asset_url %}
-    {% assign hero_image_w = 1600 %}
-    {% assign hero_image_h = 995 %}
-  {% endif %}
+<!-- ========================================================================= -->
+<!-- 2.1 HERO — the founder's layout, now a pinned scroll stage               -->
+<!-- ------------------------------------------------------------------------- -->
+<!-- The hierarchy is deliberately unchanged: badge, big two-line headline,   -->
+<!-- subhead, one dispatch line, one primary CTA, one quiet text link. What   -->
+<!-- changed is that scrolling now drives the plate.                          -->
+<!--                                                                          -->
+<!-- The plate is cut into four layers that share one 1600x995 canvas, so     -->
+<!-- they stay registered at every viewport:                                   -->
+<!--   far   the red moon, feathered to nothing                              -->
+<!--   near  the cathedral spire, rising from the bottom edge                 -->
+<!--   foreground  the rooftop band that rushes past                          -->
+<!--   scrim the graded dark that keeps the type readable at every beat       -->
+<!--                                                                          -->
+<!-- The copy lives INSIDE the stack, between the plate and the foreground,   -->
+<!-- so the near layers pass in front of it as the visitor scrolls. That one   -->
+<!-- choice is most of what makes the scene read as depth instead of as a     -->
+<!-- picture with a scrollbar.                                                -->
+<!--                                                                          -->
+<!-- Beats are windows of progress, written once, in motion.js:               -->
+<!--   0.00-0.20  plate still, copy up         0.10-0.34  copy resolves out    -->
+<!--   0.05-0.62  camera pushes through         0.72-1.00  apron hands over    -->
+<!-- Stage height is 320svh, at the bottom of the 200-450svh range: this is a  -->
+<!-- shop, not a portfolio, and nobody should have to scroll three screens   -->
+<!-- before they see a product.                                               -->
+<!-- ========================================================================= -->
+<section
+  class="rwnd-hero rwnd-stage relative w-full border-b border-line bg-[#050505]"
+  data-stage="hero"
+  style="height: 320svh"
+  aria-label="RWND20S — Y2K hardware after dark"
+>
+  <div class="rwnd-stage-pin">
+    {% assign hero_image_url = blank %}
+    {% assign hero_image_w = blank %}
+    {% assign hero_image_h = blank %}
+    {% assign hero_image_srcset = blank %}
+    {% if section.settings.hero_image %}
+      {% assign hero_image_url = section.settings.hero_image | image_url: width: 1200 %}
+      {% assign hero_image_w = section.settings.hero_image.width %}
+      {% assign hero_image_h = section.settings.hero_image.height %}
+      {% capture hero_image_srcset -%}
+        {{ section.settings.hero_image | image_url: width: 640 }} 640w,
+        {{ section.settings.hero_image | image_url: width: 960 }} 960w,
+        {{ section.settings.hero_image | image_url: width: 1200 }} 1200w,
+        {{ section.settings.hero_image | image_url: width: 1800 }} 1800w
+      {%- endcapture %}
+    {% endif %}
 
-  <!-- Imagery Backdrop: video takes priority when configured, otherwise the
-       hero plate. Sits behind a two-stop scrim so type always reads. -->
-  {% if section.settings.hero_video_url != blank %}
-    <div class="absolute inset-0 z-0 pointer-events-none">
-      <video class="w-full h-full object-cover opacity-30 mix-blend-screen" autoplay muted loop playsinline>
-        <source src="{{ section.settings.hero_video_url }}" type="video/mp4">
-      </video>
+    {% if section.settings.hero_video_url != blank %}
+      <div class="rwnd-layer" data-layer="far">
+        <video class="h-full w-full object-cover opacity-40" autoplay muted loop playsinline>
+          <source src="{{ section.settings.hero_video_url }}" type="video/mp4">
+        </video>
+      </div>
+    {% elsif section.settings.hero_image %}
+      {%- comment -%} Merchant picked their own plate: one layer, no cutting. {%- endcomment -%}
+      <div class="rwnd-layer" data-layer="far">
+        <img
+          src="{{ hero_image_url }}"
+          {% if hero_image_srcset != blank %}srcset="{{ hero_image_srcset | strip }}" sizes="100vw"{% endif %}
+          alt=""
+          width="{{ hero_image_w }}"
+          height="{{ hero_image_h }}"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        >
+      </div>
+    {% else %}
+      <!-- FAR: the moon and its glow. Feathered radial, so it dissolves into
+           the dark instead of ending on a hard edge. -->
+      <div class="rwnd-layer" data-layer="far">
+        <img
+          src="{{ 'hero-layer-far.webp' | asset_url }}"
+          alt=""
+          width="1600"
+          height="995"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        >
+      </div>
+      <!-- NEAR: the spire. Tinted near-black so it reads as silhouette under
+           the moon, not as a cut-out pasted on top. -->
+      <div class="rwnd-layer" data-layer="near">
+        <img
+          src="{{ 'hero-layer-near.webp' | asset_url }}"
+          alt=""
+          width="1600"
+          height="995"
+          loading="eager"
+          decoding="async"
+        >
+      </div>
+    {% endif %}
+
+    <!-- Scrim: graded dark, strongest at the foot where the CTA sits. -->
+    <div class="rwnd-layer" data-stage-scrim aria-hidden="true"
+      style="background:
+        linear-gradient(to bottom, rgba(5,5,5,0.55) 0%, rgba(5,5,5,0.15) 32%, rgba(5,5,5,0.55) 74%, rgba(5,5,5,0.96) 100%),
+        radial-gradient(ellipse 70% 54% at 50% 44%, rgba(255,0,51,0.18) 0%, rgba(0,0,0,0) 62%);"></div>
+
+    <!-- Copy stack. data-stage-title is what motion.js fades and lifts. -->
+    <div class="rwnd-hero-atmos" aria-hidden="true"
+      style="background-image:
+        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+        background-size: 34px 34px, 34px 34px;"></div>
+
+    <div class="relative z-10 flex h-full w-full items-center justify-center px-5" data-stage-title>
+      <div class="mx-auto flex w-full max-w-[420px] flex-col items-center justify-center py-16 text-center">
+        <!-- Top eyebrow — the ONLY dispatch line in the hero. -->
+        <div class="rwnd-hero-inline rwnd-hero-inline--1 inline-flex max-w-full items-center gap-2 border border-brand/70 bg-black/70 px-3.5 py-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_0_18px_rgba(255,0,51,0.32)] backdrop-blur-sm sm:text-[11px]">
+          <span class="h-1.5 w-1.5 shrink-0 bg-brand shadow-[0_0_8px_#FF0033] animate-pulse"></span>
+          <span class="truncate">{{ section.settings.hero_badge | default: 'DROP 01 // DISPATCHED FROM MADURAI' }}</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="mt-5 font-display uppercase leading-[0.9] tracking-tight">
+          <span class="rwnd-hero-inline rwnd-hero-inline--2 block text-[clamp(2.4rem,10.8vw,4.4rem)] font-extrabold tracking-[-0.02em] text-white">
+            {{ section.settings.hero_title_line_1 | default: 'Y2K HARDWARE' }}
+          </span>
+          <span class="rwnd-hero-inline rwnd-hero-inline--3 block text-[clamp(2.55rem,11.6vw,4.8rem)] font-black text-brand drop-shadow-[0_0_28px_rgba(255,0,51,0.55)]">
+            {{ section.settings.hero_title_line_2 | default: 'AFTER DARK.' }}
+          </span>
+        </h1>
+
+        <p class="rwnd-hero-inline rwnd-hero-inline--4 mt-5 w-full max-w-[330px] break-words font-mono-tech text-[12.5px] leading-[1.75] text-white/70 [overflow-wrap:break-word] sm:text-[13px]">
+          {{ section.settings.hero_subtitle | default: 'After dark, no rules. High-polish stainless steel and nocturnal audio for those who operate off the grid.' }}
+        </p>
+
+        <!-- ONE primary action, one quiet secondary. -->
+        <div class="rwnd-hero-inline rwnd-hero-inline--5 mt-7 flex w-full max-w-[340px] flex-col gap-3">
+          <a href="#shop" class="rwnd-cta rwnd-cta--lg" data-rwnd-ripple>
+            SHOP DROP 01 <span aria-hidden="true">→</span>
+          </a>
+          <a href="#about" class="rwnd-hero-link group">
+            <span>READ THE MANIFESTO</span>
+            <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </a>
+        </div>
+
+        <!-- Proof strip: facts only, no fabricated scarcity. -->
+        <div class="rwnd-hero-inline rwnd-hero-inline--6 mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono-tech text-[9.5px] font-bold uppercase tracking-[0.16em] text-white/45">
+          <span>316L STEEL</span><span class="text-brand">·</span>
+          <span>{{ archive_collection.products.size | default: 56 }} PIECES</span><span class="text-brand">·</span>
+          <span>COD AVAILABLE</span>
+        </div>
+      </div>
     </div>
-  {% else %}
-    {% comment %} Hero backdrop — eager-loaded, high priority. {% endcomment %}
-    <div class="rwnd-hero-plate absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+
+    <!-- FOREGROUND: the rooftop band, nearest to the camera, so on the exit it
+         is the fastest thing on screen. -->
+    <div class="rwnd-layer" data-layer="foreground" aria-hidden="true">
       <img
-        src="{{ hero_image_url }}"
-        {% if hero_image_srcset != blank %}srcset="{{ hero_image_srcset | strip }}" sizes="100vw"{% endif %}
+        src="{{ 'hero-layer-foreground.webp' | asset_url }}"
         alt=""
-        {% if hero_image_w != blank %}width="{{ hero_image_w }}" height="{{ hero_image_h }}"{% endif %}
-        loading="eager"
+        width="1600"
+        height="995"
+        loading="lazy"
         decoding="async"
-        fetchpriority="high"
-        class="h-full w-full object-cover object-center opacity-[0.68]"
       >
-      <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-black"></div>
-      <div class="absolute inset-0" style="background: radial-gradient(ellipse 78% 62% at 50% 46%, rgba(255, 0, 51, 0.26) 0%, rgba(0, 0, 0, 0) 68%);"></div>
-    </div>
-  {% endif %}
-
-  <!-- Atmosphere Layer: red focus glow, vignette, and a faint cyber mesh that
-       fades out toward the middle so it never fights the headline. -->
-  <div
-    class="rwnd-hero-atmos absolute inset-0 z-[1] pointer-events-none"
-    style="
-      background-image:
-        radial-gradient(ellipse 68% 52% at 50% 44%, rgba(255, 0, 51, 0.22) 0%, rgba(0, 0, 0, 0) 58%),
-        radial-gradient(ellipse 92% 78% at 50% 50%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.82) 92%),
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;    "
-  ></div>
-
-  <!-- Centered Content Stack -->
-  <div class="relative z-10 mx-auto flex w-full max-w-[420px] flex-col items-center justify-center my-auto">
-    <!-- Top Eyebrow Tag — the ONLY dispatch line in the hero. -->
-    <div class="rwnd-hero-inline rwnd-hero-inline--1 inline-flex max-w-full items-center gap-2 border border-brand/70 bg-black/70 px-3.5 py-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_0_18px_rgba(255,0,51,0.32)] backdrop-blur-sm sm:text-[11px]">
-      <span class="h-1.5 w-1.5 shrink-0 bg-brand shadow-[0_0_8px_#FF0033] animate-pulse"></span>
-      <span class="truncate">{{ section.settings.hero_badge | default: 'DROP 01 // DISPATCHED FROM MADURAI' }}</span>
     </div>
 
-    <!-- Main Headline: restored to full display size. Each line rises into
-         place on load so the type lands as one gesture instead of appearing
-         flat, then stays put. -->
-    <h1 class="mt-5 font-display text-center uppercase leading-[0.9] tracking-tight">
-      <span class="rwnd-hero-inline rwnd-hero-inline--2 block text-[clamp(2.4rem,10.8vw,4.4rem)] text-white font-extrabold tracking-[-0.02em]">
-        {{ section.settings.hero_title_line_1 | default: 'Y2K HARDWARE' }}
-      </span>
-      <span class="rwnd-hero-inline rwnd-hero-inline--3 block text-[clamp(2.55rem,11.6vw,4.8rem)] text-brand font-black drop-shadow-[0_0_28px_rgba(255,0,51,0.55)]">
-        {{ section.settings.hero_title_line_2 | default: 'AFTER DARK.' }}
-      </span>
-    </h1>
+    <!-- Scroll cue -->
+    <a
+      href="#drop-status-bar"
+      class="rwnd-hero-inline rwnd-hero-inline--7 absolute inset-x-0 bottom-4 z-20 mx-auto flex w-max flex-col items-center gap-1 font-mono-tech text-[9px] uppercase tracking-[2px] text-white/40 transition-colors hover:text-white"
+    >
+      <span>SCROLL</span>
+      <span class="text-xs animate-bounce">↓</span>
+    </a>
 
-    <!-- Subhead -->
-    <p class="rwnd-hero-inline rwnd-hero-inline--4 mt-5 w-full max-w-[330px] font-mono-tech text-[12.5px] leading-[1.75] text-white/70 text-center break-words [overflow-wrap:break-word] sm:text-[13px]">
-      {{ section.settings.hero_subtitle | default: 'After dark, no rules. High-polish stainless steel and nocturnal audio for those who operate off the grid.' }}
-    </p>
-
-    <!-- CTA Group: ONE primary action, one quiet secondary. The old pair gave
-         equal weight to "shop" and "read the manifesto". -->
-    <div class="rwnd-hero-inline rwnd-hero-inline--5 mt-7 flex w-full max-w-[340px] flex-col gap-3">
-      <a href="#shop" class="rwnd-cta rwnd-cta--lg" data-rwnd-ripple>
-        SHOP DROP 01 <span aria-hidden="true">→</span>
-      </a>
-      <a
-        href="#about"
-        class="rwnd-hero-link group"
-      >
-        <span>READ THE MANIFESTO</span>
-        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
-      </a>
-    </div>
-
-    <!-- Proof strip: facts only, no fabricated scarcity. -->
-    <div class="rwnd-hero-inline rwnd-hero-inline--6 mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono-tech text-[9.5px] font-bold uppercase tracking-[0.16em] text-white/45">
-      <span>316L STEEL</span><span class="text-brand">·</span>
-      <span>{{ archive_collection.products.size | default: 56 }} PIECES</span><span class="text-brand">·</span>
-      <span>COD AVAILABLE</span>
-    </div>
+    <!-- Apron: carries the marquee's red so the handoff has no seam. -->
+    <div class="rwnd-stage-apron" aria-hidden="true" style="--apron-color: #ff0033"></div>
   </div>
-
-  <!-- Animated Scroll Indicator -->
-  <a
-    href="#drop-status-bar"
-    class="rwnd-hero-inline rwnd-hero-inline--7 absolute inset-x-0 bottom-4 z-10 mx-auto flex w-max flex-col items-center gap-1 font-mono-tech text-[9px] uppercase tracking-[2px] text-white/40 hover:text-white transition-colors cursor-pointer"
-  >
-    <span>EXPLORE ARCHIVE</span>
-    <span class="text-xs animate-bounce">↓</span>
-  </a>
 </section>
 
 <!-- ========================================================================= -->
@@ -211,104 +266,123 @@
 </section>
 
 <!-- ========================================================================= -->
-<!-- 2.3 CATEGORY SELECTION GRID                                               -->
-<!-- ------------------------------------------------------------------------- -->
-<!-- These tiles used to be a flat outline glyph (a box, a ring, a headphone   -->
-<!-- silhouette) floating on black. Now each one carries generated product     -->
-<!-- art shot in the same red-key studio light as the hero plate, so the grid   -->
-<!-- reads as one photography set instead of a set of diagram icons.           -->
-<!-- 2-up on phones, 3-up on small tablets, 5 across on desktop.               -->
 <!-- ========================================================================= -->
-<section class="w-full bg-card p-0.5">
-  <div class="rwnd-tiles mx-auto grid max-w-7xl grid-cols-2 gap-0.5 lg:grid-cols-5">
-    <!-- Tile 01: Mystery 3-Piece Set -->
-    <a href="{{ cyber_set_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+<!-- 2.3 CATEGORY REEL — five generated plates, moved by the scrollbar          -->
+<!-- ------------------------------------------------------------------------- -->
+<!-- These are the same generated tiles from the last pass, re-cut into a       -->
+<!-- horizontal reel. The track is moved by motion.js from vertical scroll      -->
+<!-- progress, so there is no horizontal scrollbar, no swipe hijack and no      -->
+<!-- clipped card on a 390px phone. Keyboard focus still lands on every card    -->
+<!-- and Enter follows it, because they are ordinary links underneath.         -->
+<!--                                                                          -->
+<!-- Under reduced motion the track parks at 0 and the reel becomes a plain     -->
+<!-- 2-up grid you can scroll past.                                            -->
+<!-- ========================================================================= -->
+<!-- No overflow-hidden on this section: it would become the scroll container
+     and position:sticky inside it would stop pinning. The reel viewport below
+     does its own clipping. -->
+<section class="relative border-b border-line bg-card py-8 sm:py-10" data-stage="reel" style="height: 240svh">
+  <div class="rwnd-stage-pin !h-auto !overflow-hidden" style="position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center;">
+    <div class="mb-5 px-5">
+      <span class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.2em] text-brand">// PICK YOUR HARDWARE</span>
+      <h2 class="mt-1 font-display text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl">FIVE WAYS IN</h2>
+    </div>
+
+    <div class="rwnd-reel-viewport w-full overflow-hidden">
+      <div class="rwnd-reel-track" data-reel-track>
+<!-- Tile 01: Mystery 3-Piece Set -->
+    <a data-reel-card tabindex="0" href="{{ cyber_set_url }}" class="rwnd-tile rwnd-reel-card group relative aspect-[4/5] overflow-hidden border border-line bg-surface flex flex-col justify-end p-4 sm:p-5">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>VAULT</span></div>
-      <div class="rwnd-tile-art absolute inset-0 z-[1]">
+      <div class="rwnd-tile-art absolute inset-0 z-[1]" data-tilt>
         <img src="{{ 'tile-mystery.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
           class="h-full w-full object-cover" onerror="this.style.display='none';">
       </div>
       <div class="rwnd-tile-scrim absolute inset-0 z-10"></div>
       <div class="relative z-20">
         <span class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.16em] text-brand sm:text-xs">01 // MYSTERY</span>
-        <h3 class="mt-1 font-display text-sm sm:text-xl font-bold uppercase leading-tight text-white">3-PIECE CYBER VAULT</h3>
+        <h3 class="mt-1 font-display text-sm sm:text-2xl font-bold uppercase leading-tight text-white">3-PIECE CYBER VAULT</h3>
         <span class="rwnd-tile-link mt-2 inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white">
           UNLOCK BOX <span aria-hidden="true">→</span>
         </span>
       </div>
     </a>
 
-    <!-- Tile 02: Chains & Pendants -->
-    <a href="{{ chains_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+<!-- Tile 02: Chains & Pendants -->
+    <a data-reel-card tabindex="0" href="{{ chains_url }}" class="rwnd-tile rwnd-reel-card group relative aspect-[4/5] overflow-hidden border border-line bg-surface flex flex-col justify-end p-4 sm:p-5">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>CHAINS</span></div>
-      <div class="rwnd-tile-art absolute inset-0 z-[1]">
+      <div class="rwnd-tile-art absolute inset-0 z-[1]" data-tilt>
         <img src="{{ 'tile-chains.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
           class="h-full w-full object-cover" onerror="this.style.display='none';">
       </div>
       <div class="rwnd-tile-scrim absolute inset-0 z-10"></div>
       <div class="relative z-20">
         <span class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.16em] text-brand sm:text-xs">02 // 316L STEEL</span>
-        <h3 class="mt-1 font-display text-sm sm:text-xl font-bold uppercase leading-tight text-white">CHAINS &amp; PENDANTS</h3>
+        <h3 class="mt-1 font-display text-sm sm:text-2xl font-bold uppercase leading-tight text-white">CHAINS &amp; PENDANTS</h3>
         <span class="rwnd-tile-link mt-2 inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white">
           BROWSE DESIGNS <span aria-hidden="true">→</span>
         </span>
       </div>
     </a>
 
-    <!-- Tile 03: Pink Chrome Audio -->
-    <a href="{{ earphones_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+<!-- Tile 03: Pink Chrome Audio -->
+    <a data-reel-card tabindex="0" href="{{ earphones_url }}" class="rwnd-tile rwnd-reel-card group relative aspect-[4/5] overflow-hidden border border-line bg-surface flex flex-col justify-end p-4 sm:p-5">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>AUDIO</span></div>
-      <div class="rwnd-tile-art absolute inset-0 z-[1]">
+      <div class="rwnd-tile-art absolute inset-0 z-[1]" data-tilt>
         <img src="{{ 'tile-audio.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
           class="h-full w-full object-cover" onerror="this.style.display='none';">
       </div>
       <div class="rwnd-tile-scrim absolute inset-0 z-10"></div>
       <div class="relative z-20">
         <span class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.16em] text-brand sm:text-xs">03 // TYPE-C DAC</span>
-        <h3 class="mt-1 font-display text-sm sm:text-xl font-bold uppercase leading-tight text-white">PINK CHROME AUDIO</h3>
+        <h3 class="mt-1 font-display text-sm sm:text-2xl font-bold uppercase leading-tight text-white">PINK CHROME AUDIO</h3>
         <span class="rwnd-tile-link mt-2 inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white">
           SHOP <span aria-hidden="true">→</span>
         </span>
       </div>
     </a>
 
-    <!-- Tile 04: Timepieces -->
-    <a href="{{ watches_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+<!-- Tile 04: Timepieces -->
+    <a data-reel-card tabindex="0" href="{{ watches_url }}" class="rwnd-tile rwnd-reel-card group relative aspect-[4/5] overflow-hidden border border-line bg-surface flex flex-col justify-end p-4 sm:p-5">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>WATCH</span></div>
-      <div class="rwnd-tile-art absolute inset-0 z-[1]">
+      <div class="rwnd-tile-art absolute inset-0 z-[1]" data-tilt>
         <img src="{{ 'tile-timepieces.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
           class="h-full w-full object-cover" onerror="this.style.display='none';">
       </div>
       <div class="rwnd-tile-scrim absolute inset-0 z-10"></div>
       <div class="relative z-20">
         <span class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.16em] text-brand sm:text-xs">04 // PRE-ORDER</span>
-        <h3 class="mt-1 font-display text-sm sm:text-xl font-bold uppercase leading-tight text-white">ANALOG TIMEPIECES</h3>
+        <h3 class="mt-1 font-display text-sm sm:text-2xl font-bold uppercase leading-tight text-white">ANALOG TIMEPIECES</h3>
         <span class="rwnd-tile-link mt-2 inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white">
           RESERVE <span aria-hidden="true">→</span>
         </span>
       </div>
     </a>
 
-    <!-- Tile 05: Keychains -->
-    <a href="{{ keychains_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+<!-- Tile 05: Keychains -->
+    <a data-reel-card tabindex="0" href="{{ keychains_url }}" class="rwnd-tile rwnd-reel-card group relative aspect-[4/5] overflow-hidden border border-line bg-surface flex flex-col justify-end p-4 sm:p-5">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>KEYS</span></div>
-      <div class="rwnd-tile-art absolute inset-0 z-[1]">
+      <div class="rwnd-tile-art absolute inset-0 z-[1]" data-tilt>
         <img src="{{ 'tile-keychains.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
           class="h-full w-full object-cover" onerror="this.style.display='none';">
       </div>
       <div class="rwnd-tile-scrim absolute inset-0 z-10"></div>
       <div class="relative z-20">
         <span class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.16em] text-brand sm:text-xs">05 // ON A CLIP</span>
-        <h3 class="mt-1 font-display text-sm sm:text-xl font-bold uppercase leading-tight text-white">KEYCHAINS</h3>
+        <h3 class="mt-1 font-display text-sm sm:text-2xl font-bold uppercase leading-tight text-white">KEYCHAINS</h3>
         <span class="rwnd-tile-link mt-2 inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white">
           PICK YOUR KEYS <span aria-hidden="true">→</span>
         </span>
       </div>
     </a>
+      </div>
+    </div>
+
+    <p class="mt-4 px-5 font-mono-tech text-[9.5px] uppercase tracking-[0.16em] text-white/35">
+      Scroll to pan · tap any plate to open the collection
+    </p>
   </div>
 </section>
 
-<!-- ========================================================================= -->
 <!-- 2.4 FEATURED PRODUCT SPOTLIGHT (MYSTERY VAULT 50/50 SPLIT)                -->
 <!-- ========================================================================= -->
 {% if spotlight_product %}
@@ -451,7 +525,7 @@
       {% assign is_watch = false %}
       {% if p_cat == 'watch' %}{% assign is_watch = true %}{% endif %}
 
-      <article class="group relative flex flex-col justify-between border border-line bg-surface p-3 sm:p-4 transition-all hover:border-brand">
+      <article data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}" class="group relative flex flex-col justify-between border border-line bg-surface p-3 sm:p-4 transition-all hover:border-brand">
         <div class="rwnd-media relative aspect-[4/5] w-full overflow-hidden border border-line bg-card flex items-center justify-center">
           {% render 'product-placeholder', ph_title: product.title, ph_cat: ph_cat %}
           <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">

@@ -111,6 +111,8 @@
 
         <article 
           data-product-card
+          data-reveal
+          style="--i: {{ forloop.index0 | modulo: 4 }}"
           data-title="{{ product.title | escape }}"
           data-tags="{{ product.tags | join: ' ' | downcase }}"
           data-category="{{ p_cat }}"

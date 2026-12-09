@@ -1299,25 +1299,185 @@ details[open] .accordion-icon {
 }
 
 /* ==========================================================================
-   SCROLL REVEAL — safe default visible; JS opts in via html class
+   MOTION — one token set, measured from 317 shipped builds
+   --------------------------------------------------------------------------
+   The curves and durations below are not taste. They are the values measured
+   across Scrolltide's published library (house-style.md, MIT): the most used
+   entrance curve appears in 52 of those builds, the second in 44. Using the
+   same numbers here is what makes six independently built sections feel like
+   one site.
    ========================================================================== */
-html.rwnd-reveal-enabled .rwnd-reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--rwnd-reveal-delay, 0ms);
-  will-change: opacity, transform;
+:root {
+  /* Curves — pick by intent, never by mood. */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);   /* entrances, reveals (52 builds) */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);   /* softer entrances (44) */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* pops, toggles, checks (27) */
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1); /* quick settle on swaps (27) */
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);  /* sheets and state swaps (13) */
+
+  /* Durations — by how often they appear in the library. */
+  --t-hover: 200ms;
+  --t-ui: 300ms;
+  --t-enter: 700ms;
+  --t-reveal: 1400ms;
+
+  /* Shape language: pills for actions, crisp for technical parts. Cards
+     stay square — our identity, kept deliberately. */
+  --radius-action: 999px;
+  --radius-chip: 4px;
 }
-html.rwnd-reveal-enabled .rwnd-reveal.rwnd-in {
+
+/* ==========================================================================
+   SCROLL REVEAL — visible without JavaScript, by construction
+   --------------------------------------------------------------------------
+   Targets are hidden ONLY once .js is on <html>, and that class is set inline
+   in <head> before any stylesheet. If the script dies after setting the class
+   but before the observer runs, motion.js still marks everything .is-in on a
+   2s failsafe. There is no path where content stays invisible.
+   ========================================================================== */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity var(--t-enter) var(--ease-enter),
+    transform var(--t-enter) var(--ease-enter);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js [data-reveal].is-in {
   opacity: 1;
   transform: none;
 }
-/* Never blur product photography — a blurred ancestor blurs every brand
-   name inside it, so the reveal animates opacity and offset only. */
-.rwnd-reveal,
-.rwnd-reveal.rwnd-in {
+/* Never blur product photography — a filtered ancestor blurs every brand name
+   inside it, so reveals animate opacity and offset only. */
+[data-reveal],
+[data-reveal].is-in {
   filter: none !important;
+}
+
+/* ==========================================================================
+   THE LAYERED STAGE
+   --------------------------------------------------------------------------
+   A tall section whose single child is sticky. The scroll does not animate a
+   transition here — motion.js writes transforms directly, once per frame,
+   because a CSS transition on a property the loop writes will fight it and
+   lag by a frame every frame.
+   ========================================================================== */
+.rwnd-stage {
+  position: relative;
+  /* svh, never vh: mobile browser bars must not change the stage length
+     mid-scroll. */
+}
+.rwnd-stage-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.rwnd-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.rwnd-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* One crop for every layer, or they drift apart at some viewport. */
+  object-position: center;
+}
+@media (max-width: 767px) {
+  .rwnd-layer img { object-position: 50% 46%; }
+}
+
+/* The apron carries a block of the next section's colour below the stage, so
+   when the stage ends the page continues with no seam. */
+.rwnd-stage-apron {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 120svh;
+  background: var(--apron-color, #ff0033);
+}
+
+/* ==========================================================================
+   REEL — a horizontal track moved by vertical scroll
+   ========================================================================== */
+.rwnd-reel-track {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding-inline: 1.25rem;
+  will-change: transform;
+}
+.rwnd-reel-card {
+  flex: 0 0 auto;
+  width: min(72vw, 320px);
+  transform-origin: center center;
+  /* Only colour properties transition here. transform and opacity are written
+     by the scroll loop every frame; a transition on either would fight it. */
+  transition: border-color var(--t-hover) var(--ease-settle);
+  will-change: transform;
+}
+@media (min-width: 768px) {
+  .rwnd-reel-card { width: min(38vw, 380px); }
+}
+@media (min-width: 1280px) {
+  .rwnd-reel-card { width: 400px; }
+}
+
+/* ==========================================================================
+   TILT + SPOTLIGHT — pointer only
+   --------------------------------------------------------------------------
+   Both are opt-in via data attributes and both bail out under reduced motion
+   and on touch, so a phone never pays for a style it cannot use.
+   ========================================================================== */
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform var(--t-hover) var(--ease-settle);
+  will-change: transform;
+}
+[data-spotlight] { position: relative; }
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-settle);
+  background: radial-gradient(
+    220px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 0, 51, 0.18),
+    transparent 62%
+  );
+}
+[data-spotlight].is-spotlit:hover::before { opacity: 1; }
+
+/* ==========================================================================
+   MOTION REDUCED — keep the design, drop the movement
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  [data-tilt],
+  [data-spotlight]::before {
+    transition: none;
+    transform: none !important;
+  }
+  [data-spotlight]::before { display: none; }
+  .rwnd-reel-card { transition: none; }
+}
+
+/* No smooth scroll when the visitor asked for less motion — motion.js gates
+   the Lenis instance, and this covers the case where it loads late. */
+@media (prefers-reduced-motion: reduce) {
+  html.has-smooth-scroll { scroll-behavior: auto; }
 }
 
 /* Ambient page edge glow — subtle red vignette, always on */
@@ -1556,6 +1716,11 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   display: flex;
   width: 100%;
   min-height: 56px;
+  /* Actions are pills; cards stay square. `border-radius: 999px` is by far the
+     most used radius across the 317 shipped builds the style tokens come from,
+     and a pill reads as tappable in a way a square never does — which is the
+     exact complaint "the add to cart doesn't feel touchable" came from. */
+  border-radius: var(--radius-action);
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
@@ -1613,7 +1778,7 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
 }
 .rwnd-cta--split { justify-content: space-between; }
 .rwnd-cta--split > span:last-child { letter-spacing: 0.04em; font-weight: 700; }
-.rwnd-cta--sm { min-height: 46px; font-size: 11px; letter-spacing: 0.1em; padding: 0.6rem 0.75rem; }
+.rwnd-cta--sm { min-height: 46px; font-size: 11px; letter-spacing: 0.1em; padding: 0.6rem 0.9rem; }
 .rwnd-cta--lg { min-height: 60px; font-size: 14px; }
 .rwnd-cta--full { width: 100%; }
 
