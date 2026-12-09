@@ -154,7 +154,9 @@
               {% if collection_saving > 0 %}
                 <span class="rwnd-badge rwnd-badge--save">SAVE {{ collection_saving | money_without_trailing_zeros }}</span>
               {% endif %}
-              <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle or is_one_of_one %} is-hot{% endif %}">{% if is_one_of_one %}1 OF 1{% elsif is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% else %}DROP 01{% endif %}</span>
+              {%- assign card_badge = '' -%}
+              {%- if is_one_of_one -%}{%- assign card_badge = '1 OF 1' -%}{%- elsif is_bundle -%}{%- assign card_badge = 'MYSTERY VAULT' -%}{%- elsif is_watch -%}{%- assign card_badge = 'PRE-ORDER' -%}{%- endif -%}
+              {%- if card_badge != '' -%}<span class="rwnd-badge rwnd-badge--type is-hot">{{ card_badge }}</span>{%- endif -%}
             </div>
           </div>
 
@@ -192,7 +194,7 @@
             </div>
 
             {% if product.price_varies %}
-              <a href="{{ product.url }}" class="mt-3 flex h-9 w-full items-center justify-center border border-line bg-card text-[10px] font-bold uppercase tracking-wider text-white hover:border-brand transition-colors">
+              <a href="{{ product.url }}" class="rwnd-cta rwnd-cta--ghost rwnd-cta--sm mt-3">
                 VIEW OPTIONS
               </a>
             {% elsif product.available %}
@@ -200,13 +202,13 @@
                 <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
                 <button
                   type="submit"
-                  class="w-full h-9 border border-line bg-card text-[10px] font-bold uppercase tracking-wider text-white hover:bg-brand hover:border-brand transition-colors cursor-pointer"
+                  class="rwnd-cta rwnd-cta--sm"
                 >
                   + QUICK ADD
                 </button>
               </form>
             {% else %}
-              <button type="button" disabled class="mt-3 w-full h-9 border border-line bg-card text-[10px] font-bold uppercase tracking-wider text-muted cursor-not-allowed">
+              <button type="button" disabled class="rwnd-cta rwnd-cta--sm mt-3">
                 SOLD OUT
               </button>
             {% endif %}

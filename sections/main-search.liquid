@@ -104,7 +104,9 @@
                         {% if search_saving > 0 %}
                           <span class="rwnd-badge rwnd-badge--save">SAVE {{ search_saving | money_without_trailing_zeros }}</span>
                         {% endif %}
-                        <span class="rwnd-badge rwnd-badge--type{% if is_watch or is_bundle %} is-hot{% endif %}">{% if is_bundle %}MYSTERY VAULT{% elsif is_watch %}PRE-ORDER{% elsif is_earphone %}TYPE-C AUDIO{% elsif p_cat == 'keychain' %}HARDWARE CHARM{% else %}DROP 01{% endif %}</span>
+                        {%- assign card_badge = '' -%}
+                        {%- if is_bundle -%}{%- assign card_badge = 'MYSTERY VAULT' -%}{%- elsif is_watch -%}{%- assign card_badge = 'PRE-ORDER' -%}{%- elsif is_earphone -%}{%- assign card_badge = 'TYPE-C AUDIO' -%}{%- elsif p_cat == 'keychain' -%}{%- assign card_badge = 'HARDWARE CHARM' -%}{%- endif -%}
+                        {%- if card_badge != '' -%}<span class="rwnd-badge rwnd-badge--type is-hot">{{ card_badge }}</span>{%- endif -%}
                       </div>
 
                       <a href="{{ item.url }}" class="flex h-full w-full items-center justify-center">
@@ -163,12 +165,12 @@
                     <div class="flex items-center gap-2">
                       <a
                         href="{{ item.url }}"
-                        class="inline-flex items-center justify-center border border-line bg-card px-3.5 py-2 font-mono-tech text-[10px] font-bold uppercase tracking-widest text-bone transition-all hover:border-ice rounded-none"
+                        class="rwnd-cta rwnd-cta--ghost rwnd-cta--sm"
                       >
                         VIEW
                       </a>
                       {% if item.price_varies %}
-                        <a href="{{ item.url }}" class="inline-flex items-center justify-center border border-brand bg-brand px-3.5 py-2 font-mono-tech text-[10px] font-bold uppercase tracking-widest text-bone transition-all hover:bg-brand-dark rounded-none">
+                        <a href="{{ item.url }}" class="rwnd-cta rwnd-cta--sm">
                           OPTIONS
                         </a>
                       {% elsif item.available %}
@@ -177,13 +179,13 @@
                           <button
                             type="submit"
                             name="add"
-                            class="inline-flex items-center justify-center border border-brand bg-brand px-3.5 py-2 font-mono-tech text-[10px] font-bold uppercase tracking-widest text-bone transition-all hover:bg-brand-dark rounded-none cursor-pointer"
+                            class="rwnd-cta rwnd-cta--sm"
                           >
                             + BAG
                           </button>
                         </form>
                       {% else %}
-                        <button type="button" disabled class="inline-flex items-center justify-center border border-line bg-card px-3.5 py-2 font-mono-tech text-[10px] font-bold uppercase tracking-widest text-muted rounded-none cursor-not-allowed">
+                        <button type="button" disabled class="rwnd-cta rwnd-cta--sm">
                           SOLD OUT
                         </button>
                       {% endif %}
@@ -197,7 +199,7 @@
           <div class="flex min-h-[260px] flex-col items-center justify-center text-center border border-line bg-surface p-8 rounded-none">
             <p class="font-display text-base font-bold text-bone uppercase tracking-wider">NO ARTIFACTS MATCHED YOUR QUERY</p>
             <p class="mt-2 text-xs text-muted font-mono-tech">Check keywords like 'chains', 'rings', 'bracelets', 'pendants', or 'earphones'.</p>
-            <a href="{{ routes.all_products_collection_url }}" class="mt-6 inline-flex h-12 items-center justify-center border border-brand bg-brand px-6 font-mono-tech text-xs font-bold text-bone uppercase tracking-widest hover:bg-brand-dark transition-all rounded-none">
+            <a href="{{ routes.all_products_collection_url }}" class="rwnd-cta mt-6">
               BROWSE FULL DROP 01 ARCHIVE →
             </a>
           </div>
