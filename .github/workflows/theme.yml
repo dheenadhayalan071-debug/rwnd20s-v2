@@ -34,6 +34,12 @@ jobs:
       - name: Structured data
         run: npm run check:schema
 
+      # Scroll-motion guards: the .js reveal gate, no transition on a
+      # scroll-written property, svh not vh on stages, sticky not trapped inside
+      # overflow:hidden, vendored licences, and script load order.
+      - name: Motion layer
+        run: npm run check:motion
+
       # Unit tests for the founder-fee / free-delivery money math.
       - name: Cart money tests
         run: npm test

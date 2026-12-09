@@ -7,6 +7,20 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#09090B">
 
+    {%- comment -%}
+      The .js class is what lets [data-reveal] be hidden at all. It has to be
+      set here, inline and before the first stylesheet, or a reveal target
+      flashes at full opacity and then jumps. With JavaScript off the class is
+      never added and every reveal target is simply visible — no blank page.
+    {%- endcomment -%}
+    <script>
+      (function (d) {
+        var e = d.documentElement;
+        e.classList.remove('no-js');
+        e.classList.add('js');
+      })(document);
+    </script>
+
     <link
       rel="icon"
       type="image/png"
@@ -339,6 +353,8 @@
          replaces the in-browser JIT CDN, which generated the whole utility set
          after parse and blocked paint on every page. -->
     {{ 'tailwind.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} Lenis smooth scroll — vendored, MIT, 580 bytes. {%- endcomment -%}
+    {{ 'lenis.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
 
     <style>
@@ -346,7 +362,12 @@
       body {
         max-width: 100vw;
         min-height: 100%;
-        overflow-x: hidden;
+        /* `clip`, NOT `hidden`. Any ancestor with overflow: hidden becomes its
+           own scroll container, and every position: sticky child inside it —
+           the hero stage, the category reel, the PDP gallery, the sticky
+           mobile checkout bar — silently stops pinning. `clip` cuts the
+           sideways overflow without creating a scroll container. */
+        overflow-x: clip;
         background-color: var(--bg-void) !important;
         color: var(--text-high-contrast);
       }
@@ -453,47 +474,18 @@
         window.setTimeout(finish, 4000);
       })();
 
-      // Subtle reveal-on-scroll — only on top-level sections that do not
-      // contain sticky children (sticky filters must remain untouched).
-      (function () {
-        if (!('IntersectionObserver' in window)) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        var targets = [];
-        Array.prototype.forEach.call(document.querySelectorAll('main > section, main > header'), function (section) {
-          if (section.querySelector('[style*="sticky"], [id*="sticky"], [class*="sticky"]')) return;
-          section.classList.add('rwnd-reveal');
-          targets.push(section);
-        });
-        if (!targets.length) return;
-        document.documentElement.classList.add('rwnd-reveal-enabled');
-
-        // threshold 0 + a top-side rootMargin: a section taller than the
-        // viewport can never reach a 12% ratio, which left long grids stuck
-        // at opacity 0. Reveal as soon as any edge is near, then never again.
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('rwnd-in');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0, rootMargin: '160px 0px 0px 0px' });
-
-        targets.forEach(function (section, index) {
-          section.style.setProperty('--rwnd-reveal-delay', (Math.min(index, 3) * 70) + 'ms');
-          observer.observe(section);
-        });
-
-        // Failsafe: whatever the observer missed (lazy rows, resized viewport)
-        // is revealed after 1.2s — content is never left hidden.
-        window.setTimeout(function () {
-          targets.forEach(function (section) {
-            if (!section.classList.contains('rwnd-in')) section.classList.add('rwnd-in');
-          });
-        }, 1200);
-      })();
+      // Reveal-on-scroll now lives in assets/motion.js (window.RwndMotion),
+      // which runs one rAF loop for the whole page instead of a second
+      // IntersectionObserver here. The .rwnd-reveal classes and their CSS were
+      // removed with it so there is exactly one reveal system on the site.
     </script>
+    {%- comment -%}
+      Lenis before motion.js: the engine hands its rAF clock to Lenis, so the
+      library has to exist first. Both are deferred and both degrade to native
+      scrolling if they fail to load.
+    {%- endcomment -%}
+    <script src="{{ 'lenis.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'motion.js' | asset_url }}" defer></script>
     <script src="{{ 'cart.js' | asset_url }}" defer></script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
   </body>

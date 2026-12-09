@@ -94,7 +94,7 @@
                   {% assign search_saving = item.compare_at_price | minus: item.price %}
                 {% endif %}
 
-                <article class="group flex flex-col justify-between border border-line bg-surface p-4 transition-all duration-300 hover:border-brand rounded-none">
+                <article data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}" class="group flex flex-col justify-between border border-line bg-surface p-4 transition-all duration-300 hover:border-brand rounded-none">
                   <div>
                     <div class="rwnd-media relative flex aspect-square w-full items-center justify-center overflow-hidden border border-line bg-card p-4 rounded-none">
                       {% render 'product-placeholder', ph_title: item.title, ph_cat: ph_cat %}
