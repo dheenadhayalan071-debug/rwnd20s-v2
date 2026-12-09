@@ -62,6 +62,21 @@
 - `crown-bolt-ring` was my call for the ornate silver ring; flagged in
   `SHOOTING-LIST.md` so it can be moved if it's a different piece.
 
+### Generated frames removed from real products
+
+- Six generated images deleted, with their CSV rows: the worn/model and
+  second-angle slots on `thorned-romance`, `ivory-carton`, `silver-tonic` and
+  `cobalt-tonic`. A shorter gallery is better than a fake one.
+- `thorned-romance` and `ivory-carton` keep a real close-up as their second
+  frame; the two can pendants drop to one image each until they are shot again.
+- Two `Variant Image` values pointed at a deleted file (`silver-tonic-rope`,
+  `cobalt-tonic-rope`) and were repointed at the real main frame, so no variant
+  thumbnail can 404.
+- Catalogue is now 143 rows / 116 images, every reference present on disk and no
+  orphan files.
+- Checked and found no issue: the 53 SEO descriptions are already unique per
+  product, contrary to the note in `FINAL-AUDIT.md`.
+
 ### Not changed
 
 - No Liquid, CSS or Tailwind change this round; `product-images/` is the only
