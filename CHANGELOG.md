@@ -1,5 +1,33 @@
 # Changelog
 
+## Round 23c — no empty review block, and the one-offs marked as one-offs
+
+### Reviews
+
+- **The "FIELD VERIFIED LOGS" section is not rendered until there is at least one
+  approved review.** Every one of the 53 products was printing an empty terminal
+  with `NO APPROVED REVIEWS YET` in it — the one thing on the page that told a
+  first-time buyer nobody had bought this. The section now appears the moment
+  `review_count` goes above zero, with no theme editor step.
+- **The rating row under the title went with it.** It read `NO TRANSMISSIONS YET —
+  BE THE FIRST` and linked to `#reviews`, which would have been a link to nothing.
+- **The way in still exists.** A quiet `+ OWN THIS PIECE? LOG A TRANSMISSION`
+  button sits under the trust grid while there are no reviews, opening the same
+  review terminal. Hiding the block without that would have meant no review could
+  ever arrive — the empty state would have been permanent.
+
+### One-of-one
+
+- **`heart-chrome`, `skull-cross` and `zombie-fingers-heart` are tagged
+  `one-of-one`** in the export, so the `1 OF 1` chip appears on the card and the
+  PDP. Both carry a real single unit, so the chip is a fact, not a device.
+- Chrome Heart and Skull Cross gained the `Edition: One piece only — a single
+  unit, no restock.` line that Filigree Beast, Talon Duo and Zombie Fingers Heart
+  already had. Two products made in one piece only were the only two not saying so.
+- Five products now carry the tag: those three plus the two that already did.
+
+---
+
 ## Round 23b — structured data that actually validates
 
 The theme emitted four JSON-LD blocks, and three of them were wrong in ways that
