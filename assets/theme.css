@@ -1599,3 +1599,34 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   .rwnd-cta-row { flex-direction: row; align-items: stretch; }
   .rwnd-cta-row .rwnd-cta { flex: 1 1 auto; }
 }
+
+/* ==========================================================================
+   CATEGORY TILE FALLBACK
+   --------------------------------------------------------------------------
+   A tile whose artwork has not been uploaded yet must still look designed —
+   before this it rendered as an empty black square with three lines of text
+   in the corner. The fallback is a hatched panel with the category word set
+   in outline; the photograph covers it the moment it loads.
+   ========================================================================== */
+.rwnd-tile-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 90% at 50% 18%, rgba(255, 0, 51, 0.16), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 26px),
+    #09090b;
+}
+.rwnd-tile-fallback span {
+  font-family: Syne, Inter, system-ui, sans-serif;
+  font-size: clamp(1.9rem, 8.5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.085);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+}
