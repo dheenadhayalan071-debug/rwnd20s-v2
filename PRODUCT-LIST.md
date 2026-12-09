@@ -1,8 +1,8 @@
 # RWND20s — product list and launch report
 
 **Snapshot:** 22 November 2026 · branch `arena/20b2e6b3-rwnd20s-v2` (merged to `main`)  
-**Source of truth:** `products_export_fixed.csv` — 149 rows / 53 products, 52 columns, Shopify product-import format  
-**Images:** `product-images/` — 122 files, 1200×1200 q86 progressive; 122 referenced, 0 missing. Every product has a hero **and** a hover frame.
+**Source of truth:** `products_export_fixed.csv` — 146 rows / 56 products / 119 images, 52 columns, Shopify product-import format  
+**Images:** `product-images/` — 119 files, 1200×1200 or 1600×1600 q86/q88; 119 referenced, 0 missing, 0 orphans. Every product has a hero **and** a second frame.
 
 ## 1. Everything at a glance
 
@@ -58,6 +58,12 @@
 | 48 | Y2K Watch | Watches | ₹1,999 | ₹4,998 | −60% | 10 | 5 | yes |
 | 49 | Chrome Wired Earphones (TYPE-C) | Audio | ₹999 | ₹2,998 | −67% | 2 | 2 | yes |
 | 50 | 3-Piece Y2K Mystery Cyber Set | Sets | ₹1,199 | ₹2,894 | −59% | 1 | 2 | yes |
+| 51 | Chrome Heart | Necklaces | ₹549 | ₹1598 | −66% | single | 2 | not yet |
+| 52 | Skull Cross | Necklaces | ₹549 | ₹1598 | −66% | single | 2 | not yet |
+| 53 | Zombie Fingers Heart | Necklaces | ₹549 | ₹1598 | −66% | single | 2 | not yet |
+| 54 | Vendetta Cross | Necklaces | ₹549 | ₹1098 | −50% | single | 2 | not yet |
+| 55 | Crimson Vow | Necklaces | ₹549 | ₹1098 | −50% | single | 2 | not yet |
+| 56 | Heartshard | Necklaces | ₹549 | ₹1098 | −50% | single | 2 | not yet |
 
 ## 2. Every product in detail
 
@@ -193,7 +199,7 @@ _Single variant — no option picker on the product page._
 
 Images: `gta-vi-keychain-studio.jpg`, `gta-vi-keychain-studio-detail.jpg`
 
-### Necklaces (24)
+### Necklaces (30)
 
 #### Thorned Romance  
 `thorned-romance` · ₹399 on sale from ₹649 (−39%) · tags: `chains, y2k-chains, under-500`
@@ -636,6 +642,110 @@ Images: `filigree-beast.jpg`, `filigree-beast-detail.jpg`
 | Silver Snake Chain | ₹399 | `talon-duo.jpg` |
 
 Images: `talon-duo.jpg`, `talon-duo-detail.jpg`
+
+#### Chrome Heart  
+`heart-chrome` · ₹549 on sale from ₹1598 (−66%) · tags: `chains, one-of-one, y2k-chains, under-600, drop-01`
+
+> A single mirror-polished chrome heart on a fine snake chain — no stones, no engraving, just the bevel doing the work.
+
+| Spec | Value |
+|------|-------|
+| Chain | 45 cm surgical-steel snake chain with a lobster clasp and a 5 cm extender, so it sits at the collarbone or lower. |
+| Finish | 316L stainless steel, never rusts and never turns skin green. |
+| Edition | One piece only — a single unit, no restock. |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹549 | `heart-chrome.jpg` |
+
+Images: `heart-chrome.jpg`, `heart-chrome-detail.jpg`
+
+#### Skull Cross  
+`skull-cross` · ₹549 on sale from ₹1598 (−66%) · tags: `chains, one-of-one, y2k-chains, under-600, drop-01`
+
+> A chrome skull mounted on a slim steel cross, on a snake chain — engraved sockets and teeth, chamfered arms.
+
+| Spec | Value |
+|------|-------|
+| Chain | 45 cm surgical-steel snake chain with a lobster clasp and a 5 cm extender, so it sits at the collarbone or lower. |
+| Finish | 316L stainless steel, never rusts and never turns skin green. |
+| Edition | One piece only — a single unit, no restock. |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹549 | `skull-cross.jpg` |
+
+Images: `skull-cross.jpg`, `skull-cross-detail.jpg`
+
+#### Zombie Fingers Heart  
+`zombie-fingers-heart` · ₹549 on sale from ₹1598 (−66%) · tags: `chains, one-of-one, y2k-chains, under-600, drop-01`
+
+> A small steel heart held by two skeletal hands, with a deep-red enamel centre, on a snake chain.
+
+| Spec | Value |
+|------|-------|
+| Chain | 45 cm surgical-steel snake chain with a lobster clasp and a 5 cm extender, so it sits at the collarbone or lower. |
+| Finish | 316L stainless steel, never rusts and never turns skin green. |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹549 | `zombie-fingers-heart.jpg` |
+
+Images: `zombie-fingers-heart.jpg`, `zombie-fingers-heart-detail.jpg`
+
+#### Vendetta Cross  
+`vendetta-cross` · ₹549 on sale from ₹1098 (−50%) · tags: `chains, y2k-chains, under-600`
+
+> A cross that keeps its grudge. Vendetta Cross is a pavé face with ruby-red stones set through it and a four-point star cut across the middle, so the piece reads as two shapes fighting for the same space. Heavy bail, fine chain, nothing quiet about it.
+
+| Spec | Value |
+|------|-------|
+| Design | Pavé cross with ruby-red stones and a four-point star across the face. |
+| Material | 316L surgical stainless steel. |
+| Chain | 45cm (18in) round snake chain with 5cm extender and lobster clasp. |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant. |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹549 | `vendetta-cross.jpg` |
+
+Images: `vendetta-cross.jpg`, `vendetta-cross-detail.jpg`
+
+#### Crimson Vow  
+`crimson-vow` · ₹549 on sale from ₹1098 (−50%) · tags: `chains, y2k-chains, under-600`
+
+> A small cross with a star driven through the middle. Crimson Vow keeps the cross in red stones and the star in bare steel, hung close to the collarbone — the quietest thing in the drop until the light finds it.
+
+| Spec | Value |
+|------|-------|
+| Design | Red-stone cross with a steel four-point star across the face. |
+| Material | 316L surgical stainless steel. |
+| Chain | 45cm (18in) round snake chain with 5cm extender and lobster clasp. |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant. |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹549 | `crimson-vow.jpg` |
+
+Images: `crimson-vow.jpg`, `crimson-vow-detail.jpg`
+
+#### Heartshard  
+`heartshard` · ₹549 on sale from ₹1098 (−50%) · tags: `chains, y2k-chains, under-600`
+
+> One heart, three chains. Heartshard hangs a faceted crimson heart inside a claw-cut pavé frame from three strands at different lengths, so it layers itself before you put anything else on. Romantic from the front, hardware from the side.
+
+| Spec | Value |
+|------|-------|
+| Design | Faceted crimson heart in a claw-cut pavé frame on a three-strand chain. |
+| Material | 316L surgical stainless steel. |
+| Chain | 45cm (18in) round snake chain with 5cm extender and lobster clasp. |
+| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant. |
+
+| Variant | Price | Variant image |
+|---------|-------|---------------|
+| Silver Snake Chain | ₹549 | `heartshard.jpg` |
+
+Images: `heartshard.jpg`, `heartshard-detail.jpg`
 
 ### Bracelets (4)
 
