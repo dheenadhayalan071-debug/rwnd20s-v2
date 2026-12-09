@@ -13,7 +13,8 @@
     "check:motion": "node scripts/check-motion.mjs",
     "test:motion": "node scripts/test-motion.mjs",
     "test:marquee": "node scripts/test-marquee.mjs",
-    "check:structure": "node scripts/check-structure.mjs"
+    "check:structure": "node scripts/check-structure.mjs",
+    "preview": "python3 scripts/mkpreview.py"
   },
   "devDependencies": {
     "parse5": "^8.1.1",
