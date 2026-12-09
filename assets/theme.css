@@ -1347,6 +1347,14 @@ details[open] .accordion-icon {
   opacity: 1;
   transform: none;
 }
+/* A hidden element is never intersected by the observer, so it could never
+   earn .is-in. Cart lines are rebuilt on every mutation and stale ones get
+   `hidden`; without this they would pop in with no fade once revealed. */
+.js [data-reveal][hidden] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
 /* Never blur product photography — a filtered ancestor blurs every brand name
    inside it, so reveals animate opacity and offset only. */
 [data-reveal],
@@ -1457,14 +1465,98 @@ details[open] .accordion-icon {
 [data-spotlight].is-spotlit:hover::before { opacity: 1; }
 
 /* ==========================================================================
+   AMBIENT SHADER MOUNT
+   --------------------------------------------------------------------------
+   The element paints a static CSS wash first. If motion.js can get a WebGL
+   context it appends a canvas and adds .is-shaded; if it cannot -- no WebGL, a
+   shader that will not compile, reduced motion, Save-Data, or a phone -- the
+   gradient simply stays and nothing is missing. Never the other way round: a
+   black hole waiting for a canvas is worse than no shader.
+   ========================================================================== */
+[data-shader] {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 68% 52% at 28% 30%, rgba(255, 0, 51, 0.16) 0%, rgba(0, 0, 0, 0) 62%),
+    radial-gradient(ellipse 52% 44% at 76% 66%, rgba(255, 0, 51, 0.1) 0%, rgba(0, 0, 0, 0) 60%),
+    #060607;
+}
+[data-shader] > *:not(.rwnd-shader-canvas) {
+  position: relative;
+  z-index: 1;
+}
+.rwnd-shader-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-soft);
+  pointer-events: none;
+}
+[data-shader].is-shaded .rwnd-shader-canvas { opacity: 1; }
+
+/* ==========================================================================
    MOTION REDUCED — keep the design, drop the movement
    ========================================================================== */
+/* ==========================================================================
+   MARQUEE
+   --------------------------------------------------------------------------
+   The old keyframes translated a 200%-wide track by -50% and assumed the two
+   copies were equal width. They are not: the copies are sized in rem, and the
+   section is hidden on desktop once the announcement bar is present, so any
+   drift showed up as a gap. Here the animation carries no distance at all --
+   motion.js measures the real group and writes --marquee-shift. The fallback
+   below only matters if the script never runs.
+   ========================================================================== */
+.rwnd-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: rwnd-marquee var(--marquee-duration, 26s) linear infinite;
+}
+.rwnd-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  /* The seam between the two copies needs the same gap as the seam inside
+     them, or the loop visibly stutters every cycle. */
+  gap: 2rem;
+  padding-inline: 1rem;
+}
+@keyframes rwnd-marquee {
+  to { transform: translate3d(calc(-1 * var(--marquee-shift, 0px)), 0, 0); }
+}
+/* Pause for a pointer, and for anyone tabbing through the page. */
+.rwnd-marquee:hover .rwnd-marquee-track,
+.rwnd-marquee:focus-within .rwnd-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   FOCUS AND HOVER THAT DO NOT MOVE
+   --------------------------------------------------------------------------
+   Pausing an infinite animation does not stop a transition that is already
+   running. A keyboard user tabbing through 24 product cards would otherwise
+   pull each card's entrance to a halt mid-fade by merely focusing it.
+   Hover is gated on a real pointer: on touch, :hover sticks after a tap.
+   ========================================================================== */
+.js [data-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;
   }
+  .rwnd-marquee-track { animation: none; }
+  .rwnd-shader-canvas { display: none; }
   [data-tilt],
   [data-spotlight]::before {
     transition: none;

@@ -52,9 +52,22 @@
 
   /* --------------------------------------------------------------- state */
 
-  var reducedQuery = window.matchMedia
-    ? window.matchMedia('(prefers-reduced-motion: reduce)')
-    : { matches: false, addEventListener: function () {} };
+  var noMatchQuery = { matches: false, addEventListener: function () {}, removeEventListener: function () {} };
+
+  /**
+   * Asked fresh every time, never cached. A visitor can flip the OS setting
+   * mid-session, and a cached MediaQueryList keeps returning its first answer.
+   * It also means a stubbed or polyfilled matchMedia in a test is honoured.
+   */
+  function prefersReduced() {
+    try {
+      return window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  var reducedQuery = { get matches() { return prefersReduced(); }, addEventListener: function () {}, removeEventListener: function () {} };
 
   var subscribers = new Set();
   var lenis = null;
@@ -90,11 +103,19 @@
       }
     }
 
+    // The raw rAF timestamp is not a wall clock: it can restart on navigation,
+    // and during a long scroll Lenis consumes it as a delta — so it is not a
+    // safe thing to feed a shader's clock. Callers get both: the timestamp
+    // Lenis needs, and milliseconds since this page started running frames.
+    var bootTime = 0;
+
     function loop(time) {
+      if (!bootTime) bootTime = time;
+      var elapsed = time - bootTime;
       if (lenis) lenis.raf(time);
       subscribers.forEach(function (fn) {
         try {
-          fn(time);
+          fn(time, elapsed);
         } catch (error) {
           /* one broken section must never stop the loop for the rest */
         }
@@ -403,6 +424,310 @@
     });
   }
 
+  /* --------------------------------------------------------------- marquee */
+
+  /**
+   * The track holds two identical groups, so translating it by exactly one
+   * group's width lands copy two where copy one was and the loop is seamless.
+   * The old CSS guessed that width as 50% of a 200% track; the groups are sized
+   * in rem, so on a wide screen the guess was wrong and the seam drifted into a
+   * visible gap. Measuring is the only version that stays correct at every
+   * width and every font size.
+   */
+  function initMarquee() {
+    var tracks = document.querySelectorAll('[data-marquee-track]');
+    if (!tracks.length) return;
+
+    var SPEED = 80; // px per second: reads as a ticker, stays legible at 390px
+
+    function measure(track) {
+      var groups = track.querySelectorAll('[data-marquee-group]');
+      if (!groups.length) return;
+
+      // Resizing must not accumulate clones. Drop everything after the first
+      // group so a rotate, a drag-resize or an orientation flip all rebuild
+      // from the same starting point instead of growing the DOM every time.
+      for (var i = track.children.length - 1; i > 0; i--) {
+        if (track.children[i].getAttribute('data-marquee-group') !== null) {
+          track.removeChild(track.children[i]);
+        }
+      }
+
+      var group = track.firstElementChild;
+      var width = group.getBoundingClientRect().width;
+      if (!width) return;
+
+      // One group narrower than the viewport leaves a visible hole before copy
+      // two arrives, so clone until the run is longer than the screen.
+      var guard = 0;
+      while (width * track.children.length < window.innerWidth + width && guard < 8) {
+        var clone = group.cloneNode(true);
+        clone.setAttribute('data-marquee-group', '');
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+        guard++;
+      }
+
+      // Translate by whole groups: copy N lands exactly where copy 0 was, so
+      // the seam is invisible no matter how many copies it took.
+      var copies = Math.max(1, track.children.length - 1);
+      var shift = width * copies;
+      track.style.setProperty('--marquee-shift', shift + 'px');
+      // Duration follows the distance, not the group: otherwise adding copies
+      // to fill a wide screen also doubles the speed.
+      track.style.setProperty('--marquee-duration', Math.max(8, shift / SPEED) + 's');
+    }
+
+    Array.prototype.forEach.call(tracks, measure);
+
+    var resizeTimer = 0;
+    window.addEventListener(
+      'resize',
+      function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () {
+          Array.prototype.forEach.call(tracks, function (track) {
+            track.style.removeProperty('--marquee-shift');
+            track.style.removeProperty('--marquee-duration');
+            measure(track);
+          });
+        }, 200);
+      },
+      { passive: true }
+    );
+  }
+
+  /* ------------------------------------------------------------ number ticker */
+
+  /**
+   * Count a money value up to itself. It never computes the total: the target
+   * is the string Shopify already returned, so the arithmetic can only ever
+   * interpolate towards a figure the server is authoritative for. If the text
+   * is not a plain number (a shipping message, a dash, an empty cart) it is left
+   * exactly as it is.
+   */
+  function tickNumber(el, text, options) {
+    if (!el) return;
+    var opts = options || {};
+    var next = String(text == null ? '' : text);
+
+    if (el.getAttribute('data-tick-value') === next) return;
+    el.setAttribute('data-tick-value', next);
+
+    var target = Number(String(next).replace(/[^0-9.-]/g, ''));
+    var shown = Number(String(el.getAttribute('data-tick-from') || el.textContent).replace(/[^0-9.-]/g, ''));
+
+    var parsable = /[0-9]/.test(next) && isFinite(target) && isFinite(shown);
+    if (!parsable || shown === target || reducedQuery.matches || typeof window.requestAnimationFrame !== 'function') {
+      el.textContent = next;
+      el.setAttribute('data-tick-from', String(target));
+      return;
+    }
+
+    // Keep the currency symbol and any grouping the server chose. Only the
+    // numeric run inside the string is replaced, so "₹1,299" stays "₹1,299".
+    var match = next.match(/-?[0-9][0-9,.\s]*/);
+    if (!match) {
+      el.textContent = next;
+      return;
+    }
+    var prefix = next.slice(0, match.index);
+    var suffix = next.slice(match.index + match[0].length);
+
+    var start = null;
+    var duration = opts.duration || 600;
+    var handle = 0;
+    var cancelled = false;
+    // If frames never arrive — a background tab, a throttled device, a test
+    // harness with a stubbed rAF — the element must still end up showing the
+    // server's figure. Interpolating towards a total forever is worse than
+    // not animating at all.
+    var settle = window.setTimeout(function () {
+      if (cancelled) return;
+      cancelled = true;
+      el.textContent = next;
+      el.setAttribute('data-tick-from', String(target));
+    }, duration + 150);
+    // data-tick-value above already prevents a second tween from starting on
+    // the same node, so there is nothing to cancel by hand. The flag covers the
+    // two ways a tween can still end early: the failsafe firing first, and the
+    // visitor leaving reduced motion on.
+    var cancel = function () {
+      cancelled = true;
+      window.clearTimeout(settle);
+      if (handle) window.cancelAnimationFrame(handle);
+    };
+
+    function frame(now) {
+      if (cancelled) return;
+      if (start === null) start = now;
+      var t = clamp((now - start) / duration);
+      var value = Math.round(lerp(shown, target, easeOutCubic(t)));
+      el.textContent = prefix + value.toLocaleString('en-IN') + suffix;
+      if (t < 1) {
+        handle = window.requestAnimationFrame(frame);
+      } else {
+        window.clearTimeout(settle);
+        el.textContent = next;
+        el.setAttribute('data-tick-from', String(target));
+      }
+    }
+    handle = window.requestAnimationFrame(frame);
+  }
+
+  /* -------------------------------------------------------------- ambient shader */
+
+  var AMBIENT_VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+
+  /**
+   * A single slow wash of the brand red, dithered so it does not band on the
+   * 8-bit displays most of our buyers are on. Deliberately the only WebGL on
+   * the site, and deliberately cheap: six sines, no textures, no textures to
+   * upload, no per-frame allocation.
+   */
+  var AMBIENT_FRAG = [
+    'precision mediump float;',
+    'uniform vec2 u_res;',
+    'uniform float u_time;',
+    'uniform vec3 u_tint;',
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy/u_res;',
+    '  vec2 c=uv-0.5;',
+    '  float t=u_time*0.06;',
+    // three drifting lobes; each contributes a soft radial falloff
+    '  float a=sin(c.x*2.1+t*1.7)*0.5+0.5;',
+    '  float b=sin(c.y*2.7-t*1.3)*0.5+0.5;',
+    '  float d=sin((c.x+c.y)*1.9+t*0.9)*0.5+0.5;',
+    '  float lobe=(a*b*0.55+d*0.45);',
+    '  float vignette=smoothstep(0.95,0.15,length(c));',
+    '  float glow=lobe*vignette;',
+    // keep the wash dark: it sits behind text and must never reduce contrast
+    '  vec3 col=u_tint*glow*0.55;',
+    '  float grain=(hash(gl_FragCoord.xy+fract(u_time))-0.5)*0.035;',
+    '  col+=grain;',
+    '  gl_FragColor=vec4(max(col,0.0),1.0);',
+    '}',
+  ].join('\n');
+
+  function hexToRgb(hex) {
+    var value = String(hex || '').replace('#', '').trim();
+    if (value.length === 3) value = value[0] + value[0] + value[1] + value[1] + value[2] + value[2];
+    if (value.length !== 6) return [1, 0, 0.2];
+    var n = parseInt(value, 16);
+    if (!isFinite(n)) return [1, 0, 0.2];
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+
+  function compile(gl, type, source) {
+    var shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      gl.deleteShader(shader);
+      return null;
+    }
+    return shader;
+  }
+
+  /**
+   * One canvas per [data-shader]. On any doubt at all — no WebGL, a shader that
+   * will not compile, reduced motion, Save-Data, a phone — it leaves the
+   * element's CSS fallback in place, which is a static CSS gradient already
+   * painted behind it. There is nothing to fail visibly.
+   */
+  function initAmbient() {
+    var mounts = document.querySelectorAll('[data-shader]');
+    if (!mounts.length) return;
+
+    var connection = window.navigator && (window.navigator.connection || window.navigator.mozConnection);
+    if (connection && connection.saveData) return;
+    if (reducedQuery.matches) return;
+    // A shader on a mid-range Android in portrait is a battery tax for a wash
+    // nobody can see behind a headline. Desktop and tablets only.
+    if (window.innerWidth < 768) return;
+
+    Array.prototype.forEach.call(mounts, function (mount) {
+      var canvas = document.createElement('canvas');
+      canvas.className = 'rwnd-shader-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+
+      var gl =
+        canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }) ||
+        canvas.getContext('experimental-webgl', { alpha: false, antialias: false, depth: false });
+      if (!gl) return;
+
+      var vs = compile(gl, gl.VERTEX_SHADER, AMBIENT_VERT);
+      var fs = compile(gl, gl.FRAGMENT_SHADER, AMBIENT_FRAG);
+      if (!vs || !fs) return;
+
+      var program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        gl.deleteProgram(program);
+        return;
+      }
+      gl.useProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+
+      var buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(program, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      var uRes = gl.getUniformLocation(program, 'u_res');
+      var uTime = gl.getUniformLocation(program, 'u_time');
+      var uTint = gl.getUniformLocation(program, 'u_tint');
+      var tint = hexToRgb(mount.getAttribute('data-shader-tint') || '#ff0033');
+      gl.uniform3f(uTint, tint[0], tint[1], tint[2]);
+
+      // Render at half resolution and let CSS scale it up: this is a soft wash,
+      // so the upscale is invisible and the fill cost drops fourfold.
+      var scale = 0.5;
+      var visible = true;
+      var frameStart = 0;
+
+      function resize() {
+        var box = mount.getBoundingClientRect();
+        var w = Math.max(1, Math.round(box.width * scale));
+        var h = Math.max(1, Math.round(box.height * scale));
+        if (canvas.width === w && canvas.height === h) return;
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(uRes, w, h);
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) visible = entries[i].isIntersecting;
+      });
+      io.observe(mount);
+
+      // ~30fps. A wash this slow cannot show more, and it halves the work.
+      var FRAME_MS = 33;
+      onFrame(function (now, elapsed) {
+        if (!visible) return;
+        if (document.hidden) return;
+        if (now - frameStart < FRAME_MS) return;
+        frameStart = now;
+        resize();
+        // Slow, absolute and monotonic. Using the raw timestamp here would make
+        // the wash jump whenever the clock's origin changed.
+        gl.uniform1f(uTime, elapsed * 0.001);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      });
+
+      mount.classList.add('is-shaded');
+      mount.appendChild(canvas);
+    });
+  }
+
   /* ------------------------------------------------------------------ boot */
 
   function boot() {
@@ -413,6 +738,8 @@
     initProductStage();
     initTilt();
     initSpotlight();
+    initMarquee();
+    initAmbient();
   }
 
   if (document.readyState === 'loading') {
@@ -439,6 +766,9 @@
     onFrame: onFrame,
     drive: drive,
     watchReveals: watchReveals,
+    tickNumber: tickNumber,
+    initMarquee: initMarquee,
+    initAmbient: initAmbient,
     pinProgress: pinProgress,
     scrollToTarget: scrollToTarget,
     clamp: clamp,

@@ -40,6 +40,14 @@ jobs:
       - name: Motion layer
         run: npm run check:motion
 
+      # The scroll engine's maths, the money ticker's contract (interpolate
+      # towards Shopify's figure, never invent one), and the marquee's speed.
+      - name: Motion engine tests
+        run: npm run test:motion
+
+      - name: Marquee measurement tests
+        run: npm run test:marquee
+
       # Unit tests for the founder-fee / free-delivery money math.
       - name: Cart money tests
         run: npm test

@@ -1,5 +1,10 @@
 <!-- sections/main-product.liquid -->
 {% assign current_variant = product.selected_or_first_available_variant %}
+{%- comment -%}
+  One definition for both add buttons: the PDP button and the sticky mobile bar
+  read the same string, so they can never drift apart into different wording.
+{%- endcomment -%}
+{%- assign d_add_text = 'ADD TO BAG' -%}
 {% assign title_key = product.title | downcase %}
 {%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
 {%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
@@ -679,7 +684,6 @@
                 {%- assign d_savings_label = d_savings | money -%}
                 {%- assign d_save_text = 'SAVE ' | append: d_savings_pct | append: '% [' | append: d_savings_label | append: ' OFF]' -%}
               {%- endif -%}
-              {%- assign d_add_text = 'ADD TO BAG' -%}
                             <label
                 class="rwnd-var-btn cyber-chip cyber-chip--active"
                 data-variant-id="{{ current_variant.id }}"
@@ -1110,12 +1114,18 @@
     <span class="font-mono-tech text-[9px] uppercase text-muted block">TOTAL</span>
     <span class="font-mono-tech text-sm font-bold text-white" id="sticky-mobile-price">{{ current_variant.price | money_without_trailing_zeros }}</span>
   </div>
-  <button 
-    type="button" 
+  <button
+    type="button"
+    id="sticky-mobile-add"
+    data-sticky-add
+    data-add-text="{% if current_variant.available %}{{ d_add_text }}{% else %}SOLD OUT{% endif %}"
+    data-variant-available="{% if current_variant.available %}true{% else %}false{% endif %}"
     onclick="document.getElementById('rwnd-product-form')?.querySelector('button[type=submit]')?.click();"
+    {% unless current_variant.available %}disabled{% endunless %}
     class="rwnd-cta flex-1"
+    data-rwnd-ripple
   >
-    <span>ADD TO BAG</span>
+    <span id="sticky-mobile-add-label">{% if current_variant.available %}{{ d_add_text }}{% else %}SOLD OUT{% endif %}</span>
   </button>
 </div>
 </div>
@@ -1178,6 +1188,19 @@
     if (addBtn) addBtn.disabled = !available;
     if (addLabel) addLabel.textContent = addText;
     if (priceSpan) priceSpan.classList.toggle('hidden', !available);
+
+    // The mobile bar is a second, independent add button. Leaving it enabled on
+    // a sold-out variant let a thumb queue an add the PDP would have refused.
+    const stickyBtn = document.getElementById('sticky-mobile-add');
+    const stickyLabel = document.getElementById('sticky-mobile-add-label');
+    if (stickyBtn) {
+      stickyBtn.disabled = !available;
+      stickyBtn.setAttribute('data-variant-available', available ? 'true' : 'false');
+    }
+    if (stickyLabel) stickyLabel.textContent = addText;
+
+    const instantBtn = document.querySelector('[data-rwnd-instant-checkout]');
+    if (instantBtn) instantBtn.disabled = !available;
   }
 
   function selectRwndVariant(id) {

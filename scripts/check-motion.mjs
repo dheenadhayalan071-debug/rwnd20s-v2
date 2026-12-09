@@ -13,6 +13,8 @@
  *   5. An ancestor with overflow:hidden around a sticky child          -> pin dies
  *   6. A vendored dependency with no licence notice                    -> legal exposure
  *   7. Lenis before motion.js, or either missing                       -> no engine
+ *   8. A Liquid variable used outside the loop that assigned it        -> blank label
+ *   9. A shader mount with no painted fallback behind it               -> black hole
  */
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -151,6 +153,117 @@ if (motionJs && !/prefers-reduced-motion/.test(motionJs)) {
 }
 if (motionJs && !/setTimeout\(/.test(motionJs)) {
   fail('assets/motion.js has no failsafe timeout — a broken observer could leave reveals hidden');
+}
+
+/* ------------------------------------------------- 7. liquid scope mistakes */
+/*
+ * `{% assign %}` inside a `{% for %}` is loop-scoped. Reading it after
+ * `{% endfor %}` renders blank — no error, no warning, just a button with no
+ * words on it.
+ *
+ * A check like this is only worth having if it is proven to catch the thing it
+ * describes, so the analyzer is a pure function and the fixtures below assert
+ * that it still fails on known-bad Liquid and still passes on known-good. If a
+ * future edit breaks the analyzer, this run fails loudly instead of quietly
+ * reporting "all clear".
+ */
+const TAG_RE = /\{%-?\s*(\w+)[\s\S]*?-?%\}/g;
+
+function liquidScopeErrors(src) {
+  const tags = [];
+  TAG_RE.lastIndex = 0;
+  let t;
+  while ((t = TAG_RE.exec(src))) tags.push({ name: t[1], index: t.index, end: t.index + t[0].length });
+
+  const depthAt = (offset) => {
+    let depth = 0;
+    for (const tag of tags) {
+      if (tag.end > offset) break;
+      if (tag.name === 'for') depth++;
+      else if (tag.name === 'endfor') depth = Math.max(0, depth - 1);
+    }
+    return depth;
+  };
+
+  const assigns = new Map();
+  for (const m of src.matchAll(/\{%-?\s*assign\s+([A-Za-z_][\w]*)\s*=/g)) {
+    if (!assigns.has(m[1])) assigns.set(m[1], []);
+    assigns.get(m[1]).push(depthAt(m.index));
+  }
+
+  const out = [];
+  const seen = new Set();
+  for (const m of src.matchAll(/\{\{-?\s*([A-Za-z_][\w]*)\b/g)) {
+    const name = m[1];
+    const depths = assigns.get(name);
+    if (!depths || !depths.length || seen.has(name)) continue;
+    const minAssignDepth = Math.min(...depths);
+    if (minAssignDepth === 0) continue;
+    if (depthAt(m.index) < minAssignDepth) {
+      seen.add(name);
+      out.push(name);
+    }
+  }
+  return out;
+}
+
+const SCOPE_FIXTURES = [
+  // must be caught
+  ['{% for p in x %}{% assign label = "ADD" %}{% endfor %}{{ label }}', true],
+  ['{% for p in x %}{% for q in y %}{% assign t = 1 %}{% endfor %}{% endfor %}{{ t }}', true],
+  ['{% for p in x %}{% assign t = 1 %}{% endfor %}{% if a %}{{ t }}{% endif %}', true],
+  // must not be flagged
+  ['{% assign label = "ADD" %}{% for p in x %}{{ label }}{% endfor %}', false],
+  ['{% for p in x %}{% assign t = 1 %}{{ t }}{% endfor %}', false],
+  ['{% if a %}{% assign t = 1 %}{% endif %}{{ t }}', false],
+  ['{% for p in x %}{% assign t = 1 %}{% endfor %}{{ other }}', false],
+];
+
+for (const [fixture, shouldCatch] of SCOPE_FIXTURES) {
+  const caught = liquidScopeErrors(fixture).length > 0;
+  if (caught !== shouldCatch) {
+    fail(
+      `the Liquid scope analyzer is broken: it ${caught ? 'flagged' : 'missed'} ${shouldCatch ? 'a real out-of-scope read' : 'a valid pattern'} in "${fixture.slice(0, 56)}…"`
+    );
+  }
+}
+
+for (const f of liquidFiles) {
+  for (const name of liquidScopeErrors(read(f))) {
+    fail(
+      `${f}: "{{ ${name} }}" is read outside the {% for %} that assigns it — it renders blank; hoist the assign above the loop`
+    );
+  }
+}
+
+/* ---------------------------------------- 8. a shader mount must degrade well */
+if (/data-shader/.test(liquidFiles.map(read).join('\n'))) {
+  if (!/\[data-shader\]\s*\{[^}]*background\s*:/.test(themeCss)) {
+    fail('assets/theme.css has no painted fallback background on [data-shader] — without WebGL the mount would be a black rectangle');
+  }
+  if (!/\[data-shader\]\.is-shaded/.test(themeCss)) {
+    fail('assets/theme.css never reveals .rwnd-shader-canvas via [data-shader].is-shaded — the canvas would stay invisible');
+  }
+  if (motionJs && !/saveData/.test(motionJs)) {
+    fail('assets/motion.js does not respect navigator.connection.saveData before starting a shader');
+  }
+  if (motionJs && !/innerWidth\s*<\s*768/.test(motionJs)) {
+    fail('assets/motion.js starts a shader on phones — gate it to >=768px');
+  }
+  if (motionJs && !/IntersectionObserver[\s\S]{0,400}isIntersecting/.test(motionJs)) {
+    fail('assets/motion.js does not pause the shader when it scrolls off screen');
+  }
+  notes.push('ambient shader: fallback painted, phone + Save-Data gated, paused off screen');
+}
+
+/* ------------------------------------- 9. marquee distance is measured, not guessed */
+if (/data-marquee-track/.test(liquidFiles.map(read).join('\n'))) {
+  if (!/--marquee-shift/.test(motionJs)) {
+    fail('assets/motion.js never writes --marquee-shift — the marquee distance must be measured from a real group, not assumed to be 50%');
+  }
+  if (/translateX\(-50%\)/.test(themeCss + liquidFiles.map(read).join('\n'))) {
+    fail('a marquee still translates by -50% of a doubled track — that assumes both copies are equal width, which they are not at every breakpoint');
+  }
 }
 
 /* ---------------------------------------------------------------- reporting */

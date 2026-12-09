@@ -3,7 +3,7 @@
 {%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
 {%- assign free_delivery_paise = free_delivery_rupees | times: 100 -%}
 {%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
-<section class="relative mx-auto w-full max-w-7xl px-4 py-8 font-mono-tech text-bone sm:px-6 sm:py-12 sm:pb-12 lg:px-8{% if cart.item_count > 0 %} pb-28{% endif %}">
+<section data-reveal class="relative mx-auto w-full max-w-7xl px-4 py-8 font-mono-tech text-bone sm:px-6 sm:py-12 sm:pb-12 lg:px-8{% if cart.item_count > 0 %} pb-28{% endif %}">
   <header class="mb-8 flex items-end justify-between border-b border-line pb-4">
     <div>
       <span class="text-[10px] font-bold uppercase tracking-widest text-brand block">// ARCHIVE ORDER MANIFEST</span>
