@@ -43,6 +43,25 @@
 - `thorned-romance` and `ivory-carton` still carry a generated worn frame — the
   only AI images left on an otherwise real product.
 
+### Real frames, batch 2
+
+- **Watches, earphones, two can pendants and a ring now show the real piece.**
+  `y2k-watch-black/blue/pink/silver/red` (the five dials from the 30 Nov set),
+  `y2k-earphones-silver` and `y2k-earphones-pink`, `silver-tonic` and
+  `cobalt-tonic`, and `crown-bolt-ring` with its detail frame — eleven more
+  frames, all from photographs.
+- The earphone frames are cropped clear of the wholesaler's promo lettering and
+  liquid-metal graphics; only the buds are used.
+- **Sixteen of 53 products now show a real photograph.** Six are still on
+  placeholder frames, 31 have never been photographed.
+- `_field_colour` now samples the four corners of the frame and takes the
+  brighter half. A fixed band was tinting whole cards skin-brown, because the
+  bottom of a hand-held phone shot is usually a hand.
+- Can mapping settled: `silver-tonic` = the silver cola can, `cobalt-tonic` =
+  the blue Red Bull can. `scarlet-tonic` needs a red can that doesn't exist yet.
+- `crown-bolt-ring` was my call for the ornate silver ring; flagged in
+  `SHOOTING-LIST.md` so it can be moved if it's a different piece.
+
 ### Not changed
 
 - No Liquid, CSS or Tailwind change this round; `product-images/` is the only

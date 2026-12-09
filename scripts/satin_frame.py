@@ -101,11 +101,20 @@ def frame(path, pad=0.14, centre=True):
 
 
 # --------------------------------------------------- light-field frames ----
-def _field_colour(a, frac=0.08):
-    """Sample the photo's own background from its bottom band — never invent it."""
-    h = a.shape[0]
-    band = a[int(h * (1 - frac)):].reshape(-1, 3)
-    return np.median(band, axis=0)
+def _field_colour(a, frac=0.10):
+    """Sample the photo's own background from its four corners.
+
+    Corners are background in every frame we have; a fixed band is not, because
+    the bottom of these phone shots is usually a hand or the edge of the paper.
+    The brighter half of the four corners is taken, so one skin-toned corner
+    cannot tint the whole card.
+    """
+    h, w = a.shape[:2]
+    ph, pw = max(4, int(h * frac)), max(4, int(w * frac))
+    patches = (a[:ph, :pw], a[:ph, -pw:], a[-ph:, :pw], a[-ph:, -pw:])
+    meds = np.array([np.median(p.reshape(-1, 3), axis=0) for p in patches])
+    lum = meds.mean(axis=1)
+    return meds[lum >= np.median(lum)].mean(axis=0)
 
 
 def light_card(path, box=None, size=SIZE, wb=(1.02, 1.0, 0.968), sharp=10):
