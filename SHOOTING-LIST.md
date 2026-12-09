@@ -1,8 +1,9 @@
 # Shooting list
 
-53 products. **13 have a real photograph. 40 have none.** Every frame currently in
-`product-images/` that isn't backed by a photo of the actual piece is a generated
-stand-in, and those are what make the store look sloppy.
+56 products. **16 have a real photograph. 40 have none.** Every frame currently in
+`product-images/` that isn't backed by a photo of the actual piece is either a
+placeholder or a rendered stand-in — the renders are marked 🎨 below, and they are
+what make the store look sloppy.
 
 This file is the work order. Shoot one family per session, name the file after the
 handle, drop it in `refs/`, and I run it through `scripts/satin_frame.py` — crop,
@@ -30,7 +31,7 @@ why the white-background shots you already have can't be turned into satin frame
 
 ---
 
-## Priority 1 — six products sitting on placeholder frames
+## Priority 1 — five products sitting on placeholder frames
 
 These are the five frames with nothing behind them at all. Shoot these first; they are
 the visible defects. (`chain-3` Star Sigil left this list when a rendered frame arrived.)
@@ -93,6 +94,9 @@ shot is a bonus, not a substitute.
 | `red-iced-cross` | Red Iced Cross | ✅ real frame live — upgrade to satin on reshoot |
 | `iced-serpent-cross` | Iced Serpent Cross | ⬜ never photographed |
 | `static-cross` | Static Cross | ⬜ never photographed |
+| `vendetta-cross` | Vendetta Cross | 🎨 rendered frame live — still needs a photograph |
+| `crimson-vow` | Crimson Vow | 🎨 rendered frame live — still needs a photograph |
+| `heartshard` | Heartshard | 🎨 rendered frame live — still needs a photograph |
 | `heart-chrome` | Chrome Heart | ⬜ never photographed |
 | `skull-cross` | Skull Cross | ⬜ never photographed |
 | `zombie-fingers-heart` | Zombie Fingers Heart | ✅ real frame live — upgrade to satin on reshoot |
@@ -200,10 +204,10 @@ identified against `talon-duo`; the rest need naming:
 | | Count |
 |---|---|
 | Real photograph live | 16 |
-| Rendered frame live — still needs a photograph | 6 |
+| Rendered frame live — still needs a photograph | 9 |
 | Placeholder frame — nothing at all | 5 |
 | Never photographed | 26 |
-| **Products** | **53** |
+| **Products** | **56** |
 
 Legend: 🎨 = a rendered image, supplied by the owner and converted to a catalogue
 frame. It is not a photograph of the piece and it is listed so it can be replaced.

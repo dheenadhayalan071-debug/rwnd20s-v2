@@ -1,5 +1,38 @@
 # Changelog
 
+## Round 23d — the last three designs became products
+
+Three renders had been sitting unmatched since the batch, because nothing in the
+catalogue described them. Rather than guess them onto the wrong listing they were
+held back; they are now listed as their own products at ₹549.
+
+| Handle | Title | What it is |
+|---|---|---|
+| `vendetta-cross` | Vendetta Cross | pavé cross, ruby-red stones, a four-point star cut across the face |
+| `crimson-vow` | Crimson Vow | the same idea smaller: red-stone cross, bare steel star |
+| `heartshard` | Heartshard | faceted crimson heart in a claw-cut pavé frame, three chains at different lengths |
+
+Each got a hero frame and a detail frame, built from the supplied render at
+1600×1600 — cropped to the piece, one uniform LUT, no per-channel gamma, grain 0.
+These three are the first frames in the catalogue that are **cropped to the
+piece** rather than showing the whole chain loop, so the pendant actually reads
+on a card.
+
+- `products_export_fixed.csv`: 143 → 146 rows, 113 → 119 images, 56 products.
+  Every `Image Src` and `Variant Image` resolves; no orphans.
+- `PRODUCT-LIST.md` gained the three new products **and** three that had been
+  missing from the doc since they were added — Chrome Heart, Skull Cross and
+  Zombie Fingers Heart. The summary table and the per-product sections now both
+  carry all 56.
+- `SHOOTING-LIST.md` totals re-counted: 16 photographed, 9 rendered, 5
+  placeholders, 26 never photographed.
+- The storefront's `PIECES` counter default moved 53 → 56.
+
+**These three are renders, not photographs** — marked 🎨 in `SHOOTING-LIST.md`
+like the other six. They still need real frames.
+
+---
+
 ## Round 23c — no empty review block, and the one-offs marked as one-offs
 
 ### Reviews
