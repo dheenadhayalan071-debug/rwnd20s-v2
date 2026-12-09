@@ -176,7 +176,7 @@ def main() -> None:
 .font-display{{font-family:Syne,'Inter',sans-serif;letter-spacing:-.02em}}
 .demo-note{{position:fixed;left:12px;bottom:12px;z-index:999;background:#111;border:1px solid #333;color:#aaa;
 font:600 10px/1.5 ui-monospace,monospace;padding:8px 10px;max-width:240px}}</style>
-</head><body>{src}
+</head><body class="rwnd-cinematic">{src}
 <div class="demo-note">STATIC PREVIEW · hero pin, reel, shader and reveals need scroll — they are live below</div>
 <script src="assets/lenis.min.js"></script>
 <script src="assets/motion.js"></script>
