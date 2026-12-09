@@ -97,7 +97,50 @@ for (const f of liquidFiles('sections')) {
   }
 }
 
-/* ---------------------------------------------- 2. asset_url references exist */
+/* ---------------------------------------- 2. markup is structurally balanced */
+/*
+ * Liquid will happily render an orphan </div>: the page loads, the section
+ * checker passes, and the only symptom is a grid that sits a little too far
+ * to the left. That is exactly how a wrapper got dropped out of a product
+ * card while a badge block was being rewritten.
+ *
+ * This strips comments, <script> and <style> (their contents legitimately
+ * contain angle brackets), then diffs open/close counts per tag. Liquid
+ * conditionals are removed first, so `{% if %}…{% endif %}` pairs that only
+ * render one branch do not read as an imbalance.
+ */
+const VOID_TAGS = new Set([
+  'img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'area', 'base', 'col',
+  'embed', 'param', 'track', 'wbr', 'path', 'circle', 'rect', 'polyline',
+  'line', 'polygon', 'use', 'stop',
+]);
+for (const f of themeLiquid) {
+  if (f.endsWith('gift_card.liquid')) continue;
+  const src = read(f)
+    .replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}/g, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/\{%[\s\S]*?%\}/g, '');
+
+  const open = [];
+  const close = [];
+  for (const m of src.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)([^>]*?)(\/?)>/g)) {
+    const tag = m[2].toLowerCase();
+    if (VOID_TAGS.has(tag) || m[4] === '/') continue;
+    (m[1] ? close : open).push(tag);
+  }
+  const tally = (arr) => arr.reduce((acc, t) => acc.set(t, (acc.get(t) || 0) + 1), new Map());
+  const o = tally(open);
+  const c = tally(close);
+  for (const tag of new Set([...o.keys(), ...c.keys()])) {
+    const diff = (o.get(tag) || 0) - (c.get(tag) || 0);
+    if (diff > 0) fail(`${f}: ${diff} unclosed <${tag}> (open ${o.get(tag)}, close ${c.get(tag) || 0})`);
+    if (diff < 0) fail(`${f}: ${-diff} stray </${tag}> (open ${o.get(tag) || 0}, close ${c.get(tag)})`);
+  }
+}
+
+/* ---------------------------------------------- 3. asset_url references exist */
 const assets = new Set(existsSync(join(ROOT, 'assets')) ? readdirSync(join(ROOT, 'assets')) : []);
 for (const f of themeLiquid) {
   const src = read(f);

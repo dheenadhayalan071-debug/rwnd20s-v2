@@ -673,9 +673,8 @@
                 {%- assign d_savings_label = d_savings | money -%}
                 {%- assign d_save_text = 'SAVE ' | append: d_savings_pct | append: '% [' | append: d_savings_label | append: ' OFF]' -%}
               {%- endif -%}
-              {%- assign d_add_text = 'ADD TO HARDWARE BAG' -%}
-              {%- if is_bundle -%}{%- assign d_add_text = 'CLAIM HARDWARE LOADOUT' -%}{%- endif -%}
-              <label
+              {%- assign d_add_text = 'ADD TO BAG' -%}
+                            <label
                 class="rwnd-var-btn cyber-chip cyber-chip--active"
                 data-variant-id="{{ current_variant.id }}"
                 data-variant-price="{{ current_variant.price | money }}"
@@ -725,7 +724,7 @@
                 {% endif %}
                 {% assign v_add_text = '' %}
                 {% if v_available %}
-                  {% if is_bundle %}{% assign v_add_text = 'CLAIM HARDWARE LOADOUT' %}{% else %}{% assign v_add_text = 'ADD TO HARDWARE BAG' %}{% endif %}
+                  {% assign v_add_text = 'ADD TO BAG' %}
                 {% else %}
                   {% assign v_add_text = 'SOLD OUT' %}
                 {% endif %}
@@ -772,8 +771,9 @@
             id="AddToCart"
             {% unless current_variant.available %}disabled{% endunless %}
             class="rwnd-cta rwnd-cta--split"
+            data-rwnd-ripple
           >
-            <span id="btn-label">{% if current_variant.available %}{% if is_bundle %}CLAIM HARDWARE LOADOUT{% else %}ADD TO HARDWARE BAG{% endif %}{% else %}SOLD OUT{% endif %}</span>
+            <span id="btn-label">{% if current_variant.available %}ADD TO BAG{% else %}SOLD OUT{% endif %}</span>
             <span id="btn-price-display" class="{% unless current_variant.available %}hidden{% endunless %}">{{ current_variant.price | money_without_trailing_zeros }}</span>
           </button>
 
@@ -784,7 +784,7 @@
           {% unless current_variant.available %}disabled{% endunless %}
           class="rwnd-cta rwnd-cta--ghost"
         >
-          INSTANT CHECKOUT (UPI / COD / CARDS)
+          INSTANT CHECKOUT →
         </button>
       </form>
 
@@ -1109,7 +1109,7 @@
     onclick="document.getElementById('rwnd-product-form')?.querySelector('button[type=submit]')?.click();"
     class="rwnd-cta flex-1"
   >
-    <span>ADD TO HARDWARE BAG</span>
+    <span>ADD TO BAG</span>
   </button>
 </div>
 </div>

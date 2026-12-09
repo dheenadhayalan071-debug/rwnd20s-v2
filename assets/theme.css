@@ -1571,11 +1571,30 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   text-transform: uppercase;
   text-align: center;
   cursor: pointer;
+  /* Feedback contract: the press state must land in the same frame as the
+     finger, not after the colour fade. `touch-action: manipulation` also kills
+     the legacy 300ms tap delay on mobile Safari/Chrome. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(255, 0, 51, 0.25);
   transition: background-color 0.18s ease, border-color 0.18s ease,
-              transform 0.12s ease, filter 0.18s ease;
+              transform 0.12s ease, filter 0.18s ease,
+              box-shadow 0.18s ease;
 }
-.rwnd-cta:hover { background: #d4002a; border-color: #d4002a; filter: brightness(1.04); }
-.rwnd-cta:active { transform: scale(0.992); }
+@media (hover: hover) {
+  .rwnd-cta:hover {
+    background: #d4002a;
+    border-color: #d4002a;
+    filter: brightness(1.04);
+    box-shadow: 0 0 0 1px rgba(255, 0, 51, 0.35), 0 6px 22px rgba(255, 0, 51, 0.22);
+  }
+}
+.rwnd-cta:active {
+  transform: scale(0.975);
+  background: #b3001f;
+  border-color: #b3001f;
+  box-shadow: none;
+  transition-duration: 0.02s;
+}
 .rwnd-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .rwnd-cta[disabled], .rwnd-cta:disabled {
   background: #17171c;
@@ -1584,13 +1603,202 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   cursor: not-allowed;
   filter: none;
 }
+/* Secondary is deliberately quieter than the primary next to it: transparent,
+   one hairline, lowercase-weight label. It must never read as a second
+   equally-clickable red button. */
 .rwnd-cta--ghost { background: transparent; border-color: rgba(255, 255, 255, 0.18); color: #fff; }
-.rwnd-cta--ghost:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--red-core, #ff0033); }
+.rwnd-cta--ghost:active { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+@media (hover: hover) {
+  .rwnd-cta--ghost:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.45); }
+}
 .rwnd-cta--split { justify-content: space-between; }
 .rwnd-cta--split > span:last-child { letter-spacing: 0.04em; font-weight: 700; }
 .rwnd-cta--sm { min-height: 46px; font-size: 11px; letter-spacing: 0.1em; padding: 0.6rem 0.75rem; }
 .rwnd-cta--lg { min-height: 60px; font-size: 14px; }
 .rwnd-cta--full { width: 100%; }
+
+/* Press state, applied by theme.js on `pointerdown`.
+   Reading `.is-pressed` (not `:active`) means the button is already depressed
+   in the frame the finger lands, on every browser, with no tap delay. */
+.rwnd-cta,
+.rwnd-hero-link,
+.rwnd-var-btn,
+.qty-btn {
+  position: relative;
+  overflow: hidden;
+}
+/* Tiles are not clipped: the art inside them is already clipped by the tile's
+   own overflow-hidden, and clipping here would clip the hover scale. */
+.rwnd-tile { position: relative; }
+.rwnd-cta.is-pressed,
+.rwnd-hero-link.is-pressed {
+  transform: scale(0.975);
+  background: #b3001f;
+  border-color: #b3001f;
+  transition-duration: 0.02s;
+}
+.rwnd-cta--ghost.is-pressed {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.rwnd-tile.is-pressed { transform: scale(0.985); border-color: var(--red-core, #ff0033); }
+.rwnd-var-btn.is-pressed,
+.qty-btn.is-pressed { transform: scale(0.96); }
+
+/* Busy state while /cart/add is in flight — the label is replaced by cart.js,
+   this just keeps the geometry and the colour honest. */
+.rwnd-cta.is-pending { cursor: progress; filter: brightness(0.92); }
+
+/* One press ripple, shared by every add-to-cart on the site. */
+.rwnd-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  z-index: 0;
+  animation: rwnd-ripple-out 0.42s ease-out forwards;
+}
+.rwnd-cta > * { position: relative; z-index: 1; }
+@keyframes rwnd-ripple-out {
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* ==========================================================================
+   HERO — motion that reads as expensive without costing a frame
+   --------------------------------------------------------------------------
+   Everything here is opacity + translateY on already-painted layers. No
+   layout, no filters, and it all collapses to a static frame when the visitor
+   has asked for reduced motion.
+   ========================================================================== */
+.rwnd-hero-inline {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: rwnd-hero-rise 0.72s cubic-bezier(0.22, 0.9, 0.28, 1) forwards;
+}
+.rwnd-hero-inline--1 { animation-delay: 0.05s; }
+.rwnd-hero-inline--2 { animation-delay: 0.16s; }
+.rwnd-hero-inline--3 { animation-delay: 0.26s; }
+.rwnd-hero-inline--4 { animation-delay: 0.38s; }
+.rwnd-hero-inline--5 { animation-delay: 0.48s; }
+.rwnd-hero-inline--6 { animation-delay: 0.58s; }
+.rwnd-hero-inline--7 { animation-delay: 0.9s; }
+
+@keyframes rwnd-hero-rise {
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* The plate drifts a hair on load so the still image does not look pasted on. */
+.rwnd-hero-plate img {
+  animation: rwnd-hero-plate-in 1.6s cubic-bezier(0.22, 0.9, 0.28, 1) both;
+}
+@keyframes rwnd-hero-plate-in {
+  from { transform: scale(1.06); opacity: 0; }
+  to { transform: scale(1); opacity: 0.68; }
+}
+
+/* Quiet text action used under the primary CTA. */
+.rwnd-hero-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.rwnd-hero-link:active { color: #fff; }
+@media (hover: hover) {
+  .rwnd-hero-link:hover { color: #fff; }
+}
+
+/* ==========================================================================
+   CATEGORY TILES — photographic, not diagrammatic
+   ========================================================================== */
+.rwnd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) {
+  .rwnd-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  /* Five categories: the first tile takes a wider column on desktop so the
+     row never ends in an orphan sliver. */
+  .rwnd-tiles { grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr)); }
+}
+
+.rwnd-tile {
+  isolation: isolate;
+  transition: border-color 0.16s ease, transform 0.12s ease;
+  touch-action: manipulation;
+}
+.rwnd-tile:active { transform: scale(0.985); border-color: var(--red-core, #ff0033); }
+
+.rwnd-tile-art img {
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+  opacity: 0.92;
+}
+
+/* Scrim: dark at the foot where the type sits, clear over the product. */
+.rwnd-tile-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.72) 32%,
+    rgba(0, 0, 0, 0.18) 66%,
+    rgba(255, 0, 51, 0.1) 100%
+  );
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.rwnd-tile-link {
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 0.16s ease, gap 0.16s ease;
+}
+.rwnd-tile-link span { transition: transform 0.16s ease; }
+
+@media (hover: hover) {
+  .rwnd-tile:hover { border-color: var(--red-core, #ff0033); }
+  .rwnd-tile:hover .rwnd-tile-art img { transform: scale(1.07); opacity: 1; }
+  .rwnd-tile:hover .rwnd-tile-scrim { opacity: 0.88; }
+  .rwnd-tile:hover .rwnd-tile-link { color: #fff; }
+  .rwnd-tile:hover .rwnd-tile-link span { transform: translateX(3px); }
+}
+
+/* Touch: the press state has to be visible in the same frame as the finger.
+   No hover to inherit, so the active state does the work. */
+@media (hover: none) {
+  .rwnd-tile:active .rwnd-tile-art img { transform: scale(1.04); opacity: 1; }
+  .rwnd-tile:active .rwnd-tile-link { color: #fff; }
+  .rwnd-tile-link { color: rgba(255, 255, 255, 0.8); }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — keep the design, drop the movement
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .rwnd-hero-inline,
+  .rwnd-hero-plate img {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .rwnd-hero-plate img { opacity: 0.68; }
+  .rwnd-tile-art img,
+  .rwnd-tile-scrim,
+  .rwnd-media-img,
+  .rwnd-media-alt { transition: none !important; }
+  .rwnd-ripple { display: none; }
+}
+
 
 /* Quantity stepper + primary action stack on phones and sit side by side from
    the sm breakpoint, so the add button is never squeezed to 60% width. */
