@@ -70,8 +70,8 @@ light matches.
 
 | Handle | Product | Status |
 |---|---|---|
-| `silver-tonic` | Silver Can | ⬜ never photographed |
-| `cobalt-tonic` | Cobalt Can | ⬜ never photographed |
+| `silver-tonic` | Silver Can | ✅ real frame live — upgrade to satin on reshoot |
+| `cobalt-tonic` | Cobalt Can | ✅ real frame live — upgrade to satin on reshoot |
 | `scarlet-tonic` | Cherry Can | ⬜ never photographed |
 
 ## Session C — pendants and necklace chains (21)
@@ -125,7 +125,7 @@ under the band stops it rolling — don't prop it on paper.
 | `ring-2` | Crimson Web | 🔴 placeholder — see Priority 1 |
 | `ring-3` | Orbit Star | ⬜ never photographed |
 | `bone-idol-ring` | Bone Idol | ⬜ never photographed |
-| `crown-bolt-ring` | Crown Bolt | ⬜ never photographed |
+| `crown-bolt-ring` | Crown Bolt | ✅ real frame live — upgrade to satin on reshoot |
 | `cross-lock-ring` | Cross Lock | ⬜ never photographed |
 | `wyrm-fin-ring` | Wyrm Fin | ⬜ never photographed |
 | `fang-head-ring` | Fang Head | ⬜ never photographed |
@@ -148,7 +148,7 @@ One shoot covers the whole product. Six colourways, same angle, same cloth.
 
 | Handle | Product | Status |
 |---|---|---|
-| `y2k-watch` | Y2K Watch | 🟡 five worn shots exist on grey — reshoot flat on black: black, blue, pink, silver, red, rainbow |
+| `y2k-watch` | Y2K Watch | ✅ black, blue, pink, silver and red live — `rainbow` still has no photo |
 
 ## Session H — earphones (1 product, 2 frames)
 
@@ -156,7 +156,7 @@ Skip the wholesaler promo graphics entirely — the buds and the case only.
 
 | Handle | Product | Status |
 |---|---|---|
-| `pink-chrome-earphones-type-c` | Chrome Wired Earphones (TYPE-C) | 🟡 hand-held photos exist on grey — reshoot flat on black: silver, pink |
+| `pink-chrome-earphones-type-c` | Chrome Wired Earphones (TYPE-C) | ✅ silver and pink live |
 
 ## Session I — the set (1)
 
@@ -170,21 +170,22 @@ Skip the wholesaler promo graphics entirely — the buds and the case only.
 
 | | Count |
 |---|---|
-| Real photograph live | 11 |
-| Photo exists, still needs a reshoot on cloth | 2 |
+| Real photograph live | 16 |
 | Placeholder frame — nothing real at all | 6 |
-| Never photographed | 34 |
+| Never photographed | 31 |
 | **Products** | **53** |
 
-Eleven products now show a real photograph: Kitty Milk (the only one on satin so far),
-and Marlboro, Diet Coke, Red Bull, Pink Iced Cross, Red Iced Cross, Thorned Romance,
-Zombie Fingers Heart, Sword Heart Couple Pendant, Ivory Carton and Cat Eye Signet
-(amethyst) on their own light field, shot on paper. Those eleven move to satin as soon
-as the reshoot lands — nothing needs re-deciding, the same file name is just replaced.
+Sixteen products now show a real photograph: Kitty Milk (the only one on satin so far),
+plus Marlboro, Diet Coke, Red Bull, Pink Iced Cross, Red Iced Cross, Thorned Romance,
+Zombie Fingers Heart, Sword Heart Couple Pendant, Ivory Carton, Cat Eye Signet
+(amethyst), Silver Can, Cobalt Can, Crown Bolt, Y2K Watch and the Chrome Wired
+Earphones. All sixteen move to satin as soon as the reshoot lands — nothing needs
+re-deciding, the same file name is just replaced.
 
-Still carrying a generated frame despite a real main frame: `thorned-romance` and
-`ivory-carton` have a worn/model frame that was never shot. Those two are the only
-AI images left on an otherwise real product.
+Still carrying a generated frame despite a real main frame: `thorned-romance`,
+`ivory-carton`, `silver-tonic` and `cobalt-tonic` all have a worn/model or second-angle
+frame that was never shot. Those are the only AI images left on an otherwise real
+product.
 
 ## Resolved
 
@@ -193,12 +194,17 @@ AI images left on an otherwise real product.
   built and live.
 - The purple oval ring is `cat-eye-signet` (amethyst). Confirmed and live.
 
+- The can pendants take the two cans we have: `silver-tonic` is the silver cola can,
+  `cobalt-tonic` is the blue Red Bull can. `scarlet-tonic` (Cherry Can) still has no
+  photograph of its own — it needs a red can, not a crop of one of these two.
+- The ornate silver ring from the 7 Dec set went to `crown-bolt-ring`. That was my
+  call — if the crest is a different piece, say so and I move it.
+
 ## Still open
 
-- `silver-tonic` / `cobalt-tonic` / `scarlet-tonic` — three can pendants on chains,
-  alongside `diet-coke-keychain` and `red-bull-keychain`. The same can charm appears in
-  both families, so tell me which can goes with which product before I touch those three.
-- The second ring in the 7 Dec set (ornate silver) — which handle?
+- `scarlet-tonic` needs a red can photographed.
+- `y2k-watch` is missing the `rainbow` dial.
+- `cat-eye-signet` is missing the emerald and sapphire stones.
 
 ---
 
