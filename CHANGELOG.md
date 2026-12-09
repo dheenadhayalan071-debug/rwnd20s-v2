@@ -77,6 +77,27 @@
 - Checked and found no issue: the 53 SEO descriptions are already unique per
   product, contrary to the note in `FINAL-AUDIT.md`.
 
+### Batch from the owner's supplied renders
+
+- Ten images uploaded by the owner were converted into 1600×1600 catalogue frames
+  (centred, graded, uniform LUT) — `scripts/satin_frame.py`, no compositing.
+- **Six placed, each matched against its own catalogue description:**
+  `chain-3` Star Sigil ("five-point star cut into a circle… spiral at its
+  centre"), `ring-3` Orbit Star ("slim open band… a lone five-point star"),
+  `ring-1` Heart Halo ("heart-cut crimson stone with a pavé halo"), `ruby-edge`
+  Ruby Edge ("dagger silhouette with a crimson stone at the guard"),
+  `scarlet-tonic` Cherry Can ("a printed drinks can next to a steel four-point
+  star") and `3-piece-y2k-cyber-set`.
+- Each got a second frame from a different crop. The three `-model` slots on
+  `chain-3`, `ruby-edge` and `scarlet-tonic` were deleted — no worn shot exists
+  for them and a generated worn frame is the thing we keep removing. Catalogue is
+  now 140 rows / 113 images with every reference present and no orphans.
+- **These are rendered images, not photographs.** They are marked 🎨 in
+  `SHOOTING-LIST.md` and still have to be replaced by real frames. Four of the
+  ten could not be matched to a product with any confidence and were left out
+  rather than guessed onto the wrong item: a red heart pendant, a cross crossed
+  with a sword, a small crimson cross, and a multi-strand heart necklace.
+
 ### Not changed
 
 - No Liquid, CSS or Tailwind change this round; `product-images/` is the only
