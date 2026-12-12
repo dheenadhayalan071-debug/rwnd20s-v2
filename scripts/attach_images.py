@@ -74,6 +74,16 @@ GEN = {
     "cheetah-ring": "cheetah-ring",
     "fox-ring": "fox-ring",
     "fox-huge-ring": "fox-ring",  # generated shot is a chunky open-band fox head
+    "serpent-pendant": "serpent-pendant",
+    "silver-chain-thin": "silver-chain-thin",
+    "black-chain": "black-chain",
+    "star-swirl-pendant": "star-swirl-pendant",
+    "red-cross-with-red-heart": "red-cross-with-red-heart",
+    "y2k-heart-pendant": "y2k-heart-pendant",
+    "silver-cross-with-black-stone": "silver-cross-with-black-stone",
+    "snake-chain": "snake-chain",
+    "black-rectangle-chain": "black-rectangle-chain",
+    "silver-feather-bracelet": "silver-feather-bracelet",
 }
 
 
