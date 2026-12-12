@@ -39,6 +39,7 @@ jobs:
         run: |
           npm run test:catalog-pricing
           npm run test:collection-navigation
+          npm run test:category-destinations
           npm run test:press-feedback
 
       # Structural checks: JSON/schema validity, asset_url targets, duplicate ids,
@@ -71,6 +72,6 @@ jobs:
       - name: Marquee measurement tests
         run: npm run test:marquee
 
-      # Unit tests for the founder-fee / free-delivery money math.
+      # Unit tests for founder-fee and cart money handling.
       - name: Cart money tests
         run: npm test

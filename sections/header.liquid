@@ -1,6 +1,4 @@
 <!-- sections/header.liquid -->
-{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
-{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 <style>
   @media (min-width: 1024px) {
     #rwnd-mega-menu.rwnd-open {
@@ -187,15 +185,15 @@
   }
 </style>
 
-{%- comment -%} Guarded destinations: fall back to the catalogue if a handle is missing. {%- endcomment -%}
+{%- comment -%} Category links use product search when a collection is missing. {%- endcomment -%}
 {% assign all_url = routes.all_products_collection_url %}
-{% assign rings_url = collections['rings'].url | default: all_url %}
+{%- capture rings_url -%}{%- render 'category-url', category: 'rings' -%}{%- endcapture -%}
 {%- comment -%} 3-category model: chains / rings / bracelets. {%- endcomment -%}
-{% assign chains_url = collections['chains'].url | default: collections['necklaces'].url | default: all_url %}
-{% assign bracelets_url = collections['bracelets'].url | default: all_url %}
-{% assign earphones_url = collections['earphones'].url | default: all_url %}
-{% assign watches_url = collections['watches'].url | default: all_url %}
-{% assign keychains_url = collections['keychains'].url | default: all_url %}
+{%- capture chains_url -%}{%- render 'category-url', category: 'chains' -%}{%- endcapture -%}
+{%- capture bracelets_url -%}{%- render 'category-url', category: 'bracelets' -%}{%- endcapture -%}
+{%- capture earphones_url -%}{%- render 'category-url', category: 'audio' -%}{%- endcapture -%}
+{%- capture watches_url -%}{%- render 'category-url', category: 'watches' -%}{%- endcapture -%}
+{%- capture keychains_url -%}{%- render 'category-url', category: 'keychains' -%}{%- endcapture -%}
 {% assign cyber_set_url = all_products['3-piece-y2k-cyber-set'].url | default: all_url %}
 {% assign size_guide_url = pages['size-guide'].url | default: pages['contact'].url | default: all_url %}
 {% assign track_order_url = pages['track-order'].url | default: pages['contact'].url | default: all_url %}
@@ -206,7 +204,7 @@
 <aside class="announcement-bar" role="region" aria-label="Announcement">
   <div class="announcement-inner mono-tag">
     <span class="pulse-pip"></span>
-    <span class="announcement-text">FREE SHIPPING {{ free_delivery_label }}+ · SHIPPED FROM MADURAI</span>
+    <span class="announcement-text">RWND20S · SHIPPED FROM MADURAI</span>
   </div>
 </aside>
 
@@ -239,10 +237,10 @@
               <div>
                 <span class="block border-b border-white/10 pb-2 font-display text-xs font-bold uppercase tracking-wider text-brand">JEWELRY</span>
                 <ul class="mt-4 space-y-2.5 text-xs text-muted">
-                  <li><a href="{{ chains_url }}" class="hover:text-white transition-colors">Chains</a></li>
-                  <li><a href="{{ rings_url }}" class="hover:text-white transition-colors">Rings</a></li>
-                  <li><a href="{{ bracelets_url }}" class="hover:text-white transition-colors">Bracelets</a></li>
-                  <li><a href="{{ keychains_url }}" class="hover:text-white transition-colors">Keychains</a></li>
+                  <li><a href="{{ chains_url | escape }}" class="hover:text-white transition-colors">Chains</a></li>
+                  <li><a href="{{ rings_url | escape }}" class="hover:text-white transition-colors">Rings</a></li>
+                  <li><a href="{{ bracelets_url | escape }}" class="hover:text-white transition-colors">Bracelets</a></li>
+                  <li><a href="{{ keychains_url | escape }}" class="hover:text-white transition-colors">Keychains</a></li>
                   <li><a href="{{ cyber_set_url }}" class="hover:text-white transition-colors font-bold text-white">3-Piece Cyber Set</a></li>
                 </ul>
               </div>
@@ -250,8 +248,8 @@
               <div>
                 <span class="block border-b border-white/10 pb-2 font-display text-xs font-bold uppercase tracking-wider text-brand">AUDIO</span>
                 <ul class="mt-4 space-y-2.5 text-xs text-muted">
-                  <li><a href="{{ earphones_url }}" class="hover:text-white transition-colors">Wired Earphones</a></li>
-                  <li><a href="{{ earphones_url }}" class="hover:text-white transition-colors">Chrome Audio</a></li>
+                  <li><a href="{{ earphones_url | escape }}" class="hover:text-white transition-colors">Wired Earphones</a></li>
+                  <li><a href="{{ earphones_url | escape }}" class="hover:text-white transition-colors">Chrome Audio</a></li>
                 </ul>
               </div>
 
@@ -259,11 +257,11 @@
                 <span class="block border-b border-white/10 pb-2 font-display text-xs font-bold uppercase tracking-wider text-brand">WATCHES</span>
                 <ul class="mt-4 space-y-2.5 text-xs text-muted">
                   <li>
-                    <a href="{{ watches_url }}" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+                    <a href="{{ watches_url | escape }}" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
                       <span>W-01 Watch</span>
                     </a>
                   </li>
-                  <li><a href="{{ watches_url }}" class="hover:text-white transition-colors">Timepiece Vault</a></li>
+                  <li><a href="{{ watches_url | escape }}" class="hover:text-white transition-colors">Timepiece Vault</a></li>
                 </ul>
               </div>
 
@@ -283,7 +281,7 @@
 
         <a href="{{ all_url }}" class="hover:text-brand transition-colors">DROPS</a>
         <a href="{{ all_url }}" class="hover:text-brand transition-colors">SHOP ALL</a>
-        <a href="/#about" class="hover:text-brand transition-colors">ABOUT</a>
+        <a href="{{ routes.root_url }}#about" class="hover:text-brand transition-colors">ABOUT</a>
       </nav>
 
       <!-- UNIFIED ACTION CLUSTER -->
@@ -342,17 +340,17 @@
             <span class="text-[10px] text-muted uppercase font-bold tracking-widest block mb-2">→ DROP 01: Y2K HARDWARE</span>
             <ul class="space-y-2.5 pl-3 text-muted">
               <li><a href="{{ cyber_set_url }}" class="hover:text-white text-white font-bold">↳ 3-Piece Cyber Set</a></li>
-              <li><a href="{{ rings_url }}" class="hover:text-white">↳ Rings</a></li>
-              <li><a href="{{ chains_url }}" class="hover:text-white">↳ Chains</a></li>
-              <li><a href="{{ bracelets_url }}" class="hover:text-white">↳ Bracelets</a></li>
-              <li><a href="{{ keychains_url }}" class="hover:text-white">↳ Keychains</a></li>
-              <li><a href="{{ earphones_url }}" class="hover:text-white">↳ Chrome Audio</a></li>
-              <li><a href="{{ watches_url }}" class="hover:text-white">↳ Watches</a></li>
+              <li><a href="{{ rings_url | escape }}" class="hover:text-white">↳ Rings</a></li>
+              <li><a href="{{ chains_url | escape }}" class="hover:text-white">↳ Chains</a></li>
+              <li><a href="{{ bracelets_url | escape }}" class="hover:text-white">↳ Bracelets</a></li>
+              <li><a href="{{ keychains_url | escape }}" class="hover:text-white">↳ Keychains</a></li>
+              <li><a href="{{ earphones_url | escape }}" class="hover:text-white">↳ Chrome Audio</a></li>
+              <li><a href="{{ watches_url | escape }}" class="hover:text-white">↳ Watches</a></li>
             </ul>
           </div>
 
           <div class="border-t border-white/10 pt-3 space-y-2.5 text-bone">
-            <a href="/#about" class="block hover:text-brand">→ ABOUT</a>
+            <a href="{{ routes.root_url }}#about" class="block hover:text-brand">→ ABOUT</a>
             <a href="{{ size_guide_url }}" class="block hover:text-brand">→ SIZE GUIDE</a>
             <a href="{{ track_order_url }}" class="block hover:text-brand">→ TRACK ORDER</a>
             <a href="{{ routes.account_url }}" class="block hover:text-brand">→ ACCOUNT</a>
@@ -386,6 +384,8 @@
     <div class="w-full max-w-2xl mt-12">
       <span class="font-mono-tech text-[10px] uppercase tracking-widest text-brand block mb-2">// SEARCH</span>
       <form action="{{ routes.search_url }}" method="get" class="flex flex-col sm:flex-row gap-3">
+        <input type="hidden" name="type" value="product">
+        <input type="hidden" name="options[prefix]" value="last">
         <label for="rwnd-search-input" class="sr-only">Search products</label>
         <input
           type="search"

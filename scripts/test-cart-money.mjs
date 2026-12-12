@@ -22,7 +22,7 @@ function eq(actual, expected, label) {
 }
 
 /** Boot cart.js in an isolated fake browser and return its public surface. */
-function boot({ founderFee, threshold, cart } = {}) {
+function boot({ founderFee, cart } = {}) {
   const listeners = {};
   const el = () => ({
     classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
@@ -41,7 +41,6 @@ function boot({ founderFee, threshold, cart } = {}) {
   };
   const win = {
     RWND_FOUNDER_FEE: founderFee,
-    RWND_FREE_DELIVERY_THRESHOLD: threshold,
     matchMedia: () => ({ matches: false }),
     addEventListener() {},
     setTimeout: (fn) => fn && 0,
@@ -79,11 +78,7 @@ eq(pin.isMaduraiPin('6250011'), false, 'seven digits is not a PIN');
 eq(pin.isMaduraiPin(''), false, 'empty is not a PIN');
 eq(pin.isMaduraiPin(null), false, 'null is not a PIN');
 
-/* ------------------------------------------------------- free-delivery copy */
-// The threshold drives the progress bar in the cart; 999 rupees must be 99900
-// paise or every cart shows the wrong "add ₹X more" amount.
-const th = boot({ founderFee: 499, threshold: 999 });
-eq(typeof th.refresh, 'function', 'cart module exposes refresh');
+eq(typeof boot({ founderFee: 499 }).refresh, 'function', 'cart module exposes refresh');
 
 /* ------------------------------------------------------------------ report */
 if (failures.length) {
