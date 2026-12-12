@@ -28,7 +28,7 @@
 {% endif %}
 
 {%- comment -%} Category destinations use product search if their collection is missing. {%- endcomment -%}
-{% assign cyber_set_url = all_products['3-piece-y2k-cyber-set'].url | default: routes.all_products_collection_url %}
+{%- capture cyber_set_url -%}{%- render 'category-url', category: 'mystery' -%}{%- endcapture -%}
 {%- capture rings_url -%}{%- render 'category-url', category: 'rings' -%}{%- endcapture -%}
 {%- capture chains_url -%}{%- render 'category-url', category: 'chains' -%}{%- endcapture -%}
 {%- capture earphones_url -%}{%- render 'category-url', category: 'audio' -%}{%- endcapture -%}
@@ -293,7 +293,7 @@
   <h2 class="sr-only">Shop categories</h2>
   <div class="rwnd-tiles mx-auto grid max-w-7xl grid-cols-2 gap-0.5 lg:grid-cols-5">
     <!-- Tile 01: Mystery 3-Piece Set -->
-    <a href="{{ cyber_set_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+    <a href="{{ cyber_set_url | escape }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>VAULT</span></div>
       <div class="rwnd-tile-art absolute inset-0 z-[1]">
         <img src="{{ 'tile-mystery.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
@@ -630,7 +630,7 @@
         <span class="text-xl sm:text-2xl font-bold text-white group-hover:text-brand transition-colors">TYPE-C</span>
         <p class="mt-1 text-[10px] uppercase text-muted">Chrome Audio</p>
       </a>
-      <a href="{{ cyber_set_url }}" class="group border border-line bg-card p-4 transition-all hover:border-brand">
+      <a href="{{ cyber_set_url | escape }}" class="group border border-line bg-card p-4 transition-all hover:border-brand">
         <span class="text-xl sm:text-2xl font-bold text-brand">3-PIECE</span>
         <p class="mt-1 text-[10px] uppercase text-muted">Classified Mystery Vault</p>
       </a>
@@ -736,7 +736,7 @@
           data-img="{% if block.settings.image %}{{ block.settings.image | image_url: width: 900 }}{% endif %}"
           data-prod-title="{% if tagged_prod != blank %}{{ tagged_prod.title | escape }}{% elsif spotlight_product != blank %}{{ spotlight_product.title | escape }}{% else %}3-PIECE MYSTERY CYBER SET{% endif %}"
           data-prod-price="{% if tagged_prod != blank %}{% if tagged_prod.price_varies %}FROM {{ tagged_prod.price_min | money_without_trailing_zeros }}{% else %}{{ tagged_prod.price | money_without_trailing_zeros }}{% endif %}{% elsif spotlight_product != blank %}{% if spotlight_product.price_varies %}FROM {{ spotlight_product.price_min | money_without_trailing_zeros }}{% else %}{{ spotlight_product.price | money_without_trailing_zeros }}{% endif %}{% else %}SEE PRODUCT PAGE{% endif %}"
-          data-prod-url="{% if tagged_prod != blank %}{{ tagged_prod.url }}{% else %}{{ cyber_set_url }}{% endif %}"
+          data-prod-url="{% if tagged_prod != blank %}{{ tagged_prod.url }}{% else %}{{ cyber_set_url | escape }}{% endif %}"
           class="group relative aspect-square w-full overflow-hidden border border-line bg-surface text-left cursor-pointer hover:border-brand transition-all"
           {{ block.shopify_attributes }}
         >

@@ -43,19 +43,19 @@
         "type": "collection",
         "id": "category_audio_collection",
         "label": "Chrome Audio collection",
-        "info": "If unset, the theme uses a matching collection handle or product search."
+        "info": "Choose a collection, or leave blank to use the theme’s product or search fallback."
       },
       {
         "type": "collection",
         "id": "category_watches_collection",
         "label": "Watches collection",
-        "info": "If unset, the theme uses a matching collection handle or product search."
+        "info": "Choose a collection, or leave blank to use the theme’s product or search fallback."
       },
       {
         "type": "collection",
         "id": "category_keychains_collection",
         "label": "Keychains collection",
-        "info": "If unset, the theme uses a matching collection handle or product search."
+        "info": "Choose a collection, or leave blank to use the theme’s product or search fallback."
       }
     ]
   },
