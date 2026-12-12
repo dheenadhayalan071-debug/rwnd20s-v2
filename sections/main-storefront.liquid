@@ -19,8 +19,10 @@
 {% for product in archive_collection.products %}
   {% assign handle_down = product.handle | downcase %}
   {% assign title_down = product.title | downcase %}
-  {% if spotlight_product == blank and (handle_down contains 'cyber-set' or title_down contains 'cyber set') %}
-    {% assign spotlight_product = product %}
+  {% if spotlight_product == blank %}
+    {% if handle_down contains 'cyber-set' or title_down contains 'cyber set' %}
+      {% assign spotlight_product = product %}
+    {% endif %}
   {% endif %}
 {% endfor %}
 {% if spotlight_product == blank and archive_collection.products.size > 0 %}
@@ -503,12 +505,6 @@
     {% for product in archive_collection.products limit: 8 %}
       {%- capture p_cat -%}{%- render 'product-category', product: product -%}{%- endcapture -%}
       {%- assign p_cat = p_cat | strip -%}
-      {%- assign fallback_asset = 'chain-fallback.webp' -%}
-      {%- if p_cat == 'ring' -%}{%- assign fallback_asset = 'ring-fallback.webp' -%}{%- elsif p_cat == 'bracelet' -%}{%- assign fallback_asset = 'bracelet-fallback.webp' -%}{%- elsif p_cat == 'watch' -%}{%- assign fallback_asset = 'watch-fallback.webp' -%}{%- elsif p_cat == 'set' -%}{%- assign fallback_asset = 'hero-default.webp' -%}{%- endif -%}
-      {% assign is_bundle = false %}
-      {% if p_cat == 'set' %}{% assign is_bundle = true %}{% endif %}
-      {% assign is_one_of_one = false %}
-      {% if product.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
         {%- assign ph_cat = '316L STEEL' -%}
         {%- case p_cat -%}
           {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}
@@ -520,8 +516,6 @@
           {%- when 'keychain' -%}{%- assign ph_cat = 'KEYCHAIN' -%}
         {%- endcase -%}
 
-      {% assign is_watch = false %}
-      {% if p_cat == 'watch' %}{% assign is_watch = true %}{% endif %}
 
       <article data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}" class="rwnd-card group relative flex flex-col border border-line bg-surface transition-colors hover:border-brand">
         <div class="rwnd-media relative w-full overflow-hidden bg-card flex items-center justify-center">
@@ -821,7 +815,7 @@
     </div>
 
     <div class="aspect-square w-full bg-[#000000] flex items-center justify-center overflow-hidden border-b border-line">
-      <img id="rwnd-disp-img" src="" alt="Community Dispatch" width="900" height="600" class="h-full w-full object-cover hidden">
+      <img id="rwnd-disp-img" alt="Community Dispatch" width="900" height="600" class="h-full w-full object-cover hidden">
       <div id="rwnd-disp-empty" class="p-8 text-center text-xs uppercase text-muted">
         // FIT ARCHIVE PENDING UPLOAD — TAG @RWND20S TO CLAIM THIS SLOT
       </div>

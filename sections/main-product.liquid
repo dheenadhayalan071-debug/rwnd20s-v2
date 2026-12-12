@@ -5,12 +5,9 @@
   read the same string, so they can never drift apart into different wording.
 {%- endcomment -%}
 {%- assign d_add_text = 'ADD TO BAG' -%}
-{% assign title_key = product.title | downcase %}
 {%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
 {%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
-{% assign handle_key = product.handle | downcase %}
 
-{% assign tags_key = product.tags | join: ' ' | downcase %}
 
 {%- comment -%} Category comes from one shared snippet so the PDP, cards, search and filters can never disagree. {%- endcomment -%}
 {%- capture p_cat -%}{%- render 'product-category', product: product -%}{%- endcapture -%}
@@ -58,9 +55,6 @@
   {% assign is_necklace = true %}
 {% endif %}
 
-{%- comment -%} Category hardware shot, used only when the product has no media yet. {%- endcomment -%}
-{% assign pdp_fallback = 'chain-fallback.webp' %}
-{% if p_cat == 'ring' %}{% assign pdp_fallback = 'ring-fallback.webp' %}{% elsif p_cat == 'bracelet' %}{% assign pdp_fallback = 'bracelet-fallback.webp' %}{% endif %}
 
 {%- comment -%} NATIVE METAOBJECT REVIEWS CALCULATION {%- endcomment -%}
 {% assign meta_reviews = product.metafields.custom.reviews.value %}
