@@ -91,8 +91,6 @@
       {% for product in collection.products %}
         {%- capture p_cat -%}{%- render 'product-category', product: product -%}{%- endcapture -%}
         {%- assign p_cat = p_cat | strip -%}
-        {%- assign fallback_asset = 'chain-fallback.webp' -%}
-        {%- if p_cat == 'ring' -%}{%- assign fallback_asset = 'ring-fallback.webp' -%}{%- elsif p_cat == 'bracelet' -%}{%- assign fallback_asset = 'bracelet-fallback.webp' -%}{%- elsif p_cat == 'watch' -%}{%- assign fallback_asset = 'watch-fallback.webp' -%}{%- elsif p_cat == 'set' -%}{%- assign fallback_asset = 'hero-default.webp' -%}{%- endif -%}
         {% assign is_bundle = false %}
         {% assign is_watch = false %}
         {% assign is_one_of_one = false %}

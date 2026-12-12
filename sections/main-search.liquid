@@ -60,9 +60,6 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="rwnd-product-grid">
             {% for item in search.results %}
               {% if item.object_type == 'product' %}
-                {% assign p_title = item.title | downcase %}
-                {% assign p_handle = item.handle | downcase %}
-                {% assign p_tags = item.tags | join: ' ' | downcase %}
                 {%- capture p_cat -%}{%- render 'product-category', product: item -%}{%- endcapture -%}
                 {%- assign p_cat = p_cat | strip -%}
                 {% assign is_watch = false %}
@@ -71,8 +68,6 @@
                 {% if p_cat == 'audio' %}{% assign is_earphone = true %}{% endif %}
                 {% assign is_bundle = false %}
                 {% if p_cat == 'set' %}{% assign is_bundle = true %}{% endif %}
-                {% assign is_one_of_one = false %}
-                {% if item.tags contains 'one-of-one' %}{% assign is_one_of_one = true %}{% endif %}
                 {%- assign ph_cat = '316L STEEL' -%}
                     {%- case p_cat -%}
                       {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}

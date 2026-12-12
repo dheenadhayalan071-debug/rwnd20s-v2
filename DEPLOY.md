@@ -20,6 +20,20 @@ npm run check:css   # committed Tailwind build is reproducible
 CI runs all three on every push (`.github/workflows/theme.yml`) and must be
 green. If `check:css` fails, run `npm run build:css` and commit the result.
 
+### Shopify GitHub sync warnings
+
+Shopify's GitHub theme integration imports theme files, not repository tooling.
+Warnings that files such as `package.json`, `scripts/*.mjs`, or Markdown plans
+were ignored are expected: those files are for development and CI, not the
+storefront. They are not Liquid validation errors. Do not delete the checks to
+silence these warnings. A Liquid validation error is different: Shopify can leave
+that theme file unchanged while applying others, so correct the error and verify
+a subsequent sync succeeds before publishing.
+
+`npm run check:liquid` uses Shopify's Liquid parser on the theme's Liquid files,
+and CI runs it with regression fixtures and spotlight-selection tests. These
+checks reduce syntax regressions; they do not replace a real Shopify preview.
+
 ## 1. Push the theme
 
 ```bash
