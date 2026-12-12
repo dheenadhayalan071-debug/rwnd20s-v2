@@ -5,7 +5,7 @@
       <ol class="flex items-center gap-2 uppercase tracking-wider">
         <li><a href="{{ routes.root_url }}" class="hover:text-bone">BASE</a></li>
         <li>/</li>
-        <li class="text-bone font-bold">ARCHIVE JOURNAL // BLOG</li>
+        <li class="text-bone font-bold">JOURNAL</li>
       </ol>
     </nav>
 
@@ -13,13 +13,13 @@
     <div class="rwnd-masthead border-b border-line pb-8 mb-10">
       <div class="inline-flex items-center gap-2 rounded-none border border-line bg-surface px-3 py-1 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-bone">
         <span class="h-2 w-2 rounded-none bg-brand animate-pulse"></span>
-        SYSTEM LOGS & DROP DISPATCHES
+        THE LATEST
       </div>
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight mt-3 text-bone">
         {{ blog.title | default: 'ARCHIVE JOURNAL' }}
       </h1>
       <p class="mt-2 font-mono-tech text-xs sm:text-sm text-muted max-w-xl">
-        Official release notes, engineering logs, and community transmissions from the Madurai dispatch hub.
+        Drops, stories and updates from Madurai.
       </p>
     </div>
 
@@ -51,15 +51,15 @@
 
           <div class="mt-8 pt-4 border-t border-line flex items-center justify-between">
             <a href="{{ article.url }}" class="font-mono-tech text-xs font-bold uppercase tracking-wider text-bone flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-              READ TRANSMISSION →
+              READ MORE →
             </a>
             <span class="font-mono-tech text-[10px] text-muted">LOG #{{ forloop.index0 | plus: 101 }}</span>
           </div>
         </article>
       {% else %}
         <div class="col-span-full flex h-64 flex-col items-center justify-center text-center rounded-none border border-line bg-surface p-8 shadow-sm">
-          <p class="font-display text-base font-bold text-bone uppercase">NO TRANSMISSIONS LOGGED YET</p>
-          <p class="mt-1 text-xs text-muted">Check back soon for Drop 01 release notes and engineering logs.</p>
+          <p class="font-display text-base font-bold text-bone uppercase">NO POSTS YET</p>
+          <p class="mt-1 text-xs text-muted">Check back soon for updates.</p>
         </div>
       {% endfor %}
     </div>

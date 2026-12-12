@@ -19,3 +19,6 @@ node_modules/
 # Local static preview of the storefront (hero / tiles / cards), built from the
 # live section markup. Scratch output, not a theme asset.
 /preview-rwnd20s/
+
+# Local review deliverables can contain merchant inventory and must not be pushed.
+/deliverables/
