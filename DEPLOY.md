@@ -206,8 +206,10 @@ To use a licensed Druk Wide file instead:
 In the Shopify theme editor, open **Theme settings → Category links** and select
 the intended Chrome Audio, Watches and Keychains collections. Those selections
 are shared by the header, homepage and footer. If a selection is empty, the
-theme uses a matching conventional collection handle if available, otherwise a
-product search for that category. Search results depend on published products
+theme uses a matching conventional collection handle if available. Audio and
+watches then fall back to their known product pages; otherwise the theme uses
+a category-specific product search. The mystery tile links to the mystery
+product, or a search for it if unavailable. Search results depend on published products
 and their Shopify search indexing; check each link in a Shopify theme preview.
 
 Shipping prices remain controlled by Shopify's shipping and delivery settings.
