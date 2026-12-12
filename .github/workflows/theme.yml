@@ -35,6 +35,12 @@ jobs:
       - name: Spotlight selection tests
         run: npm run test:spotlight
 
+      - name: Catalog, navigation and press feedback tests
+        run: |
+          npm run test:catalog-pricing
+          npm run test:collection-navigation
+          npm run test:press-feedback
+
       # Structural checks: JSON/schema validity, asset_url targets, duplicate ids,
       # every Tailwind utility the markup uses, and CSV ↔ product-images parity.
       - name: Theme structure

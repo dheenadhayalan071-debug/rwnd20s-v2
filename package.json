@@ -9,7 +9,7 @@
     "check:theme": "node scripts/check-theme.mjs",
     "check:schema": "node scripts/check-structured-data.mjs",
     "test": "node scripts/test-cart-money.mjs",
-    "check": "npm run check:liquid && npm run check:theme && npm run check:motion && npm run test:preview && npm run check:structure && npm run check:schema && npm run test:motion && npm run test:marquee && npm run test:spotlight && npm -s test",
+    "check": "npm run check:liquid && npm run check:theme && npm run check:motion && npm run test:preview && npm run check:structure && npm run check:schema && npm run test:motion && npm run test:marquee && npm run test:spotlight && npm run test:collection-navigation && npm run test:catalog-pricing && npm run test:press-feedback && npm -s test",
     "check:motion": "node scripts/check-motion.mjs",
     "test:motion": "node scripts/test-motion.mjs",
     "test:marquee": "node scripts/test-marquee.mjs",
@@ -17,7 +17,10 @@
     "preview": "python3 scripts/mkpreview.py",
     "test:preview": "node scripts/test-preview.mjs",
     "check:liquid": "node scripts/check-liquid.mjs",
-    "test:spotlight": "node scripts/test-spotlight.mjs"
+    "test:spotlight": "node scripts/test-spotlight.mjs",
+    "test:collection-navigation": "node scripts/test-collection-navigation.mjs",
+    "test:catalog-pricing": "node scripts/test-catalog-pricing.mjs",
+    "test:press-feedback": "node scripts/test-press-feedback.mjs"
   },
   "devDependencies": {
     "@shopify/liquid-html-parser": "2.12.3",

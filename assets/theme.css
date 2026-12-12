@@ -2100,7 +2100,7 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   .rwnd-cta--ghost:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.45); }
 }
 .rwnd-cta--split { justify-content: space-between; }
-.rwnd-cta--split > span:last-child { letter-spacing: 0.04em; font-weight: 700; }
+.rwnd-cta--split > span:nth-child(2) { letter-spacing: 0.04em; font-weight: 700; }
 .rwnd-cta--sm { min-height: 46px; font-size: 11px; letter-spacing: 0.1em; padding: 0.6rem 0.9rem; }
 .rwnd-cta--lg { min-height: 60px; font-size: 14px; }
 .rwnd-cta--full { width: 100%; }
@@ -2147,7 +2147,10 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   z-index: 0;
   animation: rwnd-ripple-out 0.42s ease-out forwards;
 }
-.rwnd-cta > * { position: relative; z-index: 1; }
+/* Keep the decorative ripple out of the flex layout. The previous broad
+   child rule also made the ripple relative, expanding the button on touch. */
+.rwnd-cta > :not(.rwnd-ripple) { position: relative; z-index: 1; }
+.rwnd-cta > .rwnd-ripple { position: absolute; z-index: 0; }
 @keyframes rwnd-ripple-out {
   to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
 }
@@ -2467,3 +2470,22 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
 }
 .no-js [data-stage="hero"] { height: auto !important; }
 .no-js [data-stage="hero"] .rwnd-stage-pin { position: relative; height: 100svh; }
+
+/* Compact shopping navigation: filters scroll away on phones instead of
+   covering the grid. On desktop they remain beneath the persistent header. */
+#rwnd-sticky-filter-bar { position: static; }
+.rwnd-filter-tabs { min-width: 0; flex-wrap: nowrap; overscroll-behavior-inline: contain; }
+.rwnd-filter-tabs .rwnd-filter-btn { flex: 0 0 auto; min-height: 44px; }
+@media (min-width: 1024px) {
+  #rwnd-sticky-filter-bar { position: sticky; top: 56px; }
+}
+/* The wide display face needs room: avoid splitting short category names on
+   phones, while allowing exceptionally long unbroken words to wrap if needed. */
+.rwnd-cinematic .rwnd-masthead h1 { overflow-wrap: break-word; }
+@media (max-width: 639px) {
+  .rwnd-cinematic .rwnd-masthead h1 { font-size: clamp(1.7rem, 7vw, 2.7rem); }
+}
+/* Align the desktop mega menu with the viewport and remove the hover gap. */
+@media (min-width: 1024px) {
+  .site-header #rwnd-mega-menu { position: fixed; top: 56px; left: 50%; width: min(900px, calc(100vw - 32px)); }
+}

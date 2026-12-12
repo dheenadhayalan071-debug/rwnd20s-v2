@@ -6,7 +6,7 @@
       <ol class="flex items-center gap-2 uppercase tracking-[0.12em]">
         <li><a href="{{ routes.root_url }}" class="hover:text-bone transition-colors">BASE</a></li>
         <li class="text-line">/</li>
-        <li class="text-bone font-bold">SEARCH VAULT</li>
+        <li class="text-bone font-bold">SEARCH</li>
       </ol>
     </nav>
 
@@ -14,15 +14,15 @@
     <div class="rwnd-masthead border-b border-line pb-8 mb-8">
       <div class="inline-flex items-center gap-2 border border-brand/60 bg-surface px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ice rounded-none mb-3">
         <span class="h-1.5 w-1.5 bg-brand animate-pulse"></span>
-        RWND20S.SYS // QUERY ENGINE
+        FIND YOUR NEXT FAVE
       </div>
       <h1 class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-bone">
-        SEARCH ARCHIVE
+        SEARCH
       </h1>
 
       {% if search.performed %}
         <p class="mt-2 font-mono-tech text-xs sm:text-sm text-muted">
-          Query results for: <strong class="text-bone">"{{ search.terms | escape }}"</strong>
+          Results for: <strong class="text-bone">"{{ search.terms | escape }}"</strong>
         </p>
       {% endif %}
 
@@ -42,7 +42,7 @@
           type="submit"
           class="h-14 border border-brand bg-brand px-8 font-mono-tech text-xs font-bold uppercase tracking-widest text-bone hover:bg-brand-dark transition-all rounded-none cursor-pointer"
         >
-          SEARCH //
+          SEARCH
         </button>
       </form>
     </div>
@@ -81,11 +81,7 @@
 
 
                 {% assign search_saving = 0 %}
-                {% if item.price_varies %}
-                  {% if item.compare_at_price_min > item.price_min %}
-                    {% assign search_saving = item.compare_at_price_min | minus: item.price_min %}
-                  {% endif %}
-                {% elsif item.compare_at_price > item.price %}
+                {% if item.has_only_default_variant and item.compare_at_price > item.price %}
                   {% assign search_saving = item.compare_at_price | minus: item.price %}
                 {% endif %}
 
@@ -132,7 +128,7 @@
 
                     <div class="rwnd-card-body flex flex-1 flex-col">
                       <p class="font-mono-tech text-[10px] uppercase font-bold tracking-[0.12em] text-muted">
-                        {% if is_bundle %}<span class="text-brand">MYSTERY VAULT · </span>{% elsif is_watch %}<span class="text-brand">PRE-ORDER · </span>{% elsif is_earphone %}<span class="text-brand">TYPE-C AUDIO · </span>{% elsif p_cat == 'keychain' %}<span class="text-brand">HARDWARE CHARM · </span>{% endif %}
+                        {% if is_bundle %}<span class="text-brand">MYSTERY SET · </span>{% elsif is_watch %}<span class="text-brand">WATCH · </span>{% elsif is_earphone %}<span class="text-brand">TYPE-C AUDIO · </span>{% elsif p_cat == 'keychain' %}<span class="text-brand">HARDWARE CHARM · </span>{% endif %}
                         {% case p_cat %}
                           {% when 'watch' %}TIMEPIECES
                           {% when 'set' %}JEWELRY SETS
@@ -162,11 +158,12 @@
                       side, which is three competing buttons on a search result.
                     {%- endcomment -%}
                     <div class="shrink-0">
-                      {% if item.price_varies %}
+                      {% unless item.has_only_default_variant %}
                         <a href="{{ item.url }}" class="rwnd-cta rwnd-cta--ghost rwnd-cta--sm">
                           VIEW OPTIONS
                         </a>
-                      {% elsif item.available %}
+                      {% else %}
+                        {% if item.available %}
                         <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data">
                           <input type="hidden" name="id" value="{{ item.selected_or_first_available_variant.id }}">
                           <button
@@ -178,11 +175,10 @@
                             + ADD TO BAG
                           </button>
                         </form>
-                      {% else %}
-                        <button type="button" disabled class="rwnd-cta rwnd-cta--sm">
-                          SOLD OUT
-                        </button>
-                      {% endif %}
+                        {% else %}
+                          <button type="button" disabled class="rwnd-cta rwnd-cta--sm">SOLD OUT</button>
+                        {% endif %}
+                      {% endunless %}
                     </div>
                   </div>
                 </article>
@@ -191,10 +187,10 @@
           </div>
         {% else %}
           <div data-reveal class="flex min-h-[260px] flex-col items-center justify-center text-center border border-line bg-surface p-8 rounded-none">
-            <p class="font-display text-base font-bold text-bone uppercase tracking-wider">NO ARTIFACTS MATCHED YOUR QUERY</p>
+            <p class="font-display text-base font-bold text-bone uppercase tracking-wider">NO MATCHES YET</p>
             <p class="mt-2 text-xs text-muted font-mono-tech">Check keywords like 'chains', 'rings', 'bracelets', 'pendants', or 'earphones'.</p>
             <a href="{{ routes.all_products_collection_url }}" class="rwnd-cta mt-6">
-              BROWSE FULL DROP 01 ARCHIVE →
+              SHOP ALL →
             </a>
           </div>
         {% endif %}

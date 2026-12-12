@@ -6,8 +6,8 @@
 <section data-reveal class="relative mx-auto w-full max-w-7xl px-4 py-8 font-mono-tech text-bone sm:px-6 sm:py-12 sm:pb-12 lg:px-8{% if cart.item_count > 0 %} pb-28{% endif %}">
   <header class="rwnd-masthead rwnd-masthead--split mb-8 flex items-end justify-between border-b border-line pb-4">
     <div>
-      <span class="text-[10px] font-bold uppercase tracking-widest text-brand block">// ARCHIVE ORDER MANIFEST</span>
-      <h1 class="mt-1 font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-bone">YOUR HARDWARE BAG</h1>
+      <span class="text-[10px] font-bold uppercase tracking-widest text-brand block">// YOUR BAG</span>
+      <h1 class="mt-1 font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-bone">YOUR BAG</h1>
     </div>
     <a href="{{ routes.all_products_collection_url }}" class="border border-line bg-surface px-4 py-2 font-mono-tech text-xs uppercase tracking-wider text-bone transition-colors hover:border-brand hover:text-brand">
       + ADD MORE PIECES
@@ -19,11 +19,11 @@
     <div id="rwnd-main-cart-items" class="lg:col-span-8 flex min-w-0 flex-col gap-4" aria-live="polite">
       {% if cart.item_count == 0 %}
         <div data-reveal class="flex min-h-[300px] flex-col items-center justify-center border border-line bg-surface p-8 text-center">
-          <span class="text-[10px] font-bold uppercase tracking-widest text-brand">// TRANSMISSION SILENT</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-brand">// NOTHING HERE YET</span>
           <p class="mt-2 font-display text-xl font-bold uppercase tracking-wider text-bone">BAG'S EMPTY</p>
-          <p class="mt-1 font-mono-tech text-xs text-muted">Grab Drop 01 — or sit in silence. Your call.</p>
+          <p class="mt-1 font-mono-tech text-xs text-muted">Your next favourite is waiting.</p>
           <a href="{{ routes.all_products_collection_url }}" class="mt-6 inline-flex h-12 items-center justify-center border border-brand bg-brand px-8 font-mono-tech text-xs font-bold uppercase tracking-widest text-bone transition-all hover:bg-brand-dark">
-            EXPLORE ARCHIVE →
+            SHOP THE DROP →
           </a>
         </div>
       {% else %}
@@ -241,7 +241,7 @@
         </a>
 
         <p class="mt-2 font-mono-tech text-[9px] uppercase tracking-wider text-muted">
-          Checkout is authoritative — final prices, discounts, shipping and COD are calculated by Shopify at checkout. ESTIMATED TOTAL is indicative.
+          Estimated total only. Final prices, discounts, shipping and COD are calculated at checkout.
         </p>
 
         <!-- Monochrome Vector Trust Row -->
