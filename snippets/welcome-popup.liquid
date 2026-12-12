@@ -31,18 +31,18 @@
       {%- if form.posted_successfully? -%}
         <div id="welcome-success-state" class="border border-brand bg-surface p-5 text-center space-y-2.5">
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-white leading-none">
-            DISPATCH<br>ACCESS GRANTED.
+            YOU’RE<br>IN.
           </h2>
           <div class="inline-block bg-brand px-3 py-1 font-mono-tech text-sm font-extrabold tracking-widest text-white">
             RWND10
           </div>
-          <p class="text-[10px] text-muted">Use code RWND10 at checkout. It is validated against your cart by Shopify.</p>
+          <p class="text-[10px] text-muted">Use RWND10 at checkout. Shopify checks if it applies to your cart.</p>
           <a
             href="{{ routes.all_products_collection_url }}"
             id="welcome-shop-now"
             class="mt-2 block w-full text-center font-mono-tech text-xs font-bold uppercase tracking-wider text-white underline cursor-pointer"
           >
-            [ ENTER THE ARCHIVE ]
+            SHOP THE DROP →
           </a>
         </div>
       {%- else -%}
@@ -51,7 +51,7 @@
         </h2>
 
         <p class="mt-3 text-xs sm:text-sm text-muted leading-relaxed">
-          Sign up for exclusive Drop 01 archive dispatches and restocks. New subscribers receive the RWND10 welcome code.
+          Get drop alerts, restocks and the RWND10 welcome code.
         </p>
 
         <div class="mt-5 text-left">
@@ -174,7 +174,7 @@
         if (!sessionStorage.getItem(SESSION_KEY) && !openTimer) {
           openTimer = window.setTimeout(() => {
             openModal();
-            showToast('DISPATCH ACCESS GRANTED', 'USE CODE RWND10 AT CHECKOUT');
+            showToast('YOU’RE IN', 'USE CODE RWND10 AT CHECKOUT');
           }, 400);
         }
         return;
@@ -182,7 +182,7 @@
       if (errorState) {
         // The native submit came back with errors — tell the user what happened.
         window.setTimeout(() => {
-          showToast('TRANSMISSION FAILED', 'CHECK EMAIL AND TRY AGAIN');
+          showToast('SOMETHING WENT WRONG', 'CHECK EMAIL AND TRY AGAIN');
         }, 50);
         if (!sessionStorage.getItem(SESSION_KEY) && !openTimer) {
           openTimer = window.setTimeout(openModal, 300);
@@ -203,7 +203,7 @@
       sessionStorage.setItem(SESSION_KEY, 'true');
       // Let the native navigation to the archive proceed.
       event.preventDefault();
-      showToast('ENTERING THE ARCHIVE', 'RWND10 SAVED TO THIS DEVICE');
+      showToast('LET’S SHOP', 'RWND10 SAVED TO THIS DEVICE');
       window.location.href = shopNowBtn.getAttribute('href') || '/collections/all';
     });
     modal.addEventListener('click', (event) => {

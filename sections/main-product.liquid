@@ -5,12 +5,9 @@
   read the same string, so they can never drift apart into different wording.
 {%- endcomment -%}
 {%- assign d_add_text = 'ADD TO BAG' -%}
-{% assign title_key = product.title | downcase %}
 {%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
 {%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
-{% assign handle_key = product.handle | downcase %}
 
-{% assign tags_key = product.tags | join: ' ' | downcase %}
 
 {%- comment -%} Category comes from one shared snippet so the PDP, cards, search and filters can never disagree. {%- endcomment -%}
 {%- capture p_cat -%}{%- render 'product-category', product: product -%}{%- endcapture -%}
@@ -58,9 +55,6 @@
   {% assign is_necklace = true %}
 {% endif %}
 
-{%- comment -%} Category hardware shot, used only when the product has no media yet. {%- endcomment -%}
-{% assign pdp_fallback = 'chain-fallback.webp' %}
-{% if p_cat == 'ring' %}{% assign pdp_fallback = 'ring-fallback.webp' %}{% elsif p_cat == 'bracelet' %}{% assign pdp_fallback = 'bracelet-fallback.webp' %}{% endif %}
 
 {%- comment -%} NATIVE METAOBJECT REVIEWS CALCULATION {%- endcomment -%}
 {% assign meta_reviews = product.metafields.custom.reviews.value %}
@@ -555,8 +549,7 @@
         </a>
         <div class="pdp-status-chips">
           <span class="tech-chip tech-chip--red">DROP 01</span>
-          <span class="tech-chip">{% if is_earphone %}TYPE-C DAC{% elsif is_watch %}ANALOG-DIGITAL{% elsif is_bundle %}3-PIECE HARDWARE{% else %}316L SURGICAL STEEL{% endif %}</span>
-          <span class="tech-chip">ADJUSTABLE FIT</span>
+          <span class="tech-chip">{% if is_earphone %}AUDIO{% elsif is_watch %}WATCH{% elsif is_bundle %}3-PIECE SET{% else %}ACCESSORIES{% endif %}</span>
         </div>
       </div>
 
@@ -577,7 +570,7 @@
                 {% for i in (1..5) %}{% if i <= avg_r %}<span class="text-brand">★</span>{% else %}<span class="text-[#3A3A3F]">☆</span>{% endif %}{% endfor %}
               </span>
               <span class="font-mono-tech text-[11px] uppercase text-white">
-                {{ avg_display }} <span class="text-muted">({{ review_count }} TRANSMISSIONS)</span>
+                {{ avg_display }} <span class="text-muted">({{ review_count }} REVIEWS)</span>
               </span>
             </a>
           {% endif %}
@@ -668,7 +661,7 @@
         <!-- SPECIFICATION & VARIANT SELECTOR -->
         <div class="variant-section">
           <div class="variant-header">
-            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-muted">SELECT SPECIFICATION:</span>
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-muted">CHOOSE AN OPTION:</span>
             <button type="button" onclick="openSizeGuideModal(event)" class="size-guide-link font-mono-tech text-[11px] uppercase" id="OpenSizeGuide">
               SIZE MATRIX [?]
             </button>
@@ -702,7 +695,7 @@
                 <input type="radio" name="specification" value="{{ current_variant.title | escape }}" checked class="chip-input">
                 <span class="chip-pip"></span>
                 <span class="chip-label">
-                  {% if is_earphone %}TYPE-C // DIGITAL DAC{% else %}SILVER // 316L SURGICAL STEEL{% endif %}
+                  STANDARD
                 </span>
                 <span class="chip-tag font-mono-tech">{% if current_variant.available %}IN VAULT{% else %}SOLD OUT{% endif %}</span>
               </label>
@@ -881,7 +874,7 @@
           onclick="openRwndReviewModal()"
           class="mt-4 inline-flex h-11 items-center border border-white/15 bg-transparent px-4 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-muted hover:border-brand hover:text-brand transition-colors cursor-pointer"
         >
-          + OWN THIS PIECE? LOG A TRANSMISSION
+          + OWN IT? LEAVE A REVIEW
         </button>
       {% endif %}
 
@@ -889,50 +882,24 @@
       <div class="flex flex-col">
         <details class="accordion-item" open>
           <summary class="accordion-trigger">
-            <span>HARDWARE SPECIFICATIONS</span>
+            <span>PRODUCT DETAILS</span>
             <span class="accordion-icon">+</span>
           </summary>
           <div class="pb-4">
             {% if product.description != blank %}
               <div class="font-sans text-sm text-muted leading-relaxed mb-3">{{ product.description }}</div>
             {% endif %}
-            <table class="specs-table">
-              <tr>
-                <td>MATERIAL</td>
-                <td>{% if is_earphone %}High-Density Alloy + Braided Shielding{% else %}316L Surgical Grade Solid Stainless Steel{% endif %}</td>
-              </tr>
-              <tr>
-                <td>COATING</td>
-                <td>Vacuum PVD High-Polish Chrome (Zero fading)</td>
-              </tr>
-              <tr>
-                <td>FIT PROFILE</td>
-                <td>
-                  {%- if is_ring -%}Open-band adjustable (one size fits most)
-                  {%- elsif is_bracelet -%}Adjustable clasp + extender links
-                  {%- elsif is_necklace -%}50 cm chain + 5 cm extender
-                  {%- elsif is_watch -%}Standard 22 cm strap
-                  {%- elsif is_earphone -%}In-ear, 1.2 m braided cable
-                  {%- elsif is_bundle -%}Mixed fit — see the included pieces
-                  {%- else -%}Universal Adjustable / Free Size
-                  {%- endif -%}
-                </td>
-              </tr>
-              <tr>
-                <td>HYPOALLERGENIC</td>
-                <td>100% Nickel &amp; Lead-Free (Zero skin greening)</td>
-              </tr>
-            </table>
+
           </div>
         </details>
 
         <details class="accordion-item">
           <summary class="accordion-trigger">
-            <span>SHIPPING &amp; DISPATCH PROTOCOL</span>
+            <span>SHIPPING</span>
             <span class="accordion-icon">+</span>
           </summary>
           <div class="pb-4 font-sans text-sm text-muted leading-relaxed space-y-1.5">
-            <p>All orders are packed in sealed security poly-mailers and dispatched directly from our Madurai fulfillment hub within 24 hours.</p>
+            <p>Orders ship from Madurai in sealed mailers within 24 hours.</p>
             <ul class="list-disc pl-4 space-y-1">
               <li><strong class="text-white">South India:</strong> Delivered in 48–72 hours.</li>
               <li><strong class="text-white">Rest of India:</strong> Delivered in 3–5 business days.</li>
@@ -948,9 +915,9 @@
           </summary>
           <div class="pb-4 font-sans text-sm text-muted leading-relaxed">
             <p>
-              {% if is_bundle %}Due to heavy discounting on Mystery Blind Drops, items cannot be swapped for personal aesthetic preference. {% endif %}
-              If any piece arrives damaged, defective, or incorrect, we offer a <strong class="text-white">100% free immediate replacement</strong>. 
-              Simply ping our WhatsApp support desk with your order number and uncut unboxing video within 48 hours of delivery.
+              {% if is_bundle %}Mystery Blind Drops cannot be swapped for personal preference due to heavy discounting. {% endif %}
+              If your order arrives damaged, defective or incorrect, get a <strong class="text-white">free replacement</strong>.
+              Message us on WhatsApp with your order number and uncut unboxing video within 48 hours of delivery.
             </p>
           </div>
         </details>
@@ -964,7 +931,7 @@
     <!-- COMPLETE THE LOOK -->
     <section class="mt-16 border-t border-white/10 pt-12">
       <div class="mb-6">
-        <span class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-brand block">// SYNERGISTIC ARCHIVE</span>
+        <span class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-brand block">// COMPLETE THE LOOK</span>
         <h2 class="font-display text-xl sm:text-2xl font-black uppercase text-white mt-1">COMPLETE THE LOOK</h2>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -995,7 +962,7 @@
     <section id="reviews" class="mt-16 border border-brand/40 border-t-2 border-t-brand bg-[#0D0D10] p-5 sm:p-8 shadow-[0_0_40px_rgba(255,0,51,0.08)]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5 mb-6">
         <div>
-          <span class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-brand block">// OPERATOR TRANSMISSIONS</span>
+          <span class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-brand block">// REVIEWS</span>
           <h2 class="font-display text-xl sm:text-2xl font-black uppercase text-white mt-1">FIELD VERIFIED LOGS</h2>
         </div>
         <button
@@ -1003,7 +970,7 @@
           onclick="openRwndReviewModal()"
           class="h-11 border border-brand bg-brand px-4 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-white hover:bg-brand-dark transition-colors cursor-pointer"
         >
-          + LOG TRANSMISSION
+          + WRITE A REVIEW
         </button>
       </div>
 
@@ -1015,7 +982,7 @@
             <div class="score-stars">
               {% assign avg_r = rating_sum | divided_by: review_count | round %}
               <span class="stars" aria-label="{{ avg_display }} out of 5 stars">{% for i in (1..5) %}{% if i <= avg_r %}★{% else %}<span class="text-[#3A3A3F]">☆</span>{% endif %}{% endfor %}</span>
-              <span class="mono-tag text-muted">{{ review_count }} TRANSMISSIONS</span>
+              <span class="mono-tag text-muted">{{ review_count }} REVIEWS</span>
             </div>
           {% else %}
             <span class="mono-tag text-muted">NO APPROVED REVIEWS YET</span>
@@ -1061,7 +1028,7 @@
   <div class="relative my-auto w-full max-w-lg border border-brand border-t-2 bg-[#0D0D10] p-5 sm:p-7 shadow-[0_0_50px_rgba(255,0,51,0.2)]">
     <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-5">
       <div>
-        <span class="font-mono-tech text-[10px] uppercase text-brand block">// FIELD TRANSMISSION TERMINAL</span>
+        <span class="font-mono-tech text-[10px] uppercase text-brand block">// YOUR REVIEW</span>
         <h3 class="font-display text-base sm:text-lg font-bold uppercase text-white mt-0.5 truncate max-w-[260px] sm:max-w-sm">REVIEW: {{ product.title | escape }}</h3>
       </div>
       <button type="button" onclick="closeRwndReviewModal()" class="h-11 w-11 border border-white/10 bg-surface text-xs font-bold text-muted hover:border-brand hover:text-brand cursor-pointer">✕</button>
@@ -1311,7 +1278,7 @@
     } catch (error) {
       statusEl.innerHTML = '';
       const line = document.createElement('span');
-      line.textContent = '✕ ' + (error.message || 'TRANSMISSION ERROR — TRY AGAIN');
+      line.textContent = '✕ ' + (error.message || 'SOMETHING WENT WRONG — TRY AGAIN');
       const fallback = document.createElement('a');
       // product.title is injected with | json so a quote or backslash in the
       // title cannot break out of this string literal.

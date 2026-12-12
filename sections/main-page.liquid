@@ -14,9 +14,9 @@
     <!-- Page Container (Strict 0px Obsidian Panel) -->
     <div class="border border-line bg-surface p-6 sm:p-12 shadow-2xl relative rounded-none">
       
-      <div class="border-b border-line pb-6 mb-8">
+      <div class="rwnd-masthead border-b border-line pb-6 mb-8">
         <span class="inline-block font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] bg-card text-ice px-3 py-1 border border-line rounded-none">
-          OFFICIAL ARCHIVE DOC // RWND20S.SYS
+          RWND20S
         </span>
         <h1 class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-bone mt-3">
           {{ page.title | escape }}
@@ -28,17 +28,17 @@
         {% if page.content != blank %}
           {{ page.content }}
         {% else %}
-          <p class="text-muted">No content specified for this archive specification yet.</p>
+          <p class="text-muted">Nothing here yet.</p>
         {% endif %}
       </div>
 
       <!-- Action Footer -->
       <div class="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <a href="{{ routes.root_url }}" class="inline-flex h-14 items-center justify-center border border-brand bg-brand px-6 font-mono-tech text-xs font-bold text-bone uppercase tracking-widest hover:bg-brand-dark transition-all rounded-none">
-          RETURN TO BASE
+          BACK HOME
         </a>
         <a href="{{ routes.all_products_collection_url }}" class="inline-flex h-14 items-center justify-center border border-line bg-card px-6 font-mono-tech text-xs font-bold text-bone uppercase tracking-widest hover:border-ice transition-all rounded-none">
-          EXPLORE ARCHIVE →
+          SHOP THE DROP →
         </a>
       </div>
 

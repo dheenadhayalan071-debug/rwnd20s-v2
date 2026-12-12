@@ -23,7 +23,7 @@ ASSETS = OUT / "assets"
 COPY = [
     "assets/tailwind.css", "assets/theme.css", "assets/theme.js", "assets/cart.js",
     "assets/lenis.css", "assets/lenis.min.js", "assets/motion.js",
-    "assets/hero-layer-far.webp", "assets/hero-layer-near.webp", "assets/hero-layer-foreground.webp",
+    "assets/ambient-red-moon.jpg", "assets/hero-layer-far.webp", "assets/hero-layer-near.webp", "assets/hero-layer-foreground.webp",
     "assets/tile-mystery.webp", "assets/tile-chains.webp", "assets/tile-audio.webp",
     "assets/tile-timepieces.webp", "assets/tile-keychains.webp",
 ]
@@ -67,12 +67,12 @@ def resolve_images(src: str) -> str:
 def resolve_settings(src: str) -> str:
     """section.settings.x | default: 'y'  ->  y"""
     src = re.sub(
-        r"\{\{-?\s*[^{}]*?(?:section\.settings|settings)\.[a-z_]+\s*\|\s*default:\s*'([^']*)'\s*-?\}\}",
+        r"\{\{-?\s*[^{}]*?(?:section\.settings|settings)\.[a-z_][a-z_0-9]*\s*\|\s*default:\s*'([^']*)'\s*-?\}\}",
         lambda m: m.group(1),
         src,
     )
     # Any settings reference with no default: blank, but never leave the braces.
-    src = re.sub(r"\{\{-?\s*[^{}]*?(?:section\.settings|settings)\.[a-z_]+[^{}]*?-?\}\}", "", src)
+    src = re.sub(r"\{\{-?\s*[^{}]*?(?:section\.settings|settings)\.[a-z_][a-z_0-9]*[^{}]*?-?\}\}", "", src)
     return src
 
 
@@ -80,6 +80,8 @@ def strip_control(src: str) -> str:
     """Drop control tags, keep their contents. Never delete a whole branch."""
     src = re.sub(r"\{%-?\s*schema\s*-?%\}[\s\S]*?\{%-?\s*endschema\s*-?%\}", "", src)
     src = re.sub(r"\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}", "", src)
+    # Captures are assignments, not visible page content (for example srcset).
+    src = re.sub(r"\{%-?\s*capture\b[^%]*%\}[\s\S]*?\{%-?\s*endcapture\s*-?%\}", "", src)
     # for-loops: there is no data in a static preview, so drop the loop body
     # rather than emit one card with empty fields repeated zero times.
     src = re.sub(r"\{%-?\s*for\b[^%]*%\}[\s\S]*?\{%-?\s*endfor\s*-?%\}", "", src)
@@ -104,71 +106,38 @@ CARD_DATA = [
 
 
 def build_cards(source: str) -> str:
+    """Populate the theme's card classes with labelled sample products.
+
+    A real Liquid render chooses a single image, price and CTA branch. For this
+    static preview, construct those branches explicitly rather than stripping
+    all Liquid conditionals and displaying all variants at once.
     """
-    Render the storefront's *actual* product card, not a hand-drawn imitation.
+    def classes(pattern: str) -> str:
+        match = re.search(pattern, source)
+        if not match:
+            raise ValueError("Storefront card structure changed; update the preview")
+        return match.group(1)
 
-    The previous version wrote its own markup, so it kept showing the old
-    double-border card with inline price spans long after the template had moved
-    to .rwnd-card and .rwnd-price-was. A preview that disagrees with the
-    template is worse than no preview: it hides exactly the regressions it
-    exists to catch.
-    """
-    m = re.search(r"<article data-reveal[\s\S]*?</article>", source)
-    if not m:
-        return ""
-    card = m.group(0)
-
-    # Strip Liquid *tags* only — never the content between them. Deleting
-    # whole {% if %}..{% endif %} blocks removed the <h3> title with them.
-    card = re.sub(
-        r"\{%-?\s*(if|elsif|else|endif|unless|endunless|for|endfor|assign|capture"
-        r"|endcapture|comment|endcomment|case|when|endcase)\b[^%]*?%\}",
-        "",
-        card,
-    )
-    card = re.sub(
-        r"\{\{[\s\S]*?\}\}",
-        "",
-        card,
-    )
-
-    # Stripping tags instead of blocks means every branch of the CTA survives,
-    # so a card would show VIEW OPTIONS *and* SOLD OUT *and* ADD TO BAG at once.
-    # A real render picks one; keep the first and drop the rest.
-    ctas = list(re.finditer(r"<a[^>]*rwnd-cta[^>]*>[\s\S]*?</a>|<button[^>]*rwnd-cta[^>]*>[\s\S]*?</button>", card))
-    for extra in reversed(ctas[1:]):
-        card = card[: extra.start()] + card[extra.end():]
-
-    # The surviving branch is whichever came first in the template — usually the
-    # ghost VIEW OPTIONS. The preview has no cart, so show the button a shopper
-    # would actually press.
-    card = re.sub(
-        r'(<a[^>]*rwnd-cta[^>]*>)[\s\S]*?(</a>|<\/button>)',
-        r'\1<span>+ ADD TO BAG</span>\2',
-        card,
-        count=1,
-    )
-    card = re.sub(r'rwnd-cta--ghost', 'rwnd-cta--lg', card, count=1)
-
-
-    out = ['<div class="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-3 py-8 sm:grid-cols-4">']
+    article = classes(r'<article[^>]*class="([^"]*rwnd-card[^"]*)"')
+    media = classes(r'<div class="([^"]*rwnd-media relative[^"]*)"')
+    body = classes(r'<div class="([^"]*rwnd-card-body[^"]*)"')
+    title_class = classes(r'<h3 class="([^"]*rwnd-card-title[^"]*)"')
+    price_class = classes(r'<div class="([^"]*rwnd-price-row[^"]*)"')
+    cards = []
     for i, (title, price, was, img, save) in enumerate(CARD_DATA):
-        c = card
-        c = c.replace('style="--i: "', f'style="--i:{i % 4}"')
-        c = re.sub(r'<img[^>]*>', f'<img src="assets/{img}" alt="{title}" width="600" height="750" '
-                                  f'loading="lazy" class="rwnd-media-img h-full w-full object-contain">', c, count=1)
-        # title + price + badge
-        c = re.sub(r'(<h3[^>]*>)\s*<a[^>]*></a>', rf'\1<a href="#!">{title}</a>', c, count=1)
-        c = re.sub(r'(<span>)\s*(</span>)', rf'\1{price}\2', c, count=1)
-        c = re.sub(r'(<span class="rwnd-price-was">)\s*(</span>)', rf'\1{was}\2', c, count=1)
-        if save:
-            c = re.sub(r'<span class="rwnd-badge rwnd-badge--save">\s*</span>',
-                       f'<span class="rwnd-badge rwnd-badge--save">{save}</span>', c)
-        else:
-            c = re.sub(r'<div class="rwnd-badges">[\s\S]*?</div>', "", c, count=1)
-        out.append(c)
-    out.append("</div>")
-    return "".join(out)
+        badge = (f'<div class="rwnd-badges"><span class="rwnd-badge rwnd-badge--save">{save}</span></div>' if save else '')
+        cards.append(
+            f'<article data-reveal style="--i:{i % 4}" class="{article}">'
+            f'<div class="{media}"><a href="#!" class="flex h-full w-full items-center justify-center">'
+            f'<img src="assets/{img}" alt="{title}" width="600" height="750" loading="lazy" '
+            f'class="rwnd-media-img h-full w-full object-contain"></a>{badge}</div>'
+            f'<div class="{body}"><div><h3 class="{title_class}"><a href="#!">{title}</a></h3>'
+            f'<div class="{price_class}"><span>{price}</span>'
+            f'<span class="rwnd-price-was">{was}</span></div></div>'
+            '<button type="button" class="rwnd-cta rwnd-cta--sm mt-3">+ ADD TO BAG</button>'
+            '</div></article>'
+        )
+    return "".join(cards)
 
 
 def main() -> None:
@@ -179,6 +148,13 @@ def main() -> None:
 
     src = (ROOT / "sections/main-storefront.liquid").read_text()
 
+    # The preview has no merchant image or video setting: render exactly the
+    # default layered hero, not every Liquid branch simultaneously.
+    video_start = src.index('{% if section.settings.hero_video_url != blank %}')
+    default_start = src.index('<!-- FAR:', video_start)
+    hero_branch_end = src.index('{% endif %}', default_start) + len('{% endif %}')
+    src = src[:video_start] + src[default_start:hero_branch_end - len('{% endif %}')] + src[hero_branch_end:]
+    src = src.replace('{{ archive_collection.products.size | default: 56 }}', 'SAMPLE')
     src = resolve_assets(src)
     src = resolve_images(src)
     src = resolve_settings(src)
@@ -225,7 +201,7 @@ def main() -> None:
 
     html = f"""<!doctype html><html lang="en" class="no-js"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RWND20S — scroll stage preview</title>
+<title>RWND20S — homepage design preview</title>
 <script>(function(d){{var e=d.documentElement;e.classList.remove('no-js');e.classList.add('js');}})(document);</script>
 <link rel="stylesheet" href="assets/theme.css"><link rel="stylesheet" href="assets/tailwind.css">
 <link rel="stylesheet" href="assets/lenis.css">
@@ -233,8 +209,8 @@ def main() -> None:
 .font-display{{font-family:Syne,'Inter',sans-serif;letter-spacing:-.02em}}
 .demo-note{{position:fixed;left:12px;bottom:12px;z-index:999;background:#111;border:1px solid #333;color:#aaa;
 font:600 10px/1.5 ui-monospace,monospace;padding:8px 10px;max-width:240px}}</style>
-</head><body>{src}
-<div class="demo-note">STATIC PREVIEW · hero pin, reel, shader and reveals need scroll — they are live below</div>
+</head><body class="rwnd-cinematic">{src}
+<div class="demo-note">STATIC HOMEPAGE PREVIEW · sample content; Shopify data and checkout are not rendered</div>
 <script src="assets/lenis.min.js"></script>
 <script src="assets/motion.js"></script>
 </body></html>"""

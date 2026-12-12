@@ -158,6 +158,18 @@
     line-height: 1.2;
   }
 
+  /* Action rules must beat .action-btn's display:flex on every page. */
+  .header-actions .action-btn--account { display: none; }
+  @media (min-width: 1024px) {
+    .header-actions .action-btn--account { display: flex; }
+    .header-actions .action-btn--menu { display: none; }
+  }
+  @media (max-width: 1023px) {
+    .header-container { gap: 8px; }
+    .header-actions { flex-shrink: 0; }
+    #mobile-drawer nav a { display: inline-block; padding: 5px 0; }
+  }
+
   /* Minimalist Brutalist Burger */
   .menu-burger {
     width: 16px;
@@ -194,7 +206,7 @@
 <aside class="announcement-bar" role="region" aria-label="Announcement">
   <div class="announcement-inner mono-tag">
     <span class="pulse-pip"></span>
-    <span class="announcement-text">FREE SHIPPING {{ free_delivery_label }}+ · DISPATCHED FROM THE MADURAI VAULT</span>
+    <span class="announcement-text">FREE SHIPPING {{ free_delivery_label }}+ · SHIPPED FROM MADURAI</span>
   </div>
 </aside>
 
@@ -239,17 +251,16 @@
                 <span class="block border-b border-white/10 pb-2 font-display text-xs font-bold uppercase tracking-wider text-brand">AUDIO</span>
                 <ul class="mt-4 space-y-2.5 text-xs text-muted">
                   <li><a href="{{ earphones_url }}" class="hover:text-white transition-colors">Wired Earphones</a></li>
-                  <li><a href="{{ earphones_url }}" class="hover:text-white transition-colors">Pink Chrome Audio</a></li>
+                  <li><a href="{{ earphones_url }}" class="hover:text-white transition-colors">Chrome Audio</a></li>
                 </ul>
               </div>
 
               <div>
-                <span class="block border-b border-white/10 pb-2 font-display text-xs font-bold uppercase tracking-wider text-brand">UPCOMING</span>
+                <span class="block border-b border-white/10 pb-2 font-display text-xs font-bold uppercase tracking-wider text-brand">WATCHES</span>
                 <ul class="mt-4 space-y-2.5 text-xs text-muted">
                   <li>
                     <a href="{{ watches_url }}" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
                       <span>W-01 Watch</span>
-                      <span class="border border-brand bg-brand/15 px-1 text-[8px] text-brand">PRE-ORDER</span>
                     </a>
                   </li>
                   <li><a href="{{ watches_url }}" class="hover:text-white transition-colors">Timepiece Vault</a></li>
@@ -260,10 +271,10 @@
                 <div>
                   <span class="inline-block border border-brand bg-[#000000] px-2 py-0.5 text-[9px] font-bold text-brand">DROP 01 HERO</span>
                   <p class="mt-2 font-display text-sm font-bold text-white uppercase">3-Piece Cyber Set</p>
-                  <p class="mt-1 font-sans text-xs text-muted">Blind archive curation · 316L steel.</p>
+                  <p class="mt-1 font-sans text-xs text-muted">A surprise stack of steel.</p>
                 </div>
                 <a href="{{ cyber_set_url }}" class="mt-4 inline-flex h-9 items-center justify-center bg-brand text-[10px] font-bold uppercase tracking-wider text-white hover:bg-brand-dark transition-colors">
-                  UNLOCK VAULT →
+                  SHOP THE SET →
                 </a>
               </div>
             </div>
@@ -271,8 +282,8 @@
         </div>
 
         <a href="{{ all_url }}" class="hover:text-brand transition-colors">DROPS</a>
-        <a href="{{ all_url }}" class="hover:text-brand transition-colors">ARCHIVE</a>
-        <a href="/#about" class="hover:text-brand transition-colors">MANIFESTO</a>
+        <a href="{{ all_url }}" class="hover:text-brand transition-colors">SHOP ALL</a>
+        <a href="/#about" class="hover:text-brand transition-colors">ABOUT</a>
       </nav>
 
       <!-- UNIFIED ACTION CLUSTER -->
@@ -295,7 +306,7 @@
         </a>
 
         <!-- Desktop Account -->
-        <a href="{{ routes.account_url }}" class="action-btn hidden lg:inline-flex" aria-label="Account">
+        <a href="{{ routes.account_url }}" class="action-btn action-btn--account" aria-label="Account">
           <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <circle cx="12" cy="8" r="4"></circle>
             <path d="M4 20c1.5-4 14.5-4 16 0"></path>
@@ -303,7 +314,7 @@
         </a>
 
         <!-- Menu Trigger (Brutalist 2-Bar Lines) -->
-        <button type="button" class="action-btn action-btn--menu lg:hidden" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-drawer" id="HeaderMenuTrigger">
+        <button type="button" class="action-btn action-btn--menu" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-drawer" id="HeaderMenuTrigger">
           <div class="menu-burger">
             <span class="burger-bar"></span>
             <span class="burger-bar"></span>
@@ -314,12 +325,12 @@
   </header>
 
   <!-- MOBILE MENU DRAWER -->
-  <div id="mobile-drawer-overlay" class="fixed inset-0 z-[180] bg-black/85 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="mobile-drawer-overlay" aria-hidden="true" inert class="fixed inset-0 z-[180] bg-black/85 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
     <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" class="fixed top-0 right-0 h-full w-[85%] max-w-[340px] bg-panel border-l border-white/10 p-6 flex flex-col justify-between translate-x-full transition-transform duration-300 overflow-y-auto">
       <div>
         <div class="flex items-center justify-between border-b border-white/10 pb-4">
           <span class="font-display text-xl font-black tracking-tight text-white">rwnd20s<span class="text-brand">.</span></span>
-          <button type="button" id="close-mobile-menu" class="h-11 w-11 flex items-center justify-center text-muted hover:text-white cursor-pointer text-lg">
+          <button type="button" id="close-mobile-menu" aria-label="Close menu" class="h-11 w-11 flex items-center justify-center text-muted hover:text-white cursor-pointer text-lg">
             ✕
           </button>
         </div>
@@ -335,20 +346,21 @@
               <li><a href="{{ chains_url }}" class="hover:text-white">↳ Chains</a></li>
               <li><a href="{{ bracelets_url }}" class="hover:text-white">↳ Bracelets</a></li>
               <li><a href="{{ keychains_url }}" class="hover:text-white">↳ Keychains</a></li>
-              <li><a href="{{ earphones_url }}" class="hover:text-white">↳ Pink Chrome Audio</a></li>
-              <li><a href="{{ watches_url }}" class="hover:text-white">↳ Timepieces (Pre-Order)</a></li>
+              <li><a href="{{ earphones_url }}" class="hover:text-white">↳ Chrome Audio</a></li>
+              <li><a href="{{ watches_url }}" class="hover:text-white">↳ Watches</a></li>
             </ul>
           </div>
 
           <div class="border-t border-white/10 pt-3 space-y-2.5 text-bone">
-            <a href="/#about" class="block hover:text-brand">→ MANIFESTO</a>
+            <a href="/#about" class="block hover:text-brand">→ ABOUT</a>
             <a href="{{ size_guide_url }}" class="block hover:text-brand">→ SIZE GUIDE</a>
             <a href="{{ track_order_url }}" class="block hover:text-brand">→ TRACK ORDER</a>
+            <a href="{{ routes.account_url }}" class="block hover:text-brand">→ ACCOUNT</a>
           </div>
 
           <div class="border-t border-white/10 pt-3 space-y-2.5 text-muted">
             <a href="{{ faq_url }}" class="block hover:text-white">→ FAQ</a>
-            <a href="{{ contact_url }}" class="block hover:text-white">→ CONTACT DESK</a>
+            <a href="{{ contact_url }}" class="block hover:text-white">→ CONTACT</a>
           </div>
         </nav>
       </div>
@@ -365,14 +377,14 @@
   </div>
 
   <!-- FULL SCREEN SEARCH OVERLAY -->
-  <div id="fullscreen-search-overlay" role="dialog" aria-modal="true" aria-label="Search" class="fixed inset-0 z-[190] bg-panel/95 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col justify-start items-center p-6 sm:p-12">
+  <div id="fullscreen-search-overlay" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Search" class="fixed inset-0 z-[190] bg-panel/95 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col justify-start items-center p-6 sm:p-12">
     <div class="w-full max-w-3xl flex justify-end">
       <button type="button" id="close-search-trigger" class="text-white hover:text-brand text-sm font-mono-tech uppercase cursor-pointer">
         ✕ CLOSE
       </button>
     </div>
     <div class="w-full max-w-2xl mt-12">
-      <span class="font-mono-tech text-[10px] uppercase tracking-widest text-brand block mb-2">// QUERY ARCHIVE</span>
+      <span class="font-mono-tech text-[10px] uppercase tracking-widest text-brand block mb-2">// SEARCH</span>
       <form action="{{ routes.search_url }}" method="get" class="flex flex-col sm:flex-row gap-3">
         <label for="rwnd-search-input" class="sr-only">Search products</label>
         <input
@@ -384,7 +396,7 @@
           class="flex-1 h-14 bg-surface border border-white/10 px-4 font-mono-tech text-xs text-white uppercase focus:border-brand focus:outline-none"
         >
         <button type="submit" class="h-14 bg-brand px-8 font-mono-tech text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark transition-colors cursor-pointer">
-          SEARCH //
+          SEARCH
         </button>
       </form>
     </div>
@@ -392,6 +404,17 @@
 </div>
 
 <script>
+  // Keep keyboard navigation inside the active dialog.
+  function trapHeaderFocus(event, dialog) {
+    if (event.key !== 'Tab' || !dialog) return;
+    const items = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')]
+      .filter((item) => item.getClientRects().length);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+
   // Mobile menu, full-screen search & SHOP mega menu live here.
   (function () {
     const shopTrigger = document.getElementById('HeaderShopTrigger');
@@ -435,6 +458,7 @@
     const setAria = (open) => openBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
 
     const openMenu = () => {
+      if (overlay) { overlay.inert = false; overlay.setAttribute('aria-hidden', 'false'); }
       overlay?.classList.remove('opacity-0', 'pointer-events-none');
       drawer?.classList.remove('translate-x-full');
       document.body.style.overflow = 'hidden';
@@ -442,16 +466,22 @@
       closeBtn?.focus();
     };
 
-    const closeMenu = () => {
+    const closeMenu = (restoreFocus = true) => {
+      if (overlay) { overlay.inert = true; overlay.setAttribute('aria-hidden', 'true'); }
       overlay?.classList.add('opacity-0', 'pointer-events-none');
       drawer?.classList.add('translate-x-full');
       document.body.style.overflow = '';
       setAria(false);
-      if (openBtn) openBtn.focus();
+      if (restoreFocus && openBtn) openBtn.focus();
     };
 
     openBtn?.addEventListener('click', openMenu);
-    closeBtn?.addEventListener('click', closeMenu);
+    closeBtn?.addEventListener('click', () => closeMenu());
+    drawer?.addEventListener('click', (e) => { if (e.target.closest('a[href]')) closeMenu(false); });
+    drawer?.addEventListener('keydown', (e) => trapHeaderFocus(e, drawer));
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches && !overlay?.classList.contains('opacity-0')) closeMenu(false);
+    });
     overlay?.addEventListener('click', (e) => {
       if (e.target === overlay) closeMenu();
     });
@@ -471,6 +501,7 @@
     const isOpen = () => searchOverlay && !searchOverlay.classList.contains('opacity-0');
 
     const openSearch = () => {
+      if (searchOverlay) { searchOverlay.inert = false; searchOverlay.setAttribute('aria-hidden', 'false'); }
       searchOverlay?.classList.remove('opacity-0', 'pointer-events-none');
       document.body.style.overflow = 'hidden';
       setAria(true);
@@ -478,6 +509,7 @@
     };
 
     const closeSearch = () => {
+      if (searchOverlay) { searchOverlay.inert = true; searchOverlay.setAttribute('aria-hidden', 'true'); }
       searchOverlay?.classList.add('opacity-0', 'pointer-events-none');
       document.body.style.overflow = '';
       setAria(false);
@@ -486,6 +518,7 @@
 
     searchOpen?.addEventListener('click', openSearch);
     searchClose?.addEventListener('click', closeSearch);
+    searchOverlay?.addEventListener('keydown', (e) => trapHeaderFocus(e, searchOverlay));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen()) closeSearch();
     });

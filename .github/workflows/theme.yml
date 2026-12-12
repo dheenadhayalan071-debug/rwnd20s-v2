@@ -24,6 +24,23 @@ jobs:
       - name: Tailwind is up to date
         run: npm run check:css
 
+      # Shopify's parser validates Liquid expressions before they reach a store.
+      - name: Shopify Liquid syntax
+        run: npm run check:liquid
+
+      # Generate and validate the illustrative preview before structure checks.
+      - name: Homepage preview
+        run: npm run test:preview
+
+      - name: Spotlight selection tests
+        run: npm run test:spotlight
+
+      - name: Catalog, navigation and press feedback tests
+        run: |
+          npm run test:catalog-pricing
+          npm run test:collection-navigation
+          npm run test:press-feedback
+
       # Structural checks: JSON/schema validity, asset_url targets, duplicate ids,
       # every Tailwind utility the markup uses, and CSV ↔ product-images parity.
       - name: Theme structure

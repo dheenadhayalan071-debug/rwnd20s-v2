@@ -129,6 +129,7 @@
       var size = Math.max(rect.width, rect.height) * 1.6;
       var ripple = document.createElement('span');
       ripple.className = 'rwnd-ripple';
+      ripple.setAttribute('aria-hidden', 'true');
       ripple.style.width = ripple.style.height = size + 'px';
       ripple.style.left = event.clientX - rect.left + 'px';
       ripple.style.top = event.clientY - rect.top + 'px';

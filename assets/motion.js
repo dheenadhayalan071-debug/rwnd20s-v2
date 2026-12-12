@@ -280,6 +280,7 @@
     var still = reducedQuery.matches;
 
     drive(stage, function (p) {
+      if (reducedQuery.matches) return;
       var push = easeOutCubic(range(p, BEATS.push[0], BEATS.push[1]));
       var handoff = range(p, BEATS.handoff[0], BEATS.handoff[1]);
 
