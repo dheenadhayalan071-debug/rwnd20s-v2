@@ -1,6 +1,4 @@
 <!-- sections/main-storefront.liquid -->
-{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
-{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 <style>
   /* Card chrome (media hover, second frame, touch flip, badges, price rows,
      CTA sizing) all lives in assets/theme.css. Nothing is re-declared here —
@@ -29,13 +27,13 @@
   {% assign spotlight_product = archive_collection.products.first %}
 {% endif %}
 
-{%- comment -%} Guarded destinations: fall back to the full catalogue if a handle is missing. {%- endcomment -%}
+{%- comment -%} Category destinations use product search if their collection is missing. {%- endcomment -%}
 {% assign cyber_set_url = all_products['3-piece-y2k-cyber-set'].url | default: routes.all_products_collection_url %}
-{% assign rings_url = collections['rings'].url | default: routes.all_products_collection_url %}
-{% assign chains_url = collections['chains'].url | default: collections['necklaces'].url | default: routes.all_products_collection_url %}
-{% assign earphones_url = collections['earphones'].url | default: routes.all_products_collection_url %}
-{% assign watches_url = collections['watches'].url | default: routes.all_products_collection_url %}
-{% assign keychains_url = collections['keychains'].url | default: routes.all_products_collection_url %}
+{%- capture rings_url -%}{%- render 'category-url', category: 'rings' -%}{%- endcapture -%}
+{%- capture chains_url -%}{%- render 'category-url', category: 'chains' -%}{%- endcapture -%}
+{%- capture earphones_url -%}{%- render 'category-url', category: 'audio' -%}{%- endcapture -%}
+{%- capture watches_url -%}{%- render 'category-url', category: 'watches' -%}{%- endcapture -%}
+{%- capture keychains_url -%}{%- render 'category-url', category: 'keychains' -%}{%- endcapture -%}
 {% assign shipping_page_url = pages['shipping'].url | default: pages['contact'].url | default: routes.all_products_collection_url %}
 
 <!-- ========================================================================= -->
@@ -312,7 +310,7 @@
     </a>
 
     <!-- Tile 02: Chains & Pendants -->
-    <a href="{{ chains_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+    <a href="{{ chains_url | escape }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>CHAINS</span></div>
       <div class="rwnd-tile-art absolute inset-0 z-[1]">
         <img src="{{ 'tile-chains.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
@@ -329,7 +327,7 @@
     </a>
 
     <!-- Tile 03: Chrome Audio -->
-    <a href="{{ earphones_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+    <a href="{{ earphones_url | escape }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>AUDIO</span></div>
       <div class="rwnd-tile-art absolute inset-0 z-[1]">
         <img src="{{ 'tile-audio.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
@@ -346,7 +344,7 @@
     </a>
 
     <!-- Tile 04: Timepieces -->
-    <a href="{{ watches_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+    <a href="{{ watches_url | escape }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>WATCH</span></div>
       <div class="rwnd-tile-art absolute inset-0 z-[1]">
         <img src="{{ 'tile-timepieces.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
@@ -363,7 +361,7 @@
     </a>
 
     <!-- Tile 05: Keychains -->
-    <a href="{{ keychains_url }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
+    <a href="{{ keychains_url | escape }}" class="rwnd-tile group relative aspect-square w-full overflow-hidden border border-line bg-surface p-4 sm:p-6 flex flex-col justify-end">
       <div class="rwnd-tile-fallback" aria-hidden="true"><span>KEYS</span></div>
       <div class="rwnd-tile-art absolute inset-0 z-[1]">
         <img src="{{ 'tile-keychains.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy"
@@ -509,7 +507,7 @@
         {%- case p_cat -%}
           {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}
           {%- when 'bracelet' -%}{%- assign ph_cat = 'BRACELET' -%}
-          {%- when 'chain' -%}{%- assign ph_cat = 'CHAIN' -%}
+          {%- when 'necklace' -%}{%- assign ph_cat = 'CHAIN' -%}
           {%- when 'watch' -%}{%- assign ph_cat = 'TIMEPIECE' -%}
           {%- when 'set' -%}{%- assign ph_cat = 'MYSTERY SET' -%}
           {%- when 'audio' -%}{%- assign ph_cat = 'AUDIO' -%}
@@ -624,11 +622,11 @@
 
     <!-- Spec Grid -->
     <div class="mt-8 grid grid-cols-2 gap-2 text-left font-mono-tech">
-      <a href="{{ rings_url }}" class="group border border-line bg-card p-4 transition-all hover:border-brand">
+      <a href="{{ rings_url | escape }}" class="group border border-line bg-card p-4 transition-all hover:border-brand">
         <span class="text-xl sm:text-2xl font-bold text-white group-hover:text-brand transition-colors">316L</span>
         <p class="mt-1 text-[10px] uppercase text-muted">Surgical Stainless Steel</p>
       </a>
-      <a href="{{ earphones_url }}" class="group border border-line bg-card p-4 transition-all hover:border-brand">
+      <a href="{{ earphones_url | escape }}" class="group border border-line bg-card p-4 transition-all hover:border-brand">
         <span class="text-xl sm:text-2xl font-bold text-white group-hover:text-brand transition-colors">TYPE-C</span>
         <p class="mt-1 text-[10px] uppercase text-muted">Chrome Audio</p>
       </a>
@@ -637,8 +635,8 @@
         <p class="mt-1 text-[10px] uppercase text-muted">Classified Mystery Vault</p>
       </a>
       <a href="{{ shipping_page_url }}" class="group border border-line bg-card p-4 transition-all hover:border-brand">
-        <span class="text-xl sm:text-2xl font-bold text-white group-hover:text-brand transition-colors">{{ free_delivery_label }}+</span>
-        <p class="mt-1 text-[10px] uppercase text-muted">Free Delivery</p>
+        <span class="text-xl sm:text-2xl font-bold text-white group-hover:text-brand transition-colors">DELIVERY</span>
+        <p class="mt-1 text-[10px] uppercase text-muted">Rates at checkout</p>
       </a>
     </div>
   </div>

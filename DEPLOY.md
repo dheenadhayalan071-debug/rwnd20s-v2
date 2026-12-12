@@ -199,3 +199,18 @@ To use a licensed Druk Wide file instead:
    `font-family: 'Druk Wide Bold'`.
 3. Nothing else — `theme.css` and `tailwind.config.js` already list
    `'Druk Wide Bold'` first in the display stack.
+
+
+## Category links and shipping
+
+In the Shopify theme editor, open **Theme settings → Category links** and select
+the intended Chrome Audio, Watches and Keychains collections. Those selections
+are shared by the header, homepage and footer. If a selection is empty, the
+theme uses a matching conventional collection handle if available, otherwise a
+product search for that category. Search results depend on published products
+and their Shopify search indexing; check each link in a Shopify theme preview.
+
+Shipping prices remain controlled by Shopify's shipping and delivery settings.
+The theme no longer displays a free-shipping threshold or progress bar; checkout
+is authoritative. Review Shopify-managed checkout text and shipping rates
+separately, since the theme cannot change them.

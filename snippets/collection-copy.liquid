@@ -48,24 +48,23 @@
   <p class="mb-6 font-sans text-sm leading-relaxed text-muted">{{ cc_intro }}</p>
 
   {%- comment -%}
-    Internal links between the five categories. Every link is guarded: a
-    collection that has not been created yet falls back to the archive rather
-    than 404ing.
+    Category links use the relevant collection, or product search when that
+    collection has not been created yet.
   {%- endcomment -%}
   {%- assign link_all = routes.all_products_collection_url -%}
-  {%- assign link_chains = collections['chains'].url | default: collections['necklaces'].url | default: link_all -%}
-  {%- assign link_rings = collections['rings'].url | default: link_all -%}
-  {%- assign link_bracelets = collections['bracelets'].url | default: link_all -%}
-  {%- assign link_keychains = collections['keychains'].url | default: link_all -%}
-  {%- assign link_watches = collections['watches'].url | default: link_all -%}
+  {%- capture link_chains -%}{%- render 'category-url', category: 'chains' -%}{%- endcapture -%}
+  {%- capture link_rings -%}{%- render 'category-url', category: 'rings' -%}{%- endcapture -%}
+  {%- capture link_bracelets -%}{%- render 'category-url', category: 'bracelets' -%}{%- endcapture -%}
+  {%- capture link_keychains -%}{%- render 'category-url', category: 'keychains' -%}{%- endcapture -%}
+  {%- capture link_watches -%}{%- render 'category-url', category: 'watches' -%}{%- endcapture -%}
   <details class="rwnd-more-collections mb-6">
     <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-bone">More collections +</summary>
     <nav aria-label="Other collections" class="mt-3 flex flex-wrap items-center gap-2">
-    {%- unless cc_group == 'chains' -%}<a href="{{ link_chains }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Chains</a>{%- endunless -%}
-    {%- unless cc_group == 'rings' -%}<a href="{{ link_rings }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Rings</a>{%- endunless -%}
-    {%- unless cc_group == 'bracelets' -%}<a href="{{ link_bracelets }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Bracelets</a>{%- endunless -%}
-    {%- unless cc_group == 'keychains' -%}<a href="{{ link_keychains }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Keychains</a>{%- endunless -%}
-    {%- unless cc_group == 'watches' -%}<a href="{{ link_watches }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Watches</a>{%- endunless -%}
+    {%- unless cc_group == 'chains' -%}<a href="{{ link_chains | escape }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Chains</a>{%- endunless -%}
+    {%- unless cc_group == 'rings' -%}<a href="{{ link_rings | escape }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Rings</a>{%- endunless -%}
+    {%- unless cc_group == 'bracelets' -%}<a href="{{ link_bracelets | escape }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Bracelets</a>{%- endunless -%}
+    {%- unless cc_group == 'keychains' -%}<a href="{{ link_keychains | escape }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Keychains</a>{%- endunless -%}
+    {%- unless cc_group == 'watches' -%}<a href="{{ link_watches | escape }}" class="border border-line bg-surface px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-brand">Watches</a>{%- endunless -%}
     <a href="{{ link_all }}" class="border border-brand bg-brand px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-dark">All hardware</a>
     </nav>
   </details>

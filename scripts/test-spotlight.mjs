@@ -9,7 +9,7 @@ import { Liquid } from 'liquidjs';
 
 const source = readFileSync(new URL('../sections/main-storefront.liquid', import.meta.url), 'utf8');
 const start = source.indexOf('{% assign spotlight_product = blank %}');
-const end = source.indexOf('{%- comment -%} Guarded destinations:', start);
+const end = source.indexOf('{%- comment -%} Category destinations', start);
 assert(start >= 0 && end > start, 'spotlight selection block must exist');
 const selection = source.slice(start, end).replace('{% assign spotlight_product = blank %}', "{% assign spotlight_product = '' %}") + '{{ spotlight_product.handle }}';
 const engine = new Liquid();

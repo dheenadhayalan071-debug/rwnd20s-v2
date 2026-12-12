@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// Exercise the shared Liquid destination logic rather than assuming live handles.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { Liquid } from 'liquidjs';
+import vm from 'node:vm';
+
+const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const snippet = read('snippets/category-url.liquid');
+const engine = new Liquid();
+async function destination(category, collections = {}, settings = {}) {
+  return (await engine.parseAndRender(snippet, { category, collections, settings, routes: { search_url: '/en-in/search' } })).trim();
+}
+for (const [cat, handle, query, setting] of [
+  ['audio', 'earphones', 'earphone', 'category_audio_collection'],
+  ['watches', 'watches', 'watch', 'category_watches_collection'],
+  ['keychains', 'keychains', 'keychain', 'category_keychains_collection'],
+]) {
+  assert.equal(await destination(cat, { [handle]: { url: `/en-in/collections/${handle}` } }), `/en-in/collections/${handle}`);
+  assert.equal(await destination(cat, { [handle]: { url: '/existing' } }, { [setting]: { url: '/merchant-choice' } }), '/merchant-choice');
+  const fallback = new URL(await destination(cat), 'https://example.test');
+  assert.equal(fallback.pathname, '/en-in/search');
+  assert.equal(fallback.searchParams.get('q'), query);
+  assert.equal(fallback.searchParams.get('type'), 'product');
+  assert.equal(fallback.searchParams.get('options[prefix]'), 'last');
+}
+for (const file of ['sections/header.liquid', 'sections/footer.liquid', 'sections/main-storefront.liquid']) {
+  const src = read(file);
+  for (const cat of ['audio', 'watches', 'keychains']) assert(src.includes(`render 'category-url', category: '${cat}'`), `${file}: ${cat}`);
+}
+const schema = JSON.parse(read('config/settings_schema.json'));
+const settings = schema.flatMap(group => group.settings || []);
+assert.equal(settings.length, new Set(settings.map(s => s.id)).size, 'settings IDs must be unique');
+for (const id of ['category_audio_collection', 'category_watches_collection', 'category_keychains_collection']) assert(settings.some(s => s.id === id && s.type === 'collection'));
+for (const dir of ['layout', 'sections', 'snippets', 'assets', 'locales']) {
+  for (const name of readdirSync(new URL(`../${dir}/`, import.meta.url))) {
+    if (!/\.(liquid|js|json)$/.test(name)) continue;
+    const src = read(`${dir}/${name}`);
+    assert(!/\bfree[\s-]+(?:shipping|delivery)\b|(?:shipping|delivery)\s*\/\s*free\b/i.test(src), `free-shipping claim in ${dir}/${name}`);
+  }
+}
+assert.match(read('sections/main-search.liquid'), /name="type" value="product"/);
+assert.match(read('sections/main-search.liquid'), /\{% else %\}[\s\S]*?item\.object_type \| escape/, 'mixed search results remain visible');
+for (const file of ['sections/main-collection.liquid', 'sections/main-storefront.liquid', 'sections/main-search.liquid', 'sections/main-product.liquid']) {
+  assert.doesNotMatch(read(file), /when 'chain'.*ph_cat/, `${file} must use classifier token necklace`);
+}
+
+// Ensure the locale-aware return bar script is valid JavaScript after Liquid renders.
+const layout = read('layout/theme.liquid');
+const backScript = layout.match(/\/\/ System Return-To-Base Bar Visibility([\s\S]*?)<\/script>/)[1].replace('{{ routes.root_url | json }}', '"/en-in/"');
+for (const [pathname, visible] of [['/en-in/', false], ['/en-in/collections/all', true]]) {
+  let shown = false;
+  vm.runInNewContext(backScript, { document: { getElementById: () => ({ classList: { remove: () => { shown = true; } } }) }, window: { location: { pathname } } });
+  assert.equal(shown, visible, `back bar visibility: ${pathname}`);
+}
+
+// Run the actual collection script with an in-memory grid; Featured restores
+// original order after price sorting, and works with an initially absent grid.
+const section = read('sections/main-collection.liquid');
+const script = section.match(/<!-- FILTER, SORT & LOAD MORE SCRIPTS -->\s*<script>([\s\S]*?)<\/script>/)[1];
+const listeners = {};
+const cards = [30, 10, 20].map(price => ({ dataset: { price: String(price), category: 'ring' }, style: {} }));
+const grid = { cards: [...cards], querySelectorAll: () => grid.cards, appendChild(card) { this.cards = this.cards.filter(x => x !== card); this.cards.push(card); } };
+const select = { value: 'featured', addEventListener(type, cb) { listeners[type] = cb; } };
+const document = { querySelectorAll: () => [], getElementById(id) { return id === 'rwnd-collection-grid' ? grid : id === 'rwnd-archive-sort' ? select : null; } };
+vm.runInNewContext(script, { document, console });
+select.value = 'price-asc'; listeners.change();
+assert.deepEqual(grid.cards.map(c => +c.dataset.price), [10, 20, 30]);
+select.value = 'featured'; listeners.change();
+assert.deepEqual(grid.cards.map(c => +c.dataset.price), [30, 10, 20]);
+vm.runInNewContext(script, { document: { querySelectorAll: () => [], getElementById: () => null }, console });
+console.log('✓ category destinations, shipping claims, search, and collection sorting');

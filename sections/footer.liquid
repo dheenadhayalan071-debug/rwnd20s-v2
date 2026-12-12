@@ -1,13 +1,12 @@
 <!-- sections/footer.liquid -->
 {%- comment -%} Guarded destinations: fall back to the catalogue/contact desk if a handle is missing. {%- endcomment -%}
 {% assign all_url = routes.all_products_collection_url %}
-{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
-{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
-{% assign rings_url = collections['rings'].url | default: all_url %}
-{% assign chains_url = collections['chains'].url | default: collections['necklaces'].url | default: all_url %}
-{% assign bracelets_url = collections['bracelets'].url | default: all_url %}
-{% assign earphones_url = collections['earphones'].url | default: all_url %}
-{% assign watches_url = collections['watches'].url | default: all_url %}
+{%- capture rings_url -%}{%- render 'category-url', category: 'rings' -%}{%- endcapture -%}
+{%- capture chains_url -%}{%- render 'category-url', category: 'chains' -%}{%- endcapture -%}
+{%- capture bracelets_url -%}{%- render 'category-url', category: 'bracelets' -%}{%- endcapture -%}
+{%- capture earphones_url -%}{%- render 'category-url', category: 'audio' -%}{%- endcapture -%}
+{%- capture watches_url -%}{%- render 'category-url', category: 'watches' -%}{%- endcapture -%}
+{%- capture keychains_url -%}{%- render 'category-url', category: 'keychains' -%}{%- endcapture -%}
 {% assign cyber_set_url = all_products['3-piece-y2k-cyber-set'].url | default: all_url %}
 {% assign contact_url = pages['contact'].url | default: all_url %}
 {% assign shipping_url = pages['shipping'].url | default: contact_url %}
@@ -25,7 +24,7 @@
     <!-- Top Notice Box -->
     <div class="border-l-2 border-brand bg-surface p-4 text-xs mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
       <div>
-        <p class="font-bold text-white uppercase">FREE DELIVERY {{ free_delivery_label }}+ · SOUTH INDIA: 48–72 HOURS</p>
+        <p class="font-bold text-white uppercase">SHIPPED FROM MADURAI · RATES AT CHECKOUT</p>
         <p class="text-[11px] text-muted mt-0.5">Shipped from Madurai.</p>
       </div>
       <a href="{{ all_url }}" class="text-[10px] font-bold text-brand uppercase hover:underline shrink-0">SHOP NOW →</a>
@@ -87,11 +86,12 @@
         <ul class="space-y-2 text-muted">
           <li><a href="{{ all_url }}" class="hover:text-white transition-colors">Shop All Pieces</a></li>
           <li><a href="{{ cyber_set_url }}" class="hover:text-white transition-colors">3-Piece Mystery Set</a></li>
-          <li><a href="{{ rings_url }}" class="hover:text-white transition-colors">316L Rings</a></li>
-          <li><a href="{{ chains_url }}" class="hover:text-white transition-colors">Chains &amp; Pendants</a></li>
-          <li><a href="{{ bracelets_url }}" class="hover:text-white transition-colors">Link Bracelets</a></li>
-          <li><a href="{{ earphones_url }}" class="hover:text-white transition-colors">Chrome Audio</a></li>
-          <li><a href="{{ watches_url }}" class="hover:text-white transition-colors">Watches</a></li>
+          <li><a href="{{ rings_url | escape }}" class="hover:text-white transition-colors">316L Rings</a></li>
+          <li><a href="{{ chains_url | escape }}" class="hover:text-white transition-colors">Chains &amp; Pendants</a></li>
+          <li><a href="{{ bracelets_url | escape }}" class="hover:text-white transition-colors">Link Bracelets</a></li>
+          <li><a href="{{ earphones_url | escape }}" class="hover:text-white transition-colors">Chrome Audio</a></li>
+          <li><a href="{{ watches_url | escape }}" class="hover:text-white transition-colors">Watches</a></li>
+          <li><a href="{{ keychains_url | escape }}" class="hover:text-white transition-colors">Keychains</a></li>
         </ul>
       </div>
 

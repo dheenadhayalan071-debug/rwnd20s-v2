@@ -5,8 +5,6 @@
   read the same string, so they can never drift apart into different wording.
 {%- endcomment -%}
 {%- assign d_add_text = 'ADD TO BAG' -%}
-{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
-{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 
 
 {%- comment -%} Category comes from one shared snippet so the PDP, cards, search and filters can never disagree. {%- endcomment -%}
@@ -16,7 +14,7 @@
 {%- case p_cat -%}
   {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}
   {%- when 'bracelet' -%}{%- assign ph_cat = 'BRACELET' -%}
-  {%- when 'chain' -%}{%- assign ph_cat = 'CHAIN' -%}
+  {%- when 'necklace' -%}{%- assign ph_cat = 'CHAIN' -%}
   {%- when 'watch' -%}{%- assign ph_cat = 'TIMEPIECE' -%}
   {%- when 'set' -%}{%- assign ph_cat = 'MYSTERY SET' -%}
   {%- when 'audio' -%}{%- assign ph_cat = 'AUDIO' -%}
@@ -903,7 +901,7 @@
             <ul class="list-disc pl-4 space-y-1">
               <li><strong class="text-white">South India:</strong> Delivered in 48–72 hours.</li>
               <li><strong class="text-white">Rest of India:</strong> Delivered in 3–5 business days.</li>
-              <li>Free delivery on orders {{ free_delivery_label }}+ (₹49 flat under {{ free_delivery_label }}).</li>
+              <li>Shipping rates are calculated at checkout.</li>
             </ul>
           </div>
         </details>

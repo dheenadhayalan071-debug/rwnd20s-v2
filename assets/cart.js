@@ -15,14 +15,6 @@
 
   var MADURAI_PIN_MIN = 625001;
   var MADURAI_PIN_MAX = 625020;
-  // Free-delivery threshold comes from Settings → Store setup (rupees there,
-  // paise here so it can be compared against /cart.js totals).
-  var FREE_DELIVERY_THRESHOLD_RUPEES = (function () {
-    var parsed = parseFloat(window.RWND_FREE_DELIVERY_THRESHOLD);
-    if (isNaN(parsed) || parsed <= 0) return 999;
-    return Math.round(parsed);
-  })();
-  var FREE_DELIVERY_THRESHOLD = FREE_DELIVERY_THRESHOLD_RUPEES * 100;
   // The theme setting `founder_delivery_fee` is ALWAYS in rupees (its schema
   // label, min/max and step are all rupees). An earlier "treat >= 1000 as
   // already paise" guess turned a ₹1000 fee into ₹10 on screen, which is
@@ -272,20 +264,6 @@
         discountRow.classList.add('hidden');
         discountRow.classList.remove('flex');
       }
-    }
-
-    const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - (cart.total_price || 0));
-    const thresholdText = document.getElementById('rwnd-shipping-threshold-text');
-    if (thresholdText) {
-      var thresholdLabel = '₹' + FREE_DELIVERY_THRESHOLD_RUPEES.toLocaleString('en-IN');
-      thresholdText.textContent = remaining === 0
-        ? '✓ FREE DELIVERY THRESHOLD MET (' + thresholdLabel + '+)'
-        : 'ADD ' + formatMoney(remaining, cart.currency) + ' FOR FREE DELIVERY (' + thresholdLabel + '+)';
-    }
-
-    const shippingBar = document.getElementById('rwnd-cart-shipping-bar');
-    if (shippingBar) {
-      shippingBar.style.width = Math.min(100, Math.round(((cart.total_price || 0) / FREE_DELIVERY_THRESHOLD) * 100)) + '%';
     }
 
     renderFounderFee(cart);

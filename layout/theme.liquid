@@ -407,7 +407,7 @@
     {% section 'header' %}
 
     <div id="rwnd-sys-back-bar" class="mx-auto hidden w-full max-w-7xl px-4 pt-4">
-      <button type="button" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '/'; }" class="group inline-flex items-center gap-2 border border-white/10 bg-panel px-4 py-2 font-mono-tech text-[10px] font-bold uppercase tracking-[1.5px] text-white transition-all hover:border-brand">
+      <button type="button" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = {{ routes.root_url | json | escape }}; }" class="group inline-flex items-center gap-2 border border-white/10 bg-panel px-4 py-2 font-mono-tech text-[10px] font-bold uppercase tracking-[1.5px] text-white transition-all hover:border-brand">
         <span class="text-brand">←</span>
         <span>RETURN TO BASE</span>
       </button>
@@ -434,7 +434,9 @@
       // System Return-To-Base Bar Visibility
       (() => {
         const backBar = document.getElementById('rwnd-sys-back-bar');
-        if (backBar && window.location.pathname !== '/' && window.location.pathname !== '') {
+        const rootPath = {{ routes.root_url | json }}.replace(/\/$/, '') || '/';
+        const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+        if (backBar && currentPath !== rootPath) {
           backBar.classList.remove('hidden');
         }
       })();
@@ -443,7 +445,6 @@
     <script>
       // Store-level constants for cart.js. All rupee values; checkout stays authoritative.
       window.RWND_FOUNDER_FEE = {{ settings.founder_delivery_fee | default: 499 }};
-      window.RWND_FREE_DELIVERY_THRESHOLD = {{ settings.free_delivery_threshold | default: 999 }};
     </script>
 
     <script>
