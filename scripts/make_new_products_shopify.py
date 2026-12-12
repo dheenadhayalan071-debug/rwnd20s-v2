@@ -23,15 +23,20 @@ SRC = os.path.join(ROOT, "new-products.csv")
 TEMPLATE = os.path.join(ROOT, "products_export_fixed.csv")
 OUT = os.path.join(ROOT, "new-products-shopify.csv")
 
-# Type -> the Shopify product-category taxonomy node used on the live file.
-CATEGORY = {
-    "Pendant": "Apparel & Accessories > Jewelry > Necklaces",
-    "Chain": "Apparel & Accessories > Jewelry > Necklaces",
-    "Bracelet": "Apparel & Accessories > Jewelry > Bracelets",
-    "Ring": "Apparel & Accessories > Jewelry > Rings",
-    "Keychain": "Apparel & Accessories > Jewelry > Jewelry Accessories",
-    "Charm": "Apparel & Accessories > Jewelry > Jewelry Accessories",
-}
+# Product Category is deliberately left blank.
+# The importer validates this column against the Shopify Product Taxonomy and
+# rejects "Apparel & Accessories > Jewelry > Necklaces" as written, warning
+# "Your import contains an invalid product category". Those strings are what a
+# *theme* uses to place a product in a collection; the import wants the taxonomy
+# IDs from Shopify's own export. The live file ships 40 of 69 rows blank for the
+# same reason. Set the category per product in the admin after import, or
+# re-export from Shopify once the products exist and adopt its format.
+CATEGORY: dict[str, str] = {}
+
+# Shopify's CSV importer only detects UTF-8 when the file starts with a BOM.
+# Without one it falls back to cp1252 and every em dash / rupee sign turns into
+# "â€”" style mojibake in the product description.
+BOM = "\ufeff"
 
 TAG_FOR_TYPE = {
     "Pendant": "pendants, under-500",
@@ -123,7 +128,7 @@ def main() -> int:
         })
         out.append(row)
 
-    with open(OUT, "w", newline="", encoding="utf-8") as fh:
+    with open(OUT, "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=header, lineterminator="\n")
         w.writeheader()
         w.writerows(out)
