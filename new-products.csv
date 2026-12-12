@@ -1,0 +1,34 @@
+Handle,Title,Type,Cost,Price,Stock,Basis,Image Src,Image Alt Text,Image Position
+marlboro-keychain,Marlboro Keychain,Keychain,35,200,10,sheet price,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/marlboro-keychain-studio.jpg,Marlboro Keychain — 316L stainless steel keychain,1
+diet-coke-keychain,Diet Coke Keychain,Keychain,35,200,10,sheet price,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/diet-coke-keychain-studio.jpg,Diet Coke Keychain — 316L stainless steel keychain,1
+monster-keychain,Monster Keychain,Keychain,35,200,6,sheet price,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/monster-keychain-studio.jpg,Monster Keychain — 316L stainless steel keychain,1
+red-bull-keychain,Red Bull Keychain,Keychain,35,200,9,sheet price,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/red-bull-keychain-studio.jpg,Red Bull Keychain — 316L stainless steel keychain,1
+chocobee-keychain,Chocobee Keychain,Keychain,25,169,8,sheet price,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/choco-chip-keychain-studio.jpg,Chocobee Keychain — 316L stainless steel keychain,1
+heart-chrome,Heart Chrome,Pendant,30,190,2,sheet price,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/heart-chrome.jpg,Heart Chrome — 316L stainless steel pendant,1
+skull-cross,Skull Cross,Pendant,45,150,1,sheet price,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/skull-cross.jpg,Skull Cross — 316L stainless steel pendant,1
+spider-man-couple-keychain,Spider-Man Couple Keychain,Keychain,350,799,1,sheet price,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/spider-couple-keychains-studio.jpg,Spider-Man Couple Keychain — 316L stainless steel keychain,1
+serpent-pendant,Serpent Pendant,Pendant,75,400,2,sheet price,,,
+silver-chain-thin,Silver Chain (Thin),Chain,40,150,6,sheet price,,,
+black-chain,Black Chain,Chain,10,150,8,sheet price,,,
+star-swirl-pendant,Star Swirl Pendant,Pendant,,200,9,category standard for Pendants & Chains,,,
+red-cross-with-red-heart,Red Cross with Red Heart,Pendant,,200,1,category standard for Pendants & Chains,,,
+y2k-heart-pendant,Y2K Heart Pendant,Pendant,80,320,1,lifted to cost 80 x 4,,,
+silver-cross-with-black-stone,Silver Cross with Black Stone,Pendant,80,320,1,lifted to cost 80 x 4,,,
+wine-bottle-chain,Wine Bottle Chain,Chain,,150,9,category standard for Chains,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/wine-flight-keychain-studio.jpg,Wine Bottle Chain — 316L stainless steel chain,1
+thick-silver-chain,Thick Silver Chain,Chain,20,150,4,category standard for Chains,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/curb-chain.jpg,Thick Silver Chain — 316L stainless steel chain,1
+snake-chain,Snake Chain,Chain,30,150,1,category standard for Chains,,,
+black-rectangle-chain,Black Rectangle Chain,Chain,100,400,2,lifted to cost 100 x 4,,,
+silver-feather-bracelet,Silver Feather Bracelet,Bracelet,120,480,1,category standard for Bracelets,,,
+star-with-stone-bracelet,Star with Stone Bracelet,Bracelet,120,480,2,category standard for Bracelets,,,
+skull-ring,Skull Ring,Ring,80,249,2,category standard for Rings,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/generated/skull-ring.jpg,Skull Ring — 316L stainless steel ring,1
+tiger-ring,Tiger Ring,Ring,90,249,3,category standard for Rings,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/generated/tiger-ring.jpg,Tiger Ring — 316L stainless steel ring,1
+eye-ring,Eye Ring,Ring,75,249,12,category standard for Rings,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/generated/eye-ring.jpg,Eye Ring — 316L stainless steel ring,1
+red-eye-monkey-ring,Red Eye Monkey Ring,Ring,75,249,3,category standard for Rings,,,
+feather-ring,Feather Ring,Ring,75,249,3,category standard for Rings,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/generated/feather-ring.jpg,Feather Ring — 316L stainless steel ring,1
+long-ring,Long Ring,Ring,75,249,2,category standard for Rings,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/generated/long-ring.jpg,Long Ring — 316L stainless steel ring,1
+eagle-ring,Eagle Ring,Ring,65,249,2,category standard for Rings,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/generated/eagle-ring.jpg,Eagle Ring — 316L stainless steel ring,1
+fox-huge-ring,Fox Huge Ring,Ring,65,249,1,category standard for Rings,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/generated/fox-ring.jpg,Fox Huge Ring — 316L stainless steel ring,1
+evil-skull-ring,Evil Skull Ring,Ring,65,249,1,category standard for Rings,,,
+cheetah-ring,Cheetah Ring,Ring,65,249,1,category standard for Rings,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/generated/cheetah-ring.jpg,Cheetah Ring — 316L stainless steel ring,1
+red-stone-ring,Red Stone Ring,Ring,75,249,1,category standard for Rings,https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/generated/red-stone-ring.jpg,Red Stone Ring — 316L stainless steel ring,1
+thick-black-silver-bracelet,Thick Black Silver Bracelet,Bracelet,120,480,1,category standard for Bracelets,,,
