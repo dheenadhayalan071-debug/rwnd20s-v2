@@ -1,8 +1,4 @@
 <!-- sections/main-cart.liquid -->
-{%- comment -%} Free-delivery threshold: rupees from settings, paise for the cart comparisons. {%- endcomment -%}
-{%- assign free_delivery_rupees = settings.free_delivery_threshold | default: 999 -%}
-{%- assign free_delivery_paise = free_delivery_rupees | times: 100 -%}
-{%- assign free_delivery_label = '₹' | append: free_delivery_rupees -%}
 <section data-reveal class="relative mx-auto w-full max-w-7xl px-4 py-8 font-mono-tech text-bone sm:px-6 sm:py-12 sm:pb-12 lg:px-8{% if cart.item_count > 0 %} pb-28{% endif %}">
   <header class="rwnd-masthead rwnd-masthead--split mb-8 flex items-end justify-between border-b border-line pb-4">
     <div>
@@ -133,22 +129,6 @@
             <span id="rwnd-cart-shipping-msg" class="font-bold text-bone">CALCULATED AT CHECKOUT</span>
           </div>
 
-          <div class="space-y-1.5 pt-1">
-            <div class="h-1.5 w-full border border-line bg-card overflow-hidden">
-              {% assign main_prog = cart.total_price | times: 100 | divided_by: free_delivery_paise %}
-              {% if main_prog > 100 %}{% assign main_prog = 100 %}{% endif %}
-              <div id="rwnd-cart-shipping-bar" class="h-full bg-brand transition-all duration-300" style="width:{{ main_prog }}%"></div>
-            </div>
-            <p id="rwnd-shipping-threshold-text" class="text-[10px] text-muted uppercase tracking-wider">
-              {% if cart.total_price >= free_delivery_paise %}
-                ✓ FREE DELIVERY THRESHOLD MET ({{ free_delivery_label }}+)
-              {% else %}
-                {% assign main_needed = free_delivery_paise | minus: cart.total_price %}
-                ADD {{ main_needed | money }} FOR FREE DELIVERY ({{ free_delivery_label }}+)
-              {% endif %}
-            </p>
-          </div>
-
           <div class="flex justify-between gap-3 border-t border-line pt-3 text-muted">
             <span>COD CHARGE</span>
             <span class="font-bold text-bone">CALCULATED AT CHECKOUT</span>
@@ -179,7 +159,7 @@
                   <span class="font-sans text-[11px] text-muted">24h MDU dispatch · Rate shown at checkout</span>
                 </div>
               </div>
-              <span class="shrink-0 font-mono-tech text-[10px] font-bold text-white">RATE AT CHECKOUT / FREE</span>
+              <span class="shrink-0 font-mono-tech text-[10px] font-bold text-white">RATE AT CHECKOUT</span>
             </label>
 
             <label class="flex items-center justify-between gap-2 border border-line bg-card p-2.5 cursor-pointer transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand/10">

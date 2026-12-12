@@ -103,7 +103,7 @@
         {%- case p_cat -%}
           {%- when 'ring' -%}{%- assign ph_cat = 'RING' -%}
           {%- when 'bracelet' -%}{%- assign ph_cat = 'BRACELET' -%}
-          {%- when 'chain' -%}{%- assign ph_cat = 'CHAIN' -%}
+          {%- when 'necklace' -%}{%- assign ph_cat = 'CHAIN' -%}
           {%- when 'watch' -%}{%- assign ph_cat = 'TIMEPIECE' -%}
           {%- when 'set' -%}{%- assign ph_cat = 'MYSTERY SET' -%}
           {%- when 'audio' -%}{%- assign ph_cat = 'AUDIO' -%}
@@ -305,6 +305,9 @@
     const clearInline = document.getElementById('rwnd-filter-reset-inline');
     const clearBtn = document.getElementById('rwnd-filter-clear');
     const noResults = document.getElementById('rwnd-no-results');
+    if (grid == null) return;
+    const originalOrder = new WeakMap();
+    let nextOrder = 0;
 
     function syncActiveButtons() {
       filterBtns.forEach((b) => {
@@ -332,6 +335,7 @@
 
     function applyFilterAndSort() {
       const cards = [...grid.querySelectorAll('[data-product-card]')];
+      cards.forEach(card => { if (!originalOrder.has(card)) originalOrder.set(card, nextOrder++); });
       let visible = 0;
 
       const synonyms = FILTER_SYNONYMS[currentFilter] || [currentFilter];
@@ -364,6 +368,8 @@
         visibleCards.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
       } else if (sortVal === 'price-desc') {
         visibleCards.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
+      } else {
+        visibleCards.sort((a, b) => originalOrder.get(a) - originalOrder.get(b));
       }
       visibleCards.forEach(c => grid.appendChild(c));
 
@@ -373,6 +379,9 @@
       if (clearBtn) clearBtn.classList.toggle('hidden', !hasActive);
       if (noResults) noResults.classList.toggle('hidden', visible > 0);
     }
+
+    // Capture the initial order before any sorting or filtering.
+    [...grid.querySelectorAll('[data-product-card]')].forEach(card => originalOrder.set(card, nextOrder++));
 
     // Tag filter click
     filterBtns.forEach((btn) => {

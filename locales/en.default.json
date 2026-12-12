@@ -12,7 +12,7 @@
       "empty": "Your bag is empty",
       "subtotal": "SUBTOTAL (MRP INCL. TAX)",
       "checkout": "Checkout",
-      "free_shipping_unlocked": "You've unlocked free shipping!"
+      "free_shipping_unlocked": "Shipping is calculated at checkout."
     }
   },
   "products": {

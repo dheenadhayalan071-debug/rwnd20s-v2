@@ -1,58 +1,63 @@
 [
   {
-    "type": "header",
-    "id": "store_setup_header",
-    "name": "Store setup"
+    "name": "Store setup",
+    "settings": [
+      {
+        "type": "text",
+        "id": "support_whatsapp_number",
+        "label": "Support WhatsApp number",
+        "info": "Digits only, with country code and no plus sign. Example: 918921946228",
+        "default": "918921946228"
+      },
+      {
+        "type": "text",
+        "id": "support_instagram_handle",
+        "label": "Instagram handle",
+        "info": "Handle only, without the @. Example: rwnd20s",
+        "default": "rwnd20s"
+      },
+      {
+        "type": "number",
+        "id": "founder_delivery_fee",
+        "label": "Founder hand-delivery fee (₹)",
+        "info": "Shown as the indicative fee in the cart when the Madurai PIN is valid. Checkout remains authoritative. Use 0 to disable the fee. This value is always rupees.",
+        "default": 499
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Share image"
+      },
+      {
+        "type": "image_picker",
+        "id": "ambient_background",
+        "label": "Ambient page background",
+        "info": "Optional. Falls back to the bundled hero asset."
+      }
+    ]
   },
   {
-    "type": "number",
-    "id": "free_delivery_threshold",
-    "label": "Free delivery threshold (₹)",
-    "info": "Used by the announcement bar, the cart progress bar and the PDP detail line. Informational only — Shopify checkout is the source of truth.",
-    "default": 999,
-    "min": 0,
-    "max": 100000,
-    "step": 50
-  },
-  {
-    "type": "text",
-    "id": "support_whatsapp_number",
-    "label": "Support WhatsApp number",
-    "info": "Digits only, with country code and no plus sign. Example: 918921946228",
-    "default": "918921946228"
-  },
-  {
-    "type": "text",
-    "id": "support_instagram_handle",
-    "label": "Instagram handle",
-    "info": "Handle only, without the @. Example: rwnd20s",
-    "default": "rwnd20s"
-  },
-  {
-    "type": "header",
-    "id": "founder_delivery_group",
-    "name": "Founder delivery"
-  },
-  {
-    "type": "number",
-    "id": "founder_delivery_fee",
-    "label": "Founder hand-delivery fee (₹)",
-    "info": "Shown as the indicative fee in the cart when the Madurai PIN is valid. Checkout remains authoritative. Use 0 to disable the fee. This value is always rupees.",
-    "default": 499,
-    "min": 0,
-    "max": 9999,
-    "step": 10
-  },
-  {
-    "type": "image_picker",
-    "id": "share_image",
-    "label": "Share image"
-  },
-  {
-    "type": "image_picker",
-    "id": "ambient_background",
-    "label": "Ambient page background",
-    "info": "Optional. Falls back to the bundled hero asset."
+    "name": "Category links",
+    "settings": [
+      {
+        "type": "collection",
+        "id": "category_audio_collection",
+        "label": "Chrome Audio collection",
+        "info": "If unset, the theme uses a matching collection handle or product search."
+      },
+      {
+        "type": "collection",
+        "id": "category_watches_collection",
+        "label": "Watches collection",
+        "info": "If unset, the theme uses a matching collection handle or product search."
+      },
+      {
+        "type": "collection",
+        "id": "category_keychains_collection",
+        "label": "Keychains collection",
+        "info": "If unset, the theme uses a matching collection handle or product search."
+      }
+    ]
   },
   {
     "name": "SEO & search",
@@ -62,18 +67,6 @@
         "id": "google_site_verification",
         "label": "Google Search Console verification token",
         "info": "Paste only the content value from the HTML-tag verification method. It is printed as <meta name=\"google-site-verification\"> on every page."
-      },
-      {
-        "type": "text",
-        "id": "support_whatsapp_number",
-        "label": "Support WhatsApp number",
-        "info": "Digits only, with country code, e.g. 918921946228."
-      },
-      {
-        "type": "image_picker",
-        "id": "share_image",
-        "label": "Social share image",
-        "info": "1200x630. Defaults to the committed brand card assets/social-share.jpg."
       }
     ]
   }
