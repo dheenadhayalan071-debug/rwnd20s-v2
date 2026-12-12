@@ -32,6 +32,18 @@ CATEGORY_STANDARD = {
     "Pendants & Chains": 200,
 }
 
+# Nothing may sell below four times what it cost. The category standard is a
+# floor for pricing, not a ceiling on margin, so the higher of the two wins.
+MARKUP_FLOOR = 4
+
+
+def floor_price(cost, category):
+    """Category standard, lifted to cost x 4 when that is higher."""
+    standard = CATEGORY_STANDARD.get(category, 0)
+    if not cost:
+        return standard
+    return max(standard, price_point(cost * MARKUP_FLOOR))
+
 
 def price_point(x):
     """Move a rupee figure to the nearest sellable price point.
@@ -66,7 +78,7 @@ PLAN = {
     "chain-1":                  (169, 15,  "S10 Kitty Milk Small Charm -> now Milk Drop"),
     "chain-2":                  (169, 15,  "S13 Hello Kitty Strawberry -> now Crimson Cup"),
     "y2k-heavy-chain-pendant":  (400, 0,   "S20 Zombie Fingers Heart Chain, owner confirmed"),
-    "y2k-earrings":             (100, 50,  "S27 Cross Pendant, owner confirmed"),
+    "y2k-earrings":             (200, 50,  "S27 Cross Pendant, lifted to cost x 4"),
     "earring-2":                (200, 40,  "S19 Cross with Red Stone, owner confirmed"),
     "ring-3":                   (249, 20,  "S26 Star Ring, owner: rings 249"),
     "earring-3":                (190, 30,  "S15 Heart Chrome, owner confirmed"),
@@ -147,6 +159,13 @@ def main():
                 print(f"watch description: \u20b91,999 -> \u20b9{price_point(WATCH):,}, "
                       f"\u20b92,199 -> \u20b9{price_point(WATCH) + COD_PREMIUM:,}")
             break
+
+    # GTA was published at 0 stock, which shows as sold out. The sheet puts its
+    # balance at 4 (5 in, 1 sold); the owner said the sheet's stock is right.
+    for r in rows:
+        if r["Handle"] == "gta-keychain" and r["Variant Price"].strip():
+            if (r["Variant Inventory Qty"] or "").strip() in ("", "0"):
+                r["Variant Inventory Qty"] = "4"
 
     # --- publish what the owner asked to publish -------------------------
     published = []

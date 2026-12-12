@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATEGORY_STANDARD = {"Rings": 249, "Bracelets": 480, "Chains": 150,
                      "Keychains": 200, "Charms": 169, "Pendants & Chains": 200}
+MARKUP_FLOOR = 4
 LIVE_SNO = {25, 24, 21, 22, 17, 18, 10, 13, 3, 4, 5, 6, 7, 2, 1, 26, 19, 27, 20, 41}
 # S41 arrived as the placeholder "Bracelet"; it is a link bracelet in the same
 # family as the other plain chains, so it gets a real name.
@@ -54,10 +55,14 @@ def main():
         if r["sell"]:
             price, basis = pp(r["sell"]), "sheet price"
         elif cat in CATEGORY_STANDARD:
-            price, basis = CATEGORY_STANDARD[cat], f"category standard for {cat}"
-        elif r["pur"]:
-            m = statistics.median(mk[cat]) if len(mk[cat]) >= 3 else overall
-            price, basis = pp(r["pur"] * m), f"cost {r['pur']} x {m:.2f}"
+            std = CATEGORY_STANDARD[cat]
+            # Rings sit at the flat price the owner set; elsewhere nothing goes
+            # under cost x 4, because the category standard can undersell it.
+            if cat != "Rings" and r["pur"] and pp(r["pur"] * MARKUP_FLOOR) > std:
+                price = pp(r["pur"] * MARKUP_FLOOR)
+                basis = f"lifted to cost {r['pur']} x {MARKUP_FLOOR}"
+            else:
+                price, basis = std, f"category standard for {cat}"
         else:
             price, basis = 0, "NO COST, NO PRICE - needs owner input"
         stock = r["bal"] if r["bal"] is not None else (r["stock"] if r["stock"] is not None else 1)

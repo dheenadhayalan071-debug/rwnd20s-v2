@@ -12,12 +12,12 @@ silver-chain-thin,Silver Chain (Thin),Chain,40,150,6,sheet price
 black-chain,Black Chain,Chain,10,150,8,sheet price
 star-swirl-pendant,Star Swirl Pendant,Pendant,,200,9,category standard for Pendants & Chains
 red-cross-with-red-heart,Red Cross with Red Heart,Pendant,,200,1,category standard for Pendants & Chains
-y2k-heart-pendant,Y2K Heart Pendant,Pendant,80,200,1,category standard for Pendants & Chains
-silver-cross-with-black-stone,Silver Cross with Black Stone,Pendant,80,200,1,category standard for Pendants & Chains
+y2k-heart-pendant,Y2K Heart Pendant,Pendant,80,320,1,lifted to cost 80 x 4
+silver-cross-with-black-stone,Silver Cross with Black Stone,Pendant,80,320,1,lifted to cost 80 x 4
 wine-bottle-chain,Wine Bottle Chain,Chain,,150,9,category standard for Chains
 thick-silver-chain,Thick Silver Chain,Chain,20,150,4,category standard for Chains
 snake-chain,Snake Chain,Chain,30,150,1,category standard for Chains
-black-rectangle-chain,Black Rectangle Chain,Chain,100,150,2,category standard for Chains
+black-rectangle-chain,Black Rectangle Chain,Chain,100,400,2,lifted to cost 100 x 4
 silver-feather-bracelet,Silver Feather Bracelet,Bracelet,120,480,1,category standard for Bracelets
 star-with-stone-bracelet,Star with Stone Bracelet,Bracelet,120,480,2,category standard for Bracelets
 skull-ring,Skull Ring,Ring,80,249,2,category standard for Rings
