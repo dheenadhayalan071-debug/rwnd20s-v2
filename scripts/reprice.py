@@ -1,168 +1,131 @@
 #!/usr/bin/env python3
 """
-Reprice the storefront from the cleaned price list.
+Reprice the live storefront from the cleaned price list.
+
+Works on the CURRENT Shopify export, not a stale one. Products are matched by
+description and image rather than by handle, because handles have been reused:
+chain-1 now means "Milk Drop", not the Kitty Milk charm it once held.
 
 Rules agreed with the owner:
   * the cost sheet is authoritative
-  * prices land on rounded price points (99 / 999)
+  * prices land on the nearest sellable price point (..19 / ..99)
   * compare-at = exactly 2x the new price
-  * GTA = 299; the (BLR) block is re-priced off category markup
-  * the COD tier keeps its +200 premium
-Writes products_export_fixed.csv (56 existing products) and
-new-products.csv (catalogue items that are not on the site yet).
+  * the watch COD tier is a flat +200 over prepaid
+  * products with no cost yet keep their current price (owner supplies later)
 """
-import csv, json, statistics, sys
-from collections import defaultdict
-from decimal import Decimal, ROUND_HALF_UP
+import csv, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "products_export_fixed.csv"
-SHEET_JSON = Path("/tmp/sheet.json")
+
+COD_PREMIUM = 200
 
 
 def price_point(x):
-    """Move a rupee figure to the NEAREST sellable price point (19/29/.../99)."""
+    """Move a rupee figure to the nearest sellable price point.
+
+    A sheet price that is already a round figure (200, 2300) stays put rather
+    than being walked a rupee down to 199 / 2299.
+    """
     x = float(x)
     if x <= 0:
         return 0
+    if x >= 1000 and x % 100 == 0:
+        return int(x)
+    if x < 1000 and x % 10 == 0 and x >= 100:
+        return int(x)
     step = 10 if x < 1000 else 100
     return int(round((x - (step - 1)) / step) * step) + (step - 1)
 
 
-def load_sheet():
-    sheet = {r["sno"]: r for r in json.loads(SHEET_JSON.read_text())}
-    sheet[24]["sell"] = 299                      # owner supplied
-    for s in range(33, 54):                      # the (BLR) block: the figure
-        sheet[s]["pur"] = sheet[s]["sell"]       # in the selling column is COST
-        sheet[s]["sell"] = None
-    return sheet
+def rupees(x):
+    """Price in Shopify's 2dp form, carrying the rupee sign out of the cell."""
+    return f"{x}.00"
 
 
-def markups(sheet):
-    mk = defaultdict(list)
-    for s, r in sheet.items():
-        if s >= 31:                              # 31+ are incomplete, don't set the rule
-            continue
-        if r["pur"] and r["sell"]:
-            mk[r["cat"]].append(r["sell"] / r["pur"])
-    overall = statistics.median([v for vs in mk.values() for v in vs])
-    return mk, overall
-
-
-# Sheet serial -> (site handle, which variant rows)
-TARGET = {
-    1:  ("pink-chrome-earphones-type-c", "colour:Pink Metallic"),
-    2:  ("pink-chrome-earphones-type-c", "colour:Metallic Silver"),
-    8:  ("marlboro-keychain", None),
-    9:  ("diet-coke-keychain", None),
-    10: ("chain-1", None),
-    11: ("monster-keychain", None),
-    12: ("red-bull-keychain", None),
-    13: ("chain-2", None),
-    14: ("choco-chip-keychain", None),
-    15: ("heart-chrome", None),
-    16: ("skull-cross", None),
-    17: ("pink-iced-cross", None),
-    18: ("red-iced-cross", None),
-    20: ("zombie-fingers-heart", None),
-    21: ("heart-sword-couple-ring", None),
-    22: ("sword-heart-couple-pendant", None),
-    23: ("spider-couple-keychains", None),
-    24: ("gta-vi-keychain", None),
-    25: ("scarlet-nova", None),
-    26: ("ring-3", None),
+# handle -> (sheet price, cost, where the number came from)
+PLAN = {
+    "earring-1":                (200, 45,  "S25 Scarlet Nova"),
+    "gta-keychain":             (299, 50,  "S24 GTA Keychain, owner confirmed 299"),
+    "heart-sword-couple-ring":  (345, 115, "S21 Red Heart Ring + Sword"),
+    "sword-heart-couple-pendant": (449, 150, "S22 Red Heart Pendant + Sword"),
+    "pink-iced-cross":          (200, 50,  "S17 Pink Stone Cross"),
+    "red-iced-cross":           (200, 50,  "S18 Red Stone Cross"),
+    "chain-1":                  (169, 15,  "S10 Kitty Milk Small Charm -> now Milk Drop"),
+    "chain-2":                  (169, 15,  "S13 Hello Kitty Strawberry -> now Crimson Cup"),
 }
-WATCH_HANDLE = "y2k-watch"
-COD_PREMIUM = 200
+SILVER, PINK = 999, 1199          # S2, S1 earphones
+SILVER_COST, PINK_COST = 345, 445
+WATCH = 2300                      # sheet price for every dial
 
 
 def main():
-    sheet = load_sheet()
-    mk, overall = markups(sheet)
-
     rows = list(csv.DictReader(SRC.open(newline="", encoding="utf-8-sig")))
     fields = list(rows[0].keys())
     log = []
 
-    def set_price(r, price, label):
+    def set_price(r, price, note):
         old_p, old_c = r["Variant Price"], r["Variant Compare At Price"]
-        r["Variant Price"] = f"{price}.00"
-        r["Variant Compare At Price"] = f"{price * 2}.00"
-        if old_p != r["Variant Price"]:
-            log.append((label, r["Handle"], r["Option1 Value"], old_p, r["Variant Price"], old_c, r["Variant Compare At Price"]))
+        r["Variant Price"] = rupees(price)
+        r["Variant Compare At Price"] = rupees(price * 2)
+        log.append((r["Handle"], r["Option1 Value"] or "-", old_p, r["Variant Price"], old_c, r["Variant Compare At Price"], note))
 
-    # --- straight mappings -------------------------------------------------
-    for sno, (handle, variant) in TARGET.items():
-        cat = sheet[sno]["cat"]
-        m = statistics.median(mk[cat]) if len(mk[cat]) >= 3 else overall
-        if sheet[sno]["sell"]:
-            price = price_point(sheet[sno]["sell"])
-        else:                                    # no price on the sheet: cost x markup
-            price = price_point(sheet[sno]["pur"] * m)
-        hit = False
-        for r in rows:
-            if r["Handle"] != handle or not r["Variant Price"]:
+    for r in rows:
+        h = r["Handle"]
+        if not r["Variant Price"].strip():
+            continue                                  # image-only row
+
+        if h in PLAN:
+            sheet_price, cost, note = PLAN[h]
+            set_price(r, price_point(sheet_price), note)
+            if cost and not r["Cost per item"].strip():
+                r["Cost per item"] = f"{cost}.00"
+
+        elif h == "pink-chrome-earphones-type-c":
+            variant = r["Option1 Value"].strip().lower()
+            if variant.startswith("pink"):
+                set_price(r, price_point(PINK), "S1 Pink Metallic")
+                cost = PINK_COST
+            elif variant.startswith("metallic"):
+                set_price(r, price_point(SILVER), "S2 Silver Chrome")
+                cost = SILVER_COST
+            else:
                 continue
-            if variant:
-                kind, val = variant.split(":", 1)
-                if not (r["Option1 Name"].strip().lower() == kind.strip().lower()
-                        and r["Option1 Value"].strip().lower() == val.strip().lower()):
-                    continue
-            set_price(r, price, f"S{sno}")
-            hit = True
-        if not hit:
-            print(f"WARN  S{sno} -> {handle} ({variant}) matched no variant row", file=sys.stderr)
+            if not r["Cost per item"].strip():
+                r["Cost per item"] = f"{cost}.00"
 
-    # --- the watch: every dial at the sheet price, COD keeps its premium ----
-    base = price_point(sheet[3]["sell"])
+        elif h == "y2k-watch":
+            cod = r["Option2 Value"].startswith("COD")
+            set_price(r, price_point(WATCH) + (COD_PREMIUM if cod else 0),
+                      f"watches S3-S7, COD +{COD_PREMIUM} flat")
+
+    # The watch blurb quotes a prepaid and a COD figure in prose. Repricing the
+    # variants without it leaves the page advertising a price it no longer charges.
     for r in rows:
-        if r["Handle"] != WATCH_HANDLE or not r["Variant Price"]:
-            continue
-        cod = r["Option2 Value"].startswith("COD")
-        set_price(r, base + (COD_PREMIUM if cod else 0), f"S3-7/{r['Option1 Value']}")
+        if r["Handle"] == "y2k-watch" and r["Body (HTML)"].strip():
+            b = r["Body (HTML)"]
+            before = b
+            b = b.replace("₹1,999", f"₹{price_point(WATCH):,}")
+            b = b.replace("₹2,199", f"₹{price_point(WATCH) + COD_PREMIUM:,}")
+            r["Body (HTML)"] = b
+            if b != before:
+                print(f"watch description: \u20b91,999 -> \u20b9{price_point(WATCH):,}, "
+                      f"\u20b92,199 -> \u20b9{price_point(WATCH) + COD_PREMIUM:,}")
+            break
 
-    # --- cost per item, filled from the sheet where we have it -------------
-    cost_of = {}
-    for sno, (handle, variant) in TARGET.items():
-        if sheet[sno]["pur"]:
-            parts = (variant or "").split(":", 1)
-            key = (handle, parts[1].strip().lower() if len(parts) > 1 else "")
-            cost_of[key] = f"{int(sheet[sno]['pur'])}.00"
-    filled = 0
-    for r in rows:
-        exact = (r["Handle"], r["Option1 Value"].strip().lower())
-        generic = (r["Handle"], "")
-        c = cost_of.get(exact) or cost_of.get(generic)
-        if c and not (r.get("Cost per item") or "").strip():
-            r["Cost per item"] = c
-            filled += 1
-
-    # --- availability ------------------------------------------------------
-    # Owner: "they're in stock, we don't know the number, keep it 1".
-    # Never unpublish a live product just because a count is missing.
-    bumped = 0
-    for r in rows:
-        if not r["Variant Price"]:
-            continue                                  # image-only row, no variant
-        if (r.get("Variant Inventory Qty") or "").strip() in ("", "0"):
-            r["Variant Inventory Qty"] = "1"
-            bumped += 1
-
-    out = ROOT / "products_export_fixed.csv"
-    with out.open("w", newline="", encoding="utf-8") as f:
+    with SRC.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
 
-    print(f"rows written: {len(rows)}")
-    print(f"price changes: {len(log)}")
-    print(f"cost-per-item filled: {filled}")
-    print(f"zero-stock variants set to 1: {bumped}")
+    print(f"rows: {len(rows)}  products: {len({r['Handle'] for r in rows})}  fields: {len(fields)}")
+    print(f"variants repriced: {len(log)}")
+    print(f"cost per item filled: {sum(1 for r in rows if r['Cost per item'].strip())}")
     print()
-    print(f"{'SRC':8}{'HANDLE':32}{'VARIANT':34}{'OLD':>9}{'NEW':>9}{'CMP OLD':>9}{'CMP NEW':>9}")
-    for src, h, v, op, np_, oc, nc in log:
-        print(f"{src[:8]:8}{h[:32]:32}{(v or '-')[:34]:34}{op:>9}{np_:>9}{oc:>9}{nc:>9}")
+    print(f"{'HANDLE':30}{'VARIANT':18}{'OLD':>9}{'NEW':>9}{'CMP OLD':>9}{'CMP NEW':>9}  NOTE")
+    for h, v, op, np_, oc, nc, note in log:
+        print(f"{h[:30]:30}{v[:18]:18}{op:>9}{np_:>9}{oc:>9}{nc:>9}  {note}")
 
 
 if __name__ == "__main__":

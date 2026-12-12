@@ -1,0 +1,38 @@
+Handle,Title,Type,Cost,Price,Stock,Basis
+marlboro-keychain,Marlboro Keychain,Keychain,35,200,10,sheet price
+diet-coke-keychain,Diet Coke Keychain,Keychain,35,200,10,sheet price
+monster-keychain,Monster Keychain,Keychain,35,200,6,sheet price
+red-bull-keychain,Red Bull Keychain,Keychain,35,200,9,sheet price
+chocobee-keychain,Chocobee Keychain,Keychain,25,169,8,sheet price
+heart-chrome,Heart Chrome,Pendant,30,190,2,sheet price
+skull-cross,Skull Cross,Pendant,45,150,1,sheet price
+cross-with-red-stone,Cross with Red Stone,Pendant,40,200,5,sheet price
+zombie-fingers-heart-chain,Zombie Fingers Heart Chain,Chain,,400,1,sheet price
+spider-man-couple-keychain,Spider-Man Couple Keychain,Keychain,350,799,1,sheet price
+cross-pendant,Cross Pendant,Pendant,50,100,1,sheet price
+serpent-pendant,Serpent Pendant,Pendant,75,400,2,sheet price
+silver-chain-thin,Silver Chain (Thin),Chain,40,150,6,sheet price
+black-chain,Black Chain,Chain,10,150,8,sheet price
+star-swirl-pendant,Star Swirl Pendant,Pendant,,,9,"NO COST, NO PRICE - needs owner input"
+red-cross-with-red-heart,Red Cross with Red Heart,Pendant,,,1,"NO COST, NO PRICE - needs owner input"
+y2k-heart-pendant,Y2K Heart Pendant,Pendant,80,320,1,cost 80 x 4.00 Pendants & Chains
+silver-cross-with-black-stone,Silver Cross with Black Stone,Pendant,80,320,1,cost 80 x 4.00 Pendants & Chains
+wine-bottle-chain,Wine Bottle Chain,Chain,,,9,"NO COST, NO PRICE - needs owner input"
+thick-silver-chain,Thick Silver Chain,Chain,20,79,4,cost 20 x 4.00 Chains
+snake-chain,Snake Chain,Chain,30,120,1,cost 30 x 4.00 Chains
+black-rectangle-chain,Black Rectangle Chain,Chain,100,400,2,cost 100 x 4.00 Chains
+silver-feather-bracelet,Silver Feather Bracelet,Bracelet,120,480,1,cost 120 x 4.00 Bracelets
+star-with-stone-bracelet,Star with Stone Bracelet,Bracelet,120,480,2,cost 120 x 4.00 Bracelets
+bracelet,Bracelet,Bracelet,100,400,2,"cost 100 x 4.00 Bracelets | TITLE IS A PLACEHOLDER, needs a real name"
+skull-ring,Skull Ring,Ring,80,249,2,owner: rings 249
+tiger-ring,Tiger Ring,Ring,90,249,3,owner: rings 249
+eye-ring,Eye Ring,Ring,75,249,12,owner: rings 249
+red-eye-monkey-ring,Red Eye Monkey Ring,Ring,75,249,3,owner: rings 249
+feather-ring,Feather Ring,Ring,75,249,3,owner: rings 249
+long-ring,Long Ring,Ring,75,249,2,owner: rings 249
+eagle-ring,Eagle Ring,Ring,65,249,2,owner: rings 249
+fox-huge-ring,Fox Huge Ring,Ring,65,249,1,owner: rings 249
+evil-skull-ring,Evil Skull Ring,Ring,65,249,1,owner: rings 249
+cheetah-ring,Cheetah Ring,Ring,65,249,1,owner: rings 249
+red-stone-ring,Red Stone Ring,Ring,75,249,1,owner: rings 249
+thick-black-silver-bracelet,Thick Black Silver Bracelet,Bracelet,120,480,1,cost 120 x 4.00 Bracelets
