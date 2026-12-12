@@ -84,6 +84,10 @@ GEN = {
     "snake-chain": "snake-chain",
     "black-rectangle-chain": "black-rectangle-chain",
     "silver-feather-bracelet": "silver-feather-bracelet",
+    "star-with-stone-bracelet": "star-with-stone-bracelet",
+    "red-eye-monkey-ring": "red-eye-monkey-ring",
+    "evil-skull-ring": "evil-skull-ring",
+    "thick-black-silver-bracelet": "thick-black-silver-bracelet",
 }
 
 
