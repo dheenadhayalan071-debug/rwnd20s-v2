@@ -58,14 +58,32 @@ GitHub** and let Shopify deploy on merge.
 
 ## 3. Product images (Content → Files)
 
-Upload every file `products_export_fixed.csv` points at — 115 files, all in
-`product-images/`. `npm run check:theme` fails if the CSV references a file that
-is not in that directory.
+Nothing to upload by hand. `Image Src` holds an absolute URL to the raw file in
+this repo, so Shopify downloads each photo during the import and stores its own
+copy:
+
+```
+https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/product-images/…
+```
+
+Two consequences worth knowing:
+
+* **The photo has to be on `main` before you import.** Raw URLs resolve against
+  the default branch, not your working branch. If a new shot was added on a
+  branch, merge it first or that product imports with no picture.
+* `npm run check:theme` fails if a URL points at a file that is not in
+  `product-images/`, so a stale reference is caught before the import, not after.
+
+There are 128 photos: 119 in `product-images/` and 9 generated ones in
+`product-images/generated/`.
+
+The CSVs also point at some photographs that are only in this repo and were
+never on Shopify's CDN, so a straight re-import is the only way to attach them.
 
 ## 4. Product data
 
 Products → Import → `products_export_fixed.csv`, **overwrite existing products by
-handle**. 140 rows, 50 products.
+handle**. 69 rows, 30 products.
 
 After the import, check three things:
 - `Y2K Watch` — 5 dials, each with its own image; Black is the default and the cover.
