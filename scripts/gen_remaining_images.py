@@ -112,6 +112,19 @@ JOBS = {
 }
 
 
+# Shots that exist but are wrong and must be regenerated. These have an Image Src
+# already, so missing() will not surface them.
+REDO = {
+    "black-rectangle-chain": (
+        "A single necklace chain made of flat rectangular bar links finished in "
+        "MATTE BLACK — every link is black, not silver. Only the link edges catch a "
+        "thin bright steel highlight. The piece must read as black jewellery at a "
+        "glance, blacker than the black silk beneath it.",
+        "Black Rectangle Chain",
+    ),
+}
+
+
 def missing() -> list[str]:
     rows = list(csv.DictReader(open(os.path.join(ROOT, "new-products.csv"), newline="", encoding="utf-8-sig")))
     out = []
@@ -127,12 +140,16 @@ def main() -> int:
     todo = [h for h in want if h in JOBS]
     unknown = [h for h in want if h not in JOBS]
 
+    redo = list(REDO)
+
     if "--list" in sys.argv:
         for h in todo:
             print(f"{h:32} {JOBS[h][1]}")
         if unknown:
             print("\nneeds a prompt written (not in JOBS):", ", ".join(unknown))
-        print(f"\n{len(todo)} queued, {len(want)} without an image")
+        for h in redo:
+            print(f"{h:32} REDO {REDO[h][1]}")
+        print(f"\n{len(todo)} queued, {len(redo)} redo, {len(want)} without an image")
         return 0
 
     limit = 10
@@ -152,6 +169,13 @@ def main() -> int:
         print(f"# still queued for the next turn: {rest}")
     if unknown:
         print(f"# no prompt yet: {', '.join(unknown)}")
+    if redo:
+        print("# ---- redo: already has a photo, but the current one is wrong ----\n")
+        for h in redo:
+            subject, alt = REDO[h]
+            print(f"## {h}  ({alt})  REDO")
+            print(f"path:   product-images/generated/{h}.jpg")
+            print(f"prompt: {subject} {STYLE}\n")
     return 0
 
 
