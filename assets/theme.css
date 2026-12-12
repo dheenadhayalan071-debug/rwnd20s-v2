@@ -1650,7 +1650,7 @@ details[open] .accordion-icon {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: inherit;
   animation: rwnd-shimmer-sweep 6s ease-in-out infinite;
 }
 @keyframes rwnd-shimmer-sweep {
@@ -2335,3 +2335,135 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   color: rgba(255, 255, 255, 0.085);
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
 }
+
+/* ==========================================================================
+   CINEMATIC STOREFRONT / 2026
+   Original Liquid-friendly styling informed by public design references. The
+   atmosphere is CSS-only: no extra renderer, scroll loop, or external assets.
+   Commerce controls and Shopify data are deliberately untouched.
+   ========================================================================== */
+.rwnd-cinematic .site-header {
+  background: rgba(5, 6, 10, 0.91);
+  border-bottom-color: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 1px 0 rgba(255, 0, 51, 0.12), 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+.rwnd-cinematic .header-actions {
+  background: linear-gradient(135deg, #15151a, #08090c);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.rwnd-cinematic .rwnd-masthead {
+  position: relative;
+  padding-top: clamp(1.5rem, 4vw, 3.5rem);
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  background: radial-gradient(ellipse at 90% 0%, rgba(255, 0, 51, 0.13), transparent 48%);
+}
+.rwnd-cinematic .rwnd-masthead::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: min(11rem, 32%);
+  height: 2px;
+  background: linear-gradient(90deg, #ff0033, rgba(255, 0, 51, 0));
+  pointer-events: none;
+}
+.rwnd-cinematic .rwnd-masthead h1 {
+  max-width: 18ch;
+  font-size: clamp(2.15rem, 5.8vw, 5.4rem);
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+.rwnd-cinematic .rwnd-masthead--split { gap: 1.25rem; }
+.rwnd-cinematic .rwnd-reel-heading h2 {
+  font-size: clamp(2rem, 5vw, 4.7rem);
+  line-height: 0.96;
+}
+.rwnd-cinematic .rwnd-tile {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+.rwnd-cinematic .rwnd-card {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(160deg, #18181e, #0d0d12);
+}
+.rwnd-cinematic .pdp-shell {
+  background: radial-gradient(ellipse at 80% 0%, rgba(154, 0, 35, 0.12), transparent 32%), #08090d;
+}
+.rwnd-cinematic .pdp-grid .rwnd-media {
+  background: radial-gradient(ellipse at 50% 25%, #242127, #0b0b0f 75%);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.rwnd-cinematic .rwnd-journal {
+  background: radial-gradient(ellipse at 85% 0%, rgba(255, 0, 51, 0.11), transparent 38%), #090a0e;
+  color: #f5f5f7;
+}
+.rwnd-cinematic .rwnd-journal-card {
+  background: linear-gradient(150deg, #18181e, #0d0d11);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.rwnd-cinematic .rwnd-journal .prose a { color: #f5f5f7; text-decoration: underline; }
+.rwnd-cinematic .rwnd-cinematic-footer {
+  background: radial-gradient(ellipse at 85% 10%, rgba(255, 0, 51, 0.13), transparent 38%), #08090d;
+  overflow: clip;
+}
+.rwnd-footer-signature {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.08em;
+  margin: 0 0 clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 0.2em;
+  font-family: var(--font-display, Syne, sans-serif);
+  font-size: clamp(3rem, 14.8vw, 12rem);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+  color: #f5f5f7;
+  user-select: none;
+}
+.rwnd-footer-dot { color: #ff0033; }
+@media (max-width: 639px) {
+  .rwnd-cinematic .rwnd-masthead--split { align-items: flex-start; flex-direction: column; }
+  .rwnd-cinematic .rwnd-masthead h1 { font-size: clamp(2.15rem, 10vw, 3.2rem); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rwnd-cinematic .rwnd-journal-card { transition: border-color 240ms ease, box-shadow 240ms ease; }
+  .rwnd-cinematic .rwnd-journal-card:hover { border-color: rgba(255, 0, 51, 0.7); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rwnd-cinematic .rwnd-journal-card,
+  .rwnd-cinematic .rwnd-journal-card img,
+  .rwnd-cinematic .rwnd-journal-card a { transition: none !important; }
+  .rwnd-cinematic .rwnd-journal-card:hover img,
+  .rwnd-cinematic .rwnd-journal-card:hover a { transform: none !important; }
+}
+
+/* Reference homepage: framed two-column archive cards. Keep the image
+   placeholder and Shopify product data intact when media is missing. */
+.rwnd-cinematic .rwnd-classic-shop .rwnd-card {
+  background: rgba(8, 8, 11, 0.86);
+  border-color: rgba(245, 245, 247, 0.55);
+}
+.rwnd-cinematic .rwnd-classic-shop .rwnd-card .rwnd-media {
+  width: calc(100% - 1.5rem);
+  margin: 0.75rem 0.75rem 0;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(245, 245, 247, 0.55);
+}
+.rwnd-cinematic .rwnd-classic-categories a {
+  background-color: rgba(8, 8, 11, 0.86);
+  border-color: rgba(245, 245, 247, 0.42);
+}
+
+/* Keep the hero usable without motion or JavaScript. */
+@media (prefers-reduced-motion: reduce) {
+  [data-stage="hero"] { height: auto !important; }
+  [data-stage="hero"] .rwnd-stage-pin { position: relative; height: 100svh; }
+  [data-stage="hero"] [data-layer],
+  [data-stage="hero"] [data-stage-title],
+  [data-stage="hero"] [data-stage-scrim] { transform: none !important; opacity: 1 !important; }
+  [data-stage="hero"] [data-stage-title] { pointer-events: auto !important; }
+}
+.no-js [data-stage="hero"] { height: auto !important; }
+.no-js [data-stage="hero"] .rwnd-stage-pin { position: relative; height: 100svh; }

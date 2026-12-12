@@ -227,18 +227,15 @@ if (existsSync(PREVIEW)) {
   if (stillLiquid > 0) {
     problems.push(`preview-rwnd20s/index.html still contains ${stillLiquid} unresolved Liquid tag(s)`);
   }
-  // Only assert what the storefront actually ships. This list used to demand a
-  // reel stage, and went red the moment the reel was removed on request — a
-  // guard that fails on a deliberate change teaches you to ignore guards.
-  for (const needed of ['data-stage="hero"']) {
-    if (!html.includes(needed)) problems.push(`preview-rwnd20s/index.html is missing ${needed} — it is out of date`);
+  const storefront = readFileSync(join(ROOT, 'sections/main-storefront.liquid'), 'utf8');
+  for (const needed of ['id="drop-status-bar"', 'id="shop"', 'data-stage="hero"', 'data-stage="reel"']) {
+    if (storefront.includes(needed) && !html.includes(needed)) problems.push(`preview-rwnd20s/index.html is missing ${needed} — it is out of date`);
   }
 
   // The preview must use the same card classes the template does. It used to
   // hand-write its own cards, so it kept showing the old double-border design
   // long after the template changed — hiding the very regression it exists to
   // reveal. If the storefront renders .rwnd-card, the preview must too.
-  const storefront = readFileSync(join(ROOT, 'sections/main-storefront.liquid'), 'utf8');
   if (storefront.includes('rwnd-card') && !html.includes('rwnd-card')) {
     problems.push(
       'preview-rwnd20s/index.html does not contain .rwnd-card — it is rendering hand-written cards instead of the template\'s own markup; run npm run preview'
