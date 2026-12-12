@@ -21,6 +21,17 @@ SRC = ROOT / "products_export_fixed.csv"
 
 COD_PREMIUM = 200
 
+# Where the sheet has no selling price of its own, the item takes the standard
+# price for its category rather than cost x markup. Owner directive.
+CATEGORY_STANDARD = {
+    "Rings": 249,
+    "Bracelets": 480,
+    "Chains": 150,
+    "Keychains": 200,
+    "Charms": 169,
+    "Pendants & Chains": 200,
+}
+
 
 def price_point(x):
     """Move a rupee figure to the nearest sellable price point.
@@ -40,8 +51,8 @@ def price_point(x):
 
 
 def rupees(x):
-    """Price in Shopify's 2dp form, carrying the rupee sign out of the cell."""
-    return f"{x}.00"
+    """Price in Shopify's 2dp form."""
+    return f"{int(round(float(x)))}.00"
 
 
 # handle -> (sheet price, cost, where the number came from)
@@ -54,7 +65,30 @@ PLAN = {
     "red-iced-cross":           (200, 50,  "S18 Red Stone Cross"),
     "chain-1":                  (169, 15,  "S10 Kitty Milk Small Charm -> now Milk Drop"),
     "chain-2":                  (169, 15,  "S13 Hello Kitty Strawberry -> now Crimson Cup"),
+    "y2k-heavy-chain-pendant":  (400, 0,   "S20 Zombie Fingers Heart Chain, owner confirmed"),
+    "y2k-earrings":             (100, 50,  "S27 Cross Pendant, owner confirmed"),
+    "earring-2":                (200, 40,  "S19 Cross with Red Stone, owner confirmed"),
+    "ring-3":                   (249, 20,  "S26 Star Ring, owner: rings 249"),
+    "earring-3":                (190, 30,  "S15 Heart Chrome, owner confirmed"),
+    "chain-3":                  (200, 0,   "S31 has no price, so category standard for pendants"),
+    "y2k-chain-bracelet":       (480, 100, "S41 item, category standard for bracelets"),
 }
+
+# products the owner asked to publish
+PUBLISH = {"earring-1", "pink-chrome-earphones-type-c", "gta-keychain"}
+
+GTA_BODY = (
+    "<p><strong>[ DROP 01 // 316L SURGICAL HARDWARE ]</strong></p>"
+    "<p>The city's fastest car, shrunk to keyring scale. The GTA Keychain hangs a "
+    "cast chrome sports car from a steel split ring \u2014 deep relief, mirrored "
+    "high points, and enough weight that you notice it in a pocket.</p>"
+    "<p>Design: Game-inspired cast sports car on a steel split ring<br>"
+    "Material: 316L surgical stainless steel<br>"
+    "Finish: High-polish chrome \u00b7 anti-tarnish<br>"
+    "Size: 45mm car, 30mm split ring<br>"
+    "Care: Wipe with a dry cloth \u2014 keep away from water and perfume</p>"
+    "<p>Dispatched within 24 hours from Madurai.</p>"
+)
 SILVER, PINK = 999, 1199          # S2, S1 earphones
 SILVER_COST, PINK_COST = 345, 445
 WATCH = 2300                      # sheet price for every dial
@@ -114,6 +148,33 @@ def main():
                       f"\u20b92,199 -> \u20b9{price_point(WATCH) + COD_PREMIUM:,}")
             break
 
+    # --- publish what the owner asked to publish -------------------------
+    published = []
+    for r in rows:
+        if r["Handle"] in PUBLISH and (r["Published"] != "true" or r["Status"] != "active"):
+            r["Published"], r["Status"] = "true", "active"
+            published.append(r["Handle"])
+
+    # --- the one product with no description at all ----------------------
+    described = 0
+    for r in rows:
+        if r["Handle"] == "gta-keychain" and not (r["Body (HTML)"] or "").strip():
+            r["Body (HTML)"] = GTA_BODY
+            r["SEO Title"] = r["SEO Title"] or "GTA Keychain | Chrome Car Keyring"
+            described += 1
+
+    # --- one rule for every visible price --------------------------------
+    # Compare-at is 2x the price everywhere, including products whose price we
+    # left alone, so the storefront never shows a 2.9x "discount".
+    normalised = 0
+    for r in rows:
+        if not r["Variant Price"].strip():
+            continue
+        want = rupees(float(r["Variant Price"]) * 2)
+        if r["Variant Compare At Price"] != want:
+            r["Variant Compare At Price"] = want
+            normalised += 1
+
     with SRC.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -122,6 +183,9 @@ def main():
     print(f"rows: {len(rows)}  products: {len({r['Handle'] for r in rows})}  fields: {len(fields)}")
     print(f"variants repriced: {len(log)}")
     print(f"cost per item filled: {sum(1 for r in rows if r['Cost per item'].strip())}")
+    print(f"newly published: {published}")
+    print(f"descriptions written: {described}")
+    print(f"compare-at normalised to 2x: {normalised}")
     print()
     print(f"{'HANDLE':30}{'VARIANT':18}{'OLD':>9}{'NEW':>9}{'CMP OLD':>9}{'CMP NEW':>9}  NOTE")
     for h, v, op, np_, oc, nc, note in log:
