@@ -1650,7 +1650,7 @@ details[open] .accordion-icon {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: inherit;
   animation: rwnd-shimmer-sweep 6s ease-in-out infinite;
 }
 @keyframes rwnd-shimmer-sweep {
@@ -2429,3 +2429,32 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   .rwnd-cinematic .rwnd-journal-card:hover img,
   .rwnd-cinematic .rwnd-journal-card:hover a { transform: none !important; }
 }
+
+/* Reference homepage: framed two-column archive cards. Keep the image
+   placeholder and Shopify product data intact when media is missing. */
+.rwnd-cinematic .rwnd-classic-shop .rwnd-card {
+  background: rgba(8, 8, 11, 0.86);
+  border-color: rgba(245, 245, 247, 0.55);
+}
+.rwnd-cinematic .rwnd-classic-shop .rwnd-card .rwnd-media {
+  width: calc(100% - 1.5rem);
+  margin: 0.75rem 0.75rem 0;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(245, 245, 247, 0.55);
+}
+.rwnd-cinematic .rwnd-classic-categories a {
+  background-color: rgba(8, 8, 11, 0.86);
+  border-color: rgba(245, 245, 247, 0.42);
+}
+
+/* Keep the hero usable without motion or JavaScript. */
+@media (prefers-reduced-motion: reduce) {
+  [data-stage="hero"] { height: auto !important; }
+  [data-stage="hero"] .rwnd-stage-pin { position: relative; height: 100svh; }
+  [data-stage="hero"] [data-layer],
+  [data-stage="hero"] [data-stage-title],
+  [data-stage="hero"] [data-stage-scrim] { transform: none !important; opacity: 1 !important; }
+  [data-stage="hero"] [data-stage-title] { pointer-events: auto !important; }
+}
+.no-js [data-stage="hero"] { height: auto !important; }
+.no-js [data-stage="hero"] .rwnd-stage-pin { position: relative; height: 100svh; }

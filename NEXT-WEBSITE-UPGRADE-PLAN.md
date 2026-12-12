@@ -4,6 +4,16 @@
 
 This is a new proposal, not a record of completed upgrades. The older `UPGRADE-PLAN.md` contains historical assumptions and a status that do not reflect all the code now in the repository; use this document for the next phase.
 
+## Latest owner direction: cinematic hero and photographic categories
+
+Keep the classic storefront below the hero, but restore the red-moon layered scroll hero and red ticker from the newer reference. Use the five photographic category tiles in a static two-column mobile grid rather than the icon grid or horizontal scroll reel. The headline and CTA remain visible; the static preview is illustrative and Shopify rendering still requires an unpublished store preview.
+
+## Earlier owner direction: restore the classic homepage
+
+The nine mobile screenshots supplied by the owner are now the visual reference. They show a centered, dark hero with boxed dispatch copy and two actions; a four-tile, 2-by-2 mobile category grid with line icons; a mystery-product spotlight; framed two-column product cards; manifesto, verified reviews, six community slots and newsletter; and a four-column footer that becomes two columns on mobile. The palette is near-black, white and red, with sharp borders and bold uppercase type.
+
+The classic layout takes precedence over the earlier cinematic-first proposal below. The homepage hero and category grid have been restored without rolling back the Shopify cart, money, product media, editor settings or review logic. The screenshot's overlapping/missing image text is treated as a defect, not a design feature. The older Shopify-rendered reference and the current theme may differ depending on store settings, media and product data; review the unpublished theme in Shopify on a phone before publishing.
+
 ## Owner decisions
 
 Full website scope; preserve the dark Y2K identity with cinematic motion; use free references only; stay on the existing Shopify Liquid theme. Start with a cohesive implementation pass, followed by Shopify preview review and targeted refinement. No paid resources or replatforming are authorized.

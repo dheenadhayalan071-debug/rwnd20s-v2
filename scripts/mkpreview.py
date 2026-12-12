@@ -23,7 +23,7 @@ ASSETS = OUT / "assets"
 COPY = [
     "assets/tailwind.css", "assets/theme.css", "assets/theme.js", "assets/cart.js",
     "assets/lenis.css", "assets/lenis.min.js", "assets/motion.js",
-    "assets/hero-layer-far.webp", "assets/hero-layer-near.webp", "assets/hero-layer-foreground.webp",
+    "assets/ambient-red-moon.jpg", "assets/hero-layer-far.webp", "assets/hero-layer-near.webp", "assets/hero-layer-foreground.webp",
     "assets/tile-mystery.webp", "assets/tile-chains.webp", "assets/tile-audio.webp",
     "assets/tile-timepieces.webp", "assets/tile-keychains.webp",
 ]
@@ -67,12 +67,12 @@ def resolve_images(src: str) -> str:
 def resolve_settings(src: str) -> str:
     """section.settings.x | default: 'y'  ->  y"""
     src = re.sub(
-        r"\{\{-?\s*[^{}]*?(?:section\.settings|settings)\.[a-z_]+\s*\|\s*default:\s*'([^']*)'\s*-?\}\}",
+        r"\{\{-?\s*[^{}]*?(?:section\.settings|settings)\.[a-z_][a-z_0-9]*\s*\|\s*default:\s*'([^']*)'\s*-?\}\}",
         lambda m: m.group(1),
         src,
     )
     # Any settings reference with no default: blank, but never leave the braces.
-    src = re.sub(r"\{\{-?\s*[^{}]*?(?:section\.settings|settings)\.[a-z_]+[^{}]*?-?\}\}", "", src)
+    src = re.sub(r"\{\{-?\s*[^{}]*?(?:section\.settings|settings)\.[a-z_][a-z_0-9]*[^{}]*?-?\}\}", "", src)
     return src
 
 
@@ -80,6 +80,8 @@ def strip_control(src: str) -> str:
     """Drop control tags, keep their contents. Never delete a whole branch."""
     src = re.sub(r"\{%-?\s*schema\s*-?%\}[\s\S]*?\{%-?\s*endschema\s*-?%\}", "", src)
     src = re.sub(r"\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}", "", src)
+    # Captures are assignments, not visible page content (for example srcset).
+    src = re.sub(r"\{%-?\s*capture\b[^%]*%\}[\s\S]*?\{%-?\s*endcapture\s*-?%\}", "", src)
     # for-loops: there is no data in a static preview, so drop the loop body
     # rather than emit one card with empty fields repeated zero times.
     src = re.sub(r"\{%-?\s*for\b[^%]*%\}[\s\S]*?\{%-?\s*endfor\s*-?%\}", "", src)
@@ -132,6 +134,13 @@ def main() -> None:
 
     src = (ROOT / "sections/main-storefront.liquid").read_text()
 
+    # The preview has no merchant image or video setting: render exactly the
+    # default layered hero, not every Liquid branch simultaneously.
+    video_start = src.index('{% if section.settings.hero_video_url != blank %}')
+    default_start = src.index('<!-- FAR:', video_start)
+    hero_branch_end = src.index('{% endif %}', default_start) + len('{% endif %}')
+    src = src[:video_start] + src[default_start:hero_branch_end - len('{% endif %}')] + src[hero_branch_end:]
+    src = src.replace('{{ archive_collection.products.size | default: 56 }}', 'SAMPLE')
     src = resolve_assets(src)
     src = resolve_images(src)
     src = resolve_settings(src)
@@ -168,7 +177,7 @@ def main() -> None:
 
     html = f"""<!doctype html><html lang="en" class="no-js"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RWND20S — scroll stage preview</title>
+<title>RWND20S — homepage design preview</title>
 <script>(function(d){{var e=d.documentElement;e.classList.remove('no-js');e.classList.add('js');}})(document);</script>
 <link rel="stylesheet" href="assets/theme.css"><link rel="stylesheet" href="assets/tailwind.css">
 <link rel="stylesheet" href="assets/lenis.css">
@@ -177,7 +186,7 @@ def main() -> None:
 .demo-note{{position:fixed;left:12px;bottom:12px;z-index:999;background:#111;border:1px solid #333;color:#aaa;
 font:600 10px/1.5 ui-monospace,monospace;padding:8px 10px;max-width:240px}}</style>
 </head><body class="rwnd-cinematic">{src}
-<div class="demo-note">STATIC PREVIEW · hero pin, reel, shader and reveals need scroll — they are live below</div>
+<div class="demo-note">STATIC HOMEPAGE PREVIEW · sample content; Shopify data and checkout are not rendered</div>
 <script src="assets/lenis.min.js"></script>
 <script src="assets/motion.js"></script>
 </body></html>"""
