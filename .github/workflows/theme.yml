@@ -28,6 +28,9 @@ jobs:
       - name: Shopify Liquid syntax
         run: npm run check:liquid
 
+      - name: Shopify settings schema structure
+        run: npm run check:settings-schema
+
       # Generate and validate the illustrative preview before structure checks.
       - name: Homepage preview
         run: npm run test:preview
