@@ -79,7 +79,7 @@
 <section
   class="rwnd-hero rwnd-stage relative w-full border-b border-line bg-[#050505]"
   data-stage="hero"
-  style="height: 240svh"
+  style="height: 210svh"
   aria-label="RWND20S — Y2K hardware after dark"
 >
   <div class="rwnd-stage-pin">
@@ -157,15 +157,20 @@
     <div class="rwnd-hero-atmos" aria-hidden="true"
       style="background-image:
         linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-        background-size: 34px 34px, 34px 34px;"></div>
+        linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px);
+        background-size: 28px 28px, 28px 28px;
+        -webkit-mask-image: radial-gradient(ellipse 78% 62% at 50% 42%, #000 30%, transparent 78%);
+        mask-image: radial-gradient(ellipse 78% 62% at 50% 42%, #000 30%, transparent 78%);"></div>
 
     <div class="relative z-10 flex h-full w-full items-center justify-center px-5" data-stage-title>
       <div class="mx-auto flex w-full max-w-[420px] flex-col items-center justify-center py-16 text-center">
-        <!-- Top eyebrow — the ONLY dispatch line in the hero. -->
-        <div class="rwnd-hero-inline rwnd-hero-inline--1 inline-flex max-w-full items-center gap-2 border border-brand/70 bg-black/70 px-3.5 py-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_0_18px_rgba(255,0,51,0.32)] backdrop-blur-sm sm:text-[11px]">
-          <span class="h-1.5 w-1.5 shrink-0 bg-brand shadow-[0_0_8px_#FF0033] animate-pulse"></span>
-          <span class="truncate">{{ section.settings.hero_badge | default: 'DROP 01 // DISPATCHED FROM MADURAI' }}</span>
+        <!-- Eyebrow: a bare rule and a word. No box — the announcement bar
+             above already prints the dispatch line, and boxing it twice in a
+             row is what made the hero look like a template. -->
+        <div class="rwnd-hero-inline rwnd-hero-inline--1 flex items-center gap-3 font-mono-tech text-[10px] font-bold uppercase tracking-[0.28em] text-brand sm:text-[11px]">
+          <span class="rwnd-hero-rule" aria-hidden="true"></span>
+          <span>DROP 01</span>
+          <span class="rwnd-hero-rule" aria-hidden="true"></span>
         </div>
 
         <!-- Headline -->

@@ -231,6 +231,22 @@ if (existsSync(PREVIEW)) {
   for (const needed of ['id="drop-status-bar"', 'id="shop"', 'data-stage="hero"', 'data-stage="reel"']) {
     if (storefront.includes(needed) && !html.includes(needed)) problems.push(`preview-rwnd20s/index.html is missing ${needed} — it is out of date`);
   }
+
+  // The preview must use the same card classes the template does. It used to
+  // hand-write its own cards, so it kept showing the old double-border design
+  // long after the template changed — hiding the very regression it exists to
+  // reveal. If the storefront renders .rwnd-card, the preview must too.
+  if (storefront.includes('rwnd-card') && !html.includes('rwnd-card')) {
+    problems.push(
+      'preview-rwnd20s/index.html does not contain .rwnd-card — it is rendering hand-written cards instead of the template\'s own markup; run npm run preview'
+    );
+  }
+  // Same reasoning for the pieces that were deliberately removed.
+  for (const gone of ['data-stage="reel"', 'CLASSIFIED MYSTERY DROP']) {
+    if (!storefront.includes(gone) && html.includes(gone)) {
+      problems.push(`preview-rwnd20s/index.html still contains ${gone}, which was removed from the storefront — run npm run preview`);
+    }
+  }
 }
 
 /* -------------------------------------------- prove the checker still bites */

@@ -96,34 +96,48 @@ def strip_control(src: str) -> str:
     return src
 
 
-def build_cards() -> str:
-    rows = [
-        ("CHROME LINK", "Rs. 549.00", "Rs. 1,598.00", "tile-chains.webp"),
-        ("COBALT CAN", "Rs. 549.00", "Rs. 1,098.00", "tile-keychains.webp"),
-        ("CRIMSON CUP", "Rs. 549.00", "Rs. 1,098.00", "tile-mystery.webp"),
-        ("CHROME WIRED EARPHONES", "Rs. 999.00", "Rs. 2,998.00", "tile-audio.webp"),
-    ]
-    out = [
-        '<div class="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-3 py-8 sm:grid-cols-4">'
-    ]
-    for title, price, was, img in rows:
-        out.append(
-            f'<article data-reveal style="--i:0" class="border border-line bg-surface p-3">'
-            f'<a href="#!" class="block"><div class="aspect-[4/5] w-full overflow-hidden border '
-            f'border-line bg-card flex items-center justify-center">'
-            f'<img src="assets/{img}" alt="{title}" class="h-full w-full object-contain"></div></a>'
-            f'<p class="mt-3 text-[9px] uppercase tracking-wider text-muted">'
-            f'<span class="text-brand">MYSTERY VAULT · </span>CHAIN + PENDANT</p>'
-            f'<h3 class="font-display text-xs font-bold uppercase text-white sm:text-sm">'
-            f'<a href="#!">{title}</a></h3>'
-            f'<div class="mt-1 font-mono-tech text-xs font-bold text-white sm:text-sm">'
-            f'<span>{price}</span> <span class="text-[10px] text-muted line-through">{was}</span></div>'
-            f'<form action="#!" method="post" class="mt-3"><input type="hidden" name="id" value="1">'
-            f'<button type="submit" class="rwnd-cta rwnd-cta--sm" data-rwnd-ripple>+ ADD TO BAG</button>'
-            f"</form></article>"
+# Real catalog photos, used to fill the real card markup below.
+CARD_DATA = [
+    ("3-PIECE Y2K MYSTERY CYBER SET", "Rs. 1,199.00", "Rs. 2,894.00", "tile-mystery.webp", "SAVE Rs. 1,695"),
+    ("BONEBOUND HEART", "Rs. 549.00", "Rs. 1,598.00", "tile-chains.webp", "SAVE Rs. 1,049"),
+    ("CHERRY CAN", "Rs. 549.00", "Rs. 1,098.00", "tile-audio.webp", None),
+    ("CHROME LATTICE", "Rs. 549.00", "Rs. 1,098.00", "tile-keychains.webp", None),
+]
+
+
+def build_cards(source: str) -> str:
+    """Populate the theme's card classes with labelled sample products.
+
+    A real Liquid render chooses a single image, price and CTA branch. For this
+    static preview, construct those branches explicitly rather than stripping
+    all Liquid conditionals and displaying all variants at once.
+    """
+    def classes(pattern: str) -> str:
+        match = re.search(pattern, source)
+        if not match:
+            raise ValueError("Storefront card structure changed; update the preview")
+        return match.group(1)
+
+    article = classes(r'<article[^>]*class="([^"]*rwnd-card[^"]*)"')
+    media = classes(r'<div class="([^"]*rwnd-media relative[^"]*)"')
+    body = classes(r'<div class="([^"]*rwnd-card-body[^"]*)"')
+    title_class = classes(r'<h3 class="([^"]*rwnd-card-title[^"]*)"')
+    price_class = classes(r'<div class="([^"]*rwnd-price-row[^"]*)"')
+    cards = []
+    for i, (title, price, was, img, save) in enumerate(CARD_DATA):
+        badge = (f'<div class="rwnd-badges"><span class="rwnd-badge rwnd-badge--save">{save}</span></div>' if save else '')
+        cards.append(
+            f'<article data-reveal style="--i:{i % 4}" class="{article}">'
+            f'<div class="{media}"><a href="#!" class="flex h-full w-full items-center justify-center">'
+            f'<img src="assets/{img}" alt="{title}" width="600" height="750" loading="lazy" '
+            f'class="rwnd-media-img h-full w-full object-contain"></a>{badge}</div>'
+            f'<div class="{body}"><div><h3 class="{title_class}"><a href="#!">{title}</a></h3>'
+            f'<div class="{price_class}"><span>{price}</span>'
+            f'<span class="rwnd-price-was">{was}</span></div></div>'
+            '<button type="button" class="rwnd-cta rwnd-cta--sm mt-3">+ ADD TO BAG</button>'
+            '</div></article>'
         )
-    out.append("</div>")
-    return "".join(out)
+    return "".join(cards)
 
 
 def main() -> None:
@@ -145,12 +159,22 @@ def main() -> None:
     src = resolve_images(src)
     src = resolve_settings(src)
 
-    # Replace the product grid loop with real cards before the generic stripper.
+    # Replace the product grid loop with real cards, before the generic stripper.
+    #
+    # Match the loop that actually *contains* the card. The storefront has
+    # several `for product` loops and the first one is a 340-character handle
+    # lookup near the top of the file — matching by position replaced that and
+    # silently dropped the entire grid.
+    def swap_grid(match):
+        body = match.group(0)
+        return build_cards(body) if "<article" in body else ""
+
+    # No count=1: the grid is the second `for product` loop, and stopping after
+    # the first replacement dropped it entirely.
     src = re.sub(
         r"\{%-?\s*for product in [^%]*%\}[\s\S]*?\{%-?\s*endfor\s*-?%\}",
-        lambda m: build_cards() if "product" in m.group(0)[:80] else "",
+        swap_grid,
         src,
-        count=1,
     )
 
     src = strip_control(src)
