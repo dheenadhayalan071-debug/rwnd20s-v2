@@ -535,7 +535,9 @@
                 height="750"
                 loading="lazy"
                 class="rwnd-media-img h-full w-full object-contain" onerror="this.style.display='none';">
-              {%- if product.images.size > 1 -%}
+              {%- if repaired_alt != blank -%}
+                <img src="{{ repaired_alt | escape }}" alt="{{ product.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="this.style.visibility='hidden';" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">
+              {%- elsif product.images.size > 1 -%}
                 {%- comment -%} On-model shot: cross-fades over the studio frame on hover. {%- endcomment -%}
                 <img
                   src="{{ product.images[1] | image_url: width: 600 }}"
@@ -547,7 +549,13 @@
               {%- endif -%}
             {% endif %}
           </a>
-            {%- if repaired_alt != blank or product.featured_image and product.images.size > 1 and repaired_image == blank -%}
+            {%- assign show_photo_dots = false -%}
+            {%- if repaired_alt != blank -%}
+              {%- if repaired_image != blank or product.featured_image -%}{%- assign show_photo_dots = true -%}{%- endif -%}
+            {%- elsif product.featured_image and product.images.size > 1 and repaired_image == blank -%}
+              {%- assign show_photo_dots = true -%}
+            {%- endif -%}
+            {%- if show_photo_dots -%}
               <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
             {%- endif -%}
 

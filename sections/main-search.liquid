@@ -116,7 +116,9 @@
                             onerror="this.style.display='none';"
                             class="rwnd-media-img h-full w-full object-contain"
                           >
-                          {%- if item.images.size > 1 -%}
+                          {%- if repaired_alt != blank -%}
+                <img src="{{ repaired_alt | escape }}" alt="{{ item.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="this.style.visibility='hidden';" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">
+              {%- elsif item.images.size > 1 -%}
                             <img
                               src="{{ item.images[1] | image_url: width: 600 }}"
                               alt="{{ item.images[1].alt | default: item.title | escape }}"
@@ -127,7 +129,13 @@
                           {%- endif -%}
                         {% endif %}
                       </a>
-                      {%- if repaired_alt != blank or item.featured_image and item.images.size > 1 and repaired_image == blank -%}
+                      {%- assign show_photo_dots = false -%}
+            {%- if repaired_alt != blank -%}
+              {%- if repaired_image != blank or item.featured_image -%}{%- assign show_photo_dots = true -%}{%- endif -%}
+            {%- elsif item.featured_image and item.images.size > 1 and repaired_image == blank -%}
+              {%- assign show_photo_dots = true -%}
+            {%- endif -%}
+            {%- if show_photo_dots -%}
                         <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
                       {%- endif -%}
                     </div>

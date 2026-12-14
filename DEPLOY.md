@@ -243,3 +243,13 @@ handles. It is illustrative, not an actual photo of the reverse or construction;
 compare it to the item before publishing. Red Bull has no new alternate yet:
 the candidate had inaccurate label text. Remaining catalog products have not
 been regenerated; their existing Shopify media and hover behavior are unchanged.
+
+### Drive reference match — Thorned Romance
+
+The 7 Dec Drive photo `IMG_20261207_223119011.jpg` visually matches the red
+openwork heart in `product-images/thorned-romance.jpg` and catalog handle
+`earring-3` (legacy alias `thorned-romance`). A new AI-generated macro close-up
+is an illustrative alternate, not a real angle or a guarantee of the filigree's
+exact detail. Review it against the actual product before publishing. The
+existing Shopify featured photo remains the primary image. The remaining Drive
+photo matches and products are not yet completed.
