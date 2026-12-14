@@ -250,6 +250,26 @@ The 7 Dec Drive photo `IMG_20261207_223119011.jpg` visually matches the red
 openwork heart in `product-images/thorned-romance.jpg` and catalog handle
 `earring-3` (legacy alias `thorned-romance`). A new AI-generated macro close-up
 is an illustrative alternate, not a real angle or a guarantee of the filigree's
-exact detail. Review it against the actual product before publishing. The
-existing Shopify featured photo remains the primary image. The remaining Drive
+exact detail. The owner approved this generated alternate; it remains an illustration rather
+than an actual photograph. The existing Shopify featured photo remains the primary image. The remaining Drive
 photo matches and products are not yet completed.
+
+
+### Photo refresh — iced cross alternates
+
+Red Iced Cross (`red-iced-cross`) and Pink Iced Cross (`pink-iced-cross`)
+now have AI-generated macro alternates based on their existing close-up product
+reference images (`product-images/red-iced-cross-studio.jpg` and
+`product-images/pink-iced-cross-studio.jpg`). A different online cross was used
+for lighting inspiration only, not as proof of product identity:
+https://www.etsy.com/listing/1465363024/pink-cross-necklace-iced-out-pink-cubic
+These are interpretations, not real alternate-angle photographs: stone counts,
+setting and bail detail can differ. Review against the physical products before
+publishing. Shopify's featured product photo remains primary; the new images
+are theme-only alternates for cards and galleries.
+
+A new Red Bull candidate was rejected because its star and label details do
+not reliably match the original. A similar online reference was found at
+https://amazon.in/red-bull-keychain/s?k=red+bull+keychain but is not evidence
+of the exact item. No third-party images were copied into the theme. The
+remaining products still require matching, generation and review.
