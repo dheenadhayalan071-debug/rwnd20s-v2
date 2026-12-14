@@ -336,10 +336,43 @@ Carton AI concepts. They were only local drafts, never theme assets or mapped to
 products, and have been discarded. This does not remove or alter the original
 Shopify product photos or the products themselves. Do not reuse those concepts.
 
-For watches, the owner prefers their existing uploads or existing website media
-over an invented AI watch. The rejected AI watch concept was discarded, and
-`y2k-watch` has no theme image override: the theme continues to use its Shopify
-product media. The repository's black-dial image matches the supplied watch
-screenshot, but Shopify media and individual dial images have not been checked
-in a Shopify preview; do not assume every variant photo or internet lookalike
-is accurate. No external watch photos were copied.
+For watches, the owner prefers their existing uploads over AI images. The rejected
+AI watch concept was discarded. The theme now shows the owner's black-dial photo
+(`product-images/y2k-watch-black.jpg`) as the watch's primary image and no
+alternate, because the other colourway photos are not verified as the real
+colourways.
+
+### Product photos from the repo (theme-only)
+
+`scripts/build_product_photo_map.py` maps every product's repo photo (the
+`Image Src` column of `products_export_fixed.csv`) onto the theme. It writes WebP
+copies to `assets/photo-*.webp` and regenerates `snippets/product-photo-map.liquid`
+and `snippets/product-photo-handles.liquid`. Run it after changing the CSV or
+`product-images/`; CI runs `npm run check:photo-map` and fails if the output is stale.
+
+- The first CSV image becomes the primary photo and the second becomes the hover
+  alternate. Shopify media stays unchanged and still serves checkout and other
+  channels.
+- Held products, the withdrawn Crimson Web ring, and the three products whose
+  photoshoots the owner asked to remove (Serpent Cross signet, Nocturne Cross,
+  Ivory Carton) keep Shopify media. Edit the `EXCLUDED` set in the script to change this.
+- Most generated photos are illustrative studio renders, not photographs of the
+  item. Check them before publishing.
+- Earphones are two separate products: Chrome Wired Earphones (Type-C), ₹1,099,
+  and Pink Chrome Wired Earphones (Type-C), ₹1,299. The old combined product
+  `pink-chrome-earphones-type-c` must be archived in Shopify admin; the theme cannot do this.
+
+
+### Catalogue clean-up (removed products)
+
+Removed from the storefront and the active catalogue (archive or delete each in Shopify admin; the theme hides them in the meantime through `snippets/product-withdrawn.liquid`):
+
+- **Ivory Carton** (`ivory-carton`): replaced by the Marlboro Keychain, which stays.
+- **Cobalt Can** (`cobalt-tonic`): this was the Red Bull can; the Red Bull Keychain (`red-bull-keychain`) stays.
+- **Serpent Cross** (`y2k-cyber-signet-ring`): replaced by the Iced Serpent Cross (`iced-serpent-cross`), which stays.
+- **Pink Chrome Wired Earphones (TYPE-C) at ₹999** (`pink-chrome-earphones-type-c`): replaced by the ₹1,299 Pink Chrome Wired Earphones (`pink-chrome-earphones`). The ₹1,099 Chrome earphones (`chrome-earphones-type-c`) stay.
+- **Ring-2 Crimson Web** (`ring-2`): withdrawn earlier; still hidden.
+
+Duplicates removed from the draft and history files: `scarlet-nova` (kept `earring-1`), `gta-vi-keychain` (kept `gta-keychain`) and `choco-chip-keychain` (kept `chocobee-keychain`).
+
+Raw studio and rope photos for Red Iced Cross and Pink Iced Cross were deleted. The generated image is the only photo shown for those two.

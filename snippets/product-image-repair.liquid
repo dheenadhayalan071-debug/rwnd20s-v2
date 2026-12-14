@@ -1,22 +1,31 @@
 {%- comment -%}
-  Temporary theme-only repairs for product photos. A merchant can turn these
-  off in Theme settings once the correct media is uploaded to Shopify Products.
-  Checkout and other sales channels still use Shopify's product media.
+  Theme-only product photos. A merchant can turn these off in Theme settings
+  once the correct media is uploaded to Shopify Products. Checkout and other
+  sales channels still use Shopify's product media.
+
+  Order: held handles -> hand-approved overrides -> generated repo photos
+  (snippets/product-photo-map.liquid, built by scripts/build_product_photo_map.py).
 {%- endcomment -%}
 {%- capture image_hold -%}{%- render 'product-image-hold', product_handle: product_handle -%}{%- endcapture -%}
 {%- if image_hold == 'true' -%}
   {%- unless image_view == 'alternate' -%}{{- 'photo-pending.svg' | asset_url -}}{%- endunless -%}
 {%- elsif settings.show_repaired_product_images != false -%}
+  {%- assign manual = '' -%}
   {%- if image_view == 'alternate' -%}
     {%- case product_handle -%}
-      {%- when 'red-iced-cross' -%}{{- 'repair-red-iced-cross-alternate.webp' | asset_url -}}
-      {%- when 'pink-iced-cross' -%}{{- 'repair-pink-iced-cross-alternate.webp' | asset_url -}}
-      {%- when 'wyrm-fin-ring' -%}{{- 'repair-wyrm-fin-alternate.webp' | asset_url -}}
+      {%- when 'wyrm-fin-ring' -%}{%- assign manual = 'repair-wyrm-fin-alternate.webp' -%}
     {%- endcase -%}
   {%- else -%}
-  {%- case product_handle -%}
-    {%- when 'red-bull-keychain' -%}{{- 'repair-red-bull.webp' | asset_url -}}
-    {%- when 'earring-3', 'thorned-romance' -%}{{- 'repair-thorned-romance-alternate.webp' | asset_url -}}
-  {%- endcase -%}
+    {%- case product_handle -%}
+      {%- when 'red-bull-keychain' -%}{%- assign manual = 'repair-red-bull.webp' -%}
+      {%- when 'red-iced-cross' -%}{%- assign manual = 'repair-red-iced-cross-alternate.webp' -%}
+      {%- when 'pink-iced-cross' -%}{%- assign manual = 'repair-pink-iced-cross-alternate.webp' -%}
+      {%- when 'earring-3', 'thorned-romance' -%}{%- assign manual = 'repair-thorned-romance-alternate.webp' -%}
+    {%- endcase -%}
+  {%- endif -%}
+  {%- if manual != blank -%}
+    {{- manual | asset_url -}}
+  {%- else -%}
+    {%- render 'product-photo-map', product_handle: product_handle, image_view: image_view -%}
   {%- endif -%}
 {%- endif -%}

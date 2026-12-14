@@ -9,7 +9,7 @@
     {{- all_products['3-piece-y2k-cyber-set'].url | default: fallback_url -}}
   {%- when 'audio' -%}
     {%- assign fallback_url = routes.search_url | append: '?q=earphone&type=product&options%5Bprefix%5D=last' -%}
-    {{- settings.category_audio_collection.url | default: collections['earphones'].url | default: collections['audio'].url | default: all_products['pink-chrome-earphones-type-c'].url | default: fallback_url -}}
+    {{- settings.category_audio_collection.url | default: collections['earphones'].url | default: collections['audio'].url | default: all_products['chrome-earphones-type-c'].url | default: fallback_url -}}
   {%- when 'watches' -%}
     {%- assign fallback_url = routes.search_url | append: '?q=watch&type=product&options%5Bprefix%5D=last' -%}
     {{- settings.category_watches_collection.url | default: collections['watches'].url | default: collections['watch'].url | default: collections['timepieces'].url | default: all_products['y2k-watch'].url | default: fallback_url -}}

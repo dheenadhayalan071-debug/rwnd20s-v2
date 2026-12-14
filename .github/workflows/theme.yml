@@ -43,6 +43,7 @@ jobs:
           npm run test:catalog-pricing
           npm run test:collection-navigation
           npm run test:category-destinations
+          npm run check:photo-map
           npm run test:product-image-repair
           npm run test:press-feedback
 

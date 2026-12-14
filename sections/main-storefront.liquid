@@ -16,7 +16,8 @@
 {% assign spotlight_product = blank %}
 {% assign spotlight_fallback = blank %}
 {% for product in archive_collection.products %}
-  {% if product.handle == 'ring-2' %}{% continue %}{% endif %}
+{%- capture withdrawn_product -%}{%- render 'product-withdrawn', product_handle: product.handle -%}{%- endcapture -%}
+  {% if withdrawn_product == 'true' %}{% continue %}{% endif %}
   {% if spotlight_fallback == blank %}{% assign spotlight_fallback = product %}{% endif %}
   {% assign handle_down = product.handle | downcase %}
   {% assign title_down = product.title | downcase %}
@@ -507,7 +508,8 @@
 
   <div class="mt-8 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
     {% for product in archive_collection.products limit: 8 %}
-      {% if product.handle == 'ring-2' %}{% continue %}{% endif %}
+{%- capture withdrawn_product -%}{%- render 'product-withdrawn', product_handle: product.handle -%}{%- endcapture -%}
+      {% if withdrawn_product == 'true' %}{% continue %}{% endif %}
       {%- capture p_cat -%}{%- render 'product-category', product: product -%}{%- endcapture -%}
       {%- assign p_cat = p_cat | strip -%}
         {%- assign ph_cat = '316L STEEL' -%}

@@ -27,7 +27,7 @@ for (const [cat, handle, query, setting] of [
 }
 const products = {
   '3-piece-y2k-cyber-set': { url: '/en-in/products/mystery' },
-  'pink-chrome-earphones-type-c': { url: '/en-in/products/audio' },
+  'chrome-earphones-type-c': { url: '/en-in/products/audio' },
   'y2k-watch': { url: '/en-in/products/watch' },
 };
 assert.equal(await destination('mystery', {}, {}, products), '/en-in/products/mystery');
