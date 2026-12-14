@@ -31,6 +31,11 @@ function stripComments(text) {
  * template already put them inside quotes.
  */
 function render(text) {
+  // The collection list skips a withdrawn item and prefixes commas only after
+  // an emitted item. This one-pass syntax smoke test represents its first
+  // visible item; full multi-item/skip behavior is tested using LiquidJS.
+  text = text.replace(/\{%\s*if item\.handle == 'ring-2'\s*%\}\{%\s*continue\s*%\}\{%\s*endif\s*%\}/g, '')
+    .replace(/\{%\s*if listed_items > 0\s*%\},\{%\s*endif\s*%\}/g, '');
   const out = [];
   let quotes = 0; // unescaped double quotes emitted so far; odd means we are inside a JSON string
   const stack = [];

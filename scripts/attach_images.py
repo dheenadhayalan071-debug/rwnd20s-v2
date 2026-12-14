@@ -9,7 +9,7 @@ Image Src is written as an absolute GitHub raw URL, which is what the Shopify
 importer can actually download from (see IMAGES.md). A bare `/product-images/…`
 path is not fetchable and will silently import as "no image".
 """
-import csv, re
+import csv, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,18 +26,12 @@ REPO = {
     "chocobee-keychain": "choco-chip-keychain-studio",
     "spider-man-couple-keychain": "spider-couple-keychains-studio",
     "wine-bottle-chain": "wine-flight-keychain-studio",
-    "heart-chrome": "heart-chrome",
     "skull-cross": "skull-cross",
     "thick-silver-chain": "curb-chain",
 }
 # live products with no image, and the repo photo that belongs to them
 LIVE = {
     "gta-keychain": "gta-vi-keychain-studio",
-    "bracelet-3": "bracelet-3",
-    "bracelet-2": "bracelet-2",
-    "bracelet-1": "bracelet-1",
-    "ring-2": "ring-2",
-    "y2k-chain-bracelet": "y2k-chain-bracelet",
 }
 
 # Live products whose CSV rows point only at dead/stale Shopify CDN files, but
@@ -180,6 +174,15 @@ def repair_cdn(src, handle, title):
 
 
 def main():
+    # These are historical import snapshots, not the live catalogue. Do not
+    # rewrite or prepare them for import while a removed listing and imagery
+    # explicitly rejected by the owner still appear in those files.
+    blocked = {"ring-2", "bracelet-1", "bracelet-2", "bracelet-3", "y2k-chain-bracelet", "heart-chrome"}
+    for csv_path in (NEW, MAIN):
+        with csv_path.open(newline="", encoding="utf-8-sig") as source:
+            found = {row.get("Handle", "") for row in csv.DictReader(source)} & blocked
+        if found:
+            sys.exit(f"Refusing to prepare historical import {csv_path.name}: review withdrawn/held handles: {', '.join(sorted(found))}.")
     rows = list(csv.DictReader(NEW.open(newline="", encoding="utf-8-sig")))
     fields = list(rows[0].keys())
     attached, missing = 0, []

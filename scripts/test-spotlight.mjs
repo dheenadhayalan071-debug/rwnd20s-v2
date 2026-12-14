@@ -11,7 +11,7 @@ const source = readFileSync(new URL('../sections/main-storefront.liquid', import
 const start = source.indexOf('{% assign spotlight_product = blank %}');
 const end = source.indexOf('{%- comment -%} Category destinations', start);
 assert(start >= 0 && end > start, 'spotlight selection block must exist');
-const selection = source.slice(start, end).replace('{% assign spotlight_product = blank %}', "{% assign spotlight_product = '' %}") + '{{ spotlight_product.handle }}';
+const selection = source.slice(start, end).replace('{% assign spotlight_product = blank %}', "{% assign spotlight_product = '' %}").replace('{% assign spotlight_fallback = blank %}', "{% assign spotlight_fallback = '' %}") + '{{ spotlight_product.handle }}';
 const engine = new Liquid();
 
 async function select(products) {
@@ -26,4 +26,6 @@ assert.equal(await select([ordinary, titleMatch]), titleMatch.handle, 'title mat
 assert.equal(await select([handleMatch, titleMatch]), handleMatch.handle, 'first match wins');
 assert.equal(await select([ordinary]), ordinary.handle, 'first product is the fallback');
 assert.equal(await select([]), '', 'empty collection has no spotlight');
+assert.equal(await select([{ handle: 'ring-2', title: 'Web Ring' }, ordinary]), 'other', 'hidden product cannot become spotlight');
+assert.equal(await select([{ handle: 'ring-2', title: 'Web Ring' }]), '', 'hidden-only collection has no spotlight');
 console.log('✓ spotlight selection: handle, title, first match and empty/fallback cases');

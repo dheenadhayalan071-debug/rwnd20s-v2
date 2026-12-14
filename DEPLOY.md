@@ -290,3 +290,26 @@ reference was the fin ring in the 7 Dec Drive photo
 AI interpretation, not a photograph. The override applies to historical
 handle `wyrm-fin-ring`; confirm this handle exists in the Shopify store before
 relying on it. Shopify product media remains unchanged.
+
+
+### Withdrawn listing and photo holds
+
+The owner says Crimson Web (`ring-2`) is not sold. The theme excludes it from
+collection, search, homepage, recommendations and structured product listings,
+and its direct theme product page is non-purchasable. **This does not delete
+or unpublish the Shopify product:** remove/unpublish it in Shopify admin (and
+remove it from all sales channels, feeds and any existing carts) so it cannot
+be ordered through checkout or another channel. Search counts and pagination
+may still include it until Shopify is updated. Old CSV exports are historical
+and must not be imported without removing this listing.
+
+The owner rejected the bracelet pictures. `bracelet-1`, `bracelet-2`,
+`bracelet-3` and `y2k-chain-bracelet` now use the neutral `photo-pending.svg`
+in theme cards, PDPs, recommendations and cart. `heart-chrome` is also on
+photo hold pending identification. Holds remain active even when the image
+repair setting is off. Theme overrides do not remove original Shopify media:
+checkout, feeds, cached shares and other channels can still show it. Replace
+those Shopify photos with verified ones when available, then remove the handles
+from `snippets/product-image-hold.liquid` and update the AJAX cart map. The
+historical `scripts/attach_images.py` refuses to rewrite its CSVs while these
+handles remain to avoid restoring rejected photos or the withdrawn listing.

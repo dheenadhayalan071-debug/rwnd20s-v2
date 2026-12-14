@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { Liquid } from 'liquidjs';
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const engine = new Liquid();
+const engine = new Liquid({ root: new URL('../snippets/', import.meta.url).pathname, extname: '.liquid' });
 engine.registerFilter('asset_url', file => `/assets/${file}`);
 const snippet = read('snippets/product-image-repair.liquid');
 const fixes = {
@@ -18,6 +18,14 @@ for (const [handle, file] of Object.entries(fixes)) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), `/assets/${file}`);
 }
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'unrelated', settings: {} })).trim(), '');
+for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome']) {
+  for (const enabled of [true, false]) {
+    assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: { show_repaired_product_images: enabled } })).trim(), '/assets/photo-pending.svg');
+    assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: { show_repaired_product_images: enabled } })).trim(), '');
+  }
+}
+assert(existsSync(new URL('../assets/photo-pending.svg', import.meta.url)));
+
 for (const handle of ['sword-heart-couple-pendant', 'heart-sword-couple-ring']) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), '/assets/repair-sword-heart-alternate.webp');
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: { show_repaired_product_images: false } })).trim(), '');
@@ -87,6 +95,29 @@ assert.equal((html.match(/class="rwnd-thumb/g) || []).length, 3, 'Shopify-only g
 html = await renderGallery('/first.jpg', '', '', [images[0]]);
 assert.doesNotMatch(html, /rwnd-thumb/, 'single image without alternate needs no gallery');
 
+
+// Collection JSON-LD must remain valid when the removed ring occurs anywhere.
+const layout = read('layout/theme.liquid');
+const listStart = layout.indexOf('{% assign listed_items = 0 %}');
+const listEnd = layout.indexOf('{% endfor %}', listStart) + '{% endfor %}'.length;
+assert(listStart >= 0 && listEnd > listStart);
+const listMarkup = layout.slice(listStart, listEnd);
+for (const handles of [[], ['ring-2'], ['ring-2', 'other'], ['other', 'ring-2', 'third'], ['other', 'ring-2']]) {
+  const collection = { products: handles.map(handle => ({ handle, title: handle, url: `/products/${handle}` })) };
+  const result = JSON.parse(`[${await engine.parseAndRender(listMarkup, { collection, shop: { url: 'https://example.test' } })}]`);
+  assert.deepEqual(result.map(x => x.name), handles.filter(h => h !== 'ring-2'));
+  assert.deepEqual(result.map(x => x.position), result.map((_, i) => i + 1));
+}
+for (const [file, pattern] of [
+  ['sections/main-collection.liquid', /product\.handle == 'ring-2' %}\{% continue/],
+  ['sections/main-storefront.liquid', /product\.handle == 'ring-2' %}\{% continue/],
+  ['sections/main-search.liquid', /item\.handle == 'ring-2' %}\{% continue/],
+  ['sections/main-product.liquid', /complementary\.handle == 'ring-2' %}\{% continue/],
+  ['sections/main-product.liquid', /product\.handle == 'ring-2' %}[\s\S]*?This product is unavailable/],
+]) assert.match(read(file), pattern, `${file} must hide the withdrawn listing`);
+for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome']) {
+  assert.match(layout, new RegExp(`'${handle}': \{\{ pending_photo`), `AJAX cart placeholder: ${handle}`);
+}
 
 // Exercise the real AJAX cart redraw, including the disabled / unrelated fallbacks.
 async function cartImage(handle, repairs) {

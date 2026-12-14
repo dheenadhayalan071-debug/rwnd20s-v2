@@ -3,7 +3,10 @@
   off in Theme settings once the correct media is uploaded to Shopify Products.
   Checkout and other sales channels still use Shopify's product media.
 {%- endcomment -%}
-{%- if settings.show_repaired_product_images != false -%}
+{%- capture image_hold -%}{%- render 'product-image-hold', product_handle: product_handle -%}{%- endcapture -%}
+{%- if image_hold == 'true' -%}
+  {%- unless image_view == 'alternate' -%}{{- 'photo-pending.svg' | asset_url -}}{%- endunless -%}
+{%- elsif settings.show_repaired_product_images != false -%}
   {%- if image_view == 'alternate' -%}
     {%- case product_handle -%}
       {%- when 'sword-heart-couple-pendant', 'heart-sword-couple-ring' -%}{{- 'repair-sword-heart-alternate.webp' | asset_url -}}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title">
+  <title id="title">Product photo pending</title>
+  <rect width="600" height="600" fill="#0b0b0b"/>
+  <rect x="38" y="38" width="524" height="524" fill="none" stroke="#343434" stroke-width="2"/>
+  <path d="M270 255h60v48h-60z M281 255l7-10h24l7 10 M300 266a13 13 0 1 0 0 26 13 13 0 0 0 0-26z" fill="none" stroke="#777" stroke-width="3"/>
+  <text x="300" y="350" text-anchor="middle" fill="#d0d0d0" font-family="sans-serif" font-size="19" letter-spacing="3">PHOTO PENDING</text>
+</svg>
