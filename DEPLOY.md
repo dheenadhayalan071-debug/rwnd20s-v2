@@ -327,3 +327,19 @@ confirm exact hardware, markings and fine detail. In particular, the watch
 concept invented extra pushers and carton detail is unclear. Existing Shopify
 photos remain for those items; ask for owner confirmation and clearer product
 photos before replacing them. No Shopify preview or publication was performed.
+
+
+### Owner rejected three photo concepts
+
+The owner rejected the pictured Serpent Cross ring, Nocturne Cross and Ivory
+Carton AI concepts. They were only local drafts, never theme assets or mapped to
+products, and have been discarded. This does not remove or alter the original
+Shopify product photos or the products themselves. Do not reuse those concepts.
+
+For watches, the owner prefers their existing uploads or existing website media
+over an invented AI watch. The rejected AI watch concept was discarded, and
+`y2k-watch` has no theme image override: the theme continues to use its Shopify
+product media. The repository's black-dial image matches the supplied watch
+screenshot, but Shopify media and individual dial images have not been checked
+in a Shopify preview; do not assume every variant photo or internet lookalike
+is accurate. No external watch photos were copied.

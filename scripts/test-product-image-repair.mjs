@@ -18,6 +18,16 @@ for (const [handle, file] of Object.entries(fixes)) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), `/assets/${file}`);
 }
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'unrelated', settings: {} })).trim(), '');
+// The owner prefers uploaded / Shopify watch photos, not the rejected AI draft.
+for (const enabled of [true, false]) {
+  for (const view of ['primary', 'alternate']) {
+    assert.equal((await engine.parseAndRender(snippet, { product_handle: 'y2k-watch', image_view: view, settings: { show_repaired_product_images: enabled } })).trim(), '');
+  }
+}
+for (const rejected of ['serpent-cross-alt', 'nocturne-cross-oblique', 'ivory-carton-draft', 'watch-black-draft']) {
+  assert(!snippet.includes(rejected), `rejected concept ${rejected} must not be mapped`);
+}
+
 for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome', 'sword-heart-couple-pendant', 'heart-sword-couple-ring']) {
   for (const enabled of [true, false]) {
     assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: { show_repaired_product_images: enabled } })).trim(), '/assets/photo-pending.svg');
