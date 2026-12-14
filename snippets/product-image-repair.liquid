@@ -1,0 +1,12 @@
+{%- comment -%}
+  Temporary theme-only repairs for product photos. A merchant can turn these
+  off in Theme settings once the correct media is uploaded to Shopify Products.
+  Checkout and other sales channels still use Shopify's product media.
+{%- endcomment -%}
+{%- if settings.show_repaired_product_images != false -%}
+  {%- case product_handle -%}
+    {%- when 'red-bull-keychain' -%}{{- 'repair-red-bull.webp' | asset_url -}}
+    {%- when 'sword-heart-couple-pendant' -%}{{- 'repair-sword-heart-pendant.webp' | asset_url -}}
+    {%- when 'heart-sword-couple-ring' -%}{{- 'repair-heart-sword-ring.webp' | asset_url -}}
+  {%- endcase -%}
+{%- endif -%}

@@ -100,8 +100,11 @@
                         </div>
                       {% endif %}
 
+                      {%- capture repaired_image -%}{%- render 'product-image-repair', product_handle: item.handle -%}{%- endcapture -%}
                       <a href="{{ item.url }}" class="flex h-full w-full items-center justify-center">
-                        {% if item.featured_image %}
+                        {% if repaired_image != blank %}
+                          <img src="{{ repaired_image | escape }}" alt="{{ item.title | escape }}" width="600" height="600" loading="lazy" onerror="this.style.display='none';" class="rwnd-media-img h-full w-full object-contain">
+                        {% elsif item.featured_image %}
                           <img
                             src="{{ item.featured_image | image_url: width: 600 }}"
                             alt="{{ item.featured_image.alt | default: item.title | escape }}"
@@ -122,7 +125,7 @@
                           {%- endif -%}
                         {% endif %}
                       </a>
-                      {%- if item.featured_image and item.images.size > 1 -%}
+                      {%- if item.featured_image and item.images.size > 1 and repaired_image == blank -%}
                         <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
                       {%- endif -%}
                     </div>
