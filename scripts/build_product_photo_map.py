@@ -43,10 +43,11 @@ EXCLUDED = {
     "heart-chrome", "sword-heart-couple-pendant", "heart-sword-couple-ring",
     "ring-2",
     "y2k-cyber-signet-ring", "earring-2", "ivory-carton", "cobalt-tonic",
-    "pink-chrome-earphones-type-c",
+    "pink-chrome-earphones-type-c", "silver-tonic",
+    "wine-bottle-chain", "spider-man-couple-keychain",
 }
 # Products the owner removed from the catalogue (see snippets/product-withdrawn.liquid).
-REMOVED = {"ivory-carton", "cobalt-tonic", "y2k-cyber-signet-ring", "pink-chrome-earphones-type-c"}
+REMOVED = {"ivory-carton", "cobalt-tonic", "y2k-cyber-signet-ring", "pink-chrome-earphones-type-c", "silver-tonic"}
 # Handles with a hand-approved image in product-image-repair.liquid. That file
 # is checked first at runtime, so these generated entries are only fallbacks.
 MANUAL = {"red-bull-keychain", "earring-3", "thorned-romance", "red-iced-cross",

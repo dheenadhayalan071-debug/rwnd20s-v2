@@ -31,9 +31,12 @@ const products = {
   'y2k-watch': { url: '/en-in/products/watch' },
 };
 assert.equal(await destination('mystery', {}, {}, products), '/en-in/products/mystery');
-assert.equal(await destination('audio', {}, {}, products), '/en-in/products/audio');
+// The audio link must list every earphone, never open one product page.
+const audioFallback = new URL(await destination('audio', {}, {}, products), 'https://example.test');
+assert.equal(audioFallback.pathname, '/en-in/search', 'audio falls back to search, not one product');
+assert.equal(audioFallback.searchParams.get('q'), 'earphone');
 assert.equal(await destination('watches', {}, {}, products), '/en-in/products/watch');
-assert.equal(await destination('audio', { earphones: { url: '/collection' } }, {}, products), '/collection', 'collection takes priority over a product');
+assert.equal(await destination('audio', { earphones: { url: '/collection' } }, {}, products), '/collection', 'collection takes priority');
 assert.equal(await destination('audio', { earphones: { url: '/collection' } }, { category_audio_collection: { url: '/selected' } }, products), '/selected');
 const mysteryFallback = new URL(await destination('mystery'), 'https://example.test');
 assert.equal(mysteryFallback.searchParams.get('q'), 'cyber set');
