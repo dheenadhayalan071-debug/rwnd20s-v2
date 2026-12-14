@@ -93,7 +93,8 @@
     <!-- 5.3 PRODUCT GRID (2 cols mobile / 3 cols tablet / 4 cols desktop) -->
     <div id="rwnd-collection-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
       {% for product in collection.products %}
-        {% if product.handle == 'ring-2' %}{% continue %}{% endif %}
+{%- capture withdrawn_product -%}{%- render 'product-withdrawn', product_handle: product.handle -%}{%- endcapture -%}
+        {% if withdrawn_product == 'true' %}{% continue %}{% endif %}
         {%- capture p_cat -%}{%- render 'product-category', product: product -%}{%- endcapture -%}
         {%- assign p_cat = p_cat | strip -%}
         {% assign is_bundle = false %}

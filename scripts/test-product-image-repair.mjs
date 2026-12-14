@@ -37,18 +37,19 @@ assert(existsSync(new URL('../assets/photo-pending.svg', import.meta.url)));
 for (const handle of ['earring-3', 'thorned-romance']) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), '', 'do not duplicate the approved image');
 }
+// Iced crosses: the raw studio/rope photos are gone; the generated image is the only one, with no hover photo.
 for (const [handle, file] of Object.entries({
   'red-iced-cross': 'repair-red-iced-cross-alternate.webp',
   'pink-iced-cross': 'repair-pink-iced-cross-alternate.webp',
-  'wyrm-fin-ring': 'repair-wyrm-fin-alternate.webp',
 })) {
   assert(existsSync(new URL(`../assets/${file}`, import.meta.url)));
-  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), `/assets/${file}`);
-  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: { show_repaired_product_images: false } })).trim(), '');
-  if (handle === 'wyrm-fin-ring') assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), '');
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), `/assets/${file}`);
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), '');
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: { show_repaired_product_images: false } })).trim(), '');
+  assert(!existsSync(new URL(`../product-images/${handle}-studio.jpg`, import.meta.url)), `${handle} raw studio photo must be removed`);
 }
-assert.equal((await engine.parseAndRender(snippet, { product_handle: 'red-iced-cross', settings: {} })).trim(), '/assets/photo-red-iced-cross-studio.webp');
-assert.equal((await engine.parseAndRender(snippet, { product_handle: 'pink-iced-cross', settings: {} })).trim(), '/assets/photo-pink-iced-cross-studio.webp');
+assert.equal((await engine.parseAndRender(snippet, { product_handle: 'wyrm-fin-ring', image_view: 'alternate', settings: {} })).trim(), '/assets/repair-wyrm-fin-alternate.webp');
+assert.equal((await engine.parseAndRender(snippet, { product_handle: 'wyrm-fin-ring', settings: {} })).trim(), '');
 
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'red-bull-keychain', image_view: 'alternate', settings: {} })).trim(), '');
 for (const file of ['sections/main-collection.liquid', 'sections/main-search.liquid', 'sections/main-storefront.liquid', 'sections/main-product.liquid']) {
@@ -111,11 +112,11 @@ for (const handles of [[], ['ring-2'], ['ring-2', 'other'], ['other', 'ring-2', 
   assert.deepEqual(result.map(x => x.position), result.map((_, i) => i + 1));
 }
 for (const [file, pattern] of [
-  ['sections/main-collection.liquid', /product\.handle == 'ring-2' %}\{% continue/],
-  ['sections/main-storefront.liquid', /product\.handle == 'ring-2' %}\{% continue/],
-  ['sections/main-search.liquid', /item\.handle == 'ring-2' %}\{% continue/],
-  ['sections/main-product.liquid', /complementary\.handle == 'ring-2' %}\{% continue/],
-  ['sections/main-product.liquid', /product\.handle == 'ring-2' %}[\s\S]*?This product is unavailable/],
+  ['sections/main-collection.liquid', /withdrawn_product == 'true'/],
+  ['sections/main-storefront.liquid', /withdrawn_product == 'true'/],
+  ['sections/main-search.liquid', /withdrawn_item == 'true'/],
+  ['sections/main-product.liquid', /withdrawn_complementary == 'true'/],
+  ['sections/main-product.liquid', /withdrawn_product == 'true'[\s\S]*?This product is unavailable/],
 ]) assert.match(read(file), pattern, `${file} must hide the withdrawn listing`);
 // The AJAX cart map is built from every mapped handle, not a hard-coded list.
 const handleList = read('snippets/product-photo-handles.liquid');
@@ -196,6 +197,14 @@ assert.match(await cartImage('other', { 'red-bull-keychain': '/fixed.webp' }), /
 // Two separate earphone products, each with its own photo.
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'chrome-earphones-type-c', settings: {} })).trim(), '/assets/photo-earphones-chrome-silver.webp');
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'pink-chrome-earphones', settings: {} })).trim(), '/assets/photo-earphones-pink-chrome.webp');
+// Removed products are hidden by the withdrawn snippet, not by a string match on the live product.
+const withdrawn = async handle => (await engine.parseAndRender(read('snippets/product-withdrawn.liquid'), { product_handle: handle })).trim() === 'true';
+for (const handle of ['ring-2', 'ivory-carton', 'cobalt-tonic', 'y2k-cyber-signet-ring', 'pink-chrome-earphones-type-c']) {
+  assert(await withdrawn(handle), `${handle} must be withdrawn`);
+}
+for (const handle of ['pink-chrome-earphones', 'chrome-earphones-type-c', 'iced-serpent-cross', 'marlboro-keychain', 'red-bull-keychain', 'earring-1']) {
+  assert(!(await withdrawn(handle)), `${handle} must stay visible`);
+}
 // Products the owner asked to remove photoshoots from, and withdrawn ring-2, keep Shopify media.
 for (const handle of ['ivory-carton', 'y2k-cyber-signet-ring', 'earring-2', 'ring-2']) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), '', `${handle} must not use a repo photo`);

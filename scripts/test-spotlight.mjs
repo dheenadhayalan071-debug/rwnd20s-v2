@@ -12,7 +12,7 @@ const start = source.indexOf('{% assign spotlight_product = blank %}');
 const end = source.indexOf('{%- comment -%} Category destinations', start);
 assert(start >= 0 && end > start, 'spotlight selection block must exist');
 const selection = source.slice(start, end).replace('{% assign spotlight_product = blank %}', "{% assign spotlight_product = '' %}").replace('{% assign spotlight_fallback = blank %}', "{% assign spotlight_fallback = '' %}") + '{{ spotlight_product.handle }}';
-const engine = new Liquid();
+const engine = new Liquid({ root: new URL('../snippets/', import.meta.url).pathname, extname: '.liquid' });
 
 async function select(products) {
   return (await engine.parseAndRender(selection, { archive_collection: { products } })).trim();

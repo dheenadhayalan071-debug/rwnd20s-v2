@@ -36,7 +36,8 @@
       image previews; the two templates that only ever duplicate content
       (search results and the cart) are kept out of the index.
     {%- endcomment -%}
-    {% if template.name == 'search' or template.name == 'cart' or template.name == 'product' and product.handle == 'ring-2' %}
+{%- capture withdrawn_product -%}{%- render 'product-withdrawn', product_handle: product.handle -%}{%- endcapture -%}
+    {% if template.name == 'search' or template.name == 'cart' or template.name == 'product' and withdrawn_product == 'true' %}
       <meta name="robots" content="noindex,follow">
     {% else %}
       <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -86,12 +87,14 @@
       fallback a link to the store had no preview at all.
     {%- endcomment -%}
     <meta property="og:locale" content="en_IN">
-    {% if template.name == 'product' and layout_repaired_image != blank and layout_image_hold != 'true' and product.handle != 'ring-2' %}
+{%- capture withdrawn_product -%}{%- render 'product-withdrawn', product_handle: product.handle -%}{%- endcapture -%}
+    {% if template.name == 'product' and layout_repaired_image != blank and layout_image_hold != 'true' and withdrawn_product != 'true' %}
       {% assign share_image = layout_repaired_image %}
       {% assign share_image_w = 1200 %}
       {% assign share_image_h = 1200 %}
       {% assign share_image_alt = product.title | escape %}
-    {% elsif template.name == 'product' and product.featured_image and layout_image_hold != 'true' and product.handle != 'ring-2' %}
+{%- capture withdrawn_product -%}{%- render 'product-withdrawn', product_handle: product.handle -%}{%- endcapture -%}
+    {% elsif template.name == 'product' and product.featured_image and layout_image_hold != 'true' and withdrawn_product != 'true' %}
       {% assign share_image = product.featured_image | image_url: width: 1200 %}
       {% assign share_image_w = 1200 %}
       {% assign share_image_h = 1200 %}
@@ -182,7 +185,8 @@
       }
     </script>
 
-    {% if template.name == 'product' and product.handle != 'ring-2' %}
+{%- capture withdrawn_product -%}{%- render 'product-withdrawn', product_handle: product.handle -%}{%- endcapture -%}
+    {% if template.name == 'product' and withdrawn_product != 'true' %}
       {% assign ld_variant = product.selected_or_first_available_variant %}
       {% assign reviews_meta = product.metafields.custom.reviews.value %}
       {% assign total_reviews = 0 %}
@@ -313,7 +317,7 @@
           "itemListElement": [
             {% assign listed_items = 0 %}
             {% for item in collection.products limit: 24 %}
-              {% if item.handle == 'ring-2' %}{% continue %}{% endif %}
+              {% if item.handle == 'ring-2' or item.handle == 'ivory-carton' or item.handle == 'cobalt-tonic' or item.handle == 'y2k-cyber-signet-ring' or item.handle == 'pink-chrome-earphones-type-c' %}{% continue %}{% endif %}
               {% if listed_items > 0 %},{% endif %}
               {% assign listed_items = listed_items | plus: 1 %}
             {

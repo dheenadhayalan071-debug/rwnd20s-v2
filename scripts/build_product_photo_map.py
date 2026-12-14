@@ -42,34 +42,52 @@ EXCLUDED = {
     "bracelet-1", "bracelet-2", "bracelet-3", "y2k-chain-bracelet",
     "heart-chrome", "sword-heart-couple-pendant", "heart-sword-couple-ring",
     "ring-2",
-    "y2k-cyber-signet-ring", "earring-2", "ivory-carton",
+    "y2k-cyber-signet-ring", "earring-2", "ivory-carton", "cobalt-tonic",
+    "pink-chrome-earphones-type-c",
 }
+# Products the owner removed from the catalogue (see snippets/product-withdrawn.liquid).
+REMOVED = {"ivory-carton", "cobalt-tonic", "y2k-cyber-signet-ring", "pink-chrome-earphones-type-c"}
 # Handles with a hand-approved image in product-image-repair.liquid. That file
 # is checked first at runtime, so these generated entries are only fallbacks.
 MANUAL = {"red-bull-keychain", "earring-3", "thorned-romance", "red-iced-cross",
           "pink-iced-cross", "wyrm-fin-ring"}
+# Raw studio/rope photos for these were removed; the generated image is the only one shown.
 WATCH_HANDLE = "y2k-watch"
 WATCH_PRIMARY = "product-images/y2k-watch-black.jpg"
 
 
-def load_plan():
-    """Return {handle: (primary_repo_path, alternate_repo_path_or_None)}."""
-    with open(CSV_PATH, encoding="utf-8-sig", newline="") as f:
+IMPORT_CSV = os.path.join(ROOT, "new-products-shopify.csv")
+
+
+def read_images(path: str, images: dict, only_new: bool) -> None:
+    with open(path, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
-    images: dict[str, list[str]] = {}
     for row in rows:
         handle = (row.get("Handle") or "").strip()
         src = (row.get("Image Src") or "").strip()
         if not handle or not src or "/main/" not in src:
             continue
-        path = src.split("/main/", 1)[1]
+        if only_new and handle in images:
+            continue
+        path_in_repo = src.split("/main/", 1)[1]
+        # Generated/ holds unreviewed AI drafts; only real product photos are used
+        # for products that exist only in the import file.
+        if only_new and "/generated/" in path_in_repo:
+            continue
         bucket = images.setdefault(handle, [])
-        if path not in bucket:
-            bucket.append(path)
+        if path_in_repo not in bucket:
+            bucket.append(path_in_repo)
+
+
+def load_plan():
+    """Return {handle: (primary_repo_path, alternate_repo_path_or_None)}."""
+    images: dict[str, list[str]] = {}
+    read_images(CSV_PATH, images, only_new=False)
+    read_images(IMPORT_CSV, images, only_new=True)
 
     plan = {}
     for handle, paths in images.items():
-        if handle in EXCLUDED:
+        if handle in EXCLUDED or handle in REMOVED:
             continue
         if handle == WATCH_HANDLE:
             plan[handle] = (WATCH_PRIMARY, None)

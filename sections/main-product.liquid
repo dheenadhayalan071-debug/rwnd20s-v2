@@ -1,5 +1,6 @@
 <!-- sections/main-product.liquid -->
-{% if product.handle == 'ring-2' %}
+{%- capture withdrawn_product -%}{%- render 'product-withdrawn', product_handle: product.handle -%}{%- endcapture -%}
+{% if withdrawn_product == 'true' %}
   <section class="mx-auto max-w-7xl px-4 py-16 text-bone">
     <h1 class="font-display text-2xl font-bold uppercase">This product is unavailable</h1>
     <p class="mt-3 text-muted">Explore the rest of the collection instead.</p>
@@ -950,7 +951,8 @@
       </div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         {% for complementary in collections['all'].products limit: 5 %}
-          {% if complementary.handle == 'ring-2' %}{% continue %}{% endif %}
+{%- capture withdrawn_complementary -%}{%- render 'product-withdrawn', product_handle: complementary.handle -%}{%- endcapture -%}
+          {% if withdrawn_complementary == 'true' %}{% continue %}{% endif %}
           {% if complementary.id != product.id %}
             <div class="border border-white/10 bg-panel p-3 flex flex-col justify-between group hover:border-brand transition-colors">
               <a href="{{ complementary.url }}" class="block">

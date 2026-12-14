@@ -361,3 +361,18 @@ and `snippets/product-photo-handles.liquid`. Run it after changing the CSV or
 - Earphones are two separate products: Chrome Wired Earphones (Type-C), ₹1,099,
   and Pink Chrome Wired Earphones (Type-C), ₹1,299. The old combined product
   `pink-chrome-earphones-type-c` must be archived in Shopify admin; the theme cannot do this.
+
+
+### Catalogue clean-up (removed products)
+
+Removed from the storefront and the active catalogue (archive or delete each in Shopify admin; the theme hides them in the meantime through `snippets/product-withdrawn.liquid`):
+
+- **Ivory Carton** (`ivory-carton`): replaced by the Marlboro Keychain, which stays.
+- **Cobalt Can** (`cobalt-tonic`): this was the Red Bull can; the Red Bull Keychain (`red-bull-keychain`) stays.
+- **Serpent Cross** (`y2k-cyber-signet-ring`): replaced by the Iced Serpent Cross (`iced-serpent-cross`), which stays.
+- **Pink Chrome Wired Earphones (TYPE-C) at ₹999** (`pink-chrome-earphones-type-c`): replaced by the ₹1,299 Pink Chrome Wired Earphones (`pink-chrome-earphones`). The ₹1,099 Chrome earphones (`chrome-earphones-type-c`) stay.
+- **Ring-2 Crimson Web** (`ring-2`): withdrawn earlier; still hidden.
+
+Duplicates removed from the draft and history files: `scarlet-nova` (kept `earring-1`), `gta-vi-keychain` (kept `gta-keychain`) and `choco-chip-keychain` (kept `chocobee-keychain`).
+
+Raw studio and rope photos for Red Iced Cross and Pink Iced Cross were deleted. The generated image is the only photo shown for those two.
