@@ -234,3 +234,12 @@ For a permanent fix, upload verified photos in **Products → [product] → Medi
 set the correct photo first, remove or reorder wrong photos as needed, then turn
 off the theme setting. Check each listing and checkout afterwards. These theme
 changes do not alter descriptions, variants, prices or stock.
+
+### Photo refresh — first batch
+
+The Sword Heart couple set has a reference-based AI alternate image, shown on
+hover (and by touch) in cards and in the theme product gallery for both legacy
+handles. It is illustrative, not an actual photo of the reverse or construction;
+compare it to the item before publishing. Red Bull has no new alternate yet:
+the candidate had inaccurate label text. Remaining catalog products have not
+been regenerated; their existing Shopify media and hover behavior are unchanged.

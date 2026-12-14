@@ -18,6 +18,16 @@ for (const [handle, file] of Object.entries(fixes)) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), `/assets/${file}`);
 }
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'unrelated', settings: {} })).trim(), '');
+for (const handle of ['sword-heart-couple-pendant', 'heart-sword-couple-ring']) {
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), '/assets/repair-sword-heart-alternate.webp');
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: { show_repaired_product_images: false } })).trim(), '');
+}
+assert(existsSync(new URL('../assets/repair-sword-heart-alternate.webp', import.meta.url)));
+assert.equal((await engine.parseAndRender(snippet, { product_handle: 'red-bull-keychain', image_view: 'alternate', settings: {} })).trim(), '');
+for (const file of ['sections/main-collection.liquid', 'sections/main-search.liquid', 'sections/main-storefront.liquid', 'sections/main-product.liquid']) {
+  assert.match(read(file), /image_view: 'alternate'/, `${file} must request an alternate`);
+}
+
 const schema = JSON.parse(read('config/settings_schema.json'));
 assert(schema.flatMap(x => x.settings || []).some(x => x.id === 'show_repaired_product_images' && x.type === 'checkbox' && x.default === true));
 for (const file of ['sections/main-cart.liquid', 'sections/main-collection.liquid', 'sections/main-product.liquid', 'sections/main-search.liquid', 'sections/main-storefront.liquid']) {

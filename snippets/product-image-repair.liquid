@@ -4,9 +4,15 @@
   Checkout and other sales channels still use Shopify's product media.
 {%- endcomment -%}
 {%- if settings.show_repaired_product_images != false -%}
+  {%- if image_view == 'alternate' -%}
+    {%- case product_handle -%}
+      {%- when 'sword-heart-couple-pendant', 'heart-sword-couple-ring' -%}{{- 'repair-sword-heart-alternate.webp' | asset_url -}}
+    {%- endcase -%}
+  {%- else -%}
   {%- case product_handle -%}
     {%- when 'red-bull-keychain' -%}{{- 'repair-red-bull.webp' | asset_url -}}
     {%- when 'sword-heart-couple-pendant' -%}{{- 'repair-sword-heart-pendant.webp' | asset_url -}}
     {%- when 'heart-sword-couple-ring' -%}{{- 'repair-sword-heart-pendant.webp' | asset_url -}}
   {%- endcase -%}
+  {%- endif -%}
 {%- endif -%}

@@ -640,7 +640,8 @@ textarea:focus {
    inline <style> with an older rule set. */
 @media (hover: hover) and (pointer: fine) {
   .rwnd-media:hover .rwnd-media-alt,
-  .group:hover .rwnd-media-alt { opacity: 1; }
+  .group:hover .rwnd-media-alt,
+  .rwnd-media:focus-within .rwnd-media-alt { opacity: 1; }
 }
 
 /* --------------------------------------------------------------------------
