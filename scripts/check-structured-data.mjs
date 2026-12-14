@@ -31,6 +31,11 @@ function stripComments(text) {
  * template already put them inside quotes.
  */
 function render(text) {
+  // The collection list skips a withdrawn item and prefixes commas only after
+  // an emitted item. This one-pass syntax smoke test represents its first
+  // visible item; full multi-item/skip behavior is tested using LiquidJS.
+  text = text.replace(/\{%\s*if item\.handle == 'ring-2'\s*%\}\{%\s*continue\s*%\}\{%\s*endif\s*%\}/g, '')
+    .replace(/\{%\s*if listed_items > 0\s*%\},\{%\s*endif\s*%\}/g, '');
   const out = [];
   let quotes = 0; // unescaped double quotes emitted so far; odd means we are inside a JSON string
   const stack = [];
@@ -67,6 +72,12 @@ function render(text) {
     if (/^unless\b/.test(tag)) {
       // A one-item loop means forloop.last is true, so the first arm is skipped.
       stack.push({ kind: 'unless', keeping: false });
+      continue;
+    }
+    if (/^elsif\b/.test(tag)) {
+      const frame = stack[stack.length - 1];
+      if (!frame || frame.kind !== 'if') throw new Error(`stray ${tag}`);
+      frame.keeping = false; // the first if arm was already selected
       continue;
     }
     if (/^else\b/.test(tag)) {

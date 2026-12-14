@@ -93,6 +93,7 @@
     <!-- 5.3 PRODUCT GRID (2 cols mobile / 3 cols tablet / 4 cols desktop) -->
     <div id="rwnd-collection-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
       {% for product in collection.products %}
+        {% if product.handle == 'ring-2' %}{% continue %}{% endif %}
         {%- capture p_cat -%}{%- render 'product-category', product: product -%}{%- endcapture -%}
         {%- assign p_cat = p_cat | strip -%}
         {% assign is_bundle = false %}
@@ -125,11 +126,13 @@
         >
           <!-- 4:5 Image Canvas -->
           {%- capture repaired_image -%}{%- render 'product-image-repair', product_handle: product.handle -%}{%- endcapture -%}
+          {%- capture repaired_alt -%}{%- render 'product-image-repair', product_handle: product.handle, image_view: 'alternate' -%}{%- endcapture -%}
           <div class="rwnd-media relative w-full overflow-hidden bg-card flex items-center justify-center">
             {% render 'product-placeholder', ph_title: product.title, ph_cat: ph_cat %}
             <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">
               {% if repaired_image != blank %}
                 <img src="{{ repaired_image | escape }}" alt="{{ product.title | escape }}" width="600" height="600" loading="lazy" onerror="this.style.display='none';" class="rwnd-media-img h-full w-full object-contain">
+              {% if repaired_alt != blank %}<img src="{{ repaired_alt | escape }}" alt="{{ product.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">{% endif %}
               {% elsif product.featured_image %}
                 <img 
                   src="{{ product.featured_image | image_url: width: 600 }}" 
@@ -140,7 +143,9 @@
                   onerror="this.style.display='none';"
                   class="rwnd-media-img h-full w-full object-contain"
                 >
-                {%- if product.images.size > 1 -%}
+                {%- if repaired_alt != blank -%}
+                <img src="{{ repaired_alt | escape }}" alt="{{ product.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">
+              {%- elsif product.images.size > 1 -%}
                 {%- comment -%} On-model shot: cross-fades over the studio frame on hover. {%- endcomment -%}
                 <img
                   src="{{ product.images[1] | image_url: width: 600 }}"
@@ -148,14 +153,20 @@
                   width="600"
                   height="750"
                   loading="lazy"
-                  onerror="this.style.visibility='hidden';"
+                  onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}"
                   class="rwnd-media-img rwnd-media-alt h-full w-full object-contain"
                 >
               {%- endif -%}
               {%- comment -%} No photo: the per-product placeholder underneath carries the title, so nothing else is needed here. {%- endcomment -%}
               {% endif %}
             </a>
-            {%- if product.featured_image and product.images.size > 1 and repaired_image == blank -%}
+            {%- assign show_photo_dots = false -%}
+            {%- if repaired_alt != blank -%}
+              {%- if repaired_image != blank or product.featured_image -%}{%- assign show_photo_dots = true -%}{%- endif -%}
+            {%- elsif product.featured_image and product.images.size > 1 and repaired_image == blank -%}
+              {%- assign show_photo_dots = true -%}
+            {%- endif -%}
+            {%- if show_photo_dots -%}
               <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
             {%- endif -%}
 

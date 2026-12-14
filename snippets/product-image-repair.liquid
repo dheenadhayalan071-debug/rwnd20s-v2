@@ -3,10 +3,20 @@
   off in Theme settings once the correct media is uploaded to Shopify Products.
   Checkout and other sales channels still use Shopify's product media.
 {%- endcomment -%}
-{%- if settings.show_repaired_product_images != false -%}
+{%- capture image_hold -%}{%- render 'product-image-hold', product_handle: product_handle -%}{%- endcapture -%}
+{%- if image_hold == 'true' -%}
+  {%- unless image_view == 'alternate' -%}{{- 'photo-pending.svg' | asset_url -}}{%- endunless -%}
+{%- elsif settings.show_repaired_product_images != false -%}
+  {%- if image_view == 'alternate' -%}
+    {%- case product_handle -%}
+      {%- when 'red-iced-cross' -%}{{- 'repair-red-iced-cross-alternate.webp' | asset_url -}}
+      {%- when 'pink-iced-cross' -%}{{- 'repair-pink-iced-cross-alternate.webp' | asset_url -}}
+      {%- when 'wyrm-fin-ring' -%}{{- 'repair-wyrm-fin-alternate.webp' | asset_url -}}
+    {%- endcase -%}
+  {%- else -%}
   {%- case product_handle -%}
     {%- when 'red-bull-keychain' -%}{{- 'repair-red-bull.webp' | asset_url -}}
-    {%- when 'sword-heart-couple-pendant' -%}{{- 'repair-sword-heart-pendant.webp' | asset_url -}}
-    {%- when 'heart-sword-couple-ring' -%}{{- 'repair-sword-heart-pendant.webp' | asset_url -}}
+    {%- when 'earring-3', 'thorned-romance' -%}{{- 'repair-thorned-romance-alternate.webp' | asset_url -}}
   {%- endcase -%}
+  {%- endif -%}
 {%- endif -%}

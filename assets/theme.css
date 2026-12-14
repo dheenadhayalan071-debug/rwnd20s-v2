@@ -640,7 +640,8 @@ textarea:focus {
    inline <style> with an older rule set. */
 @media (hover: hover) and (pointer: fine) {
   .rwnd-media:hover .rwnd-media-alt,
-  .group:hover .rwnd-media-alt { opacity: 1; }
+  .group:hover .rwnd-media-alt,
+  .rwnd-media:focus-within .rwnd-media-alt { opacity: 1; }
 }
 
 /* --------------------------------------------------------------------------
@@ -2489,3 +2490,16 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
 @media (min-width: 1024px) {
   .site-header #rwnd-mega-menu { position: fixed; top: 56px; left: 50%; width: min(900px, calc(100vw - 32px)); }
 }
+
+/* Keep the alternate above the primary, including in older inline card styles.
+   Keyboard focus should reveal it even on devices without a fine pointer. */
+.rwnd-media .rwnd-media-alt {
+  z-index: 2;
+  transition: opacity .42s ease, transform .65s cubic-bezier(.22,.61,.36,1), filter .45s ease;
+}
+.rwnd-media:focus-within .rwnd-media-alt { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .rwnd-media .rwnd-media-alt { transition: none; }
+}
+
+.rwnd-media.rwnd-alt-failed .rwnd-photo-dots { display: none; }

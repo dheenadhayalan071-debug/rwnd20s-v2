@@ -14,7 +14,10 @@
 {% endif %}
 
 {% assign spotlight_product = blank %}
+{% assign spotlight_fallback = blank %}
 {% for product in archive_collection.products %}
+  {% if product.handle == 'ring-2' %}{% continue %}{% endif %}
+  {% if spotlight_fallback == blank %}{% assign spotlight_fallback = product %}{% endif %}
   {% assign handle_down = product.handle | downcase %}
   {% assign title_down = product.title | downcase %}
   {% if spotlight_product == blank %}
@@ -23,8 +26,8 @@
     {% endif %}
   {% endif %}
 {% endfor %}
-{% if spotlight_product == blank and archive_collection.products.size > 0 %}
-  {% assign spotlight_product = archive_collection.products.first %}
+{% if spotlight_product == blank %}
+  {% assign spotlight_product = spotlight_fallback %}
 {% endif %}
 
 {%- comment -%} Category destinations use product search if their collection is missing. {%- endcomment -%}
@@ -504,6 +507,7 @@
 
   <div class="mt-8 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
     {% for product in archive_collection.products limit: 8 %}
+      {% if product.handle == 'ring-2' %}{% continue %}{% endif %}
       {%- capture p_cat -%}{%- render 'product-category', product: product -%}{%- endcapture -%}
       {%- assign p_cat = p_cat | strip -%}
         {%- assign ph_cat = '316L STEEL' -%}
@@ -519,13 +523,15 @@
 
 
       {%- capture repaired_image -%}{%- render 'product-image-repair', product_handle: product.handle -%}{%- endcapture -%}
+          {%- capture repaired_alt -%}{%- render 'product-image-repair', product_handle: product.handle, image_view: 'alternate' -%}{%- endcapture -%}
       <article data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}" class="rwnd-card group relative flex flex-col border border-line bg-surface transition-colors hover:border-brand">
         <div class="rwnd-media relative w-full overflow-hidden bg-card flex items-center justify-center">
           {% render 'product-placeholder', ph_title: product.title, ph_cat: ph_cat %}
           <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">
             {% if repaired_image != blank %}
               <img src="{{ repaired_image | escape }}" alt="{{ product.title | escape }}" width="600" height="600" loading="lazy" class="rwnd-media-img h-full w-full object-contain" onerror="this.style.display='none';">
-            {% elsif product.featured_image %}
+            {% if repaired_alt != blank %}<img src="{{ repaired_alt | escape }}" alt="{{ product.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">{% endif %}
+              {% elsif product.featured_image %}
               <img
                 src="{{ product.featured_image | image_url: width: 600 }}"
                 alt="{{ product.title | escape }}"
@@ -533,7 +539,9 @@
                 height="750"
                 loading="lazy"
                 class="rwnd-media-img h-full w-full object-contain" onerror="this.style.display='none';">
-              {%- if product.images.size > 1 -%}
+              {%- if repaired_alt != blank -%}
+                <img src="{{ repaired_alt | escape }}" alt="{{ product.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">
+              {%- elsif product.images.size > 1 -%}
                 {%- comment -%} On-model shot: cross-fades over the studio frame on hover. {%- endcomment -%}
                 <img
                   src="{{ product.images[1] | image_url: width: 600 }}"
@@ -541,11 +549,17 @@
                   width="600"
                   height="750"
                   loading="lazy"
-                  class="rwnd-media-img rwnd-media-alt h-full w-full object-contain" onerror="this.style.display='none';">
+                  class="rwnd-media-img rwnd-media-alt h-full w-full object-contain" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}">
               {%- endif -%}
             {% endif %}
           </a>
-            {%- if product.featured_image and product.images.size > 1 and repaired_image == blank -%}
+            {%- assign show_photo_dots = false -%}
+            {%- if repaired_alt != blank -%}
+              {%- if repaired_image != blank or product.featured_image -%}{%- assign show_photo_dots = true -%}{%- endif -%}
+            {%- elsif product.featured_image and product.images.size > 1 and repaired_image == blank -%}
+              {%- assign show_photo_dots = true -%}
+            {%- endif -%}
+            {%- if show_photo_dots -%}
               <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
             {%- endif -%}
 

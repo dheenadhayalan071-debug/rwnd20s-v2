@@ -60,6 +60,7 @@
         {% if product_results_count > 0 %}
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="rwnd-product-grid">
             {% for item in search.results %}
+              {% if item.object_type == 'product' and item.handle == 'ring-2' %}{% continue %}{% endif %}
               {% if item.object_type == 'product' %}
                 {%- capture p_cat -%}{%- render 'product-category', product: item -%}{%- endcapture -%}
                 {%- assign p_cat = p_cat | strip -%}
@@ -101,10 +102,12 @@
                       {% endif %}
 
                       {%- capture repaired_image -%}{%- render 'product-image-repair', product_handle: item.handle -%}{%- endcapture -%}
+          {%- capture repaired_alt -%}{%- render 'product-image-repair', product_handle: item.handle, image_view: 'alternate' -%}{%- endcapture -%}
                       <a href="{{ item.url }}" class="flex h-full w-full items-center justify-center">
                         {% if repaired_image != blank %}
                           <img src="{{ repaired_image | escape }}" alt="{{ item.title | escape }}" width="600" height="600" loading="lazy" onerror="this.style.display='none';" class="rwnd-media-img h-full w-full object-contain">
-                        {% elsif item.featured_image %}
+                        {% if repaired_alt != blank %}<img src="{{ repaired_alt | escape }}" alt="{{ item.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">{% endif %}
+              {% elsif item.featured_image %}
                           <img
                             src="{{ item.featured_image | image_url: width: 600 }}"
                             alt="{{ item.featured_image.alt | default: item.title | escape }}"
@@ -114,18 +117,26 @@
                             onerror="this.style.display='none';"
                             class="rwnd-media-img h-full w-full object-contain"
                           >
-                          {%- if item.images.size > 1 -%}
+                          {%- if repaired_alt != blank -%}
+                <img src="{{ repaired_alt | escape }}" alt="{{ item.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">
+              {%- elsif item.images.size > 1 -%}
                             <img
                               src="{{ item.images[1] | image_url: width: 600 }}"
                               alt="{{ item.images[1].alt | default: item.title | escape }}"
                               width="600"
                               height="600"
                               loading="lazy"
-                              class="rwnd-media-img rwnd-media-alt h-full w-full object-contain" onerror="this.style.display='none';">
+                              class="rwnd-media-img rwnd-media-alt h-full w-full object-contain" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}">
                           {%- endif -%}
                         {% endif %}
                       </a>
-                      {%- if item.featured_image and item.images.size > 1 and repaired_image == blank -%}
+                      {%- assign show_photo_dots = false -%}
+            {%- if repaired_alt != blank -%}
+              {%- if repaired_image != blank or item.featured_image -%}{%- assign show_photo_dots = true -%}{%- endif -%}
+            {%- elsif item.featured_image and item.images.size > 1 and repaired_image == blank -%}
+              {%- assign show_photo_dots = true -%}
+            {%- endif -%}
+            {%- if show_photo_dots -%}
                         <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
                       {%- endif -%}
                     </div>

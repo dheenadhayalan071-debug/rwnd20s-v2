@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { Liquid } from 'liquidjs';
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const engine = new Liquid();
+const engine = new Liquid({ root: new URL('../snippets/', import.meta.url).pathname, extname: '.liquid' });
 engine.registerFilter('asset_url', file => `/assets/${file}`);
 const snippet = read('snippets/product-image-repair.liquid');
 const fixes = {
   'red-bull-keychain': 'repair-red-bull.webp',
-  'sword-heart-couple-pendant': 'repair-sword-heart-pendant.webp',
-  'heart-sword-couple-ring': 'repair-sword-heart-pendant.webp',
+  'earring-3': 'repair-thorned-romance-alternate.webp',
+  'thorned-romance': 'repair-thorned-romance-alternate.webp',
 };
 for (const [handle, file] of Object.entries(fixes)) {
   assert(existsSync(new URL(`../assets/${file}`, import.meta.url)));
@@ -18,12 +18,161 @@ for (const [handle, file] of Object.entries(fixes)) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), `/assets/${file}`);
 }
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'unrelated', settings: {} })).trim(), '');
+// The owner prefers uploaded / Shopify watch photos, not the rejected AI draft.
+for (const enabled of [true, false]) {
+  for (const view of ['primary', 'alternate']) {
+    assert.equal((await engine.parseAndRender(snippet, { product_handle: 'y2k-watch', image_view: view, settings: { show_repaired_product_images: enabled } })).trim(), '');
+  }
+}
+for (const rejected of ['serpent-cross-alt', 'nocturne-cross-oblique', 'ivory-carton-draft', 'watch-black-draft']) {
+  assert(!snippet.includes(rejected), `rejected concept ${rejected} must not be mapped`);
+}
+
+for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome', 'sword-heart-couple-pendant', 'heart-sword-couple-ring']) {
+  for (const enabled of [true, false]) {
+    assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: { show_repaired_product_images: enabled } })).trim(), '/assets/photo-pending.svg');
+    assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: { show_repaired_product_images: enabled } })).trim(), '');
+  }
+}
+assert(existsSync(new URL('../assets/photo-pending.svg', import.meta.url)));
+
+for (const handle of ['earring-3', 'thorned-romance']) {
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), '', 'do not duplicate the approved image');
+}
+for (const [handle, file] of Object.entries({
+  'red-iced-cross': 'repair-red-iced-cross-alternate.webp',
+  'pink-iced-cross': 'repair-pink-iced-cross-alternate.webp',
+  'wyrm-fin-ring': 'repair-wyrm-fin-alternate.webp',
+})) {
+  assert(existsSync(new URL(`../assets/${file}`, import.meta.url)));
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), `/assets/${file}`);
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: { show_repaired_product_images: false } })).trim(), '');
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), '');
+}
+
+assert.equal((await engine.parseAndRender(snippet, { product_handle: 'red-bull-keychain', image_view: 'alternate', settings: {} })).trim(), '');
+for (const file of ['sections/main-collection.liquid', 'sections/main-search.liquid', 'sections/main-storefront.liquid', 'sections/main-product.liquid']) {
+  assert.match(read(file), /image_view: 'alternate'/, `${file} must request an alternate`);
+}
+
 const schema = JSON.parse(read('config/settings_schema.json'));
 assert(schema.flatMap(x => x.settings || []).some(x => x.id === 'show_repaired_product_images' && x.type === 'checkbox' && x.default === true));
 for (const file of ['sections/main-cart.liquid', 'sections/main-collection.liquid', 'sections/main-product.liquid', 'sections/main-search.liquid', 'sections/main-storefront.liquid']) {
   assert.match(read(file), /render 'product-image-repair'/, `${file} must use the shared mapping`);
 }
-assert.match(read('sections/main-product.liquid'), /product\.images\.size > 1 and repaired_image == blank/, 'outdated thumbnails are hidden when the repair is active');
+// Render the actual gallery fragment to ensure a new alternate never hides
+// merchant-uploaded photos, while repaired primaries still hide stale media.
+engine.registerFilter('image_url', image => image.url);
+engine.registerFilter('json', value => JSON.stringify(value));
+const productSection = read('sections/main-product.liquid');
+const galleryStart = productSection.indexOf('{% if gallery_primary != blank %}');
+const galleryEnd = productSection.indexOf('\n\n      <div class="rwnd-media relative aspect-square', galleryStart);
+assert(galleryStart >= 0 && galleryEnd > galleryStart);
+const gallery = productSection.slice(galleryStart, galleryEnd);
+const images = [
+  { id: 1, url: '/first.jpg', alt: 'Front' },
+  { id: 2, url: '/second.jpg', alt: 'Side' },
+  { id: 3, url: '/third.jpg', alt: 'Back' },
+];
+async function renderGallery(primary, alternate, repaired, photos = images, featured = images[0]) {
+  return engine.parseAndRender(gallery, {
+    gallery_primary: primary, gallery_featured: featured, repaired_alt: alternate,
+    repaired_image: repaired, product: { images: photos, title: 'Test' },
+  });
+}
+let html = await renderGallery('/first.jpg', '/alternate.webp', '');
+assert.match(html, /first\.jpg/);
+assert.match(html, /second\.jpg/);
+assert.match(html, /third\.jpg/);
+assert.match(html, /alternate\.webp/);
+assert.equal((html.match(/class="rwnd-thumb/g) || []).length, 4);
+html = await renderGallery('/second.jpg', '/alternate.webp', '', images, images[1]);
+assert.equal((html.match(/class="rwnd-thumb/g) || []).length, 4, 'featured photo is not duplicated');
+html = await renderGallery('/fixed.webp', '/alternate.webp', '/fixed.webp');
+assert.match(html, /fixed\.webp/);
+assert.match(html, /alternate\.webp/);
+assert.doesNotMatch(html, /first\.jpg|second\.jpg|third\.jpg/, 'repaired primary hides outdated Shopify photos');
+html = await renderGallery('/first.jpg', '', '');
+assert.equal((html.match(/class="rwnd-thumb/g) || []).length, 3, 'Shopify-only gallery retains all photos');
+html = await renderGallery('/first.jpg', '', '', [images[0]]);
+assert.doesNotMatch(html, /rwnd-thumb/, 'single image without alternate needs no gallery');
+
+
+// Collection JSON-LD must remain valid when the removed ring occurs anywhere.
+const layout = read('layout/theme.liquid');
+const listStart = layout.indexOf('{% assign listed_items = 0 %}');
+const listEnd = layout.indexOf('{% endfor %}', listStart) + '{% endfor %}'.length;
+assert(listStart >= 0 && listEnd > listStart);
+const listMarkup = layout.slice(listStart, listEnd);
+for (const handles of [[], ['ring-2'], ['ring-2', 'other'], ['other', 'ring-2', 'third'], ['other', 'ring-2']]) {
+  const collection = { products: handles.map(handle => ({ handle, title: handle, url: `/products/${handle}` })) };
+  const result = JSON.parse(`[${await engine.parseAndRender(listMarkup, { collection, shop: { url: 'https://example.test' } })}]`);
+  assert.deepEqual(result.map(x => x.name), handles.filter(h => h !== 'ring-2'));
+  assert.deepEqual(result.map(x => x.position), result.map((_, i) => i + 1));
+}
+for (const [file, pattern] of [
+  ['sections/main-collection.liquid', /product\.handle == 'ring-2' %}\{% continue/],
+  ['sections/main-storefront.liquid', /product\.handle == 'ring-2' %}\{% continue/],
+  ['sections/main-search.liquid', /item\.handle == 'ring-2' %}\{% continue/],
+  ['sections/main-product.liquid', /complementary\.handle == 'ring-2' %}\{% continue/],
+  ['sections/main-product.liquid', /product\.handle == 'ring-2' %}[\s\S]*?This product is unavailable/],
+]) assert.match(read(file), pattern, `${file} must hide the withdrawn listing`);
+for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome']) {
+  assert.match(layout, new RegExp(`'${handle}': \{\{ pending_photo`), `AJAX cart placeholder: ${handle}`);
+}
+
+assert.match(layout, /'sword-heart-couple-pendant': \{\{ repair_pendant/);
+assert.match(layout, /'heart-sword-couple-ring': \{\{ repair_ring/);
+assert.match(layout, /'earring-3': \{\{ repair_thorned/);
+assert.match(layout, /layout_repaired_image != blank and layout_image_hold != 'true'/);
+
+// Render the product image JSON-LD branch in its real three states.
+const ldStart = layout.indexOf("{% if layout_repaired_image != blank and layout_image_hold != 'true' %}\"image\"");
+const ldEnd = layout.indexOf('{% endif %}', layout.indexOf('{% endfor %}', ldStart)) + '{% endif %}'.length;
+assert(ldStart >= 0 && ldEnd > ldStart);
+const ldImage = layout.slice(ldStart, ldEnd);
+for (const [repair, hold, expected] of [
+  ['//cdn.example.test/approved.webp', '', 'https://cdn.example.test/approved.webp'],
+  ['', '', 'https:/first.jpg'],
+  ['/assets/photo-pending.svg', 'true', null],
+]) {
+  const rendered = await engine.parseAndRender(ldImage, { layout_repaired_image: repair, layout_image_hold: hold, product: { images } });
+  const parsed = JSON.parse(`{${rendered} "name": "Test"}`);
+  assert.equal(parsed.image?.[0] ?? null, expected);
+  if (hold) assert(!rendered.includes('first.jpg'));
+}
+
+// Run the real card touch listener; keyboard and failed/absent alternates navigate.
+const js = read('assets/theme.js');
+const touchStart = js.indexOf('(function () {', js.indexOf('Two-photo product cards'));
+const touchEnd = js.indexOf('})();', touchStart) + '})();'.length;
+assert(touchStart >= 0 && touchEnd > touchStart);
+let click;
+const classes = new Set();
+let hasAlt = true;
+const link = {};
+const media = {
+  classList: { contains: c => classes.has(c), add: c => classes.add(c), remove: c => classes.delete(c) },
+  querySelector: () => hasAlt ? {} : null,
+  contains: item => item === link,
+};
+const target = { closest: selector => selector === '.rwnd-media' ? media : link };
+const doc = { addEventListener: (name, fn) => { if (name === 'click') click = fn; }, querySelectorAll: () => [] };
+const win = { matchMedia: () => ({ matches: false, addEventListener() {} }) };
+new Function('window', 'document', js.slice(touchStart, touchEnd))(win, doc);
+function tap(detail = 1) {
+  let prevented = false;
+  click({ detail, target, cancelable: true, preventDefault() { prevented = true; }, stopPropagation() {} });
+  return prevented;
+}
+assert.equal(tap(0), false, 'keyboard activation navigates');
+assert.equal(tap(), true, 'first touch reveals alternate');
+assert.equal(tap(), false, 'second touch navigates');
+classes.clear(); hasAlt = false;
+assert.equal(tap(), false, 'missing alternate does not block navigation');
+const css = read('assets/theme.css');
+assert.match(css, /\.rwnd-media:focus-within \.rwnd-media-alt/);
+assert.match(css, /\.rwnd-media\.rwnd-alt-failed \.rwnd-photo-dots/);
 
 // Exercise the real AJAX cart redraw, including the disabled / unrelated fallbacks.
 async function cartImage(handle, repairs) {
@@ -41,5 +190,6 @@ async function cartImage(handle, repairs) {
 }
 assert.match(await cartImage('red-bull-keychain', { 'red-bull-keychain': '/fixed.webp' }), /src="\/fixed\.webp"/);
 assert.match(await cartImage('red-bull-keychain', { 'red-bull-keychain': '' }), /src="\/original\.jpg"/);
+assert.match(await cartImage('sword-heart-couple-pendant', { 'sword-heart-couple-pendant': '/photo-pending.svg' }), /src="\/photo-pending\.svg"/);
 assert.match(await cartImage('other', { 'red-bull-keychain': '/fixed.webp' }), /src="\/original\.jpg"/);
 console.log('✓ corrected image mapping, opt-out, storefront use and AJAX cart fallback');

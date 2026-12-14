@@ -52,7 +52,8 @@
   }
 
   document.addEventListener('click', function (event) {
-    if (hoverCapable.matches) return;
+    // Keyboard and assistive-technology clicks must navigate on the first activation.
+    if (hoverCapable.matches || event.detail === 0) return;
     var target = event.target;
     if (!target || typeof target.closest !== 'function') return;
 
@@ -61,7 +62,8 @@
       resetOthers(null);
       return;
     }
-    if (!media.querySelector('.rwnd-media-alt')) return;
+    var link = target.closest('a[href]');
+    if (!link || !media.contains(link) || !media.querySelector('.rwnd-media-alt')) return;
     if (media.classList.contains('is-flipped')) return; // second tap: follow the link
 
     if (event.cancelable) event.preventDefault();
