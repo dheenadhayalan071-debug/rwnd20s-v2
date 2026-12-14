@@ -9,7 +9,7 @@ const snippet = read('snippets/product-image-repair.liquid');
 const fixes = {
   'red-bull-keychain': 'repair-red-bull.webp',
   'sword-heart-couple-pendant': 'repair-sword-heart-pendant.webp',
-  'heart-sword-couple-ring': 'repair-heart-sword-ring.webp',
+  'heart-sword-couple-ring': 'repair-sword-heart-pendant.webp',
 };
 for (const [handle, file] of Object.entries(fixes)) {
   assert(existsSync(new URL(`../assets/${file}`, import.meta.url)));

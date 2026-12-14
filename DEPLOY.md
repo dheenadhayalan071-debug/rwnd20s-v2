@@ -221,9 +221,11 @@ separately, since the theme cannot change them.
 ## Temporary product-image repairs
 
 The theme displays AI-generated reference-based artwork for Red Bull Keychain,
-Sword Heart Couple Pendant and Heart Sword Couple Ring. Check these against the
-actual items and confirm the ring/bracelet and pendant/chain set contents before
-publishing; generated details can differ. The theme setting **Store setup → Show
+Sword Heart Couple Pendant and the legacy Heart Sword Couple Ring listing. Both
+Sword Heart listings show the same two-necklace set with snake chains, as requested.
+The legacy product's title and description must be corrected in Shopify before
+publishing; this theme-only image change does not update that product data.
+Check the generated images against actual items, since details can differ. The theme setting **Store setup → Show
 corrected product images** turns these temporary replacements off. They appear
 on product cards, product pages and the theme cart, but do not change Shopify
 product media, checkout, social feeds or other sales channels.
