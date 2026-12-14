@@ -1027,27 +1027,33 @@ Images: `cat-eye-signet-amethyst.jpg`, `cat-eye-signet-emerald.jpg`, `cat-eye-si
 
 Images: `y2k-watch-black.jpg`, `y2k-watch-blue.jpg`, `y2k-watch-pink.jpg`, `y2k-watch-silver.jpg`, `y2k-watch-red.jpg`
 
-### Audio (1)
+### Audio (2)
 
-#### Chrome Wired Earphones (TYPE-C)  
-`pink-chrome-earphones-type-c` · ₹999 on sale from ₹2,998 (−67%) · tags: `earphones, type-c-earphones, phase-1, premium-drop, type-c-only, under-1000`
+#### Chrome Wired Earphones (Type-C)
+`chrome-earphones-type-c` · ₹1,099 · tags: `earphones, type-c-earphones, premium-drop, type-c-only`
 
-> Type-C only. Not compatible with iPhone 14 and older, or with 3.5mm jack phones. Chrome wired earphones in two metals — Metallic Silver and Pink Metallic — with an in-line mic and a matching carry case, plugging straight into USB-C Android phones and iPhone 15 or newer.
+> Type-C only. Not compatible with iPhone 14 and older, or with 3.5mm jack phones. Mirror-polished chrome silver wired earphones with an in-line mic and a matching carry case, plugging straight into USB-C Android phones and iPhone 15 or newer.
+
+#### Pink Chrome Wired Earphones (Type-C)
+`pink-chrome-earphones` · ₹1,299 · tags: `earphones, type-c-earphones, premium-drop, type-c-only, pink`
+
+> Type-C only. Not compatible with iPhone 14 and older, or with 3.5mm jack phones. Rose-pink chrome wired earphones with an in-line mic and a matching carry case, plugging straight into USB-C Android phones and iPhone 15 or newer.
 
 | Spec | Value |
 |------|-------|
 | Design | Chrome in-ear wired earphones with an in-line mic and answer button |
 | Material | Chrome-plated housing, tangle-resistant cord, USB Type-C plug |
-| Colours | Metallic Silver · Pink Metallic (pick at checkout) |
 | Plug | Direct USB Type-C (wired, not wireless — no adapter needed) |
 | Finish | Chrome-plated in-ears, tangle-resistant cord, in-line mic + answer button In the box: Matching carry case |
 
-| Variant | Price | Variant image |
-|---------|-------|---------------|
-| Metallic Silver | ₹999 | `y2k-earphones-silver.jpg` |
-| Pink Metallic | ₹999 | `y2k-earphones-pink.jpg` |
+Split into two standalone products (was one product with two colour variants):
 
-Images: `y2k-earphones-silver.jpg`, `y2k-earphones-pink.jpg`
+| Product | Handle | Price | Image |
+|---------|--------|-------|-------|
+| Chrome Wired Earphones (Type-C) | `chrome-earphones-type-c` | ₹1,099 | `earphones-chrome-silver.jpg` |
+| Pink Chrome Wired Earphones (Type-C) | `pink-chrome-earphones` | ₹1,299 | `earphones-pink-chrome.jpg` |
+
+Both are Type-C only with an in-line mic and a matching carry case.
 
 ### Sets (1)
 
@@ -1113,8 +1119,8 @@ Images: `3-piece-y2k-cyber-set.jpg`, `3-piece-y2k-cyber-set-detail.jpg`
 | `ruby-edge.jpg` | Ruby Edge |
 | `ruby-edge-model.jpg` | Ruby Edge |
 | `ruby-edge-rope.jpg` | Ruby Edge |
-| `y2k-earphones-silver.jpg` | Chrome Wired Earphones (TYPE-C) |
-| `y2k-earphones-pink.jpg` | Chrome Wired Earphones (TYPE-C) |
+| `earphones-chrome-silver.jpg` | Chrome Wired Earphones (Type-C) |
+| `earphones-pink-chrome.jpg` | Pink Chrome Wired Earphones (Type-C) |
 | `y2k-chain-bracelet.jpg` | Chrome Link |
 | `y2k-chain-bracelet-detail.jpg` | Chrome Link |
 | `y2k-heavy-chain-pendant.jpg` | Bonebound Heart |
