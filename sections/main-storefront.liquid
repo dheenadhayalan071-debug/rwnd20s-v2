@@ -388,7 +388,10 @@
   <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
     <!-- Left: Large Image Container -->
     <div class="rwnd-spot-card relative aspect-square w-full overflow-hidden border border-line bg-surface p-6 flex items-center justify-center">
-      {% if spotlight_product.featured_image %}
+      {%- capture spotlight_repaired_image -%}{%- render 'product-image-repair', product_handle: spotlight_product.handle -%}{%- endcapture -%}
+      {% if spotlight_repaired_image != blank %}
+        <img src="{{ spotlight_repaired_image | escape }}" alt="{{ spotlight_product.title | escape }}" width="900" height="900" loading="lazy" class="h-full w-full object-contain">
+      {% elsif spotlight_product.featured_image %}
         <img
           src="{{ spotlight_product.featured_image | image_url: width: 900 }}"
           alt="{{ spotlight_product.title | escape }}"
@@ -515,11 +518,14 @@
         {%- endcase -%}
 
 
+      {%- capture repaired_image -%}{%- render 'product-image-repair', product_handle: product.handle -%}{%- endcapture -%}
       <article data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}" class="rwnd-card group relative flex flex-col border border-line bg-surface transition-colors hover:border-brand">
         <div class="rwnd-media relative w-full overflow-hidden bg-card flex items-center justify-center">
           {% render 'product-placeholder', ph_title: product.title, ph_cat: ph_cat %}
           <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">
-            {% if product.featured_image %}
+            {% if repaired_image != blank %}
+              <img src="{{ repaired_image | escape }}" alt="{{ product.title | escape }}" width="600" height="600" loading="lazy" class="rwnd-media-img h-full w-full object-contain" onerror="this.style.display='none';">
+            {% elsif product.featured_image %}
               <img
                 src="{{ product.featured_image | image_url: width: 600 }}"
                 alt="{{ product.title | escape }}"
@@ -539,7 +545,7 @@
               {%- endif -%}
             {% endif %}
           </a>
-            {%- if product.featured_image and product.images.size > 1 -%}
+            {%- if product.featured_image and product.images.size > 1 and repaired_image == blank -%}
               <span class="rwnd-photo-dots" aria-hidden="true"><i></i><i></i></span>
             {%- endif -%}
 

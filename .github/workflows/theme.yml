@@ -43,6 +43,7 @@ jobs:
           npm run test:catalog-pricing
           npm run test:collection-navigation
           npm run test:category-destinations
+          npm run test:product-image-repair
           npm run test:press-feedback
 
       # Structural checks: JSON/schema validity, asset_url targets, duplicate ids,
