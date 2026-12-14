@@ -273,3 +273,10 @@ not reliably match the original. A similar online reference was found at
 https://amazon.in/red-bull-keychain/s?k=red+bull+keychain but is not evidence
 of the exact item. No third-party images were copied into the theme. The
 remaining products still require matching, generation and review.
+
+### Gallery behavior
+
+When a theme alternate is present alongside a Shopify featured image, the PDP
+gallery keeps the other Shopify product images too. A theme-repaired primary
+still intentionally hides Shopify's potentially incorrect original images. Verify
+both modes in a Shopify preview before publishing.

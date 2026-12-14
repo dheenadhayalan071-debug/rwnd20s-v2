@@ -49,7 +49,43 @@ assert(schema.flatMap(x => x.settings || []).some(x => x.id === 'show_repaired_p
 for (const file of ['sections/main-cart.liquid', 'sections/main-collection.liquid', 'sections/main-product.liquid', 'sections/main-search.liquid', 'sections/main-storefront.liquid']) {
   assert.match(read(file), /render 'product-image-repair'/, `${file} must use the shared mapping`);
 }
-assert.match(read('sections/main-product.liquid'), /product\.images\.size > 1 and repaired_image == blank/, 'outdated thumbnails are hidden when the repair is active');
+// Render the actual gallery fragment to ensure a new alternate never hides
+// merchant-uploaded photos, while repaired primaries still hide stale media.
+engine.registerFilter('image_url', image => image.url);
+engine.registerFilter('json', value => JSON.stringify(value));
+const productSection = read('sections/main-product.liquid');
+const galleryStart = productSection.indexOf('{% if gallery_primary != blank %}');
+const galleryEnd = productSection.indexOf('\n\n      <div class="rwnd-media relative aspect-square', galleryStart);
+assert(galleryStart >= 0 && galleryEnd > galleryStart);
+const gallery = productSection.slice(galleryStart, galleryEnd);
+const images = [
+  { id: 1, url: '/first.jpg', alt: 'Front' },
+  { id: 2, url: '/second.jpg', alt: 'Side' },
+  { id: 3, url: '/third.jpg', alt: 'Back' },
+];
+async function renderGallery(primary, alternate, repaired, photos = images, featured = images[0]) {
+  return engine.parseAndRender(gallery, {
+    gallery_primary: primary, gallery_featured: featured, repaired_alt: alternate,
+    repaired_image: repaired, product: { images: photos, title: 'Test' },
+  });
+}
+let html = await renderGallery('/first.jpg', '/alternate.webp', '');
+assert.match(html, /first\.jpg/);
+assert.match(html, /second\.jpg/);
+assert.match(html, /third\.jpg/);
+assert.match(html, /alternate\.webp/);
+assert.equal((html.match(/class="rwnd-thumb/g) || []).length, 4);
+html = await renderGallery('/second.jpg', '/alternate.webp', '', images, images[1]);
+assert.equal((html.match(/class="rwnd-thumb/g) || []).length, 4, 'featured photo is not duplicated');
+html = await renderGallery('/fixed.webp', '/alternate.webp', '/fixed.webp');
+assert.match(html, /fixed\.webp/);
+assert.match(html, /alternate\.webp/);
+assert.doesNotMatch(html, /first\.jpg|second\.jpg|third\.jpg/, 'repaired primary hides outdated Shopify photos');
+html = await renderGallery('/first.jpg', '', '');
+assert.equal((html.match(/class="rwnd-thumb/g) || []).length, 3, 'Shopify-only gallery retains all photos');
+html = await renderGallery('/first.jpg', '', '', [images[0]]);
+assert.doesNotMatch(html, /rwnd-thumb/, 'single image without alternate needs no gallery');
+
 
 // Exercise the real AJAX cart redraw, including the disabled / unrelated fallbacks.
 async function cartImage(handle, repairs) {
