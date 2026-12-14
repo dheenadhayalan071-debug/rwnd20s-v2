@@ -33,6 +33,13 @@
         "id": "ambient_background",
         "label": "Ambient page background",
         "info": "Optional. Falls back to the bundled hero asset."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_repaired_product_images",
+        "label": "Show corrected product images",
+        "info": "Shows three theme images until you replace their product media in Shopify. Turn off after uploading the correct photos.",
+        "default": true
       }
     ]
   },

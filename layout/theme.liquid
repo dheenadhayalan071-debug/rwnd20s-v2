@@ -445,6 +445,14 @@
     <script>
       // Store-level constants for cart.js. All rupee values; checkout stays authoritative.
       window.RWND_FOUNDER_FEE = {{ settings.founder_delivery_fee | default: 499 }};
+      {%- capture repair_redbull -%}{%- render 'product-image-repair', product_handle: 'red-bull-keychain' -%}{%- endcapture -%}
+      {%- capture repair_pendant -%}{%- render 'product-image-repair', product_handle: 'sword-heart-couple-pendant' -%}{%- endcapture -%}
+      {%- capture repair_ring -%}{%- render 'product-image-repair', product_handle: 'heart-sword-couple-ring' -%}{%- endcapture -%}
+      window.RWND_REPAIRED_IMAGES = {
+        'red-bull-keychain': {{ repair_redbull | json }},
+        'sword-heart-couple-pendant': {{ repair_pendant | json }},
+        'heart-sword-couple-ring': {{ repair_ring | json }}
+      };
     </script>
 
     <script>

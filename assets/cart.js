@@ -182,14 +182,15 @@
 
     container.innerHTML = cart.items.map(function (item) {
       const isEarphone = /earphone|ear-01/i.test(item.product_title + ' ' + (item.handle || ''));
+      const image = (window.RWND_REPAIRED_IMAGES || {})[item.handle] || item.image;
       // At qty 1 the decrement control removes the line (standard cart behaviour).
       // Clamping it to 1 sent a no-op /cart/change.js request and looked broken.
       const atFloor = item.quantity <= 1;
       return `
         <article class="flex flex-col gap-4 border border-line bg-surface p-4 sm:flex-row sm:items-center">
           <div class="flex h-24 w-24 shrink-0 items-center justify-center border border-line bg-card p-2">
-            ${item.image
-              ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" width="96" height="96" class="h-full w-full object-contain">`
+            ${image
+              ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(item.title)}" width="96" height="96" class="h-full w-full object-contain">`
               : '<span class="text-[9px] text-muted">NO IMG</span>'}
           </div>
           <div class="flex w-full min-w-0 flex-1 flex-col justify-between gap-3">

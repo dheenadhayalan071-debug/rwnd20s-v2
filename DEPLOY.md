@@ -216,3 +216,21 @@ Shipping prices remain controlled by Shopify's shipping and delivery settings.
 The theme no longer displays a free-shipping threshold or progress bar; checkout
 is authoritative. Review Shopify-managed checkout text and shipping rates
 separately, since the theme cannot change them.
+
+
+## Temporary product-image repairs
+
+The theme displays AI-generated reference-based artwork for Red Bull Keychain,
+Sword Heart Couple Pendant and the legacy Heart Sword Couple Ring listing. Both
+Sword Heart listings show the same two-necklace set with snake chains, as requested.
+The legacy product's title and description must be corrected in Shopify before
+publishing; this theme-only image change does not update that product data.
+Check the generated images against actual items, since details can differ. The theme setting **Store setup → Show
+corrected product images** turns these temporary replacements off. They appear
+on product cards, product pages and the theme cart, but do not change Shopify
+product media, checkout, social feeds or other sales channels.
+
+For a permanent fix, upload verified photos in **Products → [product] → Media**,
+set the correct photo first, remove or reorder wrong photos as needed, then turn
+off the theme setting. Check each listing and checkout afterwards. These theme
+changes do not alter descriptions, variants, prices or stock.

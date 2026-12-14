@@ -26,7 +26,10 @@
         {% for item in cart.items %}
           <article class="flex flex-col gap-4 border border-line bg-surface p-4 sm:flex-row sm:items-center">
             <div class="flex h-24 w-24 shrink-0 items-center justify-center border border-line bg-card p-2">
-              {% if item.image %}
+              {%- capture repaired_image -%}{%- render 'product-image-repair', product_handle: item.product.handle -%}{%- endcapture -%}
+              {% if repaired_image != blank %}
+                <img src="{{ repaired_image | escape }}" alt="{{ item.title | escape }}" width="96" height="96" decoding="async" class="h-full w-full object-contain">
+              {% elsif item.image %}
                 <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="96" height="96" decoding="async" class="h-full w-full object-contain">
               {% else %}
                 <span class="text-[9px] text-muted">NO IMG</span>

@@ -1,5 +1,6 @@
 <!-- sections/main-product.liquid -->
 {% assign current_variant = product.selected_or_first_available_variant %}
+{%- capture repaired_image -%}{%- render 'product-image-repair', product_handle: product.handle -%}{%- endcapture -%}
 {%- comment -%}
   One definition for both add buttons: the PDP button and the sticky mobile bar
   read the same string, so they can never drift apart into different wording.
@@ -489,7 +490,7 @@
          fast scrolling. Nothing here touches price or availability — those
          still come from Shopify on every variant change. -->
     <div class="lg:sticky lg:top-24 flex flex-col-reverse md:flex-row gap-3" data-stage="pin">
-      {% if product.images.size > 1 %}
+      {% if product.images.size > 1 and repaired_image == blank %}
         <div class="flex md:flex-col gap-2 overflow-x-auto md:overflow-y-auto max-h-[540px] pb-1 md:pb-0">
           {% for image in product.images %}
             <button 
@@ -520,10 +521,10 @@
         </span>
 
         <div class="h-full w-full flex items-center justify-center overflow-hidden">
-          {% if product.featured_image or product.images.size > 0 %}
+          {% if repaired_image != blank or product.featured_image or product.images.size > 0 %}
             <img 
               id="rwnd-main-product-img"
-              src="{{ product.featured_image | default: product.images[0] | image_url: width: 1200 }}" 
+              src="{% if repaired_image != blank %}{{ repaired_image | escape }}{% else %}{{ product.featured_image | default: product.images[0] | image_url: width: 1200 }}{% endif %}"
               alt="{{ product.title | escape }}"
               width="1200" 
               height="1200" 
@@ -938,7 +939,9 @@
             <div class="border border-white/10 bg-panel p-3 flex flex-col justify-between group hover:border-brand transition-colors">
               <a href="{{ complementary.url }}" class="block">
                 <div class="aspect-square bg-[#000000] border border-white/5 flex items-center justify-center overflow-hidden mb-3">
-                  <img src="{{ complementary.featured_image | image_url: width: 400 }}" width="400" height="400" alt="{{ complementary.title | escape }}" class="h-full w-full object-contain group-hover:scale-105 transition-transform">
+                  {%- capture complementary_repair -%}{%- render 'product-image-repair', product_handle: complementary.handle -%}{%- endcapture -%}
+                  {% if complementary_repair != blank %}<img src="{{ complementary_repair | escape }}" width="400" height="400" alt="{{ complementary.title | escape }}" class="h-full w-full object-contain group-hover:scale-105 transition-transform">{% else %}
+                  <img src="{{ complementary.featured_image | image_url: width: 400 }}" width="400" height="400" alt="{{ complementary.title | escape }}" class="h-full w-full object-contain group-hover:scale-105 transition-transform">{% endif %}
                 </div>
                 <h3 class="font-sans text-xs font-bold text-white truncate">{{ complementary.title | escape }}</h3>
                 <p class="font-mono-tech text-xs text-muted mt-1">{{ complementary.selected_or_first_available_variant.price | money_without_trailing_zeros }}</p>
