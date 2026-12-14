@@ -1,20 +1,23 @@
 {%- comment -%}
   Shared category destination. Prefer the merchant's collection when it exists;
-  otherwise use Shopify's product search rather than silently opening all items.
+  then a known product where appropriate, then a category-specific product search.
   routes.search_url retains the active market/language prefix.
 {%- endcomment -%}
 {%- case category -%}
+  {%- when 'mystery' -%}
+    {%- assign fallback_url = routes.search_url | append: '?q=cyber%20set&type=product&options%5Bprefix%5D=last' -%}
+    {{- all_products['3-piece-y2k-cyber-set'].url | default: fallback_url -}}
   {%- when 'audio' -%}
     {%- assign fallback_url = routes.search_url | append: '?q=earphone&type=product&options%5Bprefix%5D=last' -%}
-    {{- settings.category_audio_collection.url | default: collections['earphones'].url | default: collections['audio'].url | default: fallback_url -}}
+    {{- settings.category_audio_collection.url | default: collections['earphones'].url | default: collections['audio'].url | default: all_products['pink-chrome-earphones-type-c'].url | default: fallback_url -}}
   {%- when 'watches' -%}
     {%- assign fallback_url = routes.search_url | append: '?q=watch&type=product&options%5Bprefix%5D=last' -%}
-    {{- settings.category_watches_collection.url | default: collections['watches'].url | default: collections['watch'].url | default: collections['timepieces'].url | default: fallback_url -}}
+    {{- settings.category_watches_collection.url | default: collections['watches'].url | default: collections['watch'].url | default: collections['timepieces'].url | default: all_products['y2k-watch'].url | default: fallback_url -}}
   {%- when 'keychains' -%}
     {%- assign fallback_url = routes.search_url | append: '?q=keychain&type=product&options%5Bprefix%5D=last' -%}
     {{- settings.category_keychains_collection.url | default: collections['keychains'].url | default: collections['keychain'].url | default: fallback_url -}}
   {%- when 'chains' -%}
-    {%- assign fallback_url = routes.search_url | append: '?q=necklace&type=product&options%5Bprefix%5D=last' -%}
+    {%- assign fallback_url = routes.search_url | append: '?q=chain%2A%20OR%20necklace%2A%20OR%20pendant%2A&type=product' -%}
     {{- collections['chains'].url | default: collections['necklaces'].url | default: fallback_url -}}
   {%- when 'rings' -%}
     {%- assign fallback_url = routes.search_url | append: '?q=ring&type=product&options%5Bprefix%5D=last' -%}

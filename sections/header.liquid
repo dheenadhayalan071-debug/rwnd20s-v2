@@ -194,7 +194,7 @@
 {%- capture earphones_url -%}{%- render 'category-url', category: 'audio' -%}{%- endcapture -%}
 {%- capture watches_url -%}{%- render 'category-url', category: 'watches' -%}{%- endcapture -%}
 {%- capture keychains_url -%}{%- render 'category-url', category: 'keychains' -%}{%- endcapture -%}
-{% assign cyber_set_url = all_products['3-piece-y2k-cyber-set'].url | default: all_url %}
+{%- capture cyber_set_url -%}{%- render 'category-url', category: 'mystery' -%}{%- endcapture -%}
 {% assign size_guide_url = pages['size-guide'].url | default: pages['contact'].url | default: all_url %}
 {% assign track_order_url = pages['track-order'].url | default: pages['contact'].url | default: all_url %}
 {% assign faq_url = pages['faq'].url | default: pages['contact'].url | default: all_url %}
@@ -241,7 +241,7 @@
                   <li><a href="{{ rings_url | escape }}" class="hover:text-white transition-colors">Rings</a></li>
                   <li><a href="{{ bracelets_url | escape }}" class="hover:text-white transition-colors">Bracelets</a></li>
                   <li><a href="{{ keychains_url | escape }}" class="hover:text-white transition-colors">Keychains</a></li>
-                  <li><a href="{{ cyber_set_url }}" class="hover:text-white transition-colors font-bold text-white">3-Piece Cyber Set</a></li>
+                  <li><a href="{{ cyber_set_url | escape }}" class="hover:text-white transition-colors font-bold text-white">3-Piece Cyber Set</a></li>
                 </ul>
               </div>
 
@@ -271,7 +271,7 @@
                   <p class="mt-2 font-display text-sm font-bold text-white uppercase">3-Piece Cyber Set</p>
                   <p class="mt-1 font-sans text-xs text-muted">A surprise stack of steel.</p>
                 </div>
-                <a href="{{ cyber_set_url }}" class="mt-4 inline-flex h-9 items-center justify-center bg-brand text-[10px] font-bold uppercase tracking-wider text-white hover:bg-brand-dark transition-colors">
+                <a href="{{ cyber_set_url | escape }}" class="mt-4 inline-flex h-9 items-center justify-center bg-brand text-[10px] font-bold uppercase tracking-wider text-white hover:bg-brand-dark transition-colors">
                   SHOP THE SET →
                 </a>
               </div>
@@ -339,7 +339,7 @@
           <div class="border-t border-white/10 pt-3">
             <span class="text-[10px] text-muted uppercase font-bold tracking-widest block mb-2">→ DROP 01: Y2K HARDWARE</span>
             <ul class="space-y-2.5 pl-3 text-muted">
-              <li><a href="{{ cyber_set_url }}" class="hover:text-white text-white font-bold">↳ 3-Piece Cyber Set</a></li>
+              <li><a href="{{ cyber_set_url | escape }}" class="hover:text-white text-white font-bold">↳ 3-Piece Cyber Set</a></li>
               <li><a href="{{ rings_url | escape }}" class="hover:text-white">↳ Rings</a></li>
               <li><a href="{{ chains_url | escape }}" class="hover:text-white">↳ Chains</a></li>
               <li><a href="{{ bracelets_url | escape }}" class="hover:text-white">↳ Bracelets</a></li>

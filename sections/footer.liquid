@@ -7,7 +7,7 @@
 {%- capture earphones_url -%}{%- render 'category-url', category: 'audio' -%}{%- endcapture -%}
 {%- capture watches_url -%}{%- render 'category-url', category: 'watches' -%}{%- endcapture -%}
 {%- capture keychains_url -%}{%- render 'category-url', category: 'keychains' -%}{%- endcapture -%}
-{% assign cyber_set_url = all_products['3-piece-y2k-cyber-set'].url | default: all_url %}
+{%- capture cyber_set_url -%}{%- render 'category-url', category: 'mystery' -%}{%- endcapture -%}
 {% assign contact_url = pages['contact'].url | default: all_url %}
 {% assign shipping_url = pages['shipping'].url | default: contact_url %}
 {% assign returns_url = pages['returns'].url | default: contact_url %}
@@ -85,7 +85,7 @@
         </h3>
         <ul class="space-y-2 text-muted">
           <li><a href="{{ all_url }}" class="hover:text-white transition-colors">Shop All Pieces</a></li>
-          <li><a href="{{ cyber_set_url }}" class="hover:text-white transition-colors">3-Piece Mystery Set</a></li>
+          <li><a href="{{ cyber_set_url | escape }}" class="hover:text-white transition-colors">3-Piece Mystery Set</a></li>
           <li><a href="{{ rings_url | escape }}" class="hover:text-white transition-colors">316L Rings</a></li>
           <li><a href="{{ chains_url | escape }}" class="hover:text-white transition-colors">Chains &amp; Pendants</a></li>
           <li><a href="{{ bracelets_url | escape }}" class="hover:text-white transition-colors">Link Bracelets</a></li>

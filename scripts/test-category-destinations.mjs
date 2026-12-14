@@ -4,12 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { Liquid } from 'liquidjs';
 import vm from 'node:vm';
+import { parseFragment } from 'parse5';
 
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const snippet = read('snippets/category-url.liquid');
 const engine = new Liquid();
-async function destination(category, collections = {}, settings = {}) {
-  return (await engine.parseAndRender(snippet, { category, collections, settings, routes: { search_url: '/en-in/search' } })).trim();
+async function destination(category, collections = {}, settings = {}, all_products = {}) {
+  return (await engine.parseAndRender(snippet, { category, collections, settings, all_products, routes: { search_url: '/en-in/search' } })).trim();
 }
 for (const [cat, handle, query, setting] of [
   ['audio', 'earphones', 'earphone', 'category_audio_collection'],
@@ -24,9 +25,48 @@ for (const [cat, handle, query, setting] of [
   assert.equal(fallback.searchParams.get('type'), 'product');
   assert.equal(fallback.searchParams.get('options[prefix]'), 'last');
 }
+const products = {
+  '3-piece-y2k-cyber-set': { url: '/en-in/products/mystery' },
+  'pink-chrome-earphones-type-c': { url: '/en-in/products/audio' },
+  'y2k-watch': { url: '/en-in/products/watch' },
+};
+assert.equal(await destination('mystery', {}, {}, products), '/en-in/products/mystery');
+assert.equal(await destination('audio', {}, {}, products), '/en-in/products/audio');
+assert.equal(await destination('watches', {}, {}, products), '/en-in/products/watch');
+assert.equal(await destination('audio', { earphones: { url: '/collection' } }, {}, products), '/collection', 'collection takes priority over a product');
+assert.equal(await destination('audio', { earphones: { url: '/collection' } }, { category_audio_collection: { url: '/selected' } }, products), '/selected');
+const mysteryFallback = new URL(await destination('mystery'), 'https://example.test');
+assert.equal(mysteryFallback.searchParams.get('q'), 'cyber set');
+const chainsFallback = new URL(await destination('chains'), 'https://example.test');
+assert.equal(chainsFallback.searchParams.get('q'), 'chain* OR necklace* OR pendant*');
+assert.equal(chainsFallback.searchParams.get('type'), 'product');
+
+// Render the real tile markup and inspect each whole-card anchor, including
+// entity-escaped URLs, not just the variables that feed them.
+engine.registerFilter('asset_url', x => `/assets/${x}`);
+const storefront = read('sections/main-storefront.liquid');
+const tileSection = storefront.match(/<section class="w-full bg-card p-0\.5" aria-label="Shop categories">[\s\S]*?<\/section>/)?.[0];
+assert(tileSection, 'category tile section exists');
+const tileVars = {
+  cyber_set_url: await destination('mystery', {}, {}, products),
+  chains_url: await destination('chains'),
+  earphones_url: await destination('audio', {}, {}, products),
+  watches_url: await destination('watches', {}, {}, products),
+  keychains_url: await destination('keychains'),
+};
+const doc = parseFragment(await engine.parseAndRender(tileSection, tileVars));
+const nodes = [];
+function walk(node) { nodes.push(node); for (const child of node.childNodes || []) walk(child); }
+walk(doc);
+const attrs = node => Object.fromEntries((node.attrs || []).map(a => [a.name, a.value]));
+const tiles = nodes.filter(node => node.tagName === 'a' && (attrs(node).class || '').split(/\s+/).includes('rwnd-tile'));
+assert.equal(tiles.length, 5);
+assert.deepEqual(tiles.map(node => attrs(node).href), Object.values(tileVars));
+assert(tiles.every(tile => tile.childNodes.some(node => node.tagName === 'div')), 'entire tile remains a normal link');
+
 for (const file of ['sections/header.liquid', 'sections/footer.liquid', 'sections/main-storefront.liquid']) {
   const src = read(file);
-  for (const cat of ['audio', 'watches', 'keychains']) assert(src.includes(`render 'category-url', category: '${cat}'`), `${file}: ${cat}`);
+  for (const cat of ['mystery', 'audio', 'watches', 'keychains']) assert(src.includes(`render 'category-url', category: '${cat}'`), `${file}: ${cat}`);
 }
 const schema = JSON.parse(read('config/settings_schema.json'));
 const settings = schema.flatMap(group => group.settings || []);
