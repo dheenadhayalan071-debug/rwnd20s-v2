@@ -317,7 +317,7 @@
           "itemListElement": [
             {% assign listed_items = 0 %}
             {% for item in collection.products limit: 24 %}
-              {% if item.handle == 'ring-2' or item.handle == 'ivory-carton' or item.handle == 'cobalt-tonic' or item.handle == 'y2k-cyber-signet-ring' or item.handle == 'pink-chrome-earphones-type-c' %}{% continue %}{% endif %}
+              {% if item.handle == 'ring-2' or item.handle == 'ivory-carton' or item.handle == 'cobalt-tonic' or item.handle == 'y2k-cyber-signet-ring' or item.handle == 'pink-chrome-earphones-type-c' or item.handle == 'silver-tonic' %}{% continue %}{% endif %}
               {% if listed_items > 0 %},{% endif %}
               {% assign listed_items = listed_items | plus: 1 %}
             {

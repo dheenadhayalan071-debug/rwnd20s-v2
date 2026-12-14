@@ -215,4 +215,10 @@ assert(mapped >= 20, 'generated map should cover the catalogue');
 for (const [, file] of read('snippets/product-photo-map.liquid').matchAll(/'(photo-[a-z0-9-]+\.webp)' \| asset_url/g)) {
   assert(existsSync(new URL(`../assets/${file}`, import.meta.url)), `missing asset ${file}`);
 }
+// Off-brand photos are held until real photos are supplied; the silver can is withdrawn.
+for (const handle of ['wine-bottle-chain', 'spider-man-couple-keychain']) {
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), '/assets/photo-pending.svg', `${handle} must be held`);
+}
+assert(await withdrawn('silver-tonic'), 'silver-tonic must be withdrawn');
+assert.equal((await engine.parseAndRender(snippet, { product_handle: 'silver-tonic', settings: {} })).trim(), '', 'silver can has no repo photo');
 console.log('✓ corrected image mapping, opt-out, storefront use and AJAX cart fallback');

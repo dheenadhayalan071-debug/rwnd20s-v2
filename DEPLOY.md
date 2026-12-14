@@ -376,3 +376,9 @@ Removed from the storefront and the active catalogue (archive or delete each in 
 Duplicates removed from the draft and history files: `scarlet-nova` (kept `earring-1`), `gta-vi-keychain` (kept `gta-keychain`) and `choco-chip-keychain` (kept `chocobee-keychain`).
 
 Raw studio and rope photos for Red Iced Cross and Pink Iced Cross were deleted. The generated image is the only photo shown for those two.
+
+### Silver Can removed; off-brand photos held
+
+- **Silver Can** (`silver-tonic`) is removed. It duplicated the Diet Coke can photo.
+- **Wine Bottle Chain** and **Spider-Man Couple Keychain** show the "photo pending" placeholder until brand-matched photos are supplied.
+- The desktop nav now has a top-level **Earphones** link. The audio links say "Earphones" everywhere.
