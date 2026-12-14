@@ -132,7 +132,7 @@
             <a href="{{ product.url }}" class="flex h-full w-full items-center justify-center">
               {% if repaired_image != blank %}
                 <img src="{{ repaired_image | escape }}" alt="{{ product.title | escape }}" width="600" height="600" loading="lazy" onerror="this.style.display='none';" class="rwnd-media-img h-full w-full object-contain">
-              {% if repaired_alt != blank %}<img src="{{ repaired_alt | escape }}" alt="{{ product.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="this.style.visibility='hidden';" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">{% endif %}
+              {% if repaired_alt != blank %}<img src="{{ repaired_alt | escape }}" alt="{{ product.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">{% endif %}
               {% elsif product.featured_image %}
                 <img 
                   src="{{ product.featured_image | image_url: width: 600 }}" 
@@ -144,7 +144,7 @@
                   class="rwnd-media-img h-full w-full object-contain"
                 >
                 {%- if repaired_alt != blank -%}
-                <img src="{{ repaired_alt | escape }}" alt="{{ product.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="this.style.visibility='hidden';" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">
+                <img src="{{ repaired_alt | escape }}" alt="{{ product.title | escape }} — alternate view" width="600" height="600" loading="lazy" onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}" class="rwnd-media-img rwnd-media-alt h-full w-full object-contain">
               {%- elsif product.images.size > 1 -%}
                 {%- comment -%} On-model shot: cross-fades over the studio frame on hover. {%- endcomment -%}
                 <img
@@ -153,7 +153,7 @@
                   width="600"
                   height="750"
                   loading="lazy"
-                  onerror="this.style.visibility='hidden';"
+                  onerror="var m=this.closest('.rwnd-media');this.remove();if(m){m.classList.add('rwnd-alt-failed');m.classList.remove('is-flipped');}"
                   class="rwnd-media-img rwnd-media-alt h-full w-full object-contain"
                 >
               {%- endif -%}

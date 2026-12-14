@@ -74,6 +74,12 @@ function render(text) {
       stack.push({ kind: 'unless', keeping: false });
       continue;
     }
+    if (/^elsif\b/.test(tag)) {
+      const frame = stack[stack.length - 1];
+      if (!frame || frame.kind !== 'if') throw new Error(`stray ${tag}`);
+      frame.keeping = false; // the first if arm was already selected
+      continue;
+    }
     if (/^else\b/.test(tag)) {
       const frame = stack[stack.length - 1];
       if (!frame || (frame.kind !== 'if' && frame.kind !== 'unless')) {

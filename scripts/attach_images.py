@@ -177,7 +177,7 @@ def main():
     # These are historical import snapshots, not the live catalogue. Do not
     # rewrite or prepare them for import while a removed listing and imagery
     # explicitly rejected by the owner still appear in those files.
-    blocked = {"ring-2", "bracelet-1", "bracelet-2", "bracelet-3", "y2k-chain-bracelet", "heart-chrome"}
+    blocked = {"ring-2", "bracelet-1", "bracelet-2", "bracelet-3", "y2k-chain-bracelet", "heart-chrome", "sword-heart-couple-pendant", "heart-sword-couple-ring"}
     for csv_path in (NEW, MAIN):
         with csv_path.open(newline="", encoding="utf-8-sig") as source:
             found = {row.get("Handle", "") for row in csv.DictReader(source)} & blocked

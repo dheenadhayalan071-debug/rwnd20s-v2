@@ -220,39 +220,29 @@ separately, since the theme cannot change them.
 
 ## Temporary product-image repairs
 
-The theme displays AI-generated reference-based artwork for Red Bull Keychain,
-Sword Heart Couple Pendant and the legacy Heart Sword Couple Ring listing. Both
-Sword Heart listings show the same two-necklace set with snake chains, as requested.
-The legacy product's title and description must be corrected in Shopify before
-publishing; this theme-only image change does not update that product data.
-Check the generated images against actual items, since details can differ. The theme setting **Store setup → Show
-corrected product images** turns these temporary replacements off. They appear
-on product cards, product pages and the theme cart, but do not change Shopify
-product media, checkout, social feeds or other sales channels.
+The theme uses reference-based AI artwork for Red Bull Keychain and the
+owner-approved Thorned Romance image. Both Sword Heart handles are on mandatory
+photo hold after the owner's correction; see the screenshot follow-up below.
+The legacy ring listing title and description must be corrected in Shopify.
+Generated details may differ from the physical items. Theme repairs do not
+change Shopify product media, checkout or other sales channels. Theme-generated
+social metadata uses the repaired primary when enabled; cached shares can differ.
 
 For a permanent fix, upload verified photos in **Products → [product] → Media**,
-set the correct photo first, remove or reorder wrong photos as needed, then turn
-off the theme setting. Check each listing and checkout afterwards. These theme
-changes do not alter descriptions, variants, prices or stock.
+remove incorrect photos, then remove the relevant holds and disable theme
+repairs as appropriate. Check listings and checkout afterwards. Theme changes
+do not alter descriptions, variants, prices or stock.
 
-### Photo refresh — first batch
-
-The Sword Heart couple set has a reference-based AI alternate image, shown on
-hover (and by touch) in cards and in the theme product gallery for both legacy
-handles. It is illustrative, not an actual photo of the reverse or construction;
-compare it to the item before publishing. Red Bull has no new alternate yet:
-the candidate had inaccurate label text. Remaining catalog products have not
-been regenerated; their existing Shopify media and hover behavior are unchanged.
+Red Bull has no new alternate: the candidate had inaccurate label text.
 
 ### Drive reference match — Thorned Romance
 
 The 7 Dec Drive photo `IMG_20261207_223119011.jpg` visually matches the red
 openwork heart in `product-images/thorned-romance.jpg` and catalog handle
 `earring-3` (legacy alias `thorned-romance`). A new AI-generated macro close-up
-is an illustrative alternate, not a real angle or a guarantee of the filigree's
-exact detail. The owner approved this generated alternate; it remains an illustration rather
-than an actual photograph. The existing Shopify featured photo remains the primary image. The remaining Drive
-photo matches and products are not yet completed.
+is illustrative, not a real angle or a guarantee of the filigree's exact detail.
+The owner approved the generated image, which now serves as theme primary.
+Remaining Drive photo matches and products are not yet completed.
 
 
 ### Photo refresh — iced cross alternates
@@ -284,7 +274,7 @@ both modes in a Shopify preview before publishing.
 
 ### Wyrm Fin alternate
 
-The owner approved the reference-based generated Wyrm Fin alternate. Its
+The Wyrm Fin alternate remains unapproved; the band needs owner verification. Its
 reference was the fin ring in the 7 Dec Drive photo
 `IMG_20261207_223215630.jpg` and `product-images/wyrm-fin-ring.jpg`. It is an
 AI interpretation, not a photograph. The override applies to historical
@@ -313,3 +303,27 @@ those Shopify photos with verified ones when available, then remove the handles
 from `snippets/product-image-hold.liquid` and update the AJAX cart map. The
 historical `scripts/attach_images.py` refuses to rewrite its CSVs while these
 handles remain to avoid restoring rejected photos or the withdrawn listing.
+
+
+### Screenshot follow-up: product-image review
+
+The user clarified that the separate sword does not have a red heart. Both
+`sword-heart-couple-pendant` and `heart-sword-couple-ring` now use PHOTO
+PENDING, even with theme repairs switched off, and the incorrect theme image
+assets were removed. Please supply clear individual photos of both real
+pendants and both snake chains before replacing the hold. Shopify product
+media, checkout, sales channels, feeds and cached shares are not changed. The
+legacy ring listing title and description still need correction in Shopify.
+
+The owner-approved Thorned Romance AI macro is now the theme primary for
+`earring-3` and `thorned-romance` (and the cart and theme-generated social
+metadata), hiding the raw Shopify gallery while enabled. It is illustrative,
+not a real alternate-angle photograph. It has no second image until a suitable
+view is verified; disabling theme repairs restores the Shopify image.
+
+Additional AI concepts for the iced crosses, carton, watch, and missing card
+alternates were generated for review but not installed: the references do not
+confirm exact hardware, markings and fine detail. In particular, the watch
+concept invented extra pushers and carton detail is unclear. Existing Shopify
+photos remain for those items; ask for owner confirmation and clearer product
+photos before replacing them. No Shopify preview or publication was performed.
