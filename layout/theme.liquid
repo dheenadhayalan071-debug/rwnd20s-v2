@@ -456,22 +456,13 @@
     <script>
       // Store-level constants for cart.js. All rupee values; checkout stays authoritative.
       window.RWND_FOUNDER_FEE = {{ settings.founder_delivery_fee | default: 499 }};
-      {%- capture repair_redbull -%}{%- render 'product-image-repair', product_handle: 'red-bull-keychain' -%}{%- endcapture -%}
-      {%- capture repair_pendant -%}{%- render 'product-image-repair', product_handle: 'sword-heart-couple-pendant' -%}{%- endcapture -%}
-      {%- capture repair_ring -%}{%- render 'product-image-repair', product_handle: 'heart-sword-couple-ring' -%}{%- endcapture -%}
-      {%- capture repair_thorned -%}{%- render 'product-image-repair', product_handle: 'earring-3' -%}{%- endcapture -%}
-      {%- capture pending_photo -%}{%- render 'product-image-repair', product_handle: 'bracelet-1' -%}{%- endcapture -%}
+      {%- capture photo_handles -%}{%- render 'product-photo-handles' -%}{%- endcapture -%}
+      {%- assign handle_list = photo_handles | split: ',' -%}
       window.RWND_REPAIRED_IMAGES = {
-        'red-bull-keychain': {{ repair_redbull | json }},
-        'sword-heart-couple-pendant': {{ repair_pendant | json }},
-        'heart-sword-couple-ring': {{ repair_ring | json }},
-        'earring-3': {{ repair_thorned | json }},
-        'thorned-romance': {{ repair_thorned | json }},
-        'bracelet-1': {{ pending_photo | json }},
-        'bracelet-2': {{ pending_photo | json }},
-        'bracelet-3': {{ pending_photo | json }},
-        'y2k-chain-bracelet': {{ pending_photo | json }},
-        'heart-chrome': {{ pending_photo | json }}
+        {%- for handle in handle_list -%}
+          {%- capture photo_url -%}{%- render 'product-image-repair', product_handle: handle -%}{%- endcapture -%}
+          {{ handle | json }}: {{ photo_url | json }}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
       };
     </script>
 
