@@ -32,6 +32,7 @@ assert(existsSync(new URL('../assets/repair-thorned-romance-alternate.webp', imp
 for (const [handle, file] of Object.entries({
   'red-iced-cross': 'repair-red-iced-cross-alternate.webp',
   'pink-iced-cross': 'repair-pink-iced-cross-alternate.webp',
+  'wyrm-fin-ring': 'repair-wyrm-fin-alternate.webp',
 })) {
   assert(existsSync(new URL(`../assets/${file}`, import.meta.url)));
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), `/assets/${file}`);

@@ -280,3 +280,13 @@ When a theme alternate is present alongside a Shopify featured image, the PDP
 gallery keeps the other Shopify product images too. A theme-repaired primary
 still intentionally hides Shopify's potentially incorrect original images. Verify
 both modes in a Shopify preview before publishing.
+
+
+### Wyrm Fin alternate
+
+The owner approved the reference-based generated Wyrm Fin alternate. Its
+reference was the fin ring in the 7 Dec Drive photo
+`IMG_20261207_223215630.jpg` and `product-images/wyrm-fin-ring.jpg`. It is an
+AI interpretation, not a photograph. The override applies to historical
+handle `wyrm-fin-ring`; confirm this handle exists in the Shopify store before
+relying on it. Shopify product media remains unchanged.
