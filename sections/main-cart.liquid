@@ -24,6 +24,8 @@
         </div>
       {% else %}
         {% for item in cart.items %}
+          {%- capture withdrawn_line -%}{%- render 'product-withdrawn', product_handle: item.handle -%}{%- endcapture -%}
+          {% if withdrawn_line == 'true' %}{% continue %}{% endif %}
           <article class="flex flex-col gap-4 border border-line bg-surface p-4 sm:flex-row sm:items-center">
             <div class="flex h-24 w-24 shrink-0 items-center justify-center border border-line bg-card p-2">
               {%- capture repaired_image -%}{%- render 'product-image-repair', product_handle: item.product.handle -%}{%- endcapture -%}

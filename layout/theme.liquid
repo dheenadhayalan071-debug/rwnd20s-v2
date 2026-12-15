@@ -317,7 +317,7 @@
           "itemListElement": [
             {% assign listed_items = 0 %}
             {% for item in collection.products limit: 24 %}
-              {% if item.handle == 'ring-2' or item.handle == 'ivory-carton' or item.handle == 'cobalt-tonic' or item.handle == 'y2k-cyber-signet-ring' or item.handle == 'pink-chrome-earphones-type-c' or item.handle == 'silver-tonic' %}{% continue %}{% endif %}
+              {% if item.handle == 'ring-2' or item.handle == 'ivory-carton' or item.handle == 'cobalt-tonic' or item.handle == 'y2k-cyber-signet-ring' or item.handle == 'pink-chrome-earphones-type-c' or item.handle == 'silver-tonic' or item.handle == 'serpent-pendant' or item.handle == 'y2k-heart-pendant' %}{% continue %}{% endif %}
               {% if listed_items > 0 %},{% endif %}
               {% assign listed_items = listed_items | plus: 1 %}
             {
@@ -462,6 +462,8 @@
       window.RWND_FOUNDER_FEE = {{ settings.founder_delivery_fee | default: 499 }};
       {%- capture photo_handles -%}{%- render 'product-photo-handles' -%}{%- endcapture -%}
       {%- assign handle_list = photo_handles | split: ',' -%}
+      // Withdrawn products: cart.js removes these lines so totals never include them.
+      window.RWND_WITHDRAWN = ['ring-2', 'ivory-carton', 'cobalt-tonic', 'y2k-cyber-signet-ring', 'pink-chrome-earphones-type-c', 'silver-tonic', 'serpent-pendant', 'y2k-heart-pendant'];
       window.RWND_REPAIRED_IMAGES = {
         {%- for handle in handle_list -%}
           {%- capture photo_url -%}{%- render 'product-image-repair', product_handle: handle -%}{%- endcapture -%}

@@ -27,7 +27,7 @@
   // Everything internal is in paise so it can be folded into /cart.js totals.
   var FOUNDER_FEE = FOUNDER_FEE_RUPEES * 100;
 
-  var state = { cart: null };
+  var state = { cart: null, removingWithdrawn: false };
 
   // /cart.js values are in the currency's minor unit (paise for INR).
   var formatMoney = function (cents, currency) {
@@ -292,7 +292,30 @@
     }
   }
 
+  // Withdrawn products are removed from the cart rather than priced: the store no longer sells them.
+  function removeWithdrawnLines(cart) {
+    var withdrawn = window.RWND_WITHDRAWN || [];
+    var lines = (cart.items || []).filter(function (item) { return withdrawn.indexOf(item.handle) !== -1; });
+    if (!lines.length || state.removingWithdrawn) return false;
+    state.removingWithdrawn = true;
+    Promise.all(lines.map(function (item) {
+      return requestJSON('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ id: item.key, quantity: 0 })
+      });
+    })).then(function (results) {
+      state.removingWithdrawn = false;
+      toast('Removed from your bag', 'That product is no longer sold, so it has been taken out of your total.');
+      applyCart(results[results.length - 1]);
+    }).catch(function () {
+      state.removingWithdrawn = false;
+    });
+    return true;
+  }
+
   function applyCart(cart) {
+    if (removeWithdrawnLines(cart)) return;
     state.cart = cart;
     restoreDispatchSelection(cart);
     renderMainCartItems(cart);

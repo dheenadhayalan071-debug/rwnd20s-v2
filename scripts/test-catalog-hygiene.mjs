@@ -13,6 +13,10 @@ assert(snippetList.length >= 5, 'withdrawn snippet lists the removed products');
 const inline = [...read('layout/theme.liquid').matchAll(/item\.handle == '([a-z0-9-]+)' or|item\.handle == '([a-z0-9-]+)' %\}\{% continue/g)].map(m => m[1] || m[2]);
 const inlineSorted = [...new Set(inline)].sort();
 assert.deepEqual(inlineSorted, snippetList, 'layout inline withdrawn list must match snippets/product-withdrawn.liquid');
+// 1b. The cart script's list (window.RWND_WITHDRAWN) must match the same snippet list.
+const cartList = [...read('layout/theme.liquid').matchAll(/window\.RWND_WITHDRAWN = \[([^\]]*)\]/g)].map(m => [...m[1].matchAll(/'([a-z0-9-]+)'/g)].map(x => x[1]));
+assert.equal(cartList.length, 1, 'layout must define RWND_WITHDRAWN once');
+assert.deepEqual([...cartList[0]].sort(), snippetList, 'RWND_WITHDRAWN must match snippets/product-withdrawn.liquid');
 
 // Every section that hides products must use the shared snippet, not its own handle list.
 for (const file of readdirSync(new URL('../sections/', import.meta.url))) {
