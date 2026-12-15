@@ -155,7 +155,7 @@ covers the placeholder; if it's missing or the CDN URL dies, the card shows that
 product's name, so two cards can never look alike again.
 
 **To actually get the six real photos onto the shop**, import
-`products_repair_images.csv` (Overwrite) — it contains only those six products,
+`archive/catalog/products_repair_images.csv` (Overwrite) — it contains only those six products,
 so it's a much smaller request than the full 140-row file, which is the likely
 reason those image fetches failed in the first place:
 
@@ -382,3 +382,45 @@ Raw studio and rope photos for Red Iced Cross and Pink Iced Cross were deleted. 
 - **Silver Can** (`silver-tonic`) is removed. It duplicated the Diet Coke can photo.
 - **Wine Bottle Chain** and **Spider-Man Couple Keychain** show the "photo pending" placeholder until brand-matched photos are supplied.
 - The desktop nav now has a top-level **Earphones** link. The audio links say "Earphones" everywhere.
+
+## Repository layout (after the clean-up)
+
+- `products_export_fixed.csv` is the only live catalogue file. Everything else is history.
+- `archive/catalog/` holds the old import and repair CSVs. The generators that still read them point there.
+- `docs/archive/` holds the old audit and planning documents. Current guidance is in this file and `README.md`.
+- Price lists (`RWND20S-PRICE-LIST.*`) are generated locally and are Git-ignored. They include purchase cost and markup.
+- `npm run check` runs every structural, Liquid, JSON-LD, photo-map, Python-compile and unit test. CI runs it.
+- Regenerating photos needs ImageMagick (`convert`).
+
+## Manual Shopify to-do list
+
+Nothing in this list can be done from the repository. Each item needs admin access.
+
+**Products (archive or delete, then confirm they are gone from search and the cart):**
+1. Ivory Carton (`ivory-carton`)
+2. Cobalt Can (`cobalt-tonic`), which was the Red Bull can. Keep the Red Bull Keychain.
+3. Serpent Cross (`y2k-cyber-signet-ring`). Keep Iced Serpent Cross.
+4. Pink Chrome Wired Earphones (TYPE-C) at ₹999 (`pink-chrome-earphones-type-c`), the old combined product with variants
+5. Silver Can (`silver-tonic`), a duplicate of the Diet Coke can
+6. Any live duplicates of Scarlet Nova, GTA VI Keychain or the Chocobee draft (keep `earring-1`, `gta-keychain` and `chocobee-keychain`)
+
+**Earphones:**
+7. Make sure Chrome Wired Earphones (Type-C) at ₹1,099 and Pink Chrome Wired Earphones (Type-C) at ₹1,299 are separate, published products with their own photos.
+
+**Photos:**
+8. Delete the raw Red Iced Cross and Pink Iced Cross photos from the product media.
+9. Watch: attach each colour photo (black, blue, pink, silver, red) to its variant if you want colour switching. The theme currently shows the black-dial photo only.
+10. Wine Bottle Chain and Spider-Man Couple Keychain are held. Upload brand-matched photos, then remove the hold in `snippets/product-image-hold.liquid`.
+
+**Collections and navigation:**
+11. Create an `earphones` collection (the Earphones link uses it when it exists), plus `watches`, `keychains`, `chains`, `rings` and `bracelets`.
+12. Online Store → Navigation: check the menus match the header.
+
+**Theme and checkout:**
+13. Connect the theme to `main`, confirm the latest sync, then preview and publish.
+14. Decide whether repo photos should show on the store. The theme setting `show_repaired_product_images` shows them when on, and Shopify media when off.
+15. Checkout: move the payment gateway out of test mode before taking real orders.
+
+**Confirm (possible duplicates, not removed):**
+16. Serpent Pendant and Y2K Heart Pendant may duplicate other products. Keep one of each pair.
+17. Price list: the spreadsheet in Git history includes purchase cost and markup. Regenerate any shared copy without those columns, and decide whether to rewrite Git history.

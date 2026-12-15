@@ -18,7 +18,7 @@ BORDER = Border(bottom=THIN)
 
 def collect():
     live = list(csv.DictReader((ROOT / "products_export_fixed.csv").open(newline="", encoding="utf-8-sig")))
-    new = list(csv.DictReader((ROOT / "new-products.csv").open(newline="", encoding="utf-8-sig")))
+    new = list(csv.DictReader((ROOT / "archive/catalog/new-products.csv").open(newline="", encoding="utf-8-sig")))
 
     seen, rows = {}, []
     for r in live:

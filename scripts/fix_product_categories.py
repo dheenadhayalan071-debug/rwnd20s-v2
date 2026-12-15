@@ -70,7 +70,7 @@ HANDLE_OVERRIDE = {
     "pink-chrome-earphones": "el-2-2-7-1-3",
 }
 
-FILES = ["products_export_fixed.csv", "new-products-shopify.csv"]
+FILES = ["products_export_fixed.csv", "archive/catalog/new-products-shopify.csv"]
 
 
 def verify(tax_file: str) -> int:

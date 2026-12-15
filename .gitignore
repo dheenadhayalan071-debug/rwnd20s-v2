@@ -22,3 +22,11 @@ node_modules/
 
 # Local review deliverables can contain merchant inventory and must not be pushed.
 /deliverables/
+
+# Price lists include purchase cost and markup: never commit them.
+RWND20S-PRICE-LIST.pdf
+RWND20S-PRICE-LIST.xlsx
+
+# Python bytecode
+__pycache__/
+*.pyc

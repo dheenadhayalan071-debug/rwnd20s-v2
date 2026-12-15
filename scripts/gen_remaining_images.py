@@ -126,7 +126,7 @@ REDO = {
 
 
 def missing() -> list[str]:
-    rows = list(csv.DictReader(open(os.path.join(ROOT, "new-products.csv"), newline="", encoding="utf-8-sig")))
+    rows = list(csv.DictReader(open(os.path.join(ROOT, "archive/catalog/new-products.csv"), newline="", encoding="utf-8-sig")))
     out = []
     for r in rows:
         if (r.get("Image Src") or "").strip():

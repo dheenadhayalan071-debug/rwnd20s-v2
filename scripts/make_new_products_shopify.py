@@ -19,9 +19,9 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "new-products.csv")
+SRC = os.path.join(ROOT, "archive/catalog/new-products.csv")
 TEMPLATE = os.path.join(ROOT, "products_export_fixed.csv")
-OUT = os.path.join(ROOT, "new-products-shopify.csv")
+OUT = os.path.join(ROOT, "archive/catalog/new-products-shopify.csv")
 
 # Product Category is deliberately left blank.
 # The importer validates this column against the Shopify Product Taxonomy and
