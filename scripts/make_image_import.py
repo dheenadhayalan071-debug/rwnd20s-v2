@@ -28,8 +28,31 @@ HELD = {'bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-c
         'spider-man-couple-keychain'}
 # Renames where the generated file name differs from the product handle.
 GENERATED_NAME = {'fox-huge-ring': 'fox-ring'}
+# Per-dial variant images for Y2K Watch (Shopify option value -> generated render).
+VARIANT_IMAGES = {
+    'y2k-watch': {
+        'Black': 'product-images/generated/y2k-watch-black-brand.jpg',
+        'Cobalt Blue': 'product-images/generated/y2k-watch-cobalt-blue-brand.jpg',
+        'Rose Mauve': 'product-images/generated/y2k-watch-rose-mauve-brand.jpg',
+        'Silver Grid': 'product-images/generated/y2k-watch-silver-grid-brand.jpg',
+        'Wine Red': 'product-images/generated/y2k-watch-wine-red-brand.jpg',
+        'Rainbow': 'product-images/generated/y2k-watch-rainbow-brand.jpg',
+    },
+}
 # Products whose old image is replaced by a new first image even though they already have one.
 REPLACE_FIRST = {'y2k-watch'}
+
+
+def fix_mojibake(value):
+    """Undo UTF-8 that was re-saved as Latin-1, possibly twice ('Ã¢Â\\x82Â¹' -> '₹')."""
+    for _ in range(3):
+        if not value or not re.search('[\u00c2\u00c3\u00e2]', value):
+            break
+        try:
+            value = value.encode('latin-1').decode('utf-8')
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            break
+    return value
 
 
 def read_text(path):
@@ -63,7 +86,7 @@ def main(src, dst):
     with open(src, encoding='utf-8-sig', newline='') as fh:
         reader = csv.DictReader(fh)
         fields = reader.fieldnames
-        rows = list(reader)
+        rows = [{k: fix_mojibake(v) for k, v in row.items()} for row in reader]
     pairs = photo_map()
     has_image = {r['Handle'] for r in rows if r.get('Image Src')} - REPLACE_FIRST
     done, skipped, generated = {}, [], []
@@ -88,10 +111,20 @@ def main(src, dst):
                 row['Image Position'] = '1'
                 row['Image Alt Text'] = row['Title']
         out.append(row)
+    # Variant-level images: one per option value, on the first row for that value.
+    if 'Variant Image' not in fields:
+        fields = fields + ['Variant Image']
+    seen_variant = set()
+    for row in out:
+        h, value = row['Handle'], row.get('Option1 Value', '')
+        if value and value in VARIANT_IMAGES.get(h, {}) and (h, value) not in seen_variant:
+            seen_variant.add((h, value))
+            row['Variant Image'] = REPO_RAW + VARIANT_IMAGES[h][value]
     with open(dst, 'w', encoding='utf-8-sig', newline='') as fh:
         writer = csv.DictWriter(fh, fieldnames=fields, lineterminator='\r\n')
         writer.writeheader()
         writer.writerows(out)
+    print(f'variant images set: {len(seen_variant)}')
     print(f'images added: {len(done)} ({len(generated)} generated renders)')
     print('generated renders used:', ', '.join(sorted(generated)))
     print('still no image:', ', '.join(sorted(skipped)) or 'none')
