@@ -27,6 +27,7 @@ from __future__ import annotations
 import csv
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -57,7 +58,7 @@ WATCH_HANDLE = "y2k-watch"
 WATCH_PRIMARY = "product-images/y2k-watch-black.jpg"
 
 
-IMPORT_CSV = os.path.join(ROOT, "new-products-shopify.csv")
+IMPORT_CSV = os.path.join(ROOT, "archive/catalog/new-products-shopify.csv")
 
 
 def read_images(path: str, images: dict, only_new: bool) -> None:
@@ -108,6 +109,8 @@ def convert(repo_path: str, out_name: str, write: bool) -> None:
     dest = os.path.join(ASSET_DIR, out_name)
     if not write:
         return
+    if shutil.which("convert") is None:
+        sys.exit("ImageMagick (`convert`) is required to regenerate photos: brew/apt install imagemagick")
     subprocess.run(
         ["convert", os.path.join(ROOT, repo_path), "-resize", "1200x1200>",
          "-quality", "82", "-strip", dest],

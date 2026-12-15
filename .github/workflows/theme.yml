@@ -16,67 +16,17 @@ jobs:
           node-version: '20'
           cache: npm
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - run: npm ci --no-audit --no-fund
 
+      # One entry point: every structural, Liquid, JSON-LD, photo-map, Python
+      # compile and unit test in package.json's `check` script.
+      - name: Theme checks
+        run: npm run check
+
       # The committed stylesheet must be reproducible from the committed config.
-      # This is the gate that would have caught the hero gradients silently
-      # disappearing when tailwind.css drifted from the markup.
       - name: Tailwind is up to date
         run: npm run check:css
-
-      # Shopify's parser validates Liquid expressions before they reach a store.
-      - name: Shopify Liquid syntax
-        run: npm run check:liquid
-
-      - name: Shopify settings schema structure
-        run: npm run check:settings-schema
-
-      # Generate and validate the illustrative preview before structure checks.
-      - name: Homepage preview
-        run: npm run test:preview
-
-      - name: Spotlight selection tests
-        run: npm run test:spotlight
-
-      - name: Catalog, navigation and press feedback tests
-        run: |
-          npm run test:catalog-pricing
-          npm run test:collection-navigation
-          npm run test:category-destinations
-          npm run check:photo-map
-          npm run test:product-image-repair
-          npm run test:press-feedback
-
-      # Structural checks: JSON/schema validity, asset_url targets, duplicate ids,
-      # every Tailwind utility the markup uses, and CSV ↔ product-images parity.
-      - name: Theme structure
-        run: npm run check:theme
-
-      # JSON-LD syntax: a stray comma inside a Liquid conditional silently
-      # drops the whole graph, and Search Console only tells you weeks later.
-      - name: Structured data
-        run: npm run check:schema
-
-      # Structural HTML: duplicate ids, interactive nested in interactive,
-      # heading order, controls with no accessible name, unlabelled inputs.
-      # Parses the Liquid as HTML rather than regexing it.
-      - name: Structure and accessibility
-        run: npm run check:structure
-
-      # Scroll-motion guards: the .js reveal gate, no transition on a
-      # scroll-written property, svh not vh on stages, sticky not trapped inside
-      # overflow:hidden, vendored licences, and script load order.
-      - name: Motion layer
-        run: npm run check:motion
-
-      # The scroll engine's maths, the money ticker's contract (interpolate
-      # towards Shopify's figure, never invent one), and the marquee's speed.
-      - name: Motion engine tests
-        run: npm run test:motion
-
-      - name: Marquee measurement tests
-        run: npm run test:marquee
-
-      # Unit tests for founder-fee and cart money handling.
-      - name: Cart money tests
-        run: npm test

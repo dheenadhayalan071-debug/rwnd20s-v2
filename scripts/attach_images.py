@@ -13,7 +13,7 @@ import csv, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NEW = ROOT / "new-products.csv"
+NEW = ROOT / "archive/catalog/new-products.csv"
 MAIN = ROOT / "products_export_fixed.csv"
 RAW = "https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main"
 
@@ -270,7 +270,7 @@ def main():
         w.writeheader()
         w.writerows(main_rows)
 
-    print(f"new-products.csv: {attached} images attached")
+    print(f"archive/catalog/new-products.csv: {attached} images attached")
     print(f"products_export_fixed.csv: {live_fixed} blank images filled, "
           f"{live_repaired} dead/stale image refs repointed at the local photo")
     if lost_frames:

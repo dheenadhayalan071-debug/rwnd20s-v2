@@ -71,7 +71,7 @@ def main():
                     "Cost": r["pur"] or "", "Price": price or "",
                     "Stock": stock or 1, "Basis": basis})
 
-    with (ROOT / "new-products.csv").open("w", newline="", encoding="utf-8") as f:
+    with (ROOT / "archive/catalog/new-products.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["Handle", "Title", "Type", "Cost", "Price", "Stock", "Basis"])
         w.writeheader()
         w.writerows(out)

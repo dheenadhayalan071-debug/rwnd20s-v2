@@ -66,7 +66,7 @@ def table(headers, rows, widths, align_right_from=3):
 
 def main():
     live = list(csv.DictReader((ROOT / "products_export_fixed.csv").open(newline="", encoding="utf-8-sig")))
-    new = list(csv.DictReader((ROOT / "new-products.csv").open(newline="", encoding="utf-8-sig")))
+    new = list(csv.DictReader((ROOT / "archive/catalog/new-products.csv").open(newline="", encoding="utf-8-sig")))
 
     # one row per live product, showing its price or range
     seen, live_rows = {}, []

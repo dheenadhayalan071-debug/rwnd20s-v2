@@ -28,7 +28,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = "https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main"
-CSVS = ["products_export_fixed.csv", "new-products.csv"]
+CSVS = ["products_export_fixed.csv", "archive/catalog/new-products.csv"]
 
 # Y2K Watch: the five dials, keyed by the Option1 value as it appears in the CSV.
 WATCH_DIALS = {
