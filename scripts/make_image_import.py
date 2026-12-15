@@ -39,8 +39,10 @@ VARIANT_IMAGES = {
         'Rainbow': 'product-images/generated/y2k-watch-rainbow-brand.jpg',
     },
 }
+# Hand-supplied photos that override the photo map (owner-approved).
+OVERRIDE_IMAGES = {'monster-keychain': 'product-images/monster-ultra-white.jpg'}
 # Products whose old image is replaced by a new first image even though they already have one.
-REPLACE_FIRST = {'y2k-watch'}
+REPLACE_FIRST = {'y2k-watch', 'monster-keychain'}
 
 
 def fix_mojibake(value):
@@ -71,6 +73,8 @@ def photo_map():
 
 
 def image_for(handle, pairs):
+    if handle in OVERRIDE_IMAGES:
+        return OVERRIDE_IMAGES[handle]
     if handle in pairs:
         return 'assets/' + pairs[handle]
     gen = GENERATED_NAME.get(handle, handle) + '.jpg'
