@@ -50,8 +50,16 @@
 
     <!-- Search Results Grid -->
     {% if search.performed %}
+      {%- comment -%} Withdrawn products are hidden from the grid, so they must not count toward the total. {%- endcomment -%}
+      {% assign withdrawn_hits = 0 %}
+      {% for item in search.results %}
+        {% if item.object_type == 'product' %}
+          {%- capture withdrawn_hit -%}{%- render 'product-withdrawn', product_handle: item.handle -%}{%- endcapture -%}
+          {% if withdrawn_hit == 'true' %}{% assign withdrawn_hits = withdrawn_hits | plus: 1 %}{% endif %}
+        {% endif %}
+      {% endfor %}
       {% paginate search.results by 24 %}
-        {% assign product_results_count = search.results_count %}
+        {% assign product_results_count = search.results_count | minus: withdrawn_hits %}
 
         <div class="mb-6 font-mono-tech text-xs text-muted uppercase tracking-[0.12em]">
           Found {{ product_results_count }} result{{ product_results_count | pluralize: '', 's' }}{% if paginate.pages > 1 %} · page {{ paginate.current_page }} of {{ paginate.pages }}{% endif %}
