@@ -22,10 +22,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_RAW = 'https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/'
 
 WITHDRAWN = {'ring-2', 'ivory-carton', 'cobalt-tonic', 'y2k-cyber-signet-ring',
-             'pink-chrome-earphones-type-c', 'silver-tonic', 'serpent-pendant', 'y2k-heart-pendant'}
+             'pink-chrome-earphones-type-c', 'silver-tonic', 'serpent-pendant', 'y2k-heart-pendant',
+             'black-chain', 'black-rectangle-chain', 'thick-black-silver-bracelet', 'eye-ring', 'ring-1', 'long-ring', 'red-cross-with-red-heart', 'silver-chain-thin', 'silver-cross-with-black-stone', 'skull-cross', 'snake-chain', 'star-swirl-pendant', 'star-with-stone-bracelet', 'thick-silver-chain'}
+# Y2K Watch dial photos are uploaded in Shopify; the import must not replace them.
+SKIP_IMAGES = {'y2k-watch'}
 HELD = {'bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome',
-        'sword-heart-couple-pendant', 'heart-sword-couple-ring', 'wine-bottle-chain',
-        'spider-man-couple-keychain'}
+        'sword-heart-couple-pendant', 'heart-sword-couple-ring', 'wine-bottle-chain'}
 # Renames where the generated file name differs from the product handle.
 GENERATED_NAME = {'fox-huge-ring': 'fox-ring'}
 # Per-dial variant images for Y2K Watch (Shopify option value -> generated render).
@@ -40,9 +42,15 @@ VARIANT_IMAGES = {
     },
 }
 # Hand-supplied photos that override the photo map (owner-approved).
-OVERRIDE_IMAGES = {'monster-keychain': 'product-images/monster-ultra-white.jpg'}
+OVERRIDE_IMAGES = {
+    'monster-keychain': 'product-images/generated/monster-ultra-white-brand.jpg',
+    'marlboro-keychain': 'product-images/generated/marlboro-keychain-brand.jpg',
+    'diet-coke-keychain': 'product-images/generated/diet-coke-keychain-brand.jpg',
+    'chocobee-keychain': 'product-images/generated/chocobee-keychain-brand.jpg',
+    'spider-man-couple-keychain': 'product-images/generated/spiderman-couple-keychain-brand.jpg',
+}
 # Products whose old image is replaced by a new first image even though they already have one.
-REPLACE_FIRST = {'y2k-watch', 'monster-keychain'}
+REPLACE_FIRST = {'monster-keychain', 'marlboro-keychain', 'diet-coke-keychain', 'chocobee-keychain', 'spider-man-couple-keychain'}
 
 
 def fix_mojibake(value):
@@ -73,6 +81,8 @@ def photo_map():
 
 
 def image_for(handle, pairs):
+    if handle in SKIP_IMAGES:
+        return None
     if handle in OVERRIDE_IMAGES:
         return OVERRIDE_IMAGES[handle]
     if handle in pairs:
@@ -121,6 +131,8 @@ def main(src, dst):
     seen_variant = set()
     for row in out:
         h, value = row['Handle'], row.get('Option1 Value', '')
+        if h in SKIP_IMAGES:
+            continue
         if value and value in VARIANT_IMAGES.get(h, {}) and (h, value) not in seen_variant:
             seen_variant.add((h, value))
             row['Variant Image'] = REPO_RAW + VARIANT_IMAGES[h][value]

@@ -8,8 +8,8 @@ engine.registerFilter('asset_url', file => `/assets/${file}`);
 const snippet = read('snippets/product-image-repair.liquid');
 const fixes = {
   'red-bull-keychain': 'repair-red-bull.webp',
-  'earring-3': 'repair-thorned-romance-alternate.webp',
-  'thorned-romance': 'repair-thorned-romance-alternate.webp',
+  'earring-3': 'photo-thorned-romance-chain.webp',
+  'thorned-romance': 'photo-thorned-romance-chain.webp',
 };
 for (const [handle, file] of Object.entries(fixes)) {
   assert(existsSync(new URL(`../assets/${file}`, import.meta.url)));
@@ -18,8 +18,8 @@ for (const [handle, file] of Object.entries(fixes)) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), `/assets/${file}`);
 }
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'unrelated', settings: {} })).trim(), '');
-// The watch uses the owner's own black-dial photo only; the rejected AI draft is never mapped.
-assert.equal((await engine.parseAndRender(snippet, { product_handle: 'y2k-watch', settings: {} })).trim(), '/assets/photo-y2k-watch-black.webp');
+// The Y2K Watch shows the owner's Shopify dial photos; the repo must not replace them.
+assert.equal((await engine.parseAndRender(snippet, { product_handle: 'y2k-watch', settings: {} })).trim(), '');
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'y2k-watch', image_view: 'alternate', settings: {} })).trim(), '');
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'y2k-watch', settings: { show_repaired_product_images: false } })).trim(), '');
 for (const rejected of ['serpent-cross-alt', 'nocturne-cross-oblique', 'ivory-carton-draft', 'watch-black-draft']) {
@@ -120,7 +120,7 @@ for (const [file, pattern] of [
 ]) assert.match(read(file), pattern, `${file} must hide the withdrawn listing`);
 // The AJAX cart map is built from every mapped handle, not a hard-coded list.
 const handleList = read('snippets/product-photo-handles.liquid');
-for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome', 'sword-heart-couple-pendant', 'heart-sword-couple-ring', 'earring-3', 'thorned-romance', 'red-bull-keychain', 'chrome-earphones-type-c', 'pink-chrome-earphones', 'y2k-watch']) {
+for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome', 'sword-heart-couple-pendant', 'heart-sword-couple-ring', 'earring-3', 'thorned-romance', 'red-bull-keychain', 'chrome-earphones-type-c', 'pink-chrome-earphones']) {
   assert(handleList.split(',').includes(handle), `AJAX cart map must include ${handle}`);
 }
 assert.match(layout, /render 'product-photo-handles'/);
@@ -216,9 +216,11 @@ for (const [, file] of read('snippets/product-photo-map.liquid').matchAll(/'(pho
   assert(existsSync(new URL(`../assets/${file}`, import.meta.url)), `missing asset ${file}`);
 }
 // Off-brand photos are held until real photos are supplied; the silver can is withdrawn.
-for (const handle of ['wine-bottle-chain', 'spider-man-couple-keychain']) {
+for (const handle of ['wine-bottle-chain']) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), '/assets/photo-pending.svg', `${handle} must be held`);
 }
+// Spider-Man keychain uses the owner's uploaded reference, regenerated in brand style.
+assert.match((await engine.parseAndRender(snippet, { product_handle: 'spider-man-couple-keychain', settings: {} })).trim(), /photo-spiderman-couple-keychain-brand\.webp$/);
 assert(await withdrawn('silver-tonic'), 'silver-tonic must be withdrawn');
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'silver-tonic', settings: {} })).trim(), '', 'silver can has no repo photo');
 console.log('✓ corrected image mapping, opt-out, storefront use and AJAX cart fallback');
