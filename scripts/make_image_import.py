@@ -27,7 +27,7 @@ WITHDRAWN = {'ring-2', 'ivory-carton', 'cobalt-tonic', 'y2k-cyber-signet-ring',
 # Y2K Watch dial photos are uploaded in Shopify; the import must not replace them.
 SKIP_IMAGES = {'y2k-watch'}
 HELD = {'bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome',
-        'sword-heart-couple-pendant', 'heart-sword-couple-ring', 'wine-bottle-chain'}
+        'sword-heart-couple-pendant', 'wine-bottle-chain'}
 # Renames where the generated file name differs from the product handle.
 GENERATED_NAME = {'fox-huge-ring': 'fox-ring'}
 # Per-dial variant images for Y2K Watch (Shopify option value -> generated render).
@@ -48,9 +48,10 @@ OVERRIDE_IMAGES = {
     'diet-coke-keychain': 'product-images/generated/diet-coke-keychain-brand.jpg',
     'chocobee-keychain': 'product-images/generated/chocobee-keychain-brand.jpg',
     'spider-man-couple-keychain': 'product-images/generated/spiderman-couple-keychain-brand.jpg',
+    'heart-sword-couple-ring': 'product-images/generated/heart-sword-couple-ring-brand.jpg',
 }
 # Products whose old image is replaced by a new first image even though they already have one.
-REPLACE_FIRST = {'monster-keychain', 'marlboro-keychain', 'diet-coke-keychain', 'chocobee-keychain', 'spider-man-couple-keychain'}
+REPLACE_FIRST = {'monster-keychain', 'marlboro-keychain', 'diet-coke-keychain', 'chocobee-keychain', 'spider-man-couple-keychain', 'heart-sword-couple-ring'}
 
 
 def fix_mojibake(value):
