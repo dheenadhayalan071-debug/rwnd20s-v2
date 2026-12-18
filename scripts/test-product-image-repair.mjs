@@ -26,7 +26,7 @@ for (const rejected of ['serpent-cross-alt', 'nocturne-cross-oblique', 'ivory-ca
   assert(!snippet.includes(rejected), `rejected concept ${rejected} must not be mapped`);
 }
 
-for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome', 'sword-heart-couple-pendant', 'heart-sword-couple-ring']) {
+for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome', 'sword-heart-couple-pendant']) {
   for (const enabled of [true, false]) {
     assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: { show_repaired_product_images: enabled } })).trim(), '/assets/photo-pending.svg');
     assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: { show_repaired_product_images: enabled } })).trim(), '');
@@ -219,6 +219,8 @@ for (const [, file] of read('snippets/product-photo-map.liquid').matchAll(/'(pho
 for (const handle of ['wine-bottle-chain']) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), '/assets/photo-pending.svg', `${handle} must be held`);
 }
+// Heart Sword Couple Ring is released from hold and uses the regenerated render.
+assert.match((await engine.parseAndRender(snippet, { product_handle: 'heart-sword-couple-ring', settings: {} })).trim(), /photo-heart-sword-couple-ring-brand\.webp$/);
 // Spider-Man keychain uses the owner's uploaded reference, regenerated in brand style.
 assert.match((await engine.parseAndRender(snippet, { product_handle: 'spider-man-couple-keychain', settings: {} })).trim(), /photo-spiderman-couple-keychain-brand\.webp$/);
 assert(await withdrawn('silver-tonic'), 'silver-tonic must be withdrawn');

@@ -41,7 +41,7 @@ ASSET_DIR = os.path.join(ROOT, "assets")
 # asked to remove (Serpent Cross signet, jeweled cross necklace, Ivory Carton).
 EXCLUDED = {
     "bracelet-1", "bracelet-2", "bracelet-3", "y2k-chain-bracelet",
-    "heart-chrome", "sword-heart-couple-pendant", "heart-sword-couple-ring",
+    "heart-chrome", "sword-heart-couple-pendant",
     "ring-2",
     "y2k-cyber-signet-ring", "earring-2", "ivory-carton", "cobalt-tonic",
     "pink-chrome-earphones-type-c", "silver-tonic",
@@ -58,6 +58,7 @@ OVERRIDES = {
     "diet-coke-keychain": "product-images/generated/diet-coke-keychain-brand.jpg",
     "chocobee-keychain": "product-images/generated/chocobee-keychain-brand.jpg",
     "spider-man-couple-keychain": "product-images/generated/spiderman-couple-keychain-brand.jpg",
+    "heart-sword-couple-ring": "product-images/generated/heart-sword-couple-ring-brand.jpg",
 }
 # Products the owner removed from the catalogue (see snippets/product-withdrawn.liquid).
 REMOVED = {"ivory-carton", "cobalt-tonic", "y2k-cyber-signet-ring", "pink-chrome-earphones-type-c", "silver-tonic"}
