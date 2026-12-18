@@ -45,7 +45,19 @@ EXCLUDED = {
     "ring-2",
     "y2k-cyber-signet-ring", "earring-2", "ivory-carton", "cobalt-tonic",
     "pink-chrome-earphones-type-c", "silver-tonic",
-    "wine-bottle-chain", "spider-man-couple-keychain",
+    "wine-bottle-chain",
+    # Y2K Watch: the Shopify dial photos are the source of truth; no repo override.
+    "y2k-watch",
+    # Withdrawn in the owner review (black chains, rings, pendants, bracelets).
+    "black-chain", "black-rectangle-chain", "thick-black-silver-bracelet", "eye-ring", "ring-1", "long-ring", "red-cross-with-red-heart", "silver-chain-thin", "silver-cross-with-black-stone", "skull-cross", "snake-chain", "star-swirl-pendant", "star-with-stone-bracelet", "thick-silver-chain",
+}
+# Hand-approved generated photos (product-images/generated) for these handles.
+OVERRIDES = {
+    "monster-keychain": "product-images/generated/monster-ultra-white-brand.jpg",
+    "marlboro-keychain": "product-images/generated/marlboro-keychain-brand.jpg",
+    "diet-coke-keychain": "product-images/generated/diet-coke-keychain-brand.jpg",
+    "chocobee-keychain": "product-images/generated/chocobee-keychain-brand.jpg",
+    "spider-man-couple-keychain": "product-images/generated/spiderman-couple-keychain-brand.jpg",
 }
 # Products the owner removed from the catalogue (see snippets/product-withdrawn.liquid).
 REMOVED = {"ivory-carton", "cobalt-tonic", "y2k-cyber-signet-ring", "pink-chrome-earphones-type-c", "silver-tonic"}
@@ -86,10 +98,15 @@ def load_plan():
     images: dict[str, list[str]] = {}
     read_images(CSV_PATH, images, only_new=False)
     read_images(IMPORT_CSV, images, only_new=True)
+    for handle, path in OVERRIDES.items():
+        images[handle] = [path]
 
     plan = {}
     for handle, paths in images.items():
         if handle in EXCLUDED or handle in REMOVED:
+            continue
+        if handle in OVERRIDES:
+            plan[handle] = (OVERRIDES[handle], None)
             continue
         if handle == WATCH_HANDLE:
             plan[handle] = (WATCH_PRIMARY, None)

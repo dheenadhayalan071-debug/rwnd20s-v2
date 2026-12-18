@@ -317,7 +317,7 @@
           "itemListElement": [
             {% assign listed_items = 0 %}
             {% for item in collection.products limit: 24 %}
-              {% if item.handle == 'ring-2' or item.handle == 'ivory-carton' or item.handle == 'cobalt-tonic' or item.handle == 'y2k-cyber-signet-ring' or item.handle == 'pink-chrome-earphones-type-c' or item.handle == 'silver-tonic' or item.handle == 'serpent-pendant' or item.handle == 'y2k-heart-pendant' %}{% continue %}{% endif %}
+              {% if item.handle == 'ring-2' or item.handle == 'ivory-carton' or item.handle == 'cobalt-tonic' or item.handle == 'y2k-cyber-signet-ring' or item.handle == 'pink-chrome-earphones-type-c' or item.handle == 'silver-tonic' or item.handle == 'serpent-pendant' or item.handle == 'y2k-heart-pendant' or item.handle == 'black-chain' or item.handle == 'black-rectangle-chain' or item.handle == 'thick-black-silver-bracelet' or item.handle == 'eye-ring' or item.handle == 'ring-1' or item.handle == 'long-ring' or item.handle == 'red-cross-with-red-heart' or item.handle == 'silver-chain-thin' or item.handle == 'silver-cross-with-black-stone' or item.handle == 'skull-cross' or item.handle == 'snake-chain' or item.handle == 'star-swirl-pendant' or item.handle == 'star-with-stone-bracelet' or item.handle == 'thick-silver-chain' %}{% continue %}{% endif %}
               {% if listed_items > 0 %},{% endif %}
               {% assign listed_items = listed_items | plus: 1 %}
             {
@@ -463,7 +463,7 @@
       {%- capture photo_handles -%}{%- render 'product-photo-handles' -%}{%- endcapture -%}
       {%- assign handle_list = photo_handles | split: ',' -%}
       // Withdrawn products: cart.js removes these lines so totals never include them.
-      window.RWND_WITHDRAWN = ['ring-2', 'ivory-carton', 'cobalt-tonic', 'y2k-cyber-signet-ring', 'pink-chrome-earphones-type-c', 'silver-tonic', 'serpent-pendant', 'y2k-heart-pendant'];
+      window.RWND_WITHDRAWN = ['ring-2', 'ivory-carton', 'cobalt-tonic', 'y2k-cyber-signet-ring', 'pink-chrome-earphones-type-c', 'silver-tonic', 'serpent-pendant', 'y2k-heart-pendant', 'black-chain', 'black-rectangle-chain', 'thick-black-silver-bracelet', 'eye-ring', 'ring-1', 'long-ring', 'red-cross-with-red-heart', 'silver-chain-thin', 'silver-cross-with-black-stone', 'skull-cross', 'snake-chain', 'star-swirl-pendant', 'star-with-stone-bracelet', 'thick-silver-chain'];
       window.RWND_REPAIRED_IMAGES = {
         {%- for handle in handle_list -%}
           {%- capture photo_url -%}{%- render 'product-image-repair', product_handle: handle -%}{%- endcapture -%}
