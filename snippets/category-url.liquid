@@ -18,8 +18,9 @@
     {%- assign fallback_url = routes.search_url | append: '?q=keychain&type=product&options%5Bprefix%5D=last' -%}
     {{- settings.category_keychains_collection.url | default: collections['keychains'].url | default: collections['keychain'].url | default: fallback_url -}}
   {%- when 'chains' -%}
-    {%- assign fallback_url = routes.search_url | append: '?q=chain%2A%20OR%20necklace%2A%20OR%20pendant%2A&type=product' -%}
-    {{- collections['chains'].url | default: collections['necklaces'].url | default: fallback_url -}}
+    {%- comment -%} Same handles collection-copy.liquid recognises, so the intro and this link agree. {%- endcomment -%}
+    {%- assign fallback_url = routes.search_url | append: '?q=chain&type=product&options%5Bprefix%5D=last' -%}
+    {{- collections['chains'].url | default: collections['necklaces'].url | default: collections['y2k-chains'].url | default: collections['chain'].url | default: fallback_url -}}
   {%- when 'rings' -%}
     {%- assign fallback_url = routes.search_url | append: '?q=ring&type=product&options%5Bprefix%5D=last' -%}
     {{- collections['rings'].url | default: collections['ring'].url | default: fallback_url -}}
