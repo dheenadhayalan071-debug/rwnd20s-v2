@@ -41,8 +41,13 @@ assert.equal(await destination('audio', { earphones: { url: '/collection' } }, {
 const mysteryFallback = new URL(await destination('mystery'), 'https://example.test');
 assert.equal(mysteryFallback.searchParams.get('q'), 'cyber set');
 const chainsFallback = new URL(await destination('chains'), 'https://example.test');
-assert.equal(chainsFallback.searchParams.get('q'), 'chain* OR necklace* OR pendant*');
+assert.equal(chainsFallback.searchParams.get('q'), 'chain', 'chains falls back to a plain search, not boolean syntax');
 assert.equal(chainsFallback.searchParams.get('type'), 'product');
+assert.equal(chainsFallback.searchParams.get('options[prefix]'), 'last');
+// Every chains handle the collection copy knows about must be used by the link.
+for (const handle of ['chains', 'necklaces', 'y2k-chains', 'chain']) {
+  assert.equal(await destination('chains', { [handle]: { url: `/en-in/collections/${handle}` } }), `/en-in/collections/${handle}`, `chains via ${handle}`);
+}
 
 // Render the real tile markup and inspect each whole-card anchor, including
 // entity-escaped URLs, not just the variables that feed them.
