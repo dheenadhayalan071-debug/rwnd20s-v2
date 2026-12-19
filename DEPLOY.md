@@ -394,33 +394,57 @@ Raw studio and rope photos for Red Iced Cross and Pink Iced Cross were deleted. 
 
 ## Manual Shopify to-do list
 
-Nothing in this list can be done from the repository. Each item needs admin access.
+Nothing here can be done from the repository. Work top to bottom and tick each box.
 
-**Products (archive or delete, then confirm they are gone from search and the cart):**
-1. Ivory Carton (`ivory-carton`)
-2. Cobalt Can (`cobalt-tonic`), which was the Red Bull can. Keep the Red Bull Keychain.
-3. Serpent Cross (`y2k-cyber-signet-ring`). Keep Iced Serpent Cross.
-4. Pink Chrome Wired Earphones (TYPE-C) at ₹999 (`pink-chrome-earphones-type-c`), the old combined product with variants
-5. Silver Can (`silver-tonic`), a duplicate of the Diet Coke can
-6. Any live duplicates of Scarlet Nova, GTA VI Keychain or the Chocobee draft (keep `earring-1`, `gta-keychain` and `chocobee-keychain`)
+### A. Remove these products (archive or delete, then check they are gone from search and the cart)
 
-**Earphones:**
-7. Make sure Chrome Wired Earphones (Type-C) at ₹1,099 and Pink Chrome Wired Earphones (Type-C) at ₹1,299 are separate, published products with their own photos.
+- [ ] Ivory Carton (`ivory-carton`)
+- [ ] Cobalt Can (`cobalt-tonic`), the Red Bull can. Keep the Red Bull Keychain.
+- [ ] Serpent Cross (`y2k-cyber-signet-ring`). Keep Iced Serpent Cross.
+- [ ] Pink Chrome Wired Earphones (TYPE-C) at ₹999 (`pink-chrome-earphones-type-c`), the old combined product with variants
+- [ ] Silver Can (`silver-tonic`), a duplicate of the Diet Coke can
+- [ ] Any live duplicates of Scarlet Nova, GTA VI Keychain or the Chocobee draft. Keep `earring-1`, `gta-keychain` and `chocobee-keychain`.
 
-**Photos:**
-8. Delete the raw Red Iced Cross and Pink Iced Cross photos from the product media.
-9. Watch: attach each colour photo (black, blue, pink, silver, red) to its variant if you want colour switching. The theme currently shows the black-dial photo only.
-10. Wine Bottle Chain and Spider-Man Couple Keychain are held. Upload brand-matched photos, then remove the hold in `snippets/product-image-hold.liquid`.
+### B. Import the new product CSV
 
-**Collections and navigation:**
-11. Create an `earphones` collection (the Earphones link uses it when it exists), plus `watches`, `keychains`, `chains`, `rings` and `bracelets`.
-12. Online Store → Navigation: check the menus match the header.
+- [ ] Download `products-export-with-images-v2.csv` from the Drive folder "RWND20s Shopify Import - Dec 2026".
+- [ ] Shopify admin → Products → Import → upload the file. Read the preview before confirming.
+- [ ] Confirm the import added images to 18 products and set the Y2K Watch dial photos.
+- [ ] The import adds photos; it does not remove old ones. Do step C next.
 
-**Theme and checkout:**
-13. Connect the theme to `main`, confirm the latest sync, then preview and publish.
-14. Decide whether repo photos should show on the store. The theme setting `show_repaired_product_images` shows them when on, and Shopify media when off.
-15. Checkout: move the payment gateway out of test mode before taking real orders.
+### C. Delete old photos so only the new ones show
 
-**Confirm (possible duplicates, not removed):**
-16. Serpent Pendant and Y2K Heart Pendant may duplicate other products. Keep one of each pair.
-17. Price list: the spreadsheet in Git history includes purchase cost and markup. Regenerate any shared copy without those columns, and decide whether to rewrite Git history.
+- [ ] **Y2K Watch:** delete every existing dial photo on the product. Then check each dial shows its own photo: Wine Red, Black, Silver Grid, Rainbow. **Cobalt Blue and Rose Mauve have no uploaded photo yet**, so they will show no picture until you add one.
+- [ ] **Diet Coke Keychain, Monster Keychain, Red Bull Keychain, 3-piece Y2K set:** delete the older photos.
+- [ ] **Red Iced Cross and Pink Iced Cross:** delete the raw photos from the product media.
+
+### D. Held products: keep current photos until verified replacements exist
+
+These handles are on photo hold in `snippets/product-image-hold.liquid`. Do not replace their photos from the CSV.
+
+- `bracelet-1`, `bracelet-2`, `bracelet-3`, `y2k-chain-bracelet`, `heart-chrome`, `sword-heart-couple-pendant`, `wine-bottle-chain`
+
+When you upload verified photos for one of these, remove its handle from `snippets/product-image-hold.liquid` in the repo.
+
+### E. Earphones
+
+- [ ] Chrome Wired Earphones (Type-C) at ₹1,099 and Pink Chrome Wired Earphones (Type-C) at ₹1,299 are separate, published products, each with its own photos.
+
+### F. Collections and navigation
+
+- [ ] Create an `earphones` collection. The Earphones menu link uses it once it exists.
+- [ ] Create `watches`, `keychains`, `chains`, `rings` and `bracelets` collections.
+- [ ] Online Store → Navigation: check the menus match the header.
+
+### G. Theme, checkout and final checks
+
+- [ ] Connect the theme to `main`, confirm the latest sync, then preview and publish.
+- [ ] Decide whether repo photos should show on the store. The theme setting `show_repaired_product_images` shows them when on and Shopify media when off.
+- [ ] After publishing, hover a product card. The second photo should appear where a product has one.
+- [ ] Products with only one photo and no model shoot: Red Stone Ring, Cheetah Ring, Evil Skull Ring, Fox Huge Ring, Eagle Ring, Feather Ring, Red Eye Monkey Ring, Tiger Ring, Skull Ring, Silver Feather Bracelet, Earring 2.
+- [ ] Checkout: move the payment gateway out of test mode before taking real orders.
+
+### H. Confirm before you act
+
+- [ ] Serpent Pendant and Y2K Heart Pendant may duplicate other products. Keep one of each pair.
+- [ ] Price list: the spreadsheet in Git history includes purchase cost and markup. Share only a copy without those columns, and decide whether to rewrite Git history.
