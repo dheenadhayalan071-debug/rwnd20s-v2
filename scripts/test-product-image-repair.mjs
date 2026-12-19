@@ -7,7 +7,7 @@ const engine = new Liquid({ root: new URL('../snippets/', import.meta.url).pathn
 engine.registerFilter('asset_url', file => `/assets/${file}`);
 const snippet = read('snippets/product-image-repair.liquid');
 const fixes = {
-  'red-bull-keychain': 'repair-red-bull.webp',
+  'red-bull-keychain': 'photo-red-bull-keychain-brand.webp',
   'earring-3': 'photo-thorned-romance-chain.webp',
   'thorned-romance': 'photo-thorned-romance-chain.webp',
 };

@@ -59,6 +59,8 @@ OVERRIDES = {
     "chocobee-keychain": "product-images/generated/chocobee-keychain-brand.jpg",
     "spider-man-couple-keychain": "product-images/generated/spiderman-couple-keychain-brand.jpg",
     "heart-sword-couple-ring": "product-images/generated/heart-sword-couple-ring-brand.jpg",
+    "red-bull-keychain": "product-images/generated/red-bull-keychain-brand.jpg",
+    "3-piece-y2k-cyber-set": "product-images/generated/3-piece-y2k-cyber-set-brand.jpg",
 }
 # Products the owner removed from the catalogue (see snippets/product-withdrawn.liquid).
 REMOVED = {"ivory-carton", "cobalt-tonic", "y2k-cyber-signet-ring", "pink-chrome-earphones-type-c", "silver-tonic"}

@@ -49,9 +49,11 @@ OVERRIDE_IMAGES = {
     'chocobee-keychain': 'product-images/generated/chocobee-keychain-brand.jpg',
     'spider-man-couple-keychain': 'product-images/generated/spiderman-couple-keychain-brand.jpg',
     'heart-sword-couple-ring': 'product-images/generated/heart-sword-couple-ring-brand.jpg',
+    'red-bull-keychain': 'product-images/generated/red-bull-keychain-brand.jpg',
+    '3-piece-y2k-cyber-set': 'product-images/generated/3-piece-y2k-cyber-set-brand.jpg',
 }
 # Products whose old image is replaced by a new first image even though they already have one.
-REPLACE_FIRST = {'monster-keychain', 'marlboro-keychain', 'diet-coke-keychain', 'chocobee-keychain', 'spider-man-couple-keychain', 'heart-sword-couple-ring'}
+REPLACE_FIRST = {'red-bull-keychain', '3-piece-y2k-cyber-set', 'monster-keychain', 'marlboro-keychain', 'diet-coke-keychain', 'chocobee-keychain', 'spider-man-couple-keychain', 'heart-sword-couple-ring'}
 
 
 def fix_mojibake(value):

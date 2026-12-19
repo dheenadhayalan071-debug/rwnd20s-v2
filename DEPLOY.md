@@ -301,8 +301,8 @@ repair setting is off. Theme overrides do not remove original Shopify media:
 checkout, feeds, cached shares and other channels can still show it. Replace
 those Shopify photos with verified ones when available, then remove the handles
 from `snippets/product-image-hold.liquid` and update the AJAX cart map. The
-historical `scripts/attach_images.py` refuses to rewrite its CSVs while these
-handles remain to avoid restoring rejected photos or the withdrawn listing.
+import CSV is built by `scripts/make_image_import.py`, which skips held handles
+so rejected photos or withdrawn listings are not restored.
 
 
 ### Screenshot follow-up: product-image review
