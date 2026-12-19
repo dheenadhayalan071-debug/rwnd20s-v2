@@ -66,9 +66,6 @@ REMOVED = {"ivory-carton", "cobalt-tonic", "y2k-cyber-signet-ring", "pink-chrome
 # is checked first at runtime, so these generated entries are only fallbacks.
 MANUAL = {"red-bull-keychain", "earring-3", "thorned-romance", "red-iced-cross",
           "pink-iced-cross", "wyrm-fin-ring"}
-# Raw studio/rope photos for these were removed; the generated image is the only one shown.
-WATCH_HANDLE = "y2k-watch"
-WATCH_PRIMARY = "product-images/y2k-watch-black.jpg"
 
 
 IMPORT_CSV = os.path.join(ROOT, "archive/catalog/new-products-shopify.csv")
@@ -108,9 +105,6 @@ def load_plan():
             continue
         if handle in OVERRIDES:
             plan[handle] = (OVERRIDES[handle], None)
-            continue
-        if handle == WATCH_HANDLE:
-            plan[handle] = (WATCH_PRIMARY, None)
             continue
         primary = paths[0]
         alternate = paths[1] if len(paths) > 1 else None

@@ -32,13 +32,13 @@ HELD = {'bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-c
 GENERATED_NAME = {'fox-huge-ring': 'fox-ring'}
 # Per-dial variant images for Y2K Watch (Shopify option value -> generated render).
 VARIANT_IMAGES = {
+    # Uploaded dial photos only (product-images/y2k-watch). Cobalt Blue and Rose Mauve
+    # have no uploaded photo yet, so they get no variant image.
     'y2k-watch': {
-        'Black': 'product-images/generated/y2k-watch-black-brand.jpg',
-        'Cobalt Blue': 'product-images/generated/y2k-watch-cobalt-blue-brand.jpg',
-        'Rose Mauve': 'product-images/generated/y2k-watch-rose-mauve-brand.jpg',
-        'Silver Grid': 'product-images/generated/y2k-watch-silver-grid-brand.jpg',
-        'Wine Red': 'product-images/generated/y2k-watch-wine-red-brand.jpg',
-        'Rainbow': 'product-images/generated/y2k-watch-rainbow-brand.jpg',
+        'Wine Red': 'product-images/y2k-watch/wine-red.jpg',
+        'Black': 'product-images/y2k-watch/black.jpg',
+        'Silver Grid': 'product-images/y2k-watch/silver-grid.jpg',
+        'Rainbow': 'product-images/y2k-watch/rainbow.jpg',
     },
 }
 # Hand-supplied photos that override the photo map (owner-approved).
@@ -132,8 +132,6 @@ def main(src, dst):
     seen_variant = set()
     for row in out:
         h, value = row['Handle'], row.get('Option1 Value', '')
-        if h in SKIP_IMAGES:
-            continue
         if value and value in VARIANT_IMAGES.get(h, {}) and (h, value) not in seen_variant:
             seen_variant.add((h, value))
             row['Variant Image'] = REPO_RAW + VARIANT_IMAGES[h][value]
