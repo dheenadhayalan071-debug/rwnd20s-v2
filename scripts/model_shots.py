@@ -17,7 +17,7 @@ MODEL_SHOTS = {
     'chrome-earphones-type-c': 'product-images/generated/model-earphones-chrome-silver.jpg',
     'pink-chrome-earphones': 'product-images/generated/model-earphones-pink-chrome.jpg',
     # Batch 1 skull ring was regenerated (single hand) and stays in batch 1.
-    # Batch 2 (in progress: gta-keychain and heart-sword-couple-ring pending)
+    # Batch 2 (heart-sword-couple-ring still pending a usable regeneration; skipped for now)
     'silver-feather-bracelet': 'product-images/generated/model-silver-feather-bracelet.jpg',
     'spider-man-couple-keychain': 'product-images/generated/model-spiderman-couple-keychain.jpg',
     'chocobee-keychain': 'product-images/generated/model-chocobee-keychain.jpg',
@@ -25,4 +25,5 @@ MODEL_SHOTS = {
     'monster-keychain': 'product-images/generated/model-monster-keychain.jpg',
     'diet-coke-keychain': 'product-images/generated/model-diet-coke-keychain.jpg',
     'marlboro-keychain': 'product-images/generated/model-marlboro-keychain.jpg',
+    'gta-keychain': 'product-images/generated/model-gta-keychain.jpg',
 }
