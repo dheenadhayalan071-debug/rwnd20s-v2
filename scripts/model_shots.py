@@ -26,4 +26,13 @@ MODEL_SHOTS = {
     'diet-coke-keychain': 'product-images/generated/model-diet-coke-keychain.jpg',
     'marlboro-keychain': 'product-images/generated/model-marlboro-keychain.jpg',
     'gta-keychain': 'product-images/generated/model-gta-keychain.jpg',
+    # Batch 3 (approved): hover photos for pendants, rings, earrings and keychains
+    'heart-claw-choker': 'product-images/generated/model-heart-claw-choker.jpg',
+    'iced-serpent-cross': 'product-images/generated/model-iced-serpent-cross.jpg',
+    'scarlet-tonic': 'product-images/generated/model-scarlet-tonic.jpg',
+    'ring-3': 'product-images/generated/model-ring-3.jpg',
+    'chain-3': 'product-images/generated/model-chain-3.jpg',
+    'y2k-heavy-chain-pendant': 'product-images/generated/model-y2k-heavy-chain-pendant.jpg',
+    'earring-3': 'product-images/generated/model-earring-3.jpg',
+    'y2k-earrings': 'product-images/generated/model-y2k-earrings.jpg',
 }
