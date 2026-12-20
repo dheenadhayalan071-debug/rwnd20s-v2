@@ -219,8 +219,8 @@ for (const [, file] of read('snippets/product-photo-map.liquid').matchAll(/'(pho
 for (const handle of ['wine-bottle-chain']) {
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), '/assets/photo-pending.svg', `${handle} must be held`);
 }
-// Heart Sword Couple Ring is released from hold and uses the regenerated render.
-assert.match((await engine.parseAndRender(snippet, { product_handle: 'heart-sword-couple-ring', settings: {} })).trim(), /photo-heart-sword-couple-ring-brand\.webp$/);
+// Heart Sword Couple Ring uses the clean product photo (no heart), not the heart render.
+assert.match((await engine.parseAndRender(snippet, { product_handle: 'heart-sword-couple-ring', settings: {} })).trim(), /photo-sword-heart-couple-ring\.webp$/);
 // Spider-Man keychain uses the owner's uploaded reference, regenerated in brand style.
 assert.match((await engine.parseAndRender(snippet, { product_handle: 'spider-man-couple-keychain', settings: {} })).trim(), /photo-spiderman-couple-keychain-brand\.webp$/);
 assert(await withdrawn('silver-tonic'), 'silver-tonic must be withdrawn');

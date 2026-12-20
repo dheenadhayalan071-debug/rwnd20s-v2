@@ -58,7 +58,7 @@ OVERRIDES = {
     "diet-coke-keychain": "product-images/generated/diet-coke-keychain-brand.jpg",
     "chocobee-keychain": "product-images/generated/chocobee-keychain-brand.jpg",
     "spider-man-couple-keychain": "product-images/generated/spiderman-couple-keychain-brand.jpg",
-    "heart-sword-couple-ring": "product-images/generated/heart-sword-couple-ring-brand.jpg",
+    "heart-sword-couple-ring": "product-images/sword-heart-couple-ring.jpg",
     "red-bull-keychain": "product-images/generated/red-bull-keychain-brand.jpg",
     "3-piece-y2k-cyber-set": "product-images/generated/3-piece-y2k-cyber-set-brand.jpg",
 }
