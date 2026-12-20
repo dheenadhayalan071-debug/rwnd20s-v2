@@ -407,9 +407,18 @@ Nothing here can be done from the repository. Work top to bottom and tick each b
 
 ### B. Import the new product CSV
 
-- [ ] Download `products-export-with-images-v2.csv` from the Drive folder "RWND20s Shopify Import - Dec 2026".
-- [ ] Shopify admin → Products → Import → upload the file. Read the preview before confirming.
-- [ ] Confirm the import added images to 18 products and set the Y2K Watch dial photos.
+The current import file is `products-export-with-images-v5.csv`. It is built locally by `scripts/make_image_import.py` followed by `scripts/add_keychain_chain_variants.py`, and is also uploaded to the Drive folder "RWND20s Shopify Import - Dec 2026". Older v1 and v2 files are superseded; do not import them.
+
+What v5 changes:
+- Adds a hover (second) model photo to the products in `scripts/model_shots.py`, including the GTA VI keychain.
+- Gives six keychains a Chain option with two variants, Silver Snake Chain and Black Rope Chain, priced at keychain price + ₹150 (`chocobee-keychain`, `red-bull-keychain`, `monster-keychain`, `diet-coke-keychain`, `marlboro-keychain`, `gta-keychain`). Spider-Man Couple Keychain has no chain variant.
+- The chain variants have no photo yet, because chain photos are on hold until you supply them.
+
+Steps:
+- [ ] Download `products-export-with-images-v5.csv` from the Drive folder.
+- [ ] Shopify admin → Products → Import → upload the file, set to **Overwrite existing products**. Read the preview before confirming.
+- [ ] Open each of the six keychains above. Confirm the Chain option shows both variants at the expected prices.
+- [ ] Confirm the Black Rope Chain price. It is currently ₹150, which is an assumption, not a confirmed price.
 - [ ] The import adds photos; it does not remove old ones. Do step C next.
 
 ### C. Delete old photos so only the new ones show
