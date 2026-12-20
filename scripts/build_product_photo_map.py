@@ -125,6 +125,9 @@ def load_plan():
                                      f"product-images/{handle}.jpg")
                          if os.path.exists(os.path.join(ROOT, c))), None)
             if prim is None:
+                if handle in MANUAL:
+                    # Primary comes from the repair snippet; the map only carries the hover.
+                    plan[handle] = (None, path)
                 continue
             plan[handle] = (prim, None)
         plan[handle] = (plan[handle][0], path)
@@ -152,7 +155,8 @@ def convert(repo_path: str, out_name: str, write: bool) -> None:
 def render_map(plan) -> str:
     primary, alternate = {}, {}
     for handle, (prim, alt) in sorted(plan.items()):
-        primary[handle] = asset_name(prim)
+        if prim:
+            primary[handle] = asset_name(prim)
         if alt:
             alternate[handle] = asset_name(alt)
 

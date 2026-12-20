@@ -407,16 +407,17 @@ Nothing here can be done from the repository. Work top to bottom and tick each b
 
 ### B. Import the new product CSV
 
-The current import file is `products-export-with-images-v6.csv`. It is built locally by `scripts/make_image_import.py` followed by `scripts/add_keychain_chain_variants.py`, and is also uploaded to the Drive folder "RWND20s Shopify Import - Dec 2026". Older v1, v2 and v5 files are superseded; do not import them.
+The current import file is `products-export-with-images-v7.csv`. It is built locally by `scripts/make_image_import.py` followed by `scripts/add_keychain_chain_variants.py`, and is also uploaded to the Drive folder "RWND20s Shopify Import - Dec 2026". Older v1, v2, v5 and v6 files are superseded; do not import them.
 
 What v5 changes:
 - Adds a hover (second) model photo to the products in `scripts/model_shots.py`, including the GTA VI keychain.
 - Adds hover model shots for eight more products (batch 3): heart claw choker, iced serpent cross, scarlet tonic, ring 3, chain 3, Y2K heavy chain pendant, Thorned Romance (pendant on chain) and Ruby Edge (pendant on chain).
+- Adds hover model shots for the pink and red iced crosses (on thin snake chains). Heart Sword Couple Ring now uses the clean product photo, not the heart render.
 - Gives six keychains a Chain option with two variants, Silver Snake Chain and Black Rope Chain, priced at keychain price + ₹150 (`chocobee-keychain`, `red-bull-keychain`, `monster-keychain`, `diet-coke-keychain`, `marlboro-keychain`, `gta-keychain`). Spider-Man Couple Keychain has no chain variant.
 - The chain variants have no photo yet, because chain photos are on hold until you supply them.
 
 Steps:
-- [ ] Download `products-export-with-images-v6.csv` from the Drive folder.
+- [ ] Download `products-export-with-images-v7.csv` from the Drive folder.
 - [ ] Shopify admin → Products → Import → upload the file, set to **Overwrite existing products**. Read the preview before confirming.
 - [ ] Open each of the six keychains above. Confirm the Chain option shows both variants at the expected prices.
 - [ ] Confirm the Black Rope Chain price. It is currently ₹150, which is an assumption, not a confirmed price.

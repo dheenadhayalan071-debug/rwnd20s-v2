@@ -37,14 +37,17 @@ assert(existsSync(new URL('../assets/photo-pending.svg', import.meta.url)));
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'thorned-romance', image_view: 'alternate', settings: {} })).trim(), '', 'do not duplicate the approved image');
 // earring-3 hover is the batch 3 pendant-on-chain shot, a different image from the approved macro.
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'earring-3', image_view: 'alternate', settings: {} })).trim(), '/assets/photo-model-earring-3.webp');
-// Iced crosses: the raw studio/rope photos are gone; the generated image is the only one, with no hover photo.
+// Iced crosses: the raw studio/rope photos are gone; the generated image is the primary. The model hover comes from the photo map.
+for (const handle of ['red-iced-cross', 'pink-iced-cross']) {
+  assert(readFileSync(new URL('../snippets/product-photo-map.liquid', import.meta.url), 'utf8').includes(`'${handle}' -%}{{- 'photo-model-${handle}.webp'`), `${handle} hover must be the model shot`);
+}
 for (const [handle, file] of Object.entries({
   'red-iced-cross': 'repair-red-iced-cross-alternate.webp',
   'pink-iced-cross': 'repair-pink-iced-cross-alternate.webp',
 })) {
   assert(existsSync(new URL(`../assets/${file}`, import.meta.url)));
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: {} })).trim(), `/assets/${file}`);
-  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), '');
+  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), `/assets/photo-model-${handle}.webp`);
   assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, settings: { show_repaired_product_images: false } })).trim(), '');
   assert(!existsSync(new URL(`../product-images/${handle}-studio.jpg`, import.meta.url)), `${handle} raw studio photo must be removed`);
 }
