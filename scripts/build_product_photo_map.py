@@ -72,6 +72,10 @@ MANUAL = {"red-bull-keychain", "earring-3", "thorned-romance", "red-iced-cross",
 
 IMPORT_CSV = os.path.join(ROOT, "archive/catalog/new-products-shopify.csv")
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from model_shots import MODEL_SHOTS  # noqa: E402
+
 
 def read_images(path: str, images: dict, only_new: bool) -> None:
     with open(path, encoding="utf-8-sig", newline="") as f:
@@ -111,6 +115,19 @@ def load_plan():
         primary = paths[0]
         alternate = paths[1] if len(paths) > 1 else None
         plan[handle] = (primary, alternate)
+    # Model photoshoot becomes the hover (second) photo.
+    for handle, path in MODEL_SHOTS.items():
+        if handle not in plan:
+            # Rings and earphones without a repo photo: use the generated render as primary.
+            stem = handle.replace("-huge", "")
+            prim = next((c for c in (f"product-images/generated/{handle}.jpg",
+                                     f"product-images/generated/{stem}.jpg",
+                                     f"product-images/{handle}.jpg")
+                         if os.path.exists(os.path.join(ROOT, c))), None)
+            if prim is None:
+                continue
+            plan[handle] = (prim, None)
+        plan[handle] = (plan[handle][0], path)
     return plan
 
 

@@ -19,6 +19,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from model_shots import MODEL_SHOTS
 REPO_RAW = 'https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/'
 
 WITHDRAWN = {'ring-2', 'ivory-carton', 'cobalt-tonic', 'y2k-cyber-signet-ring',
@@ -128,6 +130,16 @@ def main(src, dst):
                 row['Image Position'] = '1'
                 row['Image Alt Text'] = row['Title']
         out.append(row)
+    # Model photoshoot: a second image row (Image Position 2) after the handle's last row.
+    for handle, path in MODEL_SHOTS.items():
+        idx = [i for i, r in enumerate(out) if r['Handle'] == handle]
+        if not idx:
+            continue
+        title = out[idx[0]].get('Title', '')
+        new_row = {k: '' for k in fields}
+        new_row.update({'Handle': handle, 'Image Src': REPO_RAW + path,
+                        'Image Position': '2', 'Image Alt Text': f'{title} — model'})
+        out.insert(idx[-1] + 1, new_row)
     # Variant-level images: one per option value, on the first row for that value.
     if 'Variant Image' not in fields:
         fields = fields + ['Variant Image']
