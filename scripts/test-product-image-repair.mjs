@@ -34,9 +34,9 @@ for (const handle of ['bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-brace
 }
 assert(existsSync(new URL('../assets/photo-pending.svg', import.meta.url)));
 
-for (const handle of ['earring-3', 'thorned-romance']) {
-  assert.equal((await engine.parseAndRender(snippet, { product_handle: handle, image_view: 'alternate', settings: {} })).trim(), '', 'do not duplicate the approved image');
-}
+assert.equal((await engine.parseAndRender(snippet, { product_handle: 'thorned-romance', image_view: 'alternate', settings: {} })).trim(), '', 'do not duplicate the approved image');
+// earring-3 hover is the batch 3 pendant-on-chain shot, a different image from the approved macro.
+assert.equal((await engine.parseAndRender(snippet, { product_handle: 'earring-3', image_view: 'alternate', settings: {} })).trim(), '/assets/photo-model-earring-3.webp');
 // Iced crosses: the raw studio/rope photos are gone; the generated image is the only one, with no hover photo.
 for (const [handle, file] of Object.entries({
   'red-iced-cross': 'repair-red-iced-cross-alternate.webp',
