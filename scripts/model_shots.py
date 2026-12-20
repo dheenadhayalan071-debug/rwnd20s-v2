@@ -35,4 +35,7 @@ MODEL_SHOTS = {
     'y2k-heavy-chain-pendant': 'product-images/generated/model-y2k-heavy-chain-pendant.jpg',
     'earring-3': 'product-images/generated/model-earring-3.jpg',
     'y2k-earrings': 'product-images/generated/model-y2k-earrings.jpg',
+    # Batch 4 (approved): iced cross hover photos on thin snake chains
+    'pink-iced-cross': 'product-images/generated/model-pink-iced-cross.jpg',
+    'red-iced-cross': 'product-images/generated/model-red-iced-cross.jpg',
 }

@@ -58,7 +58,7 @@ OVERRIDES = {
     "diet-coke-keychain": "product-images/generated/diet-coke-keychain-brand.jpg",
     "chocobee-keychain": "product-images/generated/chocobee-keychain-brand.jpg",
     "spider-man-couple-keychain": "product-images/generated/spiderman-couple-keychain-brand.jpg",
-    "heart-sword-couple-ring": "product-images/generated/heart-sword-couple-ring-brand.jpg",
+    "heart-sword-couple-ring": "product-images/sword-heart-couple-ring.jpg",
     "red-bull-keychain": "product-images/generated/red-bull-keychain-brand.jpg",
     "3-piece-y2k-cyber-set": "product-images/generated/3-piece-y2k-cyber-set-brand.jpg",
 }
@@ -125,6 +125,9 @@ def load_plan():
                                      f"product-images/{handle}.jpg")
                          if os.path.exists(os.path.join(ROOT, c))), None)
             if prim is None:
+                if handle in MANUAL:
+                    # Primary comes from the repair snippet; the map only carries the hover.
+                    plan[handle] = (None, path)
                 continue
             plan[handle] = (prim, None)
         plan[handle] = (plan[handle][0], path)
@@ -152,7 +155,8 @@ def convert(repo_path: str, out_name: str, write: bool) -> None:
 def render_map(plan) -> str:
     primary, alternate = {}, {}
     for handle, (prim, alt) in sorted(plan.items()):
-        primary[handle] = asset_name(prim)
+        if prim:
+            primary[handle] = asset_name(prim)
         if alt:
             alternate[handle] = asset_name(alt)
 
