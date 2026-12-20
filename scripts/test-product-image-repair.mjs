@@ -51,7 +51,7 @@ for (const [handle, file] of Object.entries({
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'wyrm-fin-ring', image_view: 'alternate', settings: {} })).trim(), '/assets/repair-wyrm-fin-alternate.webp');
 assert.equal((await engine.parseAndRender(snippet, { product_handle: 'wyrm-fin-ring', settings: {} })).trim(), '');
 
-assert.equal((await engine.parseAndRender(snippet, { product_handle: 'red-bull-keychain', image_view: 'alternate', settings: {} })).trim(), '');
+assert.equal((await engine.parseAndRender(snippet, { product_handle: 'red-bull-keychain', image_view: 'alternate', settings: {} })).trim(), '/assets/photo-model-red-bull-keychain.webp');
 for (const file of ['sections/main-collection.liquid', 'sections/main-search.liquid', 'sections/main-storefront.liquid', 'sections/main-product.liquid']) {
   assert.match(read(file), /image_view: 'alternate'/, `${file} must request an alternate`);
 }
