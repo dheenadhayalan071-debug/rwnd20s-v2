@@ -420,7 +420,7 @@ Steps:
 - [ ] Download `products-export-with-images-v7.csv` from the Drive folder.
 - [ ] Shopify admin → Products → Import → upload the file, set to **Overwrite existing products**. Read the preview before confirming.
 - [ ] Open each of the six keychains above. Confirm the Chain option shows both variants at the expected prices.
-- [ ] Confirm the Black Rope Chain price. It is currently ₹150, which is an assumption, not a confirmed price.
+- [ ] Check the Black Rope Chain variant on each of the six keychains is priced at keychain + ₹150. The owner confirmed this price.
 - [ ] The import adds photos; it does not remove old ones. Do step C next.
 
 ### C. Delete old photos so only the new ones show
