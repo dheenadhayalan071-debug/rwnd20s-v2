@@ -38,4 +38,6 @@ MODEL_SHOTS = {
     # Batch 4 (approved): iced cross hover photos on thin snake chains
     'pink-iced-cross': 'product-images/generated/model-pink-iced-cross.jpg',
     'red-iced-cross': 'product-images/generated/model-red-iced-cross.jpg',
+    # 3-piece Y2K cyber set: worn model shot (chain + bracelet + ring), position 2 in the gallery
+    '3-piece-y2k-cyber-set': 'product-images/generated/3-piece-y2k-cyber-set-model.jpg',
 }

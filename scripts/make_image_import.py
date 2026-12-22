@@ -14,7 +14,6 @@ Shopify can fetch.
 Usage: python3 scripts/make_image_import.py <input.csv> <output.csv>
 """
 import csv
-import glob
 import os
 import re
 import sys
@@ -32,14 +31,17 @@ SKIP_IMAGES = {'y2k-watch'}
 HELD = {'bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome',
         'sword-heart-couple-pendant', 'wine-bottle-chain'}
 # Eight-image galleries (brand set on black satin). Each variant product gets exactly these
-# images, in this order, as Shopify media positions 1-8. Model shots for these handles are not used.
-def _brand(prefix):
-    files = sorted(glob.glob(os.path.join(ROOT, 'product-images/earphones/brand', prefix + '-*.jpg')))
-    return ['product-images/earphones/brand/' + os.path.basename(f) for f in files]
-GALLERY = {
-    'chrome-earphones-type-c': _brand('chrome'),
-    'pink-chrome-earphones': _brand('pink'),
+# images, in this order, as Shopify media positions 1-8: hero, wide, model shot, then product shots.
+EARPHONE_GALLERY = {
+    'chrome-earphones-type-c': [
+        'chrome-01-grey-fabric', 'chrome-09-wide', 'chrome-02-ear', 'chrome-03-packaging-pile',
+        'chrome-04-iphone', 'chrome-05-blobs-buds', 'chrome-06-packaging-hero', 'chrome-07-diagonal'],
+    'pink-chrome-earphones': [
+        'pink-01-coil', 'pink-09-wide', 'pink-04-ear', 'pink-03-packaging-hero',
+        'pink-05-phone', 'pink-06-diagonal', 'pink-07-stack', 'pink-08-floating'],
 }
+GALLERY = {h: ['product-images/earphones/brand/' + n + '.jpg' for n in names]
+           for h, names in EARPHONE_GALLERY.items()}
 # Renames where the generated file name differs from the product handle.
 GENERATED_NAME = {'fox-huge-ring': 'fox-ring'}
 # Per-dial variant images for Y2K Watch (Shopify option value -> generated render).
