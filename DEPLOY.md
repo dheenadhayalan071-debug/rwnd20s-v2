@@ -336,11 +336,20 @@ Carton AI concepts. They were only local drafts, never theme assets or mapped to
 products, and have been discarded. This does not remove or alter the original
 Shopify product photos or the products themselves. Do not reuse those concepts.
 
-For watches, the owner prefers their existing uploads over AI images. The rejected
-AI watch concept was discarded. The theme now shows the owner's black-dial photo
-(`product-images/y2k-watch-black.jpg`) as the watch's primary image and no
-alternate, because the other colourway photos are not verified as the real
-colourways.
+### Y2K Watch split + photo set (prepared; Shopify import still required)
+
+The owner requested six standalone dial-colour products and three generated
+brand-style studio treatments per colour. The 18 outputs are in
+`product-images/y2k-watch/`, generated from each existing colourway photo and
+the owner's three composition references. Product form and dial colour are
+preserved; the edits are the setting, angle and lighting.
+
+`scripts/make_watch_split_import.py` builds `y2k-watch-split-import.csv`. The
+Black product keeps the existing `y2k-watch` handle for overwrite; five other
+colour products receive their own handles. Each preserves the prepaid/COD
+checkout tiers, prices, compare-at, SKU and inventory. Import after the files
+are on `main`, with **Overwrite existing products** enabled. The CSV only
+updates/adds these six watch products; it does not import the rest of the store.
 
 ### Product photos from the repo (theme-only)
 
@@ -425,7 +434,7 @@ Steps:
 
 ### C. Delete old photos so only the new ones show
 
-- [ ] **Y2K Watch:** delete every existing dial photo on the product. Then check each dial shows its own photo: Wine Red, Black, Silver Grid, Rainbow. **Cobalt Blue and Rose Mauve have no uploaded photo yet**, so they will show no picture until you add one.
+- [ ] **Y2K Watch:** import `y2k-watch-split-import.csv` with overwrite enabled after its 18 image URLs are available on `main`. Confirm six standalone colour products, two checkout tiers each, and three gallery images per product. The file retains the existing `y2k-watch` handle for Black and creates five new colour handles.
 - [ ] **Diet Coke Keychain, Monster Keychain, Red Bull Keychain, 3-piece Y2K set:** delete the older photos.
 - [ ] **Red Iced Cross and Pink Iced Cross:** delete the raw photos from the product media.
 

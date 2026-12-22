@@ -997,35 +997,22 @@ Images: `fang-head-ring.jpg`, `fang-head-ring-detail.jpg`
 
 Images: `cat-eye-signet-amethyst.jpg`, `cat-eye-signet-emerald.jpg`, `cat-eye-signet-sapphire.jpg`
 
-### Watches (1)
+### Watches (6)
 
-#### Y2K Watch  
-`y2k-watch` · ₹1,999 on sale from ₹4,998 (−60%) · tags: `watch, y2k-watch, cod-advance, phase-2, premium-drop, prepaid-discount`
+Each dial is a standalone product (the Black product keeps the existing `y2k-watch` handle so the import overwrites that product). Checkout remains two variants per product: Prepaid Dispatch (Free Shipping) ₹2,300 / compare-at ₹4,600 and COD (₹150 advance) ₹2,500 / compare-at ₹5,000. The six products appear in the existing `/collections/watches` collection because all keep Type `Watch` and the `watch` tag.
 
-> A steel Y2K watch with a printed grid dial, in five colours — Black, Cobalt Blue, Rose Mauve, Silver Grid and Wine Red. Chunky stainless bracelet, luminous hands, and the kind of dial that reads vintage at arm's length. Prepaid ₹1,999 or COD ₹2,199 (requires a ₹150 non-refundable UPI advance before dispatch).
+| Product | Handle | SKU (prepaid) | Gallery assets |
+|---|---|---|---|
+| Y2K Watch — Black | `y2k-watch` | W-01-1P | `black-angle.jpg`, `black-motion.jpg`, `black-box.jpg` |
+| Y2K Watch — Cobalt Blue | `y2k-watch-cobalt-blue` | W-01-2P | `cobalt-blue-angle.jpg`, `cobalt-blue-motion.jpg`, `cobalt-blue-box.jpg` |
+| Y2K Watch — Rose Mauve | `y2k-watch-rose-mauve` | W-01-3P | `rose-mauve-angle.jpg`, `rose-mauve-motion.jpg`, `rose-mauve-box.jpg` |
+| Y2K Watch — Silver Grid | `y2k-watch-silver-grid` | W-01-4P | `silver-grid-angle.jpg`, `silver-grid-motion.jpg`, `silver-grid-box.jpg` |
+| Y2K Watch — Wine Red | `y2k-watch-wine-red` | W-01-5P | `wine-red-angle.jpg`, `wine-red-motion.jpg`, `wine-red-box.jpg` |
+| Y2K Watch — Rainbow | `y2k-watch-rainbow` | — (source has no SKU) | `rainbow-angle.jpg`, `rainbow-motion.jpg`, `rainbow-box.jpg` |
 
-| Spec | Value |
-|------|-------|
-| Design | Chunky grid-dial Y2K analogue watch |
-| Material | 316L surgical stainless steel case and link bracelet |
-| Dials | Black · Cobalt Blue · Rose Mauve · Silver Grid · Wine Red Prepaid: ₹1,999 with free shipping · COD: ₹2,199 with ₹150 UPI advance Build: Stainless-steel case and link bracelet, 38mm case, quartz movement Care: Not water resistant — keep away from water and moisture |
-| Note | 48-hour 1-for-1 replacement with unboxing video proof. |
-| Finish | High-polish PVD chrome · anti-tarnish, sweat &amp; water resistant |
+All 18 gallery assets are in `product-images/y2k-watch/`. The three treatments per colour are the cool angled studio view, dark motion-light view, and overhead black presentation-box view. Generated from each existing colourway photo and the owner's three composition references; the watch itself stays the product reference.
 
-| Variant | Price | Variant image |
-|---------|-------|---------------|
-| Black | ₹1,999 | `y2k-watch-black.jpg` |
-| Black | ₹2,199 | `y2k-watch-black.jpg` |
-| Cobalt Blue | ₹1,999 | `y2k-watch-blue.jpg` |
-| Cobalt Blue | ₹2,199 | `y2k-watch-blue.jpg` |
-| Rose Mauve | ₹1,999 | `y2k-watch-pink.jpg` |
-| Rose Mauve | ₹2,199 | `y2k-watch-pink.jpg` |
-| Silver Grid | ₹1,999 | `y2k-watch-silver.jpg` |
-| Silver Grid | ₹2,199 | `y2k-watch-silver.jpg` |
-| Wine Red | ₹1,999 | `y2k-watch-red.jpg` |
-| Wine Red | ₹2,199 | `y2k-watch-red.jpg` |
-
-Images: `y2k-watch-black.jpg`, `y2k-watch-blue.jpg`, `y2k-watch-pink.jpg`, `y2k-watch-silver.jpg`, `y2k-watch-red.jpg`
+Import file: `y2k-watch-split-import.csv` (24 rows, 6 products, 12 checkout-tier variants, 18 images). Set **overwrite products with matching handles**. Wait until the image files are merged to `main` before importing so Shopify can fetch all 18 image URLs. This file only changes watch records; it does not import the rest of the catalogue.
 
 ### Audio (2)
 
