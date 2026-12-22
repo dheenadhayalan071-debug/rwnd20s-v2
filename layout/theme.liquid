@@ -209,6 +209,17 @@
         {% assign avg_rating = avg_x10 | divided_by: 10.0 | round: 1 %}
       {% endif %}
 
+      {%- comment -%}
+        Product rich results require a non-empty description. Shopify can have
+        legacy/imported products with no body copy (Search Console flagged
+        Chocobee Keychain and Cheetah Ring). The page-level meta description
+        already has a product-specific description or a store fallback, so use
+        it here rather than emitting an empty string in Product JSON-LD.
+      {%- endcomment -%}
+      {% assign ld_product_description = product.description | strip_html | strip %}
+      {% if ld_product_description == blank %}
+        {% assign ld_product_description = meta_description %}
+      {% endif %}
       <script type="application/ld+json">
         {
           "@context": "https://schema.org",
@@ -224,7 +235,7 @@
           {% elsif product.images.size > 0 and layout_image_hold != 'true' %}"image": [
             {% for img in product.images limit: 4 %}{{ img | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}
           ],{% endif %}
-          "description": {{ product.description | strip_html | truncate: 300 | json }},
+          "description": {{ ld_product_description | truncate: 300 | json }},
           {% if ld_variant.sku != blank %}"sku": {{ ld_variant.sku | json }},{% endif %}
           "brand": { "@type": "Brand", "name": "RWND20s" },
           {% comment %}

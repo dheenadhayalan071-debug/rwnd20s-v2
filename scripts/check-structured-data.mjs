@@ -163,6 +163,11 @@ check('Product', Boolean(product), 'no Product node parsed');
 
 if (product) {
   check(
+    'Product.description',
+    typeof product.description === 'string' && product.description.trim().length > 0,
+    'every product JSON-LD node must have a non-empty description (fall back to the page meta description)'
+  );
+  check(
     'Product.identifier_exists',
     product.identifier_exists === false,
     'catalogue has no GTIN/MPN, so identifier_exists must be false'
