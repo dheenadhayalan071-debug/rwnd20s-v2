@@ -1010,9 +1010,9 @@ Each dial is a standalone product (the Black product keeps the existing `y2k-wat
 | Y2K Watch — Wine Red | `y2k-watch-wine-red` | W-01-5P | `wine-red-angle.jpg`, `wine-red-motion.jpg`, `wine-red-box.jpg` |
 | Y2K Watch — Rainbow | `y2k-watch-rainbow` | — (source has no SKU) | `rainbow-angle.jpg`, `rainbow-motion.jpg`, `rainbow-box.jpg` |
 
-All 18 gallery assets are in `product-images/y2k-watch/`. The three treatments per colour are the cool angled studio view, dark motion-light view, and overhead black presentation-box view. Generated from each existing colourway photo and the owner's three composition references; the watch itself stays the product reference.
+All 18 generated gallery assets are in `product-images/y2k-watch/`. The three treatments per colour are the cool angled studio view, dark motion-light view, and overhead black presentation-box view. Generated from each existing colourway photo and the owner's three composition references. The accurate existing product photo remains the first gallery image; generated treatments follow it so the true watch stays the lead image.
 
-Import file: `y2k-watch-split-import.csv` (24 rows, 6 products, 12 checkout-tier variants, 18 images). Set **overwrite products with matching handles**. Wait until the image files are merged to `main` before importing so Shopify can fetch all 18 image URLs. This file only changes watch records; it does not import the rest of the catalogue.
+Import file: `y2k-watch-split-import.csv` (30 rows, 6 products, 12 checkout-tier variants, 6 original lead photos + 18 generated alternates). Set **overwrite products with matching handles**. Wait until the image files are merged to `main` before importing so Shopify can fetch all gallery URLs. This file only changes watch records; it does not import the rest of the catalogue.
 
 ### Audio (2)
 

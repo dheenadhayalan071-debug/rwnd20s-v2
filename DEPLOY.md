@@ -347,9 +347,11 @@ preserved; the edits are the setting, angle and lighting.
 `scripts/make_watch_split_import.py` builds `y2k-watch-split-import.csv`. The
 Black product keeps the existing `y2k-watch` handle for overwrite; five other
 colour products receive their own handles. Each preserves the prepaid/COD
-checkout tiers, prices, compare-at, SKU and inventory. Import after the files
-are on `main`, with **Overwrite existing products** enabled. The CSV only
-updates/adds these six watch products; it does not import the rest of the store.
+checkout tiers, prices, compare-at, SKU and inventory. The accurate current
+photo stays first in each gallery, followed by the three generated style
+images. Import after the files are on `main`, with **Overwrite existing
+products** enabled. The CSV only updates/adds these six watch products; it does
+not import the rest of the store.
 
 ### Product photos from the repo (theme-only)
 
@@ -434,7 +436,7 @@ Steps:
 
 ### C. Delete old photos so only the new ones show
 
-- [ ] **Y2K Watch:** import `y2k-watch-split-import.csv` with overwrite enabled after its 18 image URLs are available on `main`. Confirm six standalone colour products, two checkout tiers each, and three gallery images per product. The file retains the existing `y2k-watch` handle for Black and creates five new colour handles.
+- [ ] **Y2K Watch:** import `y2k-watch-split-import.csv` with overwrite enabled after its 18 image URLs are available on `main`. Confirm six standalone colour products, two checkout tiers each, and four gallery images per product (original lead + three generated alternates). The file retains the existing `y2k-watch` handle for Black and creates five new colour handles.
 - [ ] **Diet Coke Keychain, Monster Keychain, Red Bull Keychain, 3-piece Y2K set:** delete the older photos.
 - [ ] **Red Iced Cross and Pink Iced Cross:** delete the raw photos from the product media.
 
