@@ -21,12 +21,12 @@ OUTPUT = os.path.join(ROOT, "y2k-watch-split-import.csv")
 RAW = "https://raw.githubusercontent.com/dheenadhayalan071-debug/rwnd20s-v2/main/"
 
 COLOURS = [
-    ("Black", "y2k-watch", "black", "y2k-watch-black.jpg"),
-    ("Cobalt Blue", "y2k-watch-cobalt-blue", "cobalt-blue", "y2k-watch-blue.jpg"),
-    ("Rose Mauve", "y2k-watch-rose-mauve", "rose-mauve", "y2k-watch-pink.jpg"),
-    ("Silver Grid", "y2k-watch-silver-grid", "silver-grid", "y2k-watch-silver.jpg"),
-    ("Wine Red", "y2k-watch-wine-red", "wine-red", "y2k-watch-red.jpg"),
-    ("Rainbow", "y2k-watch-rainbow", "rainbow", "y2k-watch-rainbow.jpg"),
+    ("Black", "y2k-watch", "black", "y2k-watch-black.jpg", "y2k-watch-black.jpg"),
+    ("Cobalt Blue", "y2k-watch-cobalt-blue", "cobalt-blue", "y2k-watch-blue.jpg", "y2k-watch-blue.jpg"),
+    ("Rose Mauve", "y2k-watch-rose-mauve", "rose-mauve", "y2k-watch-pink.jpg", "y2k-watch-pink.jpg"),
+    ("Silver Grid", "y2k-watch-silver-grid", "silver-grid", "y2k-watch-silver.jpg", "y2k-watch-silver.jpg"),
+    ("Wine Red", "y2k-watch-wine-red", "wine-red", "y2k-watch-red.jpg", "y2k-watch-red.jpg"),
+    ("Rainbow", "y2k-watch-rainbow", "rainbow", "y2k-watch-rainbow.jpg", "y2k-watch-rainbow.jpg"),
 ]
 PREPAID = "Prepaid Dispatch (Free Shipping)"
 COD = "COD (₹150 advance)"
@@ -61,9 +61,9 @@ def main() -> None:
         raise SystemExit(f"Missing source variant rows: {missing}")
 
     rows = []
-    for colour, handle, slug, base_photo in COLOURS:
+    for colour, handle, slug, base_photo, current_photo in COLOURS:
         gallery = [f"{slug}-angle.jpg", f"{slug}-motion.jpg", f"{slug}-box.jpg"]
-        urls = [image_url(n) for n in gallery]
+        urls = [RAW + "product-images/" + current_photo] + [image_url(n) for n in gallery]
         product_title = f"Y2K Watch — {colour}"
         body = source["Body (HTML)"]
         # Remove the old multi-colour claim; keep specs, policy and fulfillment copy.
@@ -93,7 +93,7 @@ def main() -> None:
                 row["Status"] = source.get("Status", "active")
                 row["Image Src"] = urls[0]
                 row["Image Position"] = "1"
-                row["Image Alt Text"] = f"{product_title} — angled studio view"
+                row["Image Alt Text"] = f"{product_title} — original product photo"
             row["Option1 Name"] = "Checkout Tier"
             row["Option1 Value"] = tier
             row["Variant SKU"] = variant.get("Variant SKU", "")
@@ -111,20 +111,21 @@ def main() -> None:
             row["Variant Image"] = urls[0]
             rows.append(row)
 
-        # Product images 2 and 3 use the standard image-only continuation rows.
-        for pos, url in enumerate(urls[1:], start=2):
+        # Three generated treatments follow the original, truthful product photo.
+        labels = ("angled studio", "motion-light", "black presentation-box")
+        for pos, (url, label) in enumerate(zip(urls[1:], labels), start=2):
             row = {k: "" for k in fields}
             row["Handle"] = handle
             row["Image Src"] = url
             row["Image Position"] = str(pos)
-            row["Image Alt Text"] = f"{product_title} — {'motion-light' if pos == 2 else 'presentation-box'} view"
+            row["Image Alt Text"] = f"{product_title} — generated {label} view"
             rows.append(row)
 
     with open(OUTPUT, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"Wrote {OUTPUT}: {len(COLOURS)} products, {len(rows)} rows, 18 images")
+    print(f"Wrote {OUTPUT}: {len(COLOURS)} products, {len(rows)} rows, 18 generated images + 6 original lead photos")
     print("Importer setting: overwrite products with matching handles = ON")
     print("Import only after these image URLs exist on main.")
 
