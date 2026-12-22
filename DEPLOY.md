@@ -85,14 +85,11 @@ never on Shopify's CDN, so a straight re-import is the only way to attach them.
 Products → Import → `products_export_fixed.csv`, **overwrite existing products by
 handle**. 69 rows, 30 products.
 
-After the import, check three things:
-- `Y2K Watch` — 5 dials, each with its own image; Black is the default and the cover.
-- Every chain product — `Silver Snake Chain` and `Black Rope Chain` each show their own photo.
-- `3-Piece Y2K Mystery Cyber Set` — option reads `Silver`, not `silver`.
+After the watch import, confirm six standalone dial-colour products appear, each with two checkout tiers and four gallery images (the original photo first, three generated alternates after it). The `watches` collection should list all six.
 
 ## 5. Collections
 
-Create these collections and add them to the header nav:
+Create these collections in Shopify. The theme links to their handles from the desktop navbar, mobile drawer, homepage category tiles and footer; no manual navigation-menu entry is needed. The Watches link is a direct top-level desktop nav item. For the watches collection, choose the `collection.watches` theme template after deploying this theme.
 
 | Handle | Matches |
 | --- | --- |
@@ -103,10 +100,13 @@ Create these collections and add them to the header nav:
 | `earphones` | type Audio |
 | `watches` | type Watch |
 
-`keychains` matters: keychain products resolve to the `keychain` category token
-in `snippets/product-category.liquid`, and the collection filter bar has a
-**KEYCHAINS** tab that matches it. Without the collection the nav link falls back
-to `/collections/all` and the tab filters an empty set.
+For Watches, create an automated collection with handle `watches` and condition
+**Product type is equal to Watch**. Then assign the `collection.watches` template
+for the dedicated watch grid. The theme's link fallback targets `/collections/watches`,
+not the legacy single-watch product page. Keychains still matters: keychain
+products resolve to the `keychain` category token in
+`snippets/product-category.liquid`, and the collection filter bar has a
+**KEYCHAINS** tab that matches it.
 
 ### Category copy and its SEO fields
 
@@ -455,7 +455,8 @@ When you upload verified photos for one of these, remove its handle from `snippe
 ### F. Collections and navigation
 
 - [ ] Create an `earphones` collection. The Earphones menu link uses it once it exists.
-- [ ] Create `watches`, `keychains`, `chains`, `rings` and `bracelets` collections.
+- [ ] Ensure the automated `watches` collection (Product type = Watch) exists and assign `collection.watches`; then the global Watches links resolve to the dedicated six-product listing.
+- [ ] Ensure `keychains`, `chains`, `rings` and `bracelets` collections exist.
 - [ ] Online Store → Navigation: check the menus match the header.
 
 ### G. Theme, checkout and final checks

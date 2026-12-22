@@ -10,11 +10,10 @@ const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const snippet = read('snippets/category-url.liquid');
 const engine = new Liquid();
 async function destination(category, collections = {}, settings = {}, all_products = {}) {
-  return (await engine.parseAndRender(snippet, { category, collections, settings, all_products, routes: { search_url: '/en-in/search' } })).trim();
+  return (await engine.parseAndRender(snippet, { category, collections, settings, all_products, routes: { search_url: '/en-in/search', collections_url: '/en-in/collections' } })).trim();
 }
 for (const [cat, handle, query, setting] of [
   ['audio', 'earphones', 'earphone', 'category_audio_collection'],
-  ['watches', 'watches', 'watch', 'category_watches_collection'],
   ['keychains', 'keychains', 'keychain', 'category_keychains_collection'],
 ]) {
   assert.equal(await destination(cat, { [handle]: { url: `/en-in/collections/${handle}` } }), `/en-in/collections/${handle}`);
@@ -25,6 +24,8 @@ for (const [cat, handle, query, setting] of [
   assert.equal(fallback.searchParams.get('type'), 'product');
   assert.equal(fallback.searchParams.get('options[prefix]'), 'last');
 }
+assert.equal(await destination('watches', { watches: { url: '/en-in/collections/watches' } }), '/en-in/collections/watches');
+assert.equal(await destination('watches'), '/en-in/collections/watches', 'watches falls back to its dedicated collection route');
 const products = {
   '3-piece-y2k-cyber-set': { url: '/en-in/products/mystery' },
   'chrome-earphones-type-c': { url: '/en-in/products/audio' },
@@ -35,7 +36,7 @@ assert.equal(await destination('mystery', {}, {}, products), '/en-in/products/my
 const audioFallback = new URL(await destination('audio', {}, {}, products), 'https://example.test');
 assert.equal(audioFallback.pathname, '/en-in/search', 'audio falls back to search, not one product');
 assert.equal(audioFallback.searchParams.get('q'), 'earphone');
-assert.equal(await destination('watches', {}, {}, products), '/en-in/products/watch');
+assert.equal(await destination('watches', {}, {}, products), '/en-in/collections/watches', 'watch destination is the collection, never the legacy product');
 assert.equal(await destination('audio', { earphones: { url: '/collection' } }, {}, products), '/collection', 'collection takes priority');
 assert.equal(await destination('audio', { earphones: { url: '/collection' } }, { category_audio_collection: { url: '/selected' } }, products), '/selected');
 const mysteryFallback = new URL(await destination('mystery'), 'https://example.test');
