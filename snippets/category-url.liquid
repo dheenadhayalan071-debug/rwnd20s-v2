@@ -12,8 +12,8 @@
     {%- assign fallback_url = routes.search_url | append: '?q=earphone&type=product&options%5Bprefix%5D=last' -%}
     {{- settings.category_audio_collection.url | default: collections['earphones'].url | default: collections['audio'].url | default: fallback_url -}}
   {%- when 'watches' -%}
-    {%- assign fallback_url = routes.search_url | append: '?q=watch&type=product&options%5Bprefix%5D=last' -%}
-    {{- settings.category_watches_collection.url | default: collections['watches'].url | default: collections['watch'].url | default: collections['timepieces'].url | default: all_products['y2k-watch'].url | default: fallback_url -}}
+    {%- assign fallback_url = routes.collections_url | append: '/watches' -%}
+    {{- settings.category_watches_collection.url | default: collections['watches'].url | default: collections['watch'].url | default: collections['timepieces'].url | default: fallback_url -}}
   {%- when 'keychains' -%}
     {%- assign fallback_url = routes.search_url | append: '?q=keychain&type=product&options%5Bprefix%5D=last' -%}
     {{- settings.category_keychains_collection.url | default: collections['keychains'].url | default: collections['keychain'].url | default: fallback_url -}}
