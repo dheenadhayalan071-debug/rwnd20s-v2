@@ -416,7 +416,7 @@ Nothing here can be done from the repository. Work top to bottom and tick each b
 
 ### B. Import the new product CSV
 
-The current import file is `products-export-with-images-v7.csv`. It is built locally by `scripts/make_image_import.py` followed by `scripts/add_keychain_chain_variants.py`, and is also uploaded to the Drive folder "RWND20s Shopify Import - Dec 2026". Older v1, v2, v5 and v6 files are superseded; do not import them.
+The current import file is `products-export-with-images-v9.csv`. It is built locally by `scripts/make_image_import.py` followed by `scripts/add_keychain_chain_variants.py`, and is also uploaded to the Drive folder "RWND20s Shopify Import - Dec 2026". Older v1, v2, v5, v6, v7 and v8 files are superseded; do not import them. v8 adds 8-image galleries for Chrome Wired Earphones (Type-C) and Pink Chrome Wired Earphones (Type-C); delete their old Shopify images in admin before importing.
 
 What v5 changes:
 - Adds a hover (second) model photo to the products in `scripts/model_shots.py`, including the GTA VI keychain.
@@ -426,7 +426,7 @@ What v5 changes:
 - The chain variants have no photo yet, because chain photos are on hold until you supply them.
 
 Steps:
-- [ ] Download `products-export-with-images-v7.csv` from the Drive folder.
+- [ ] Download `products-export-with-images-v9.csv` from the Drive folder.
 - [ ] Shopify admin → Products → Import → upload the file, set to **Overwrite existing products**. Read the preview before confirming.
 - [ ] Open each of the six keychains above. Confirm the Chain option shows both variants at the expected prices.
 - [ ] Check the Black Rope Chain variant on each of the six keychains is priced at keychain + ₹150. The owner confirmed this price.

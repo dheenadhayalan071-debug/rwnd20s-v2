@@ -30,6 +30,18 @@ WITHDRAWN = {'ring-2', 'ivory-carton', 'cobalt-tonic', 'y2k-cyber-signet-ring',
 SKIP_IMAGES = {'y2k-watch'}
 HELD = {'bracelet-1', 'bracelet-2', 'bracelet-3', 'y2k-chain-bracelet', 'heart-chrome',
         'sword-heart-couple-pendant', 'wine-bottle-chain'}
+# Eight-image galleries (brand set on black satin). Each variant product gets exactly these
+# images, in this order, as Shopify media positions 1-8: hero, wide, model shot, then product shots.
+EARPHONE_GALLERY = {
+    'chrome-earphones-type-c': [
+        'chrome-01-grey-fabric', 'chrome-09-wide', 'chrome-02-ear', 'chrome-03-packaging-pile',
+        'chrome-04-iphone', 'chrome-05-blobs-buds', 'chrome-06-packaging-hero', 'chrome-07-diagonal'],
+    'pink-chrome-earphones': [
+        'pink-01-coil', 'pink-09-wide', 'pink-04-ear', 'pink-03-packaging-hero',
+        'pink-05-phone', 'pink-06-diagonal', 'pink-07-stack', 'pink-08-floating'],
+}
+GALLERY = {h: ['product-images/earphones/brand/' + n + '.jpg' for n in names]
+           for h, names in EARPHONE_GALLERY.items()}
 # Renames where the generated file name differs from the product handle.
 GENERATED_NAME = {'fox-huge-ring': 'fox-ring'}
 # Per-dial variant images for Y2K Watch (Shopify option value -> generated render).
@@ -130,8 +142,28 @@ def main(src, dst):
                 row['Image Position'] = '1'
                 row['Image Alt Text'] = row['Title']
         out.append(row)
+    # Eight-image galleries: first image replaces the row's image, the rest are extra rows.
+    for handle, paths in GALLERY.items():
+        idx = [i for i, r in enumerate(out) if r['Handle'] == handle]
+        if not idx or len(paths) != 8:
+            print('gallery skipped:', handle, len(paths), 'images')
+            continue
+        title = out[idx[0]].get('Title', '')
+        out[idx[0]]['Image Src'] = REPO_RAW + paths[0]
+        out[idx[0]]['Image Position'] = '1'
+        out[idx[0]]['Image Alt Text'] = title
+        extra = []
+        for pos, path in enumerate(paths[1:], start=2):
+            new_row = {k: '' for k in fields}
+            new_row.update({'Handle': handle, 'Image Src': REPO_RAW + path,
+                            'Image Position': str(pos), 'Image Alt Text': f'{title} — {pos}'})
+            extra.append(new_row)
+        for k, row in enumerate(extra):
+            out.insert(idx[-1] + 1 + k, row)
     # Model photoshoot: a second image row (Image Position 2) after the handle's last row.
     for handle, path in MODEL_SHOTS.items():
+        if handle in GALLERY:
+            continue
         idx = [i for i, r in enumerate(out) if r['Handle'] == handle]
         if not idx:
             continue
