@@ -6,8 +6,8 @@
         "type": "text",
         "id": "support_whatsapp_number",
         "label": "Support WhatsApp number",
-        "info": "Digits only, with country code and no plus sign. Example: 918921946228",
-        "default": "918921946228"
+        "info": "Digits only, with country code and no plus sign. Example: 917708477194",
+        "default": "917708477194"
       },
       {
         "type": "text",
