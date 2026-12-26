@@ -494,9 +494,8 @@ textarea:focus {
 .rwnd-media { position: relative; isolation: isolate; }
 
 .rwnd-media-img {
-  transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
-              filter 0.45s ease;
-  will-change: transform;
+  transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1),
+              filter 0.18s ease;
 }
 
 .rwnd-media::after {
@@ -515,19 +514,21 @@ textarea:focus {
   );
   transform: translate3d(-115%, 0, 0);
   opacity: 0;
-  transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.3s ease;
+  transition: transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.16s ease;
 }
 
-.group:hover .rwnd-media-img,
-.rwnd-media:hover .rwnd-media-img {
-  transform: scale(1.06);
-  filter: saturate(1.10) contrast(1.05) brightness(1.03);
-}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .rwnd-media-img,
+  .rwnd-media:hover .rwnd-media-img {
+    transform: scale(1.045);
+    filter: saturate(1.08) contrast(1.03) brightness(1.02);
+  }
 
-.group:hover .rwnd-media::after,
-.rwnd-media:hover::after {
-  transform: translate3d(115%, 0, 0);
-  opacity: 1;
+  .group:hover .rwnd-media::after,
+  .rwnd-media:hover::after {
+    transform: translate3d(115%, 0, 0);
+    opacity: 1;
+  }
 }
 
 /* Fallback art (no product photo yet) sits a touch calmer than a real shot. */
@@ -614,14 +615,16 @@ textarea:focus {
   z-index: 1;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.42s ease,
-              transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
-              filter 0.45s ease;
+  transition: opacity 0.2s ease,
+              transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1),
+              filter 0.18s ease;
 }
 
-.group:hover .rwnd-media-alt,
-.rwnd-media:hover .rwnd-media-alt {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .rwnd-media-alt,
+  .rwnd-media:hover .rwnd-media-alt {
+    opacity: 1;
+  }
 }
 
 /* Touch devices never fire :hover, so the second frame was previously hidden
@@ -1299,73 +1302,6 @@ details[open] .accordion-icon {
 }
 
 /* ==========================================================================
-   GLOBAL LOADING FX — subtle, calm, always exits
-   ========================================================================== */
-.rwnd-page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 60% 50% at 50% 45%, rgba(255, 0, 51, 0.14), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 32px);
-  transition: opacity 0.55s ease, visibility 0.55s ease;
-  opacity: 1;
-  visibility: visible;
-}
-.rwnd-page-loader.rwnd-loader-leaving {
-  animation: none;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-/* No-JS / ultra-slow-load failsafe: auto-hide after the style-sheet lifetime */
-@keyframes rwnd-loader-autohide {
-  0%, 72% { opacity: 1; visibility: visible; }
-  88%, 100% { opacity: 0; visibility: hidden; }
-}
-.rwnd-page-loader {
-  animation: rwnd-loader-autohide 4.2s ease forwards;
-}
-.rwnd-loader-wordmark {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(1.1rem, 4vw, 1.6rem);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  animation: rwnd-wordmark-pulse 1.6s ease-in-out infinite;
-}
-.rwnd-loader-wordmark .rwnd-loader-dot {
-  color: var(--red-core);
-  text-shadow: 0 0 12px rgba(255, 0, 51, 0.7);
-}
-@keyframes rwnd-wordmark-pulse {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; text-shadow: 0 0 24px rgba(255, 0, 51, 0.35); }
-}
-.rwnd-loader-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 38%;
-  background: linear-gradient(90deg, transparent, var(--red-core), transparent);
-  box-shadow: 0 0 12px rgba(255, 0, 51, 0.8);
-  animation: rwnd-loader-sweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-@keyframes rwnd-loader-sweep {
-  0% { transform: translateX(-120%); }
-  100% { transform: translateX(340%); }
-}
-
-/* ==========================================================================
    MOTION — one token set, measured from 317 shipped builds
    --------------------------------------------------------------------------
    The curves and durations below are not taste. They are the values measured
@@ -1830,9 +1766,6 @@ details[open] .accordion-icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rwnd-page-loader,
-  .rwnd-loader-bar,
-  .rwnd-loader-wordmark,
   .rwnd-ambient-glow,
   .rwnd-reveal,
   .rwnd-lift,
@@ -1842,7 +1775,6 @@ details[open] .accordion-icon {
     animation: none !important;
     transition: none !important;
   }
-  .rwnd-page-loader { display: none; }
 }
 
 /* ------------------------------------------------------------------
@@ -1857,16 +1789,15 @@ details[open] .accordion-icon {
   .card-product img,
   .grid a[href*="/products/"] img,
   .rwnd-media img {
-    transition: transform .65s cubic-bezier(.22,.61,.36,1), filter .45s ease;
-    will-change: transform;
+    transition: transform .24s cubic-bezier(.22,.61,.36,1), filter .18s ease;
   }
   .product-card-brutal:hover img,
   .product-card:hover img,
   .card-product:hover img,
   .grid a[href*="/products/"]:hover img,
   .rwnd-media:hover img {
-    transform: scale(1.06);
-    filter: saturate(1.08) contrast(1.04) brightness(1.02);
+    transform: scale(1.045);
+    filter: saturate(1.08) contrast(1.03) brightness(1.02);
   }
   /* a card with a second frame still cross-fades on hover */
   .grid a[href*="/products/"]:hover .rwnd-media-alt,
@@ -2491,11 +2422,10 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
   .site-header #rwnd-mega-menu { position: fixed; top: 56px; left: 50%; width: min(900px, calc(100vw - 32px)); }
 }
 
-/* Keep the alternate above the primary, including in older inline card styles.
-   Keyboard focus should reveal it even on devices without a fine pointer. */
+/* Keep the alternate above the primary. Keyboard focus also reveals it. */
 .rwnd-media .rwnd-media-alt {
   z-index: 2;
-  transition: opacity .42s ease, transform .65s cubic-bezier(.22,.61,.36,1), filter .45s ease;
+  transition: opacity .2s ease, transform .24s cubic-bezier(.22,.61,.36,1), filter .18s ease;
 }
 .rwnd-media:focus-within .rwnd-media-alt { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
@@ -2503,3 +2433,72 @@ html.rwnd-wa-hidden .rwnd-wa-float { display: none; }
 }
 
 .rwnd-media.rwnd-alt-failed .rwnd-photo-dots { display: none; }
+
+/* Signal Check: editorial product discovery, built from static links. */
+.rwnd-signal-check {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--line, rgba(255,255,255,.12));
+  background: #0b0b0d;
+}
+.rwnd-signal-check::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--red-core, #ff0033);
+  content: "";
+}
+.rwnd-signal-inner { max-width: 80rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 5.5rem) 1rem; }
+.rwnd-signal-heading { max-width: 42rem; margin-bottom: 2rem; }
+.rwnd-signal-kicker, .rwnd-signal-index, .rwnd-signal-footnote {
+  font-family: var(--font-mono, monospace);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.rwnd-signal-kicker { color: var(--red-core, #ff0033); }
+.rwnd-signal-heading h2 {
+  margin: .65rem 0 .75rem;
+  color: #fff;
+  font-family: var(--font-display, sans-serif);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: .88;
+  letter-spacing: -.045em;
+}
+.rwnd-signal-heading h2 span { color: var(--red-core, #ff0033); }
+.rwnd-signal-heading p { max-width: 34rem; margin: 1rem 0 0; color: rgba(255,255,255,.66); font-size: .9rem; line-height: 1.65; }
+.rwnd-signal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.18); border-left: 1px solid rgba(255,255,255,.18); }
+.rwnd-signal-link {
+  min-height: 9.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: 1rem;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255,255,255,.015);
+  border-right: 1px solid rgba(255,255,255,.18);
+  border-bottom: 1px solid rgba(255,255,255,.18);
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.rwnd-signal-index { color: rgba(255,255,255,.45); font-size: .58rem; }
+.rwnd-signal-name { font-family: var(--font-display, sans-serif); font-size: clamp(1.05rem, 2.4vw, 1.6rem); font-weight: 800; line-height: 1.05; }
+.rwnd-signal-desc { display: flex; align-items: center; justify-content: space-between; color: rgba(255,255,255,.7); font-family: var(--font-mono, monospace); font-size: .67rem; letter-spacing: .07em; text-transform: uppercase; }
+.rwnd-signal-desc span { color: var(--red-core, #ff0033); font-size: 1rem; }
+.rwnd-signal-footnote { margin: 1rem 0 0; color: rgba(255,255,255,.4); font-size: .58rem; letter-spacing: .08em; }
+.rwnd-signal-link:focus-visible { position: relative; z-index: 1; outline: 2px solid #fff; outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) {
+  .rwnd-signal-link:hover { background: rgba(255,0,51,.09); border-color: rgba(255,0,51,.48); }
+  .rwnd-signal-link:hover .rwnd-signal-desc { color: #fff; }
+}
+@media (min-width: 760px) {
+  .rwnd-signal-inner { padding-inline: 2rem; }
+  .rwnd-signal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rwnd-signal-link { min-height: 12rem; padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rwnd-signal-link { transition: none; }
+}

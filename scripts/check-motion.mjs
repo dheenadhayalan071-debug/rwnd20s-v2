@@ -12,7 +12,7 @@
  *   4. A stage with no pinned child, or a pin height in vh not svh     -> broken pin
  *   5. An ancestor with overflow:hidden around a sticky child          -> pin dies
  *   6. A vendored dependency with no licence notice                    -> legal exposure
- *   7. Lenis before motion.js, or either missing                       -> no engine
+ *   7. motion.js missing or blocking parsing                           -> no engine
  *   8. A Liquid variable used outside the loop that assigned it        -> blank label
  *   9. A shader mount with no painted fallback behind it               -> black hole
  */
@@ -133,16 +133,11 @@ if (motionJs && !/Copyright \(c\) Scrolltide — MIT/.test(motionJs)) {
   fail('assets/motion.js is missing the Scrolltide MIT attribution its patterns are adapted from');
 }
 
-/* --------------------------------------------- 5. script load order is sane */
-// Match the <script> tags themselves — a comment above them always mentions the
-// filenames, and matching that made this check report a false positive.
-const lenisAt = themeLiquid.search(/<script[^>]*lenis\.min\.js/);
+/* --------------------------------------------- 5. script loading is sane */
+// Match the script tag itself — a comment above it can otherwise create a
+// false positive. Motion has no runtime scroll-library dependency now.
 const motionAt = themeLiquid.search(/<script[^>]*motion\.js/);
-if (lenisAt === -1) fail('layout/theme.liquid never loads lenis.min.js');
 if (motionAt === -1) fail('layout/theme.liquid never loads motion.js');
-if (lenisAt > -1 && motionAt > -1 && lenisAt > motionAt) {
-  fail('motion.js is loaded before lenis.min.js — the engine hands its rAF clock to Lenis, so the library must exist first');
-}
 if (/<script src="\{\{ 'motion\.js'[^>]*><\/script>/.test(themeLiquid) && !/motion\.js' \| asset_url \}\}" defer/.test(themeLiquid)) {
   fail('motion.js is loaded without defer — it would block parsing');
 }
