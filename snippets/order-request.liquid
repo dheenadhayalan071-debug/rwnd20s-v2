@@ -1,0 +1,83 @@
+{%- comment -%}
+  Order request sheet. Razorpay/Shopify checkout is replaced while payments are being fixed.
+  Customer details go into a message that is sent on WhatsApp (primary) or copied for an
+  Instagram DM (secondary). Opened by window.rwndOrderRequest.open() in assets/cart.js.
+{%- endcomment -%}
+<div
+  id="rwnd-order-request"
+  class="fixed inset-0 z-[200] hidden items-end justify-center bg-black/80 p-0 sm:items-center sm:p-6"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="rwnd-order-request-title"
+  aria-hidden="true"
+  data-whatsapp="{{ settings.support_whatsapp_number | default: '918921946228' | replace: '+', '' | replace: ' ', '' }}"
+  data-instagram="{{ settings.support_instagram_handle | default: 'rwnd20s' }}"
+>
+  <div class="relative max-h-[92vh] w-full overflow-y-auto border border-white/10 bg-panel p-5 sm:max-w-md sm:p-6">
+    <button
+      type="button"
+      data-order-close
+      class="absolute right-3 top-3 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-muted hover:text-white"
+      aria-label="Close"
+    >
+      ✕
+    </button>
+
+    <p class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.2em] text-brand">
+      ORDER REQUEST
+    </p>
+    <h2 id="rwnd-order-request-title" class="mt-1 font-display text-2xl font-extrabold uppercase text-white">
+      Send your order
+    </h2>
+    <p class="mt-2 font-sans text-[12px] leading-relaxed text-muted">
+      Fill in your details. Your bag goes into a message to our team, who confirm the final total,
+      shipping and COD before we dispatch.
+    </p>
+
+    <form class="mt-5 grid gap-3" novalidate>
+      <label class="grid gap-1">
+        <span class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-bone">Full name</span>
+        <input name="name" type="text" autocomplete="name" required
+          class="h-11 border border-white/15 bg-surface px-3 font-sans text-sm text-white focus:border-brand focus:outline-none">
+      </label>
+
+      <label class="grid gap-1">
+        <span class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-bone">Phone (10 digits)</span>
+        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required
+          class="h-11 border border-white/15 bg-surface px-3 font-sans text-sm text-white focus:border-brand focus:outline-none">
+      </label>
+
+      <label class="grid gap-1">
+        <span class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-bone">PIN code (6 digits)</span>
+        <input name="pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" required
+          class="h-11 border border-white/15 bg-surface px-3 font-sans text-sm text-white focus:border-brand focus:outline-none">
+      </label>
+
+      <label class="grid gap-1">
+        <span class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-bone">Delivery address</span>
+        <textarea name="address" rows="3" autocomplete="street-address" required
+          class="border border-white/15 bg-surface px-3 py-2 font-sans text-sm text-white focus:border-brand focus:outline-none"></textarea>
+      </label>
+
+      <label class="grid gap-1">
+        <span class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-muted">Discount code (optional)</span>
+        <input name="discount" type="text" autocomplete="off"
+          class="h-11 border border-white/15 bg-surface px-3 font-mono-tech text-sm uppercase text-white focus:border-brand focus:outline-none">
+      </label>
+
+      <p data-order-status class="min-h-[1.25rem] font-mono-tech text-[11px] font-bold uppercase tracking-wider text-muted" aria-live="polite"></p>
+
+      <button type="button" data-order-send="whatsapp" class="rwnd-cta rwnd-cta--lg w-full">
+        SEND ON WHATSAPP →
+      </button>
+      <button type="button" data-order-send="instagram"
+        class="h-11 w-full border border-white/20 bg-transparent font-mono-tech text-[11px] font-bold uppercase tracking-wider text-white hover:border-brand hover:text-brand">
+        OR SEND ON INSTAGRAM (COPY + OPEN DM)
+      </button>
+
+      <textarea data-order-fallback aria-label="Your order message" class="hidden h-40 w-full border border-white/15 bg-surface p-2 font-mono-tech text-[11px] text-white" readonly></textarea>
+    </form>
+  </div>
+</div>
+
+<script src="{{ 'order-request.js' | asset_url }}" defer></script>

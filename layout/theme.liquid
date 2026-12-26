@@ -209,17 +209,6 @@
         {% assign avg_rating = avg_x10 | divided_by: 10.0 | round: 1 %}
       {% endif %}
 
-      {%- comment -%}
-        Product rich results require a non-empty description. Shopify can have
-        legacy/imported products with no body copy (Search Console flagged
-        Chocobee Keychain and Cheetah Ring). The page-level meta description
-        already has a product-specific description or a store fallback, so use
-        it here rather than emitting an empty string in Product JSON-LD.
-      {%- endcomment -%}
-      {% assign ld_product_description = product.description | strip_html | strip %}
-      {% if ld_product_description == blank %}
-        {% assign ld_product_description = meta_description %}
-      {% endif %}
       <script type="application/ld+json">
         {
           "@context": "https://schema.org",
@@ -235,7 +224,7 @@
           {% elsif product.images.size > 0 and layout_image_hold != 'true' %}"image": [
             {% for img in product.images limit: 4 %}{{ img | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}
           ],{% endif %}
-          "description": {{ ld_product_description | truncate: 300 | json }},
+          "description": {{ product.description | strip_html | truncate: 300 | json }},
           {% if ld_variant.sku != blank %}"sku": {{ ld_variant.sku | json }},{% endif %}
           "brand": { "@type": "Brand", "name": "RWND20s" },
           {% comment %}
@@ -379,6 +368,8 @@
          replaces the in-browser JIT CDN, which generated the whole utility set
          after parse and blocked paint on every page. -->
     {{ 'tailwind.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} Lenis smooth scroll — vendored, MIT, 580 bytes. {%- endcomment -%}
+    {{ 'lenis.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
 
     <style>
@@ -399,6 +390,11 @@
   </head>
 
   <body class="rwnd-cinematic relative z-0 min-h-screen font-sans text-bone antialiased selection:bg-brand selection:text-white">
+    <!-- Subtle page-load veil: shows while assets settle, then fades -->
+    <div class="rwnd-page-loader" id="rwnd-page-loader" aria-hidden="true">
+      <div class="rwnd-loader-bar" aria-hidden="true"></div>
+      <div class="rwnd-loader-wordmark">rwnd20s<span class="rwnd-loader-dot">.</span></div>
+    </div>
     <a href="#MainContent" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:border focus:border-brand focus:bg-black focus:px-4 focus:py-3 focus:font-mono-tech focus:text-xs focus:uppercase focus:text-white">
       {{ 'general.accessibility.skip_to_text' | t }}
     </a>
@@ -476,8 +472,48 @@
       };
     </script>
 
+    <script>
+      // Subtle loading veil — fades once the page settles.
+      (function () {
+        var loader = document.getElementById('rwnd-page-loader');
+        if (!loader) return;
+
+        var done = false;
+        var finish = function () {
+          if (done) return;
+          done = true;
+          loader.classList.add('rwnd-loader-leaving');
+          window.setTimeout(function () {
+            loader.parentNode && loader.parentNode.removeChild(loader);
+          }, 700);
+        };
+
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          finish();
+          return;
+        }
+
+        window.addEventListener('load', function () {
+          window.setTimeout(finish, 350);
+        });
+        // Failsafe — never trap the user on the veil.
+        window.setTimeout(finish, 4000);
+      })();
+
+      // Reveal-on-scroll now lives in assets/motion.js (window.RwndMotion),
+      // which runs one rAF loop for the whole page instead of a second
+      // IntersectionObserver here. The .rwnd-reveal classes and their CSS were
+      // removed with it so there is exactly one reveal system on the site.
+    </script>
+    {%- comment -%}
+      Lenis before motion.js: the engine hands its rAF clock to Lenis, so the
+      library has to exist first. Both are deferred and both degrade to native
+      scrolling if they fail to load.
+    {%- endcomment -%}
+    <script src="{{ 'lenis.min.js' | asset_url }}" defer></script>
     <script src="{{ 'motion.js' | asset_url }}" defer></script>
     <script src="{{ 'cart.js' | asset_url }}" defer></script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  {% render 'order-request' %}
   </body>
 </html>
