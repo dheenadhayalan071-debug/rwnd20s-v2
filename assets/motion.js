@@ -15,7 +15,7 @@
  * the documented pattern in Liquid-friendly vanilla JS, with no framework.
  *
  * Shape of the thing:
- *   - Lenis advances first (if it loaded and motion is allowed).
+ *   - Native browser scrolling remains in control of wheel and touch input.
  *   - Every scroll-driven section then reads its own progress and writes styles
  *     straight onto its own elements.
  *   - Nothing goes through a framework, so the page never re-renders mid-scroll.
@@ -70,7 +70,6 @@
   var reducedQuery = { get matches() { return prefersReduced(); }, addEventListener: function () {}, removeEventListener: function () {} };
 
   var subscribers = new Set();
-  var lenis = null;
   var rafId = 0;
   var started = false;
 
@@ -91,28 +90,18 @@
     if (started) return;
     started = true;
 
-    // Smoothing is the only change to how the page scrolls, and reduced motion
-    // turns it off entirely. Scroll-driven mappings still run below, because
-    // there the visitor is the one driving.
-    if (!reducedQuery.matches && window.Lenis) {
-      try {
-        lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
-        document.documentElement.classList.add('has-smooth-scroll');
-      } catch (error) {
-        lenis = null;
-      }
-    }
+    // Keep browser-native wheel/touch scrolling: wrapping every scroll in a
+    // custom interpolation loop made long pages feel laggy and reduced input
+    // responsiveness on some devices. Scroll-linked scenes still use the
+    // shared animation frame below; anchor links use native smooth scrolling.
 
-    // The raw rAF timestamp is not a wall clock: it can restart on navigation,
-    // and during a long scroll Lenis consumes it as a delta — so it is not a
-    // safe thing to feed a shader's clock. Callers get both: the timestamp
-    // Lenis needs, and milliseconds since this page started running frames.
+    // The raw rAF timestamp is not a wall clock; callers also get elapsed
+    // milliseconds since this page started running frames for local timelines.
     var bootTime = 0;
 
     function loop(time) {
       if (!bootTime) bootTime = time;
       var elapsed = time - bootTime;
-      if (lenis) lenis.raf(time);
       subscribers.forEach(function (fn) {
         try {
           fn(time, elapsed);
@@ -159,10 +148,6 @@
   function scrollToTarget(hashOrEl) {
     var target = typeof hashOrEl === 'string' ? document.querySelector(hashOrEl) : hashOrEl;
     if (!target) return;
-    if (lenis) {
-      lenis.scrollTo(target, { duration: 1.4 });
-      return;
-    }
     target.scrollIntoView({ behavior: reducedQuery.matches ? 'auto' : 'smooth', block: 'start' });
   }
 

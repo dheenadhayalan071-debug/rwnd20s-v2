@@ -21,6 +21,7 @@ Full website scope; preserve the dark Y2K identity with cinematic motion; use fr
 ## Implementation progress
 
 - First pass: shared cinematic header, mastheads, product-card and product-detail atmosphere, homepage reel heading, oversized footer signature, and dark journal/article treatment. The existing scroll and shader systems are reused; no external assets, additional renderer, or third-party components were added.
+- New homepage pass: added **Signal Check**, a playful, static mood-to-category shortcut (four standard links for chains, watches, audio, and keychains) between the photo tiles and featured product. It reduces browse friction without a quiz script, tracking, fake scarcity, or extra animation. Keyboard focus and reduced-motion are covered; a regression test checks the routes.
 - Shopify preview and real device testing remain outstanding. Further page-by-page refinements depend on visual review. This is not a claim that every component or visual treatment on every page has been redesigned.
 
 ## Current baseline

@@ -118,4 +118,15 @@ assert.deepEqual(grid.cards.map(c => +c.dataset.price), [10, 20, 30]);
 select.value = 'featured'; listeners.change();
 assert.deepEqual(grid.cards.map(c => +c.dataset.price), [30, 10, 20]);
 vm.runInNewContext(script, { document: { querySelectorAll: () => [], getElementById: () => null }, console });
-console.log('✓ category destinations, shipping claims, search, and collection sorting');
+// Signal Check is a lightweight mood-to-category shortcut: ordinary links,
+// correct category routes, and no quiz script/tracking dependency.
+const signalSection = storefront.match(/<section class="rwnd-signal-check"[\s\S]*?<\/section>/)?.[0];
+assert(signalSection, 'Signal Check section exists');
+assert.match(signalSection, /aria-label="Shop by mood"/);
+const signalDoc = parseFragment(await engine.parseAndRender(signalSection, tileVars));
+const signalLinks = nodesFor(signalDoc).filter(node => node.tagName === 'a' && (attrs(node).class || '').split(/\s+/).includes('rwnd-signal-link'));
+assert.equal(signalLinks.length, 4);
+assert.deepEqual(signalLinks.map(node => attrs(node).href), [tileVars.chains_url, tileVars.watches_url, tileVars.earphones_url, tileVars.keychains_url]);
+assert.match(signalSection, /No quiz\. No data saved\./);
+function nodesFor(root) { const result = []; const visit = node => { result.push(node); for (const child of node.childNodes || []) visit(child); }; visit(root); return result; }
+console.log('✓ category destinations, mood shortcuts, shipping claims, search, and collection sorting');
