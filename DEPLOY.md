@@ -51,7 +51,7 @@ GitHub** and let Shopify deploy on merge.
 | Setting | Default | Notes |
 | --- | --- | --- |
 | Store setup → Free delivery threshold (₹) | `999` | drives the announcement bar, footer notice, cart progress bar and PDP copy |
-| Store setup → Support WhatsApp number | `918921946228` | digits only, no `+` |
+| Store setup → Support WhatsApp number | `917708477194` | digits only, no `+` |
 | Store setup → Support Instagram handle | `rwnd20s` | no `@` |
 | Store setup → Ambient page background | bundled hero asset | optional |
 | Founder delivery → Founder hand-delivery fee (₹) | `499` | **rupees**; `0` disables the fee row |
@@ -471,3 +471,11 @@ When you upload verified photos for one of these, remove its handle from `snippe
 
 - [ ] Serpent Pendant and Y2K Heart Pendant may duplicate other products. Keep one of each pair.
 - [ ] Price list: the spreadsheet in Git history includes purchase cost and markup. Share only a copy without those columns, and decide whether to rewrite Git history.
+
+## C. Disable Shopify checkout (manual, Shopify admin)
+
+The theme no longer links to `/checkout` anywhere. Shopify does not allow a theme or URL redirect to turn off `/checkout`, so disable it in admin:
+
+- [ ] Shopify admin → Settings → Payments: deactivate every payment provider (Razorpay, Shopify Payments, manual/COD). With no provider active, `/checkout` cannot take an order.
+- [ ] Confirm `/checkout` shows no payable method. Do not pause the online store: that takes the whole storefront offline.
+- [ ] Re-enable the provider when Razorpay is fixed, then reconnect the theme's checkout links.

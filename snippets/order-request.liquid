@@ -10,10 +10,10 @@
   aria-modal="true"
   aria-labelledby="rwnd-order-request-title"
   aria-hidden="true"
-  data-whatsapp="{{ settings.support_whatsapp_number | default: '918921946228' | replace: '+', '' | replace: ' ', '' }}"
+  data-whatsapp="{{ settings.support_whatsapp_number | default: '917708477194' | replace: '+', '' | replace: ' ', '' }}"
   data-instagram="{{ settings.support_instagram_handle | default: 'rwnd20s' }}"
 >
-  <div class="relative max-h-[92vh] w-full overflow-y-auto border border-white/10 bg-panel p-5 sm:max-w-md sm:p-6">
+  <div class="relative max-h-[92vh] w-full overflow-y-auto border border-white/10 bg-panel p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-w-md sm:p-6">
     <button
       type="button"
       data-order-close
@@ -71,8 +71,8 @@
         SEND ON WHATSAPP →
       </button>
       <button type="button" data-order-send="instagram"
-        class="h-11 w-full border border-white/20 bg-transparent font-mono-tech text-[11px] font-bold uppercase tracking-wider text-white hover:border-brand hover:text-brand">
-        OR SEND ON INSTAGRAM (COPY + OPEN DM)
+        class="min-h-[44px] w-full border border-white/20 bg-transparent px-3 py-3 text-center font-mono-tech text-[11px] font-bold uppercase leading-snug tracking-wider text-white hover:border-brand hover:text-brand">
+        INSTAGRAM DM (COPY ORDER)
       </button>
 
       <textarea data-order-fallback aria-label="Your order message" class="hidden h-40 w-full border border-white/15 bg-surface p-2 font-mono-tech text-[11px] text-white" readonly></textarea>

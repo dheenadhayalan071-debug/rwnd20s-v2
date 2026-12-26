@@ -151,7 +151,7 @@ with an empty cart.
 | Setting | Default | Used by |
 | --- | --- | --- |
 | Free delivery threshold (₹) | `999` | announcement bar, footer notice, cart progress bar + copy, PDP detail line, `assets/cart.js` |
-| Support WhatsApp number | `918921946228` | floating button, footer, size-guide modal, community-dispatch links, review fallback |
+| Support WhatsApp number | `917708477194` | floating button, footer, size-guide modal, community-dispatch links, review fallback |
 | Support Instagram handle | `rwnd20s` | header, footer, storefront, and the Organization JSON-LD `sameAs` |
 | Ambient page background | bundled `hero-default.webp` | the fixed background layer in `layout/theme.liquid` |
 
