@@ -390,9 +390,18 @@
     }
   }
 
-  function checkoutUrl(code) {
-    const trimmed = String(code || '').trim().toUpperCase();
-    return trimmed ? '/checkout?discount=' + encodeURIComponent(trimmed) : '/checkout';
+  // Shopify checkout is not linked while payments are being fixed. The cart opens the
+  // order request sheet (assets/order-request.js) instead.
+  function checkoutUrl() {
+    return '#order-request';
+  }
+
+  function openOrderRequest(source) {
+    if (window.rwndOrderRequest) {
+      window.rwndOrderRequest.open({ source: source });
+    } else {
+      toast('ORDER UNAVAILABLE', 'Please try again in a moment, or message us on WhatsApp.');
+    }
   }
 
   function setCheckoutLinks(code) {
@@ -468,10 +477,6 @@
 
   async function goToCheckout(event) {
     if (event) event.preventDefault();
-    // Capture the destination before the await: `event.currentTarget` is null after the event dispatches.
-    const target = event && event.currentTarget && event.currentTarget.href
-      ? event.currentTarget.href
-      : (document.getElementById('rwnd-checkout-action-btn')?.href || '/checkout');
     const isFounder = isFounderSelected();
 
     if (isFounder) {
@@ -491,7 +496,7 @@
       return;
     }
 
-    window.location.href = target;
+    openOrderRequest('cart');
   }
 
   // --- Event wiring -------------------------------------------------------
@@ -528,11 +533,11 @@
       event.preventDefault();
       const form = instantCheckout.closest('form[action*="/cart/add"]');
       if (!form) {
-        window.location.href = '/checkout';
+        openOrderRequest('product');
         return;
       }
       addToCart(form, instantCheckout).then((added) => {
-        if (added) window.location.href = '/checkout';
+        if (added) openOrderRequest('product');
       });
     }
   });
